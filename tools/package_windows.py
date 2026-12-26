@@ -55,9 +55,28 @@ Credits & Original Story: Jesús Corrius i Llavina
 """
 
 
+def read_version():
+    ver_path = os.path.join(ROOT, "VERSION")
+    if os.path.exists(ver_path):
+        with open(ver_path, "r", encoding="utf-8") as f:
+            raw = f.read().strip()
+        if raw:
+            return raw if raw.lower().startswith("v") else f"v{raw}"
+    return "v0.1.0"
+
+
 def main():
     assert os.path.isdir(WIN_DIR), f"Missing Windows build directory: {WIN_DIR}"
     os.makedirs(DIST_DIR, exist_ok=True)
+    ver = read_version()
+    win_readme = WIN_README.replace(
+        "AIRFRYER: The Point & Click Adventure (Windows)",
+        f"AIRFRYER: The Point & Click Adventure {ver} (Windows)",
+    )
+    linux_readme = LINUX_README.replace(
+        "AIRFRYER: The Point & Click Adventure (Linux / AGS Data Pack)",
+        f"AIRFRYER: The Point & Click Adventure {ver} (Linux / AGS Data Pack)",
+    )
 
     exe_path = os.path.join(WIN_DIR, "AIRFRYER.exe")
     assert os.path.isfile(exe_path), f"Missing Windows executable: {exe_path}"
@@ -73,7 +92,7 @@ def main():
             full = os.path.join(WIN_DIR, name)
             if os.path.isfile(full):
                 zf.write(full, arcname=os.path.join("AIRFRYER", name))
-        zf.writestr(os.path.join("AIRFRYER", "README.txt"), WIN_README)
+        zf.writestr(os.path.join("AIRFRYER", "README.txt"), win_readme)
     print(f"[package OK] {WIN_ZIP_PATH} ({os.path.getsize(WIN_ZIP_PATH) / (1024*1024):.2f} MB)")
 
     if os.path.isdir(DATA_DIR):
@@ -82,7 +101,7 @@ def main():
                 full = os.path.join(DATA_DIR, name)
                 if os.path.isfile(full):
                     zf.write(full, arcname=os.path.join("AIRFRYER", name))
-            zf.writestr(os.path.join("AIRFRYER", "README.txt"), LINUX_README)
+            zf.writestr(os.path.join("AIRFRYER", "README.txt"), linux_readme)
         print(f"[package OK] {LINUX_ZIP_PATH} ({os.path.getsize(LINUX_ZIP_PATH) / (1024*1024):.2f} MB)")
 
 

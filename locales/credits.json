@@ -154,6 +154,19 @@
       "name": "Stanley Kubrick · John Carpenter · Joe Dante · Robert Crumb · Charles Burns · Ron Gilbert · Tim Schafer · Dave Grossman · [Wallapop Seller]"
     }
   ],
+  "beta_testers": {
+    "heading": {
+      "ca": "BETA TESTERS (AMICS QUE HAN POSAT LA MÀ DINS LA CISTELLA)",
+      "es": "BETA TESTERS (AMIGOS QUE METIERON LA MANO EN LA CESTA)",
+      "en": "BETA TESTERS (FRIENDS WHO STUCK THEIR HANDS IN THE BASKET)",
+      "fr": "BÊTA-TESTEURS (AMIS QUI ONT MIS LA MAIN DANS LE PANIER)"
+    },
+    "names": [
+      "[Friend 1]",
+      "[Friend 2]",
+      "[Friend 3]"
+    ]
+  },
   "disclaimer": {
     "ca": "Cap panerola mallorquina ni cap cella barcelonina han patit danys permanents durant el desenvolupament d'aquest joc.",
     "es": "Ninguna cucaracha mallorquina ni ninguna ceja barcelonesa sufrieron daños permanentes durante el desarrollo de este juego.",

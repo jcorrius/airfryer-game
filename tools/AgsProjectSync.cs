@@ -306,6 +306,17 @@ class AgsProjectSync {
         var sAA = doc.SelectSingleNode("//Settings/AntiAliasFonts");
         if (sAA != null) sAA.InnerText = "False";
 
+        // Sync single-source VERSION file into Game.agf metadata & menu labels
+        string verFile = Path.Combine(repoRoot, "VERSION");
+        string rawVer = File.Exists(verFile) ? File.ReadAllText(verFile, Encoding.UTF8).Trim() : "0.1.0";
+        if (rawVer.Length == 0) rawVer = "0.1.0";
+        string verNoV = rawVer.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? rawVer.Substring(1) : rawVer;
+        string[] vParts = verNoV.Split('.');
+        string verFourPart = vParts.Length >= 4 ? verNoV : (vParts.Length == 3 ? verNoV + ".0" : verNoV + ".0.0");
+        string verDisplay = "v" + verNoV;
+        var sVer = doc.SelectSingleNode("//Settings/Version");
+        if (sVer != null) sVer.InnerText = verFourPart;
+
         // PropertyDefinition "label" (Text) serialized via native AGS.Types.CustomPropertySchema
         var propSchema = new CustomPropertySchema();
         var labelProp = new CustomPropertySchemaItem();
@@ -468,19 +479,21 @@ class AgsProjectSync {
         ls.Append(BuildGuiButton(2, "btnLangES", 150, 142, 180, 26, 1, 65535, "CASTELLANO", 0, ""));
         ls.Append(BuildGuiButton(3, "btnLangEN", 150, 174, 180, 26, 1, 65535, "ENGLISH", 0, ""));
         ls.Append(BuildGuiButton(4, "btnLangFR", 150, 206, 180, 26, 1, 65535, "FRANÇAIS", 0, ""));
+        ls.Append(BuildGuiLabel(5, "lblLangVersion", 350, 244, 106, 16, 0, 48631, verDisplay, "TopRight"));
         guisSb.Append(BuildNormalGui(3, "gLangSelect", 0, 0, 480, 270, 0, 0, true, ls.ToString()));
 
-        // GUI 4: gPauseMenu (130,34,220,202)
+        // GUI 4: gPauseMenu (130,26,220,218)
         var pm = new StringBuilder();
-        pm.Append(BuildGuiLabel(0, "lblPauseTitle", 10, 8, 200, 20, 2, 65504, "PAUSA", "MiddleCenter"));
-        pm.Append(BuildGuiButton(1, "btnResume",     20, 34, 180, 20, 0, 65535, "RESUME", 0, ""));
-        pm.Append(BuildGuiButton(2, "btnNewGame",    20, 58, 180, 20, 0, 65535, "NEW GAME", 0, ""));
-        pm.Append(BuildGuiButton(3, "btnSaveMenu",   20, 82, 180, 20, 0, 65535, "SAVE", 0, ""));
-        pm.Append(BuildGuiButton(4, "btnLoadMenu",   20, 106, 180, 20, 0, 65535, "LOAD", 0, ""));
-        pm.Append(BuildGuiButton(5, "btnChangeLang", 20, 130, 180, 20, 0, 65535, "LANGUAGE", 0, ""));
-        pm.Append(BuildGuiButton(6, "btnCredits",    20, 154, 180, 20, 0, 65535, "CREDITS", 0, ""));
-        pm.Append(BuildGuiButton(7, "btnQuit",       20, 178, 180, 20, 0, 63488, "QUIT", 0, ""));
-        guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 34, 220, 202, 16, 65504, false, pm.ToString()));
+        pm.Append(BuildGuiLabel(0, "lblPauseTitle",   10, 8,   200, 20, 2, 65504, "PAUSA", "MiddleCenter"));
+        pm.Append(BuildGuiButton(1, "btnResume",      20, 34,  180, 20, 0, 65535, "RESUME", 0, ""));
+        pm.Append(BuildGuiButton(2, "btnNewGame",     20, 58,  180, 20, 0, 65535, "NEW GAME", 0, ""));
+        pm.Append(BuildGuiButton(3, "btnSaveMenu",    20, 82,  180, 20, 0, 65535, "SAVE", 0, ""));
+        pm.Append(BuildGuiButton(4, "btnLoadMenu",    20, 106, 180, 20, 0, 65535, "LOAD", 0, ""));
+        pm.Append(BuildGuiButton(5, "btnChangeLang",  20, 130, 180, 20, 0, 65535, "LANGUAGE", 0, ""));
+        pm.Append(BuildGuiButton(6, "btnCredits",     20, 154, 180, 20, 0, 65535, "CREDITS", 0, ""));
+        pm.Append(BuildGuiButton(7, "btnQuit",        20, 178, 180, 20, 0, 63488, "QUIT", 0, ""));
+        pm.Append(BuildGuiLabel(8, "lblPauseVersion", 10, 200, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
+        guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 26, 220, 218, 16, 65504, false, pm.ToString()));
 
         // GUI 5: gSaveLoad (90,34,300,202)
         var sl = new StringBuilder();

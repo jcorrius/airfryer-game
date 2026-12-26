@@ -94,7 +94,7 @@
       <UseOldCustomDialogOptionsAPI>False</UseOldCustomDialogOptionsAPI>
       <UseOldKeyboardHandling>False</UseOldKeyboardHandling>
       <UseOldVoiceClipNaming>False</UseOldVoiceClipNaming>
-      <Version>1.0.0.0</Version>
+      <Version>0.1.1.0</Version>
       <WalkInLookMode>False</WalkInLookMode>
       <WhenInterfaceDisabled>GreyOut</WhenInterfaceDisabled>
     </Settings>
@@ -1667,6 +1667,32 @@
                 <WrapText>False</WrapText>
                 <ZOrder>4</ZOrder>
               </GUIButton>
+              <GUILabel>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderWidth>0</BorderWidth>
+                <Clickable>False</Clickable>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>16</Height>
+                <ID>5</ID>
+                <Left>350</Left>
+                <Locked>False</Locked>
+                <Name>lblLangVersion</Name>
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text>v0.1.1</Text>
+                <TextAlignment>TopRight</TextAlignment>
+                <TextColor>48631</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>244</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>106</Width>
+                <ZOrder>5</ZOrder>
+              </GUILabel>
             </Controls>
           </GUIMain>
           <GUIMain>
@@ -1675,7 +1701,7 @@
               <BackgroundImage>0</BackgroundImage>
               <BorderColor>65504</BorderColor>
               <Clickable>True</Clickable>
-              <Height>202</Height>
+              <Height>218</Height>
               <ID>4</ID>
               <Left>130</Left>
               <Name>gPauseMenu</Name>
@@ -1683,7 +1709,7 @@
               <PopupStyle>Normal</PopupStyle>
               <PopupYPos>0</PopupYPos>
               <ScriptModule>GlobalScript.asc</ScriptModule>
-              <Top>34</Top>
+              <Top>26</Top>
               <Transparency>0</Transparency>
               <Visible>False</Visible>
               <Width>220</Width>
@@ -2010,6 +2036,32 @@
                 <WrapText>False</WrapText>
                 <ZOrder>7</ZOrder>
               </GUIButton>
+              <GUILabel>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderWidth>0</BorderWidth>
+                <Clickable>False</Clickable>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>14</Height>
+                <ID>8</ID>
+                <Left>10</Left>
+                <Locked>False</Locked>
+                <Name>lblPauseVersion</Name>
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text>v0.1.1</Text>
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>48631</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>200</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>200</Width>
+                <ZOrder>8</ZOrder>
+              </GUILabel>
             </Controls>
           </GUIMain>
           <GUIMain>

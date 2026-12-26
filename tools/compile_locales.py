@@ -165,18 +165,36 @@ def generate_ags_modules(keys, tables):
     print(f"Generated LocaleIds.ash + Locale{{CA,ES,EN,FR}}.ash/.asc ({len(keys)} keys).")
 
 
+def read_game_version():
+    ver_path = os.path.join(ROOT, "VERSION")
+    if os.path.exists(ver_path):
+        with open(ver_path, "r", encoding="utf-8") as f:
+            raw = f.read().strip()
+        if raw:
+            return raw
+    return "0.1.0"
+
+
 def generate_credits_module():
     credits_path = os.path.join(LOCALES_DIR, "credits.json")
     assert os.path.exists(credits_path), f"Missing credits file: {credits_path}"
     with open(credits_path, "r", encoding="utf-8") as f:
         cdata = json.load(f)
     entries = cdata["entries"]
+    beta_testers = cdata.get("beta_testers", {"heading": {c: "BETA TESTERS" for c, _ in LANGS}, "names": []})
+    beta_heading = beta_testers["heading"]
+    beta_names = beta_testers["names"]
     disclaimer = cdata["disclaimer"]
     lang_codes = [c for c, _ in LANGS]
+    raw_ver = read_game_version()
+    ver_label = f"v{raw_ver}" if not raw_ver.lower().startswith("v") else raw_ver
 
     # Validate parity & font glyphs
     ttf_path = os.path.join(AGS_DIR, "AGSFNT0.TTF")
     cps = read_ttf_cmap_codepoints(ttf_path) if os.path.exists(ttf_path) else None
+    if cps:
+        for ch in ver_label:
+            assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in VERSION"
     for idx, entry in enumerate(entries):
         for lc in lang_codes:
             assert lc in entry["role"] and entry["role"][lc].strip(), f"Missing role[{lc}] in credits entry {idx}"
@@ -185,6 +203,17 @@ def generate_credits_module():
             for txt in list(entry["role"].values()) + [entry["name"]]:
                 for ch in txt:
                     assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in credits entry {idx}"
+    assert isinstance(beta_names, list), "beta_testers.names must be a JSON array of strings"
+    for lc in lang_codes:
+        assert lc in beta_heading and beta_heading[lc].strip(), f"Missing beta_testers.heading[{lc}]"
+        if cps:
+            for ch in beta_heading[lc]:
+                assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in beta_testers.heading[{lc}]"
+    for bidx, bname in enumerate(beta_names):
+        assert isinstance(bname, str) and bname.strip(), f"Empty or non-string beta_testers.names[{bidx}]"
+        if cps:
+            for ch in bname:
+                assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in beta_testers.names[{bidx}]"
     for lc in lang_codes:
         assert lc in disclaimer and disclaimer[lc].strip(), f"Missing credits disclaimer[{lc}]"
         if cps:
@@ -192,16 +221,22 @@ def generate_credits_module():
                 assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in credits disclaimer[{lc}]"
 
     ash = (
-        "// Auto-generated from locales/credits.json by tools/compile_locales.py\n"
+        "// Auto-generated from VERSION and locales/credits.json by tools/compile_locales.py\n"
+        "import String GetGameVersion();\n"
         "import int GetCreditsCount();\n"
         "import String GetCreditsRole(int idx, LanguageId lang);\n"
         "import String GetCreditsName(int idx);\n"
+        "import String GetBetaTestersHeading(LanguageId lang);\n"
+        "import int GetBetaTesterCount();\n"
+        "import String GetBetaTesterName(int idx);\n"
         "import String GetCreditsDisclaimer(LanguageId lang);\n"
     )
     write_utf8_nobom(os.path.join(AGS_DIR, "CreditsData.ash"), ash)
 
     asc = [
-        "// Auto-generated from locales/credits.json by tools/compile_locales.py",
+        "// Auto-generated from VERSION and locales/credits.json by tools/compile_locales.py",
+        f'String GetGameVersion() {{ return "{escape_ags(ver_label)}"; }}',
+        "",
         f"int GetCreditsCount() {{ return {len(entries)}; }}",
         "",
         "String GetCreditsRole(int idx, LanguageId lang) {",
@@ -228,6 +263,25 @@ def generate_credits_module():
         "  }",
         "}",
         "",
+        "String GetBetaTestersHeading(LanguageId lang) {",
+        f'  if (lang == eLangES) return "{escape_ags(beta_heading["es"])}";',
+        f'  if (lang == eLangEN) return "{escape_ags(beta_heading["en"])}";',
+        f'  if (lang == eLangFR) return "{escape_ags(beta_heading["fr"])}";',
+        f'  return "{escape_ags(beta_heading["ca"])}";',
+        "}",
+        "",
+        f"int GetBetaTesterCount() {{ return {len(beta_names)}; }}",
+        "",
+        "String GetBetaTesterName(int idx) {",
+        "  switch (idx) {",
+    ])
+    for i, bname in enumerate(beta_names):
+        asc.append(f'    case {i}: return "{escape_ags(bname)}";')
+    asc.extend([
+        '    default: return "";',
+        "  }",
+        "}",
+        "",
         "String GetCreditsDisclaimer(LanguageId lang) {",
         f'  if (lang == eLangES) return "{escape_ags(disclaimer["es"])}";',
         f'  if (lang == eLangEN) return "{escape_ags(disclaimer["en"])}";',
@@ -237,7 +291,7 @@ def generate_credits_module():
         "",
     ])
     write_utf8_nobom(os.path.join(AGS_DIR, "CreditsData.asc"), "\n".join(asc))
-    print(f"[credits OK] {len(entries)} LucasArts-style roles validated & generated into CreditsData.ash/.asc.")
+    print(f"[credits OK] version={ver_label}, {len(entries)} LucasArts-style roles + {len(beta_names)} beta testers validated & generated into CreditsData.ash/.asc.")
 
 
 if __name__ == "__main__":
