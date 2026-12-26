@@ -59,6 +59,7 @@ airfryer-game/
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
 ├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
+├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
 │   ├── ca.json, es.json, en.json, fr.json  # 223 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
@@ -121,6 +122,9 @@ airfryer-game/
 
 - **Replace art without losing custom work:** Edit/replace PNGs in `art/` (see `art/README.md`) and run `python3 tools/build.py`. `generate_art.py` never overwrites existing files unless explicitly given `--force`, `--characters-only`, or `--reprocess-backgrounds`.
 - **Replace credits names & beta testers:** Edit the `"name"` fields in `locales/credits.json` (one line per role) and add friend names to `beta_testers.names`, then run `python3 tools/build.py`.
-- **Update game version:** Edit the single line in `VERSION` (e.g. `0.2.0`) and run `python3 tools/build.py` — updates the startup/language menu, `ESC` pause menu, `Game.agf` metadata, and packaged `README.txt` automatically.
+- **Versioning & Changelog Policy (Strict):**
+  - **Always update `CHANGELOG.md` under `## [Unreleased]`** for every code, content, art, audio, or tooling change.
+  - **Do NOT bump `VERSION`, create git tags, or publish a GitHub Release unless the user explicitly asks for a new version.** When requested, promote `[Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD`, bump `VERSION`, rebuild, commit, tag, and publish.
+- **Update game version (only when requested):** Edit the single line in `VERSION` (e.g. `0.2.0`) and run `python3 tools/build.py` — updates the startup/language menu, `ESC` pause menu, `Game.agf` metadata, and packaged `README.txt` automatically.
 - **Edit or add localized dialogue:** Update all 4 files (`locales/ca.json`, `locales/es.json`, `locales/en.json`, `locales/fr.json`), run `python3 tools/compile_locales.py --check` to confirm 100% key parity & TTF glyph coverage, then run `python3 tools/build.py`.
 - **Publish a new GitHub Release:** Tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`) or run `gh release create` with `dist/AIRFRYER-Windows.zip` and `dist/AIRFRYER-Linux-Data.zip`.

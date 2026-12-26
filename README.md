@@ -23,6 +23,7 @@ Pre-built releases are published on GitHub Releases:
 - **Art:** Replace any PNG directly in [`art/`](art/) — see [`art/README.md`](art/README.md) for exact dimensions, room mask color indices, and non-destructive CLI flags. `tools/generate_art.py` preserves existing art by default.
 - **Credits & Beta Testers:** Edit the `"name"` fields in [`locales/credits.json`](locales/credits.json) (one line per role) and add friends' names to `beta_testers.names`, then rebuild.
 - **Game Version:** Edit the single line in [`VERSION`](VERSION) and run `python3 tools/build.py` to update the version shown on the startup/language menu, the `ESC` pause menu, EXE metadata, and packaged `README.txt` files.
+- **Changelog:** See [`CHANGELOG.md`](CHANGELOG.md) for release history and `[Unreleased]` changes.
 - **AI Contributor Context:** See [`AGENTS.md`](AGENTS.md) for full architecture notes, AGS 3.6.3 invariants, and workflows.
 
 ## Play / Edit / Rebuild from Source
