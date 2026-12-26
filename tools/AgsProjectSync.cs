@@ -85,12 +85,17 @@ class AgsProjectSync {
         );
     }
 
-    static string BuildFontXml(int id, string name, int pointSize) {
+    static string BuildFontXml(int id, string name, int pointSize, bool outlined) {
         var f = new AGS.Types.Font();
         f.ID = id;
         f.Name = name;
         f.PointSize = pointSize;
-        f.OutlineStyle = FontOutlineStyle.None;
+        if (outlined) {
+            f.OutlineStyle = FontOutlineStyle.Automatic;
+            f.AutoOutlineThickness = 1;
+        } else {
+            f.OutlineStyle = FontOutlineStyle.None;
+        }
         using (var sw = new StringWriter()) {
             using (var xw = new XmlTextWriter(sw)) {
                 f.ToXml(xw);
@@ -190,7 +195,7 @@ class AgsProjectSync {
             "<UniformMovementSpeed>True</UniformMovementSpeed><UseRoomAreaLighting>False</UseRoomAreaLighting><UseRoomAreaScaling>False</UseRoomAreaScaling>" +
             "<Interactions><ScriptModule>GlobalScript.asc</ScriptModule>" +
             "<Event Index=\"0\">{9}</Event><Event Index=\"1\">{9}</Event><Event Index=\"2\">{9}</Event>" +
-            "<Event Index=\"3\">{9}</Event><Event Index=\"4\">{9}</Event><Event Index=\"5\" /><Event Index=\"6\" /><Event Index=\"7\" />" +
+            "<Event Index=\"3\">{9}</Event><Event Index=\"4\" /><Event Index=\"5\" /><Event Index=\"6\" /><Event Index=\"7\" />" +
             "</Interactions></Character>",
             id, scriptName, Esc(realName), normView, speechView, speechCol, startRoom, startX, startY, handler
         );
@@ -334,11 +339,11 @@ class AgsProjectSync {
             SetSectionInnerXml(doc, "//Game/PropertyDefinitions", tmpDoc.DocumentElement.InnerXml);
         }
 
-        // Fonts (0=UI 9pt, 1=Dialogue 10pt, 2=Title 12pt)
+        // Fonts (0=UI 9pt clean, 1=Dialogue 10pt bold+outline, 2=Title 12pt bold+outline)
         SetSectionInnerXml(doc, "//Game/Fonts",
-            BuildFontXml(0, "Font 0", 9) +
-            BuildFontXml(1, "Font 1", 10) +
-            BuildFontXml(2, "Font 2", 12));
+            BuildFontXml(0, "Font 0", 9, false) +
+            BuildFontXml(1, "Font 1", 10, true) +
+            BuildFontXml(2, "Font 2", 12, true));
 
         // Sprites XML
         SetSectionInnerXml(doc, "//Game/Sprites",
@@ -491,7 +496,7 @@ class AgsProjectSync {
         pm.Append(BuildGuiButton(4, "btnLoadMenu",    20, 106, 180, 20, 0, 65535, "LOAD", 0, ""));
         pm.Append(BuildGuiButton(5, "btnChangeLang",  20, 130, 180, 20, 0, 65535, "LANGUAGE", 0, ""));
         pm.Append(BuildGuiButton(6, "btnCredits",     20, 154, 180, 20, 0, 65535, "CREDITS", 0, ""));
-        pm.Append(BuildGuiButton(7, "btnQuit",        20, 178, 180, 20, 0, 63488, "QUIT", 0, ""));
+        pm.Append(BuildGuiButton(7, "btnQuit",        20, 178, 180, 20, 0, 12, "QUIT", 0, ""));
         pm.Append(BuildGuiLabel(8, "lblPauseVersion", 10, 200, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
         guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 26, 220, 218, 16, 65504, false, pm.ToString()));
 
@@ -523,7 +528,7 @@ class AgsProjectSync {
         var scriptOrder = new[] {
             "Constants", "LocaleIds", "CreditsData", "LocaleCA", "LocaleES", "LocaleEN", "LocaleFR",
             "Localization", "AudioDirector", "GameState", "CulturalGags",
-            "AirfryerLogic", "Menus", "VerbUI", "GlobalScript"
+            "AirfryerLogic", "Menus", "VerbUI", "PlaytestBot", "GlobalScript"
         };
         var scSb = new StringBuilder();
         int skey = 100100;
@@ -616,7 +621,7 @@ class AgsProjectSync {
                     string useFn = hname + "_UseInv";
                     if (ScriptHasFunc(rAscText, anyFn)) {
                         foreach (var suf in hs.Interactions.FunctionSuffixes) {
-                            if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "AnyClick" || suf == "PickUp")
+                            if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "PickUp")
                                 hs.Interactions.SetScriptFunctionNameForInteractionSuffix(suf, anyFn);
                         }
                     }
@@ -648,7 +653,7 @@ class AgsProjectSync {
                 string useFn = ro.Name + "_UseInv";
                 if (ScriptHasFunc(rAscText, anyFn)) {
                     foreach (var suf in ro.Interactions.FunctionSuffixes) {
-                        if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "AnyClick" || suf == "PickUp")
+                        if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "PickUp")
                             ro.Interactions.SetScriptFunctionNameForInteractionSuffix(suf, anyFn);
                     }
                 }

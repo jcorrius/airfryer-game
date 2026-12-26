@@ -101,6 +101,10 @@ airfryer-game/
   python3 tools/compile_locales.py --check
   python3 tools/generate_art.py --verify
   ```
+- **Automated end-to-end playtest suite (both endings + screenshots):**
+  ```bash
+  python3 tools/playtest.py
+  ```
 
 ---
 

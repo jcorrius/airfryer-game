@@ -1375,7 +1375,7 @@
         {
           "name": "oAirfryer",
           "x": 156,
-          "y": 80,
+          "y": 62,
           "sprite": 137,
           "visible": true,
           "clickable": true
@@ -1383,15 +1383,15 @@
         {
           "name": "oManual",
           "x": 130,
-          "y": 82,
+          "y": 62,
           "sprite": 156,
           "visible": true,
           "clickable": true
         },
         {
           "name": "oCable",
-          "x": 192,
-          "y": 104,
+          "x": 194,
+          "y": 82,
           "sprite": 149,
           "visible": true,
           "clickable": true
@@ -1430,8 +1430,8 @@
         },
         {
           "name": "oCroquettesPlate",
-          "x": 200,
-          "y": 82,
+          "x": 198,
+          "y": 62,
           "sprite": 171,
           "visible": false,
           "clickable": false

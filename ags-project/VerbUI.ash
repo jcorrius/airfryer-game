@@ -14,6 +14,7 @@ enum VerbId {
 import VerbId gCurrentVerb;
 import InventoryItem* gPendingItem;
 import bool gVerbBarEnabled;
+import bool gClearPendingNextTick;
 
 import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);
@@ -21,6 +22,8 @@ import void ClearPendingVerb();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);
+import void HandlePlayAreaClick(int sx, int sy, MouseButton button);
+import void HandleGuiClickByIds(int guiId, int ctrlId);
 import bool IsTwoStepVerb(VerbId v);
 import String GetVerbTargetSentence(String targetName);
 import void FallbackResponse();

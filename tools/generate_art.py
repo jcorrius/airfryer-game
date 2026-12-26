@@ -187,8 +187,8 @@ def generate_masks():
     make_indexed_mask("kitchen_hotspots.png", [
         (1, "rect", [392, 16, 466, 118]),    # hallway door
         (2, "rect", [8, 10, 104, 160]),      # terrace sliding door & latch
-        (3, "rect", [122, 74, 224, 118]),    # wood table
-        (4, "rect", [148, 36, 198, 86]),     # airfryer spot
+        (3, "rect", [118, 52, 228, 92]),     # wood table
+        (4, "rect", [148, 22, 200, 68]),     # airfryer spot (on tabletop!)
         (5, "rect", [340, 82, 472, 148]),    # marble counter & sink
         (6, "rect", [244, 26, 290, 68]),     # freezer (top of fridge)
         (7, "rect", [430, 86, 472, 128]),    # sink faucet
@@ -253,7 +253,7 @@ def generate_masks():
 
     # Living Room (room7)
     make_indexed_mask("living_walk.png", [
-        (1, "poly", [(58, 146), (416, 146), (468, 186), (18, 186)]),
+        (1, "poly", [(196, 146), (366, 146), (390, 184), (168, 184)]),
     ])
     make_indexed_mask("living_walkbehind.png", [])
     make_indexed_mask("living_hotspots.png", [
@@ -824,11 +824,21 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
     cd.line([(6, 19), (6, 20)], fill=(190, 196, 204, 255))
     props["cableUnplugged"] = add_spr("prop_cable_unplugged.png", cable)
 
-    # Scorched floor drag marks
+    # Scorched floor drag smudges (organic perspective-angled translucent soot)
     scorch = Image.new("RGBA", (120, 16), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scorch)
-    sd.line([(0, 4), (118, 4)], fill=(42, 22, 14, 190), width=3)
-    sd.line([(0, 11), (118, 11)], fill=(42, 22, 14, 190), width=3)
+    rng_s = np.random.default_rng(314)
+    for x in range(4, 115):
+        t = (x - 4) / 110.0
+        yc = 12.5 - 9.0 * t
+        fade = np.sin(t * np.pi)
+        for track in (-2, 2):
+            for dy in (-1, 0, 1):
+                if rng_s.random() < (0.35 + 0.45 * fade):
+                    a = int((55 + rng_s.integers(0, 61)) * (0.45 + 0.55 * fade) * (1.0 if dy == 0 else 0.55))
+                    yy = int(round(yc + track + dy))
+                    if 0 <= yy < 16:
+                        sd.point((x, yy), fill=(36, 20, 14, a))
     props["scorchMarks"] = add_spr("prop_scorch_marks.png", scorch)
 
     # Mallorcan cockroach (2 scurry frames)
@@ -939,14 +949,14 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
                 {"id": 10, "name": "hWallShelves", "walkX": 170, "walkY": 138},
             ],
             "objects": [
-                {"name": "oAirfryer", "x": 156, "y": 80, "sprite": props["af_off"], "visible": True, "clickable": True},
-                {"name": "oManual", "x": 130, "y": 82, "sprite": props["manualProp"], "visible": True, "clickable": True},
-                {"name": "oCable", "x": 192, "y": 104, "sprite": props["cableUnplugged"], "visible": True, "clickable": True},
+                {"name": "oAirfryer", "x": 156, "y": 62, "sprite": props["af_off"], "visible": True, "clickable": True},
+                {"name": "oManual", "x": 130, "y": 62, "sprite": props["manualProp"], "visible": True, "clickable": True},
+                {"name": "oCable", "x": 194, "y": 82, "sprite": props["cableUnplugged"], "visible": True, "clickable": True},
                 {"name": "oCockroach", "x": 240, "y": 168, "sprite": props["cockroach"], "visible": False, "clickable": True},
                 {"name": "oScorchMarks", "x": 54, "y": 152, "sprite": props["scorchMarks"], "visible": False, "clickable": False},
                 {"name": "oRedHotLatch", "x": 400, "y": 84, "sprite": props["redHotLatch"], "visible": False, "clickable": False},
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
-                {"name": "oCroquettesPlate", "x": 200, "y": 82, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
+                {"name": "oCroquettesPlate", "x": 198, "y": 62, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
             ],
         },
@@ -1125,7 +1135,7 @@ if __name__ == "__main__":
         reproc_bgs = "--reprocess-backgrounds" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
-        if force or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")):
+        if force or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
             generate_masks()
         generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only)
         verify()

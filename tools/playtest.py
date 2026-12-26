@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""
+Automated end-to-end playtest runner for AIRFRYER using the isolated PlaytestBot bridge.
+Launches native Linux /usr/bin/ags with --user-data-dir <tmp>, dummy audio, and captures
+480x270 screenshots across all rooms, puzzles, menus, credits, and both endings.
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AGS_DATA = os.path.join(ROOT, "ags-project", "Compiled", "Data", "AIRFRYER.ags")
+RUN_ROOT = "/tmp/airfryer_playtest"
+
+# Exact script for Full End-to-End Playthrough -> Ending A (Catalan) + saves Epilogue slot 2
+SCRIPT_FULL_ENDING_A = [
+    "# Room 1: Language Select",
+    "WAIT 6",
+    "SNAP 01_lang_menu",
+    "ASSERT_ROOM 1",
+    "GUI 3 1",  # CATALÀ -> enters Room 2 Prologue (room2 saves 02_prologue_title.png mid-drip)
+    "WAIT 4",
+    "# Now in Room 3 Kitchen Act 1",
+    "LOG_STATE act1_start",
+    "ASSERT_ROOM 3",
+    "ASSERT_ACT 1",
+    "SNAP 03_act1_kitchen",
+    "SPEECH_SNAP 03b_speech_legibility",
+    "BANNER_SNAP 03c_banner_legibility",
+    "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & give/talk to Eliott",
+    "GUI 0 4",  # PICK UP
+    "CLICK 138 56",
+    "WAIT 4",
+    "GUI 0 7",  # USE
+    "INV 1",    # iManual
+    "CLICK 128 140",  # Eliott
+    "WAIT 4",
+    "LOG_STATE after_p11",
+    "# Puzzle 1.2: Open freezer (244..290, 26..68) & cook croquettes in Airfryer (156,62 bottom-left)",
+    "GUI 0 2",  # OPEN
+    "CLICK 266 48",
+    "WAIT 4",
+    "GUI 0 7",  # USE
+    "INV 2",    # iCroquettes
+    "CLICK 172 46",  # oAirfryer
+    "WAIT 6",
+    "LOG_STATE after_p12",
+    "SNAP 04_act1_eyebrow_burned",
+    "# Puzzle 1.3: Pull unplugged cable (oCable at 194,82 bottom-left) & leave via Hallway door",
+    "GUI 0 9",  # PULL
+    "CLICK 200 72",
+    "WAIT 4",
+    "CLICK 430 68",  # hHallwayDoor -> triggers PING! and Act 2!",
+    "WAIT 6",
+    "LOG_STATE act2_start",
+    "ASSERT_ACT 2",
+    "ASSERT_ROOM 7",
+    "SNAP 05_act2_eliott_start",
+    "# Act 2 starts in Room 7 (Living Room): pick up screwdriver from hToolbox",
+    "GUI 0 4",  # PICK UP
+    "CLICK 248 124",  # hToolbox -> iScrewdriver
+    "WAIT 3",
+    "# Exit Living Room to Hallway via left archway",
+    "CLICK 116 80",
+    "WAIT 4",
+    "ASSERT_ROOM 4",
+    "SNAP 06_hallway",
+    "# Eliott's Bedroom (door_eliott 268..328, 52..148)",
+    "CLICK 298 100",
+    "WAIT 4",
+    "ASSERT_ROOM 6",
+    "SNAP 07_bedroom",
+    "GUI 0 4",  # PICK UP
+    "CLICK 252 108",  # hToyBox -> Goku, Batman, red car
+    "WAIT 3",
+    "CLICK 114 112",  # oMicPlush
+    "WAIT 3",
+    "CLICK 46 90",  # back to Hallway
+    "WAIT 4",
+    "# Bathroom (door_bathroom 14..82, 36..166)",
+    "CLICK 48 100",
+    "WAIT 4",
+    "ASSERT_ROOM 8",
+    "SNAP 08_bathroom",
+    "GUI 0 4",  # PICK UP
+    "CLICK 228 102",  # hTowelBar -> iBathroomTowel
+    "WAIT 3",
+    "CLICK 130 152",  # hSlipperSpot -> iSlipper
+    "WAIT 3",
+    "CLICK 436 90",  # back to Hallway
+    "WAIT 4",
+    "# Return to Kitchen (door_kitchen 160..222, 56..148)",
+    "CLICK 190 100",
+    "WAIT 4",
+    "ASSERT_ROOM 3",
+    "# Puzzle 2.1: Use toy (iToyGoku=5) on Airfryer",
+    "GUI 0 7",  # USE
+    "INV 5",
+    "CLICK 172 46",
+    "WAIT 8",
+    "LOG_STATE after_p21",
+    "SNAP 10_act2_night_cockroach",
+    "# Puzzle 2.2: Use golden sculpture (8) on Airfryer -> cockroach hunted",
+    "GUI 0 7",  # USE
+    "INV 8",
+    "CLICK 172 46",
+    "WAIT 6",
+    "LOG_STATE after_p22",
+    "# Puzzle 2.3: Switch to Adria (TAB), pick up kitchen cloth, use on Airfryer -> Terrace",
+    "TAB",
+    "WAIT 2",
+    "GUI 0 4",  # PICK UP
+    "CLICK 400 118",  # hSinkCounter -> iKitchenCloth (3)
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "INV 3",
+    "CLICK 172 46",  # Airfryer -> carried to Terrace
+    "WAIT 5",
+    "ASSERT_ROOM 5",
+    "SNAP 11_terrace_night",
+    "CLICK 290 110",  # hOutdoorTable -> place Airfryer
+    "WAIT 4",
+    "CLICK 430 92",  # hSlidingDoor -> back to Kitchen
+    "WAIT 4",
+    "ASSERT_ROOM 3",
+    "GUI 0 3",  # CLOSE
+    "CLICK 56 85",  # hTerraceDoor -> lock door -> Act 3!
+    "WAIT 6",
+    "LOG_STATE act3_start",
+    "ASSERT_ACT 3",
+    "SNAP 12_act3_sauna",
+    "# Puzzle 3.1: Use smartphone (13) on Airfryer -> photo + Eliott trapped",
+    "GUI 0 7",  # USE
+    "INV 13",
+    "CLICK 172 46",
+    "WAIT 6",
+    "LOG_STATE after_p31_trap",
+    "SNAP 13_act3_eliott_trapped",
+    "# Puzzle 3.2: Wet kitchen cloth (3) at faucet (450,108) -> use iWetCloth (4) on Eliott",
+    "GUI 0 7",  # USE
+    "INV 3",
+    "CLICK 450 108",  # hFaucet -> iWetCloth
+    "WAIT 3",
+    "GUI 0 7",  # USE
+    "INV 4",
+    "CLICK 154 134",  # Eliott trapped near table
+    "WAIT 6",
+    "LOG_STATE after_p32_rescue",
+    "# Puzzle 3.3: Pick up metal pot (14) from stove -> fill at faucet -> shock -> smash!",
+    "GUI 0 4",  # PICK UP
+    "CLICK 380 86",  # hStove -> iMetalPot (14)
+    "WAIT 3",
+    "GUI 0 7",  # USE
+    "INV 14",
+    "CLICK 450 108",  # hFaucet -> iPotWithWater (15)
+    "WAIT 3",
+    "GUI 0 7",  # USE
+    "INV 15",
+    "CLICK 172 46",  # Airfryer -> CRAC-XSSS!
+    "WAIT 6",
+    "GUI 0 7",  # USE
+    "INV 14",
+    "CLICK 172 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue!
+    "WAIT 8",
+    "LOG_STATE epilogue_start",
+    "ASSERT_ACT 4",
+    "ASSERT_ROOM 5",
+    "SNAP 14_epilogue_morning",
+    "# Save slot 2 for Ending B check!",
+    "SAVE 2",
+    "WAIT 2",
+    "# Check Pause Menu layout & version label",
+    "ESC",
+    "WAIT 3",
+    "SNAP 15_pause_menu",
+    "ESC",
+    "WAIT 2",
+    "# Final A: Open Wallapop overlay via Smartphone (13), send 1-star, inspect Trash Bin",
+    "GUI 0 7",  # USE
+    "INV 13",
+    "WAIT 4",
+    "SNAP 16_wallapop_final_a",
+    "GUI 6 8",  # btnWallaSend
+    "WAIT 4",
+    "ASSERT_ENDING 1",
+    "GUI 0 5",  # LOOK AT
+    "CLICK 42 150",  # hTrashBin -> red LED + PING! -> Credits
+    "WAIT 8",
+    "ASSERT_ROOM 9",
+    "LOG_STATE credits_room",
+    "WAIT 180",
+    "SNAP 17_credits_scroll",
+    "WAIT 20",
+    "SKIP_CREDITS",
+    "WAIT 4",
+    "SNAP 18_postcredits_gag",
+    "LOG_STATE final_a_complete",
+    "QUIT",
+]
+
+# Quick check for English UI + Final B (Cyborg Eliott)
+SCRIPT_ENGLISH_ENDING_B = [
+    "WAIT 4",
+    "GUI 3 3",  # ENGLISH
+    "WAIT 6",
+    "SNAP 19_english_kitchen",
+    "ASSERT_ROOM 3",
+    "# Load Epilogue save from Ending A run? No, isolated dir copies agssave.002!",
+    "LOAD 2",
+    "WAIT 5",
+    "ASSERT_ROOM 5",
+    "ASSERT_ACT 4",
+    "# Click oSobrassadaPlate (280,108 bottom-left, 22x16 -> center 290,100) to trigger Final B!",
+    "GUI 0 5",  # LOOK AT
+    "CLICK 290 100",
+    "WAIT 6",
+    "SNAP 20_final_b_cyborg",
+    "WAIT 6",
+    "ASSERT_ENDING 2",
+    "LOG_STATE final_b_complete",
+    "QUIT",
+]
+
+
+def run_scenario(name, lines, seed_save_from=None):
+    run_dir = os.path.join(RUN_ROOT, name)
+    if os.path.exists(run_dir):
+        shutil.rmtree(run_dir)
+    os.makedirs(run_dir, exist_ok=True)
+    if seed_save_from and os.path.exists(seed_save_from):
+        shutil.copy2(seed_save_from, os.path.join(run_dir, "agssave.002"))
+
+    script_path = os.path.join(run_dir, "playtest_script.txt")
+    with open(script_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    print(f"\n=== Running playtest scenario: {name} ===")
+    cmd = [
+        "timeout", "120",
+        "/usr/bin/ags",
+        "--windowed",
+        "--background",
+        "--gfxdriver", "software",
+        "--audiodriver", "dummy",
+        "--user-data-dir", run_dir,
+        AGS_DATA,
+    ]
+    proc = subprocess.run(cmd, cwd=run_dir, capture_output=True, text=True)
+    print(f"  Exit code: {proc.returncode}")
+
+    log_path = os.path.join(run_dir, "playtest_log.txt")
+    warn_path = os.path.join(run_dir, "warnings.log")
+    if os.path.exists(log_path):
+        with open(log_path, "r", encoding="utf-8", errors="replace") as f:
+            content = f.read()
+        for ln in content.splitlines():
+            if ln.startswith(("STATE ", "PASS ", "FAIL ", "PLAYTEST_", "WARN ")):
+                print(" ", ln)
+        fails = [ln for ln in content.splitlines() if ln.startswith("FAIL ")]
+        done = "PLAYTEST_DONE" in content
+        if fails or not done:
+            print("  --- Full playtest_log.txt tail ---")
+            for ln in content.splitlines()[-25:]:
+                print("   ", ln)
+    else:
+        print("  ERROR: playtest_log.txt was not created!")
+        print(proc.stdout[-800:])
+        print(proc.stderr[-800:])
+        return False
+
+    if os.path.exists(warn_path) and os.path.getsize(warn_path) > 0:
+        print("  warnings.log:")
+        with open(warn_path, "r", encoding="utf-8", errors="replace") as f:
+            for ln in f.read().splitlines()[:20]:
+                print("   ", ln)
+
+    snaps = sorted([f for f in os.listdir(run_dir) if f.endswith((".png", ".bmp"))])
+    print(f"  Screenshots captured ({len(snaps)}): {', '.join(snaps)}")
+    ok = done and not fails
+    print(f"  Scenario {name}: {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--scenario", choices=["all", "a", "b"], default="all")
+    args = parser.parse_args()
+
+    assert os.path.exists(AGS_DATA), f"Missing compiled game: {AGS_DATA}"
+    ok_all = True
+    if args.scenario in ("all", "a"):
+        ok_all = run_scenario("full_ending_a", SCRIPT_FULL_ENDING_A) and ok_all
+    if args.scenario in ("all", "b"):
+        save2 = os.path.join(RUN_ROOT, "full_ending_a", "agssave.002")
+        ok_all = run_scenario("ending_b", SCRIPT_ENGLISH_ENDING_B, seed_save_from=save2) and ok_all
+
+    if not ok_all:
+        sys.exit(1)
+    print("\n=== ALL PLAYTEST SCENARIOS PASSED ===")
+
+
+if __name__ == "__main__":
+    main()

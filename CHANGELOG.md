@@ -12,6 +12,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Single-source `VERSION` file displayed on the startup/language menu (`gLangSelect`), `ESC` pause menu (`gPauseMenu`), `Game.agf` EXE metadata, and packaged release `README.txt` files.
 - Dedicated **Beta Testers** section in `locales/credits.json` (`beta_testers.heading` in all 4 languages + `beta_testers.names` list) rendered dynamically in the scrolling credits crawl (`room9.asc`).
 - `CHANGELOG.md` and explicit-only versioning policy in `AGENTS.md`.
+- Isolated automated end-to-end playtest bridge (`PlaytestBot.ash/.asc`) and runner (`tools/playtest.py`) covering both `full_ending_a` and `ending_b` with screenshot captures.
+
+### Changed
+- **Text legibility overhaul:** Upgraded dialogue font (`AGSFNT1.TTF`) to bold weight (`DejaVuSans-Bold`), enabled native AGS 1px automatic black outlines on dialogue (`Font 1`) and title/banner (`Font 2`) fonts in `tools/AgsProjectSync.cs`, redesigned `ShowBanner()` in `GameState.asc` with a translucent dark charcoal horizontal strip and gold trim lines, and brightened the pause menu `QUIT` button color (`63488` → palette coral red `12`).
+- Softened Act 3 Kitchen floor scorch marks (`prop_scorch_marks.png`) from solid horizontal bars into organic perspective-angled translucent soot smudges in `tools/generate_art.py`.
+
+### Fixed
+- **Interaction double-fire bug:** Removed redundant `AnyClick` event bindings on hotspots, objects, and characters in `tools/AgsProjectSync.cs` so `RunInteraction(eModeInteract)` no longer invokes `*_AnyClick()` twice (which previously re-triggered the terrace door on the Act 2→3 transition and stranded Adrià back on the Terrace).
+- Replaced blocking modal `DisplayAt()` / `Display()` calls in the Prologue (`room2.asc`) and Act transition banners (`room3.asc`) with non-blocking timed overlays (`ShowBanner`).
+- Fixed `gPendingItem` `UseInv` race condition in `VerbUI.asc` / `GlobalScript.asc` by deferring cleanup to the next `repeatedly_execute()` tick via `gClearPendingNextTick`.
+- Locked the Kitchen terrace door throughout Act 3 (`room3.asc`) so players cannot walk back out after locking the airfryer outside at the end of Act 2.
+- Guarded `LoseInventory` calls for `iToyGoku`, `iToyBatman`, and `iToyRedCar` in `room3.asc` with `HasInventory` checks (and guarded `ActiveInventory` in `VerbUI.asc`) to eliminate runtime warnings.
+- Fixed Kitchen object bottom-left Y coordinates (`oAirfryer`, `oManual`, `oCroquettesPlate`, `oCable`), `kitchen_hotspots.png`, and Living Room walkable mask (`living_walk.png`) / door entry coordinates (`room4.asc`, `room7.asc`).
 
 ## [0.1.0] - 2026-12-26
 

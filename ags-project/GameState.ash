@@ -74,3 +74,5 @@ import void UpdateMusicForState();
 import void SayActive(LocaleKey key);
 import void SayAdria(LocaleKey key);
 import void SayEliott(LocaleKey key);
+import void ShowBannerWithSnap(LocaleKey key, int ticks, String snapName);
+import void ShowBanner(LocaleKey key, int ticks);

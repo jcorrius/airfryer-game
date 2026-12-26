@@ -2027,7 +2027,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>QUIT</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>63488</TextColor>
+                <TextColor>12</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>178</Top>
                 <Translated>True</Translated>
@@ -3341,7 +3341,7 @@
               <Event Index="1">cAdria_AnyClick</Event>
               <Event Index="2">cAdria_AnyClick</Event>
               <Event Index="3">cAdria_AnyClick</Event>
-              <Event Index="4">cAdria_AnyClick</Event>
+              <Event Index="4" />
               <Event Index="5" />
               <Event Index="6" />
               <Event Index="7" />
@@ -3388,7 +3388,7 @@
               <Event Index="1">cEliott_AnyClick</Event>
               <Event Index="2">cEliott_AnyClick</Event>
               <Event Index="3">cEliott_AnyClick</Event>
-              <Event Index="4">cEliott_AnyClick</Event>
+              <Event Index="4" />
               <Event Index="5" />
               <Event Index="6" />
               <Event Index="7" />
@@ -3564,7 +3564,7 @@
         <LineSpacing>0</LineSpacing>
         <Name xml:space="preserve">Font 1</Name>
         <OutlineFont>0</OutlineFont>
-        <OutlineStyle>None</OutlineStyle>
+        <OutlineStyle>Automatic</OutlineStyle>
         <PointSize>10</PointSize>
         <SizeMultiplier>1</SizeMultiplier>
         <SourceFilename />
@@ -3581,7 +3581,7 @@
         <LineSpacing>0</LineSpacing>
         <Name xml:space="preserve">Font 2</Name>
         <OutlineFont>0</OutlineFont>
-        <OutlineStyle>None</OutlineStyle>
+        <OutlineStyle>Automatic</OutlineStyle>
         <PointSize>12</PointSize>
         <SizeMultiplier>1</SizeMultiplier>
         <SourceFilename />
@@ -8269,7 +8269,7 @@
           <ScriptAndHeader>
             <ScriptAndHeader_Header>
               <Script>
-                <FileName>GlobalScript.ash</FileName>
+                <FileName>PlaytestBot.ash</FileName>
                 <Name />
                 <Description />
                 <Author />
@@ -8280,12 +8280,36 @@
             </ScriptAndHeader_Header>
             <ScriptAndHeader_Script>
               <Script>
-                <FileName>GlobalScript.asc</FileName>
+                <FileName>PlaytestBot.asc</FileName>
                 <Name />
                 <Description />
                 <Author />
                 <Version />
                 <Key>100114</Key>
+                <IsHeader>False</IsHeader>
+              </Script>
+            </ScriptAndHeader_Script>
+          </ScriptAndHeader>
+          <ScriptAndHeader>
+            <ScriptAndHeader_Header>
+              <Script>
+                <FileName>GlobalScript.ash</FileName>
+                <Name />
+                <Description />
+                <Author />
+                <Version />
+                <Key>100115</Key>
+                <IsHeader>True</IsHeader>
+              </Script>
+            </ScriptAndHeader_Header>
+            <ScriptAndHeader_Script>
+              <Script>
+                <FileName>GlobalScript.asc</FileName>
+                <Name />
+                <Description />
+                <Author />
+                <Version />
+                <Key>100115</Key>
                 <IsHeader>False</IsHeader>
               </Script>
             </ScriptAndHeader_Script>
