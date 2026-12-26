@@ -1,0 +1,84 @@
+name: Build & Release AIRFRYER
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      AGS_VERSION: "3.6.3"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python validation dependencies
+        run: python -m pip install pillow numpy
+
+      - name: Validate & compile 4-language locales and credits
+        run: |
+          python tools/compile_locales.py
+          python tools/compile_locales.py --check
+
+      - name: Verify art assets & manifest
+        run: python tools/generate_art.py --verify
+
+      - name: Install Adventure Game Studio 3.6.3
+        shell: pwsh
+        run: |
+          $url = "https://github.com/adventuregamestudio/ags/releases/download/v.3.6.3.17/AGS-3.6.3.17-win32.zip"
+          try {
+            Invoke-WebRequest -Uri $url -OutFile ags.zip
+          } catch {
+            Write-Host "Falling back to AGS 3.6.3 installer via winget or manual release."
+            winget install --id AdventureGameStudio.AGS --version 3.6.3 --silent --accept-package-agreements --accept-source-agreements
+            exit 0
+          }
+          Expand-Archive ags.zip -DestinationPath "C:\AGS" -Force
+
+      - name: Sync & compile AGS project
+        shell: pwsh
+        run: |
+          $agsDir = if (Test-Path "C:\AGS\AGSEditor.exe") { "C:\AGS" } else { "C:\Program Files (x86)\Adventure Game Studio 3.6.3" }
+          $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          New-Item -ItemType Directory -Force -Path "tools\bin" | Out-Null
+          & $csc /nologo /platform:x86 `
+            /r:"$agsDir\AGS.Types.dll" `
+            /r:"$agsDir\AGS.Native.dll" `
+            /r:System.Drawing.dll /r:System.Xml.dll /r:System.Web.Extensions.dll `
+            /out:"tools\bin\AgsProjectSync.exe" "tools\AgsProjectSync.cs"
+          & "tools\bin\AgsProjectSync.exe" "$PWD\ags-project" "$PWD\art\manifest.json"
+          $now = (Get-Date).AddSeconds(5)
+          Get-ChildItem "ags-project\room*.asc" | ForEach-Object { $_.LastWriteTime = $now }
+          if (Test-Path "ags-project\Compiled") { Remove-Item -Recurse -Force "ags-project\Compiled" }
+          & "$agsDir\AGSEditor.exe" /compile "$PWD\ags-project\Game.agf" | Write-Host
+          if (!(Test-Path "ags-project\Compiled\Windows\AIRFRYER.exe")) {
+            throw "Compilation failed: AIRFRYER.exe not found."
+          }
+
+      - name: Package Windows & Linux release ZIPs
+        run: python tools/package_windows.py
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIRFRYER-builds
+          path: dist/*.zip
+
+      - name: Publish GitHub Release (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

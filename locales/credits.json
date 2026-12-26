@@ -1,0 +1,163 @@
+{
+  "entries": [
+    {
+      "role": {
+        "ca": "CAP DE PROJECTE I CAÇADOR DE GANGUES",
+        "es": "JEFE DE PROYECTO Y CAZADOR DE GANGAS",
+        "en": "PROJECT LEADER & CHIEF BARGAIN HUNTER",
+        "fr": "CHEF DE PROJET & CHASSEUR DE BONNES AFFAIRES"
+      },
+      "name": "Jesús Corrius i Llavina"
+    },
+    {
+      "role": {
+        "ca": "HISTÒRIA, GUIÓ I SUPERVISIÓ DIALECTAL (POBLE-SEC / PALMA)",
+        "es": "HISTORIA, GUIÓN Y SUPERVISIÓN DIALECTAL (POBLE-SEC / PALMA)",
+        "en": "STORY, SCREENPLAY & DIALECT SUPERVISION (POBLE-SEC / PALMA)",
+        "fr": "HISTOIRE, SCÉNARIO & SUPERVISION DIALECTALE (POBLE-SEC / PALMA)"
+      },
+      "name": "Jesús Corrius i Llavina"
+    },
+    {
+      "role": {
+        "ca": "PROGRAMACIÓ PRINCIPAL DEL MOTOR SCUMM / AGS",
+        "es": "PROGRAMACIÓN PRINCIPAL DEL MOTOR SCUMM / AGS",
+        "en": "LEAD SCUMM / AGS ENGINE PROGRAMMING",
+        "fr": "PROGRAMMATION PRINCIPALE MOTEUR SCUMM / AGS"
+      },
+      "name": "[Lead Programmer]"
+    },
+    {
+      "role": {
+        "ca": "IA DE L'AIRFRYER I CONVECCIÓ DESENDOLLADA",
+        "es": "IA DE LA AIRFRYER Y CONVECCIÓN DESENCHUFADA",
+        "en": "AIRFRYER AI & UNPLUGGED CONVECTION LOGIC",
+        "fr": "IA DE L'AIRFRYER & CONVECTION DÉBRANCHÉE"
+      },
+      "name": "[Gameplay Programmer]"
+    },
+    {
+      "role": {
+        "ca": "ART DE FONS PRINCIPAL (DIVISIÓ ÀTIC DE PALMA)",
+        "es": "ARTE DE FONDOS PRINCIPAL (DIVISIÓN ÁTICO DE PALMA)",
+        "en": "LEAD BACKGROUND ART (PALMA PENTHOUSE DIVISION)",
+        "fr": "DÉCORS PRINCIPAUX (DIVISION PENTHOUSE DE PALMA)"
+      },
+      "name": "[Background Artist]"
+    },
+    {
+      "role": {
+        "ca": "ANIMACIÓ DE PERSONATGES (DEP. PÍXEL CALB I ROS)",
+        "es": "ANIMACIÓN DE PERSONAJES (DEP. PÍXEL CALVO Y RUBIO)",
+        "en": "LEAD CHARACTER ANIMATION (BALD & BLOND PIXEL DEPT.)",
+        "fr": "ANIMATION PERSONNAGES (DÉP. PIXEL CHAUVE & BLOND)"
+      },
+      "name": "[Lead Animator]"
+    },
+    {
+      "role": {
+        "ca": "EFECTES ESPECIALS (TÍTOLS FUSOS, VAPOR I CELLES)",
+        "es": "EFECTOS ESPECIALES (TÍTULOS FUNDIDOS, VAPOR Y CEJAS)",
+        "en": "SPECIAL EFFECTS (MELTING TITLES, STEAM & SINGED EYEBROWS)",
+        "fr": "EFFETS SPÉCIAUX (TITRES FONDUS, VAPEUR & SOURCILS)"
+      },
+      "name": "[VFX Artist]"
+    },
+    {
+      "role": {
+        "ca": "MÚSICA SYNTH 80s I ACÚSTICA TÈRMICA",
+        "es": "MÚSICA SYNTH 80s Y ACÚSTICA TÉRMICA",
+        "en": "ORIGINAL 80s SYNTH MUSIC & THERMAL ACOUSTICS",
+        "fr": "MUSIQUE SYNTH 80s & ACOUSTIQUE THERMIQUE"
+      },
+      "name": "[Composer]"
+    },
+    {
+      "role": {
+        "ca": "FOLEY I DISSENY SONOR (CLAC!, PFFFT-XSSS! I PING!)",
+        "es": "FOLEY Y DISEÑO SONORO (CLAC!, PFFFT-XSSS! Y PING!)",
+        "en": "FOLEY & SOUND DESIGN (CLAC!, PFFFT-XSSS! & PING!)",
+        "fr": "BRUITAGES & DESIGN SONORE (CLAC!, PFFFT-XSSS! & PING!)"
+      },
+      "name": "[Sound Designer]"
+    },
+    {
+      "role": {
+        "ca": "LOCALITZACIÓ I POLIMENT DIALECTAL (CA / ES / EN / FR)",
+        "es": "LOCALIZACIÓN Y PULIDO DIALECTAL (CA / ES / EN / FR)",
+        "en": "LOCALIZATION & DIALECT POLISHING (CA / ES / EN / FR)",
+        "fr": "LOCALISATION & POLISSAGE DIALECTAL (CA / ES / EN / FR)"
+      },
+      "name": "[Localization Team]"
+    },
+    {
+      "role": {
+        "ca": "CAP DE QA I COMPLIMENT DE ZERO SOFT-LOCKS",
+        "es": "JEFE DE QA Y CERO BLOQUEOS IRRESOLUBLES",
+        "en": "LEAD QA & ZERO SOFT-LOCK ENFORCEMENT",
+        "fr": "CHEF QA & ZÉRO SOFT-LOCK GARANTI"
+      },
+      "name": "[QA Lead]"
+    },
+    {
+      "role": {
+        "ca": "DOMA DE PANEROLES MALLORQUINES I ESCENES DE RISC",
+        "es": "DOMA DE CUCARACHAS MALLORQUINAS Y DOBLES",
+        "en": "MALLORCAN COCKROACH WRANGLING & STUNTS",
+        "fr": "DRESSAGE DE CAFARDS MAJORQUINS & CASCADES"
+      },
+      "name": "[Stunt Coordinator]"
+    },
+    {
+      "role": {
+        "ca": "GESTIÓ DE DISPUTES WALLAPOP I SUPORT D'1 ESTRELLA",
+        "es": "GESTIÓN DE DISPUTAS WALLAPOP Y SOPORTE 1 ESTRELLA",
+        "en": "WALLAPOP DISPUTE RESOLUTION & 1-STAR SUPPORT",
+        "fr": "LITIGES WALLAPOP & SUPPORT 1 ÉTOILE"
+      },
+      "name": "[Support Manager]"
+    },
+    {
+      "role": {
+        "ca": "ASSESSOR DE SEGURETAT ELÈCTRICA I TÈRMICA (IGNORAT)",
+        "es": "ASESOR DE SEGURIDAD ELÉCTRICA Y TÉRMICA (IGNORADO)",
+        "en": "ELECTRICAL & THERMAL SAFETY CONSULTANT (IGNORED)",
+        "fr": "CONSULTANT SÉCURITÉ ÉLECTRIQUE & THERMIQUE (IGNORÉ)"
+      },
+      "name": "[Safety Officer]"
+    },
+    {
+      "role": {
+        "ca": "CÀTERING DE CROQUETES I SOBRASSADA",
+        "es": "CATERING DE CROQUETAS Y SOBRASADA",
+        "en": "CROQUETTE & SOBRASSADA CATERING",
+        "fr": "TRAITEUR CROQUETTES & SOBRASSADA"
+      },
+      "name": "[Catering]"
+    },
+    {
+      "role": {
+        "ca": "PRODUCTOR EXECUTIU (ENCARA ESPERA ELS 15 €)",
+        "es": "PRODUCTOR EJECUTIVO (AÚN ESPERA LOS 15 €)",
+        "en": "EXECUTIVE PRODUCER (STILL WAITING FOR €15 REFUND)",
+        "fr": "PRODUCTEUR EXÉCUTIF (ATTEND TOUJOURS LES 15 €)"
+      },
+      "name": "[Executive Producer]"
+    },
+    {
+      "role": {
+        "ca": "AGRAÏMENTS ESPECIALS",
+        "es": "AGRADECIMIENTOS ESPECIALES",
+        "en": "SPECIAL THANKS",
+        "fr": "REMERCIEMENTS SPÉCIAUX"
+      },
+      "name": "Stanley Kubrick · John Carpenter · Joe Dante · Robert Crumb · Charles Burns · Ron Gilbert · Tim Schafer · Dave Grossman · [Wallapop Seller]"
+    }
+  ],
+  "disclaimer": {
+    "ca": "Cap panerola mallorquina ni cap cella barcelonina han patit danys permanents durant el desenvolupament d'aquest joc.",
+    "es": "Ninguna cucaracha mallorquina ni ninguna ceja barcelonesa sufrieron daños permanentes durante el desarrollo de este juego.",
+    "en": "No real Mallorcan cockroaches or Barcelonian eyebrows were permanently harmed in the making of this game.",
+    "fr": "Aucun vrai cafard majorquin ni aucun sourcil barcelonais n'ont été blessés de façon permanente durant ce jeu."
+  }
+}

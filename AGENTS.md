@@ -1,0 +1,124 @@
+# AGENTS.md — AI Contributor Guide for AIRFRYER
+
+This file contains all project context, architecture invariants, build commands, and pitfalls needed for an AI agent (or human developer) to work effectively on **AIRFRYER: The Point & Click Adventure**.
+
+---
+
+## 1. Project Overview & Canon
+
+- **Genre / Style:** 1990s LucasArts-style point-and-click comedy-horror adventure (*Day of the Tentacle*, *Monkey Island*, *Inside No. 9* tone).
+- **Engine:** **Adventure Game Studio (AGS) 3.6.3**, `480x270` (16:9, 32-bit TrueColor, integer scaling, UTF-8).
+- **Reference Documents (Catalan, read-only canon):**
+  - `reference/01 - Bíblia i Escaleta (AIRFRYER).md`
+  - `reference/02 - Guió Literari (AIRFRYER).md`
+  - `reference/03 - GDD Aventura Gràfica (AIRFRYER - LucasArts Style).md`
+- **Language Policy:**
+  - **Codebase:** **100% English** — all `.ash`/`.asc` scripts, enums, structs, flags, hotspot/object/item/character IDs, comments, tool scripts, docs, and commit messages.
+  - **Player-Facing Text:** **4 languages** (`ca`, `es`, `en`, `fr`) stored in `locales/*.json` and `locales/credits.json`.
+  - **Catalan (`ca`) Dialect Contrast:** **Adrià** speaks central Barcelona / Poble-sec Catalan (*"de trinca"*, *"al Poble-sec"*, *"no diguis bajanades"*). **Eliott** speaks Palma Mallorcan with *article salat* (*es*, *sa*, *ses*, *idò*, *moix*, *encalentesc*).
+- **Character Visual Canon:**
+  - **Adrià** (45, Barcelona dad): **bald** with a smooth rounded scalp and prominent eyebrows (right eyebrow becomes a **charred singed stub** from Act 1 after the croquette blast!).
+  - **Eliott** (6, Palma boy): **blond** hair with a messy tuft; orange tee, blue shorts. Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
+- **Design Rules:**
+  - **Zero soft-locks** (LucasArts golden rule): player cannot die or get stuck. Alternate solutions work (`iKitchenCloth` OR `iBathroomTowel` for heat handling; `iGoldenSculpture` OR croquette crumbs for cockroach bait).
+  - **Puzzle 3.2 Design (Screenplay + GDD reconciliation):** Both Adrià and Eliott are trapped inside the kitchen (hallway door slams shut with fused red-hot latch). Soaking `iKitchenCloth` or `iBathroomTowel` at the sink faucet produces `iWetCloth`, used on Eliott to free his arm and trigger the convection vortex callback (*"Papa, papa... m'està fregint..."*) before Puzzle 3.3 (cold water pot + smashing the panel).
+
+---
+
+## 2. Repository Map
+
+```text
+airfryer-game/
+├── reference/                  # Original Catalan Bible, Screenplay & GDD (read-only)
+├── ags-project/                # Standard AGS 3.6.3 project (opens directly in Windows AGSEditor.exe)
+│   ├── Game.agf                # AGS XML project (generated/synced by tools/AgsProjectSync.cs)
+│   ├── acsprset.spr / sprindex.dat
+│   ├── AGSFNT0..2.TTF          # DejaVuSans / DejaVuSans-Bold (UTF-8 full diacritic coverage)
+│   ├── Constants.ash/.asc      # Auto-generated sprite & view IDs from art/manifest.json
+│   ├── LocaleIds.ash/.asc      # Auto-generated LocaleKey enum from locales/*.json
+│   ├── CreditsData.ash/.asc    # Auto-generated LucasArts credits from locales/credits.json
+│   ├── Locale{CA,ES,EN,FR}.ash/.asc  # Auto-generated string switch tables
+│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence
+│   ├── AudioDirector.ash/.asc  # Dynamic 80s synth BGM tiers & Foley SFX helpers
+│   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, AirfryerState, GameFlags
+│   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
+│   ├── AirfryerLogic.ash/.asc  # Airfryer FSM visuals/audio & item examine logic
+│   ├── Menus.ash/.asc          # ESC pause menu, 6-slot Save/Load, Wallapop overlay
+│   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
+│   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
+│   ├── room1..room9.crm/.asc   # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits
+│   └── Audio/                  # 19 OGG music & Foley SFX files (bundled InGameEXE)
+├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
+│   ├── README.md               # Artist guide + hotspot mask color-index legend
+│   ├── raw/                    # Source 16:9 room illustrations (bg_*.png)
+│   ├── backgrounds/            # 480x270 canvases (top 480x188 playfield) + lighting variants
+│   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
+│   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
+│   ├── items/                  # 16 inventory icons (32x24 RGBA PNG)
+│   ├── ui/                     # Cursors (15x15), character portraits (28x28)
+│   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
+├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
+├── locales/
+│   ├── ca.json, es.json, en.json, fr.json  # 223 UI/item/hotspot/dialogue keys each
+│   └── credits.json            # Topical LucasArts-style scrolling credits (single name field per role)
+├── tools/
+│   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
+│   ├── compile_locales.py      # Validates key parity & TTF glyphs; generates Locale* & CreditsData
+│   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --force / --verify
+│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 14 Foley SFX (.ogg via ffmpeg)
+│   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
+│   └── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
+├── .github/workflows/release.yml  # Tag-triggered Windows build & GitHub Release workflow
+├── dist/                       # Git-ignored build output ZIPs
+└── README.md                   # User-facing documentation & downloads
+```
+
+---
+
+## 3. Essential Commands
+
+- **Full rebuild & package (Linux + Wine):**
+  ```bash
+  python3 tools/build.py
+  ```
+- **Run compiled game natively on Linux:**
+  ```bash
+  /usr/bin/ags /home/jesus/git/airfryer-game/ags-project/Compiled/Data/AIRFRYER.ags
+  ```
+- **Headless Linux smoke test:**
+  ```bash
+  rm -f warnings.log && timeout 4 /usr/bin/ags --windowed --log-stdout=all:info ags-project/Compiled/Data/AIRFRYER.ags
+  ```
+- **Open project in AGS Editor (Linux via Wine):**
+  ```bash
+  env WINEPREFIX="/home/jesus/.wine_ags" wine "/home/jesus/.wine_ags/drive_c/Program Files (x86)/Adventure Game Studio 3.6.3/AGSEditor.exe"
+  ```
+- **Open project on Windows:** Open `ags-project/Game.agf` directly in AGS Editor 3.6.3.
+- **Validation checks only:**
+  ```bash
+  python3 tools/compile_locales.py --check
+  python3 tools/generate_art.py --verify
+  ```
+
+---
+
+## 4. AGS 3.6.3 Technical Invariants & Pitfalls (Do NOT Break)
+
+1. **UTF-8 NO BOM on all `.ash` / `.asc` files:** A BOM (`\xEF\xBB\xBF`) causes AGS compiler error `Parse error: unexpected '?' at line 1`. Always write scripts with UTF-8 without BOM (`encoding="utf-8"` in Python or `new UTF8Encoding(false)` in C#).
+2. **Explicit `export` for shared global variables:** Functions export automatically, **globals do not**. Every `import` variable in a `.ash` header must have a matching `export varName;` in its `.asc` file (see `GameState.asc`, `Localization.asc`, `VerbUI.asc`), or native AGS fails at runtime with `unresolved import`.
+3. **Script dependency order in `<Scripts>`:** AGS compiles each `.asc` with only *preceding* `.ash` headers in scope. Keep `GlobalScript` **last** (order is managed in `tools/AgsProjectSync.cs`).
+4. **Room script mtime forcing:** `AGSEditor.exe /compile` skips compiling `roomN.asc` if `roomN.crm` has a newer mtime (leaving `roominst == null` → runtime `SIGSEGV`). `tools/build.py` intentionally bumps `room1.asc`–`room9.asc` mtimes ahead of `room*.crm` right after `AgsProjectSync.exe` runs.
+5. **AGS event suffix names have NO leading underscore:** Use `Load`, `RepExec`, `AfterFadeIn`, `Leave`, `Look`, `Interact`, `Talk`, `AnyClick`, `PickUp`, `UseInv` (never `_Load`).
+6. **No initializers on global object pointers:** Write `AudioChannel* gBgmChannel;` (NOT `= null;`).
+7. **No method chaining off static calls:** Store `Character* ch = Character.GetAtScreenXY(...)` before calling `ch.RunInteraction(...)`.
+8. **`AudioClip` indexing:** `ID` is 0-indexed (`0..18`), `Index` is 1-indexed (`1..19` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 19 OGG clips use `BundlingType = InGameEXE`.
+9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
+
+---
+
+## 5. Common Maintenance Tasks
+
+- **Replace art without losing custom work:** Edit/replace PNGs in `art/` (see `art/README.md`) and run `python3 tools/build.py`. `generate_art.py` never overwrites existing files unless explicitly given `--force`, `--characters-only`, or `--reprocess-backgrounds`.
+- **Replace credits names:** Edit the `"name"` fields in `locales/credits.json` (one line per role!) and run `python3 tools/build.py`.
+- **Edit or add localized dialogue:** Update all 4 files (`locales/ca.json`, `locales/es.json`, `locales/en.json`, `locales/fr.json`), run `python3 tools/compile_locales.py --check` to confirm 100% key parity & TTF glyph coverage, then run `python3 tools/build.py`.
+- **Publish a new GitHub Release:** Tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`) or run `gh release create` with `dist/AIRFRYER-Windows.zip` and `dist/AIRFRYER-Linux-Data.zip`.

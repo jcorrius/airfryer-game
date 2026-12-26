@@ -1,0 +1,664 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+using System.Xml;
+using AGS.Native;
+using AGS.Types;
+
+class AgsProjectSync {
+    static string AgsDir = @"C:\Program Files (x86)\Adventure Game Studio 3.6.3";
+
+    static void Main(string[] args) {
+        AppDomain.CurrentDomain.AssemblyResolve += (s, e) => {
+            string p = Path.Combine(AgsDir, new AssemblyName(e.Name).Name + ".dll");
+            return File.Exists(p) ? Assembly.LoadFrom(p) : null;
+        };
+        try {
+            Run(args);
+        } catch (Exception ex) {
+            Console.Error.WriteLine("FATAL: " + ex.ToString());
+            Environment.Exit(1);
+        }
+    }
+
+    static Bitmap Ensure32Argb(string path) {
+        using (var src = new Bitmap(path)) {
+            var dst = new Bitmap(src.Width, src.Height, PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(dst)) {
+                g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+                g.DrawImage(src, 0, 0, src.Width, src.Height);
+            }
+            return dst;
+        }
+    }
+
+    static Bitmap Ensure8bppIndexed(string path) {
+        using (var src = new Bitmap(path)) {
+            if (src.PixelFormat == PixelFormat.Format8bppIndexed) {
+                return (Bitmap)src.Clone();
+            }
+            var dst = new Bitmap(src.Width, src.Height, PixelFormat.Format8bppIndexed);
+            var data = dst.LockBits(new Rectangle(0, 0, dst.Width, dst.Height), ImageLockMode.WriteOnly, PixelFormat.Format8bppIndexed);
+            try {
+                for (int y = 0; y < dst.Height; y++) {
+                    byte[] row = new byte[dst.Width];
+                    for (int x = 0; x < dst.Width; x++) {
+                        row[x] = src.GetPixel(x, y).R;
+                    }
+                    Marshal.Copy(row, 0, data.Scan0 + y * data.Stride, dst.Width);
+                }
+            } finally {
+                dst.UnlockBits(data);
+            }
+            return dst;
+        }
+    }
+
+    static string Esc(string s) {
+        if (s == null) return "";
+        return s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");
+    }
+
+    static void SetSectionInnerXml(XmlDocument doc, string xpath, string innerXml) {
+        var node = doc.SelectSingleNode(xpath);
+        if (node == null) throw new Exception("Missing XML node: " + xpath);
+        node.InnerXml = innerXml;
+    }
+
+    static string BuildSpriteXml(int slot, int w, int h, string sourceRelWin, bool isAlpha) {
+        return string.Format(
+            "<Sprite Slot=\"{0}\" Width=\"{1}\" Height=\"{2}\" ColorDepth=\"32\" Resolution=\"Real\" AlphaChannel=\"{3}\">" +
+            "<Source><FileName xml:space=\"preserve\">{4}</FileName><OffsetX>0</OffsetX><OffsetY>0</OffsetY>" +
+            "<ImportHeight>{2}</ImportHeight><ImportWidth>{1}</ImportWidth><ImportAsTile>False</ImportAsTile>" +
+            "<Frame>0</Frame><RemapToGamePalette>False</RemapToGamePalette><RemapToRoomPalette>False</RemapToRoomPalette>" +
+            "<ImportMethod>LeaveAsIs</ImportMethod><TransparentColorIndex>0</TransparentColorIndex><ImportAlphaChannel>{3}</ImportAlphaChannel>" +
+            "</Source></Sprite>",
+            slot, w, h, isAlpha ? "True" : "False", Esc(sourceRelWin)
+        );
+    }
+
+    static string BuildFontXml(int id, string name, int pointSize) {
+        var f = new AGS.Types.Font();
+        f.ID = id;
+        f.Name = name;
+        f.PointSize = pointSize;
+        f.OutlineStyle = FontOutlineStyle.None;
+        using (var sw = new StringWriter()) {
+            using (var xw = new XmlTextWriter(sw)) {
+                f.ToXml(xw);
+            }
+            return sw.ToString();
+        }
+    }
+
+    static string BuildGuiLabel(int id, string name, int left, int top, int w, int h, int font, int color, string text, string align) {
+        return string.Format(
+            "<GUILabel><Clickable>False</Clickable><Enabled>True</Enabled><Font>{6}</Font>" +
+            "<Height>{5}</Height><ID>{0}</ID><Left>{2}</Left><Locked>False</Locked>" +
+            "<Name>{1}</Name><Text xml:space=\"preserve\">{8}</Text><TextAlignment>{9}</TextAlignment>" +
+            "<TextColor>{7}</TextColor><Top>{3}</Top><Visible>True</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></GUILabel>",
+            id, Esc(name), left, top, w, h, font, color, Esc(text), align
+        );
+    }
+
+    static string BuildGuiButton(int id, string name, int left, int top, int w, int h, int font, int color, string text, int image, string onClick) {
+        return string.Format(
+            "<GUIButton><ClickAction>RunScript</ClickAction><Clickable>True</Clickable><ClipImage>False</ClipImage>" +
+            "<Enabled>True</Enabled><Font>{6}</Font><Height>{5}</Height><ID>{0}</ID><Image>{9}</Image>" +
+            "<Left>{2}</Left><Locked>False</Locked><MouseoverImage>0</MouseoverImage><Name>{1}</Name>" +
+            "<NewModeNumber>0</NewModeNumber><OnClick>{10}</OnClick><PushedImage>0</PushedImage>" +
+            "<Text xml:space=\"preserve\">{8}</Text><TextAlignment>MiddleCenter</TextAlignment>" +
+            "<TextColor>{7}</TextColor><Top>{3}</Top><Visible>True</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></GUIButton>",
+            id, Esc(name), left, top, w, h, font, color, Esc(text), image, Esc(onClick)
+        );
+    }
+
+    static string BuildGuiInvWindow(int id, string name, int left, int top, int w, int h, int itemW, int itemH) {
+        var inv = new GUIInventory();
+        inv.ID = id;
+        inv.Name = name;
+        inv.Left = left;
+        inv.Top = top;
+        inv.Width = w;
+        inv.Height = h;
+        inv.ItemWidth = itemW;
+        inv.ItemHeight = itemH;
+        inv.CharacterID = -1;
+        inv.Clickable = true;
+        inv.Enabled = true;
+        inv.Visible = true;
+        inv.ZOrder = id;
+        using (var sw = new StringWriter()) {
+            using (var xw = new XmlTextWriter(sw)) {
+                inv.ToXml(xw);
+            }
+            return sw.ToString();
+        }
+    }
+
+    static string BuildNormalGui(int id, string name, int left, int top, int w, int h, int bgCol, int borderCol, bool visible, string controlsXml) {
+        return string.Format(
+            "<GUIMain><NormalGUI><BackgroundColor>{6}</BackgroundColor><BackgroundImage>0</BackgroundImage>" +
+            "<BorderColor>{7}</BorderColor><Clickable>True</Clickable><Height>{5}</Height><ID>{0}</ID>" +
+            "<Left>{2}</Left><Name>{1}</Name><OnClick /><PopupStyle>Normal</PopupStyle><PopupYPos>0</PopupYPos>" +
+            "<Top>{3}</Top><Transparency>0</Transparency><Visible>{8}</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></NormalGUI>" +
+            "<Controls>{9}</Controls></GUIMain>",
+            id, Esc(name), left, top, w, h, bgCol, borderCol, visible ? "True" : "False", controlsXml
+        );
+    }
+
+    static string BuildScriptPair(string baseName, int key) {
+        return string.Format(
+            "<ScriptAndHeader>" +
+            "<ScriptAndHeader_Header><Script><FileName>{0}.ash</FileName><Name /><Description /><Author /><Version /><Key>{1}</Key><IsHeader>True</IsHeader></Script></ScriptAndHeader_Header>" +
+            "<ScriptAndHeader_Script><Script><FileName>{0}.asc</FileName><Name /><Description /><Author /><Version /><Key>{1}</Key><IsHeader>False</IsHeader></Script></ScriptAndHeader_Script>" +
+            "</ScriptAndHeader>",
+            baseName, key
+        );
+    }
+
+    static string BuildAudioClip(int id, int index, string scriptName, string fileName, int typeId, bool repeat) {
+        return string.Format(
+            "<AudioClip><BundlingType>InGameEXE</BundlingType><DefaultPriority>Inherit</DefaultPriority>" +
+            "<DefaultRepeat>{5}</DefaultRepeat><DefaultVolume>-1</DefaultVolume><FileType>OGG</FileType>" +
+            "<ID>{0}</ID><Index>{1}</Index><ScriptName>{2}</ScriptName>" +
+            "<SourceFileName xml:space=\"preserve\">Audio\\{3}</SourceFileName><Type>{4}</Type>" +
+            "<FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate></AudioClip>",
+            id, index, scriptName, Esc(fileName), typeId, repeat ? "True" : "False"
+        );
+    }
+
+    static string BuildChar(int id, string scriptName, string realName, int normView, int speechView, int speechCol, int startRoom, int startX, int startY, string handler) {
+        return string.Format(
+            "<Character><AdjustSpeedWithScaling>False</AdjustSpeedWithScaling><AdjustVolumeWithScaling>False</AdjustVolumeWithScaling>" +
+            "<AnimationDelay>4</AnimationDelay><Baseline>0</Baseline><BlinkingView>0</BlinkingView>" +
+            "<BlockingRectangle>0,0,0,0</BlockingRectangle><Clickable>True</Clickable><DiagonalLoops>False</DiagonalLoops>" +
+            "<ID>{0}</ID><IdleAnimationDelay>9</IdleAnimationDelay><IdleDelay>20</IdleDelay><IdleView>0</IdleView>" +
+            "<MovementLinkedToAnimation>True</MovementLinkedToAnimation><MovementSpeed>4</MovementSpeed><MovementSpeedX>4</MovementSpeedX><MovementSpeedY>0</MovementSpeedY>" +
+            "<NormalView>{3}</NormalView><Properties /><RealName>{2}</RealName><ScriptName>{1}</ScriptName>" +
+            "<Solid>False</Solid><SpeechAnimationDelay>5</SpeechAnimationDelay><SpeechColor>{5}</SpeechColor><SpeechView>{4}</SpeechView>" +
+            "<StartX>{7}</StartX><StartY>{8}</StartY><StartingRoom>{6}</StartingRoom><ThinkingView>0</ThinkingView>" +
+            "<Transparency>0</Transparency><TurnBeforeWalking>True</TurnBeforeWalking><TurnWhenFacing>True</TurnWhenFacing>" +
+            "<UniformMovementSpeed>True</UniformMovementSpeed><UseRoomAreaLighting>False</UseRoomAreaLighting><UseRoomAreaScaling>False</UseRoomAreaScaling>" +
+            "<Interactions><ScriptModule>GlobalScript.asc</ScriptModule>" +
+            "<Event Index=\"0\">{9}</Event><Event Index=\"1\">{9}</Event><Event Index=\"2\">{9}</Event>" +
+            "<Event Index=\"3\">{9}</Event><Event Index=\"4\">{9}</Event><Event Index=\"5\" /><Event Index=\"6\" /><Event Index=\"7\" />" +
+            "</Interactions></Character>",
+            id, scriptName, Esc(realName), normView, speechView, speechCol, startRoom, startX, startY, handler
+        );
+    }
+
+    static bool ScriptHasFunc(string scriptText, string funcName) {
+        return Regex.IsMatch(scriptText, @"\bfunction\s+" + Regex.Escape(funcName) + @"\s*\(");
+    }
+
+    static void Run(string[] args) {
+        if (args.Length < 2) {
+            Console.WriteLine("Usage: AgsProjectSync.exe <ags-project-dir> <art-manifest.json>");
+            Environment.Exit(1);
+        }
+        string projDir = Path.GetFullPath(args[0]);
+        string repoRoot = Path.GetDirectoryName(projDir);
+        string manifestPath = Path.GetFullPath(args[1]);
+        Directory.SetCurrentDirectory(projDir);
+
+        var ser = new JavaScriptSerializer();
+        ser.MaxJsonLength = int.MaxValue;
+        var manifest = ser.Deserialize<Dictionary<string, object>>(File.ReadAllText(manifestPath, Encoding.UTF8));
+
+        var spritesList = (System.Collections.ArrayList)manifest["sprites"];
+        var viewsList = (System.Collections.ArrayList)manifest["views"];
+        var itemsList = (System.Collections.ArrayList)manifest["items"];
+        var roomsList = (System.Collections.ArrayList)manifest["rooms"];
+        var uiDict = (Dictionary<string, object>)manifest["ui"];
+
+        // 1. Initialize native AGS engine with a clean 480x270 TrueColor Game
+        var game = new Game();
+        game.Settings.CustomResolution = new Size(480, 270);
+        game.Settings.ColorDepth = GameColorDepth.TrueColor;
+        game.Settings.GameName = "AIRFRYER";
+        game.Settings.GameFileName = "AIRFRYER";
+        game.Settings.SaveGameFolderName = "AIRFRYER";
+        game.Settings.UniqueID = 545051;
+        game.Settings.GameTextEncoding = "utf-8";
+        game.Settings.AntiAliasFonts = false;
+
+        var native = new NativeMethods("3.6.3.13");
+        native.Initialize();
+        native.NewWorkingDirSet(projDir);
+        native.NewGameLoaded(game, new CompileMessages());
+
+        // Start from a fresh empty sprite bank with slot 0 dummy
+        string sprFile = Path.Combine(projDir, "acsprset.spr");
+        string idxFile = Path.Combine(projDir, "sprindex.dat");
+
+        Console.WriteLine("Importing " + spritesList.Count + " sprites into acsprset.spr...");
+        var sprXmlSb = new StringBuilder();
+        // Slot 0 placeholder
+        sprXmlSb.Append("<Sprite Slot=\"0\" Width=\"1\" Height=\"1\" ColorDepth=\"8\" Resolution=\"Real\" AlphaChannel=\"False\">" +
+                        "<Source><FileName /><OffsetX>0</OffsetX><OffsetY>0</OffsetY><ImportHeight>1</ImportHeight><ImportWidth>1</ImportWidth>" +
+                        "<ImportAsTile>False</ImportAsTile><Frame>0</Frame><RemapToGamePalette>False</RemapToGamePalette>" +
+                        "<RemapToRoomPalette>False</RemapToRoomPalette><ImportMethod>LeaveAsIs</ImportMethod>" +
+                        "<TransparentColorIndex>0</TransparentColorIndex><ImportAlphaChannel>False</ImportAlphaChannel></Source></Sprite>");
+
+        var spriteDims = new Dictionary<int, Size>();
+        foreach (Dictionary<string, object> sdef in spritesList) {
+            int slot = Convert.ToInt32(sdef["id"]);
+            string rel = (string)sdef["file"];
+            bool alpha = Convert.ToBoolean(sdef["alpha"]);
+            string fullPath = Path.Combine(repoRoot, rel.Replace('/', Path.DirectorySeparatorChar));
+            using (var bmp = Ensure32Argb(fullPath)) {
+                spriteDims[slot] = new Size(bmp.Width, bmp.Height);
+                if (native.DoesSpriteExist(slot)) {
+                    var existing = new Sprite(slot, bmp.Width, bmp.Height, 32, SpriteImportResolution.Real, alpha);
+                    native.ReplaceSpriteWithBitmap(existing, bmp, 0, -1, false, false, alpha);
+                } else {
+                    var added = native.AddSpriteFromBitmap(bmp, 0, -1, false, false, alpha);
+                    if (added.Number != slot) {
+                        native.ChangeSpriteNumber(added, slot);
+                    }
+                }
+                string relWin = "..\\" + rel.Replace('/', '\\');
+                sprXmlSb.Append(BuildSpriteXml(slot, bmp.Width, bmp.Height, relWin, alpha));
+            }
+        }
+        // Flush sprite bank cleanly via SaveGame
+        native.SaveGame(game);
+        Console.WriteLine("Sprite bank saved! (" + new FileInfo(sprFile).Length + " bytes)");
+
+        // 2. Patch Game.agf XML cleanly with all project definitions
+        string agfPath = Path.Combine(projDir, "Game.agf");
+        var doc = new XmlDocument();
+        doc.PreserveWhitespace = true;
+        doc.Load(agfPath);
+
+        // Settings tweaks
+        var sRes = doc.SelectSingleNode("//Settings/CustomResolution");
+        if (sRes != null) sRes.InnerText = "480,270";
+        var sName = doc.SelectSingleNode("//Settings/GameName");
+        if (sName != null) sName.InnerText = "AIRFRYER";
+        var sFile = doc.SelectSingleNode("//Settings/GameFileName");
+        if (sFile != null) sFile.InnerText = "AIRFRYER";
+        var sSave = doc.SelectSingleNode("//Settings/SaveGameFolderName");
+        if (sSave != null) sSave.InnerText = "AIRFRYER";
+        var sTitle = doc.SelectSingleNode("//RuntimeSetup/TitleText");
+        if (sTitle != null) sTitle.InnerText = "AIRFRYER Setup";
+        var sBuild = doc.SelectSingleNode("//Settings/BuildTargets");
+        if (sBuild != null) sBuild.InnerText = "Windows";
+        var sAttach = doc.SelectSingleNode("//Settings/AttachDataToExe");
+        if (sAttach != null) sAttach.InnerText = "True";
+        var sInvClick = doc.SelectSingleNode("//Settings/HandleInvClicksInScript");
+        if (sInvClick != null) sInvClick.InnerText = "True";
+        var sInvCur = doc.SelectSingleNode("//Settings/InventoryCursors");
+        if (sInvCur != null) sInvCur.InnerText = "False";
+        var sSpeech = doc.SelectSingleNode("//Settings/SpeechStyle");
+        if (sSpeech != null) sSpeech.InnerText = "Lucasarts";
+        var sEnc = doc.SelectSingleNode("//Settings/GameTextEncoding");
+        if (sEnc != null) sEnc.InnerText = "utf-8";
+        var sAA = doc.SelectSingleNode("//Settings/AntiAliasFonts");
+        if (sAA != null) sAA.InnerText = "False";
+
+        // PropertyDefinition "label" (Text) serialized via native AGS.Types.CustomPropertySchema
+        var propSchema = new CustomPropertySchema();
+        var labelProp = new CustomPropertySchemaItem();
+        labelProp.Name = "label";
+        labelProp.Description = "Localized label";
+        labelProp.Type = CustomPropertyType.Text;
+        labelProp.DefaultValue = "";
+        propSchema.PropertyDefinitions.Add(labelProp);
+        using (var sw = new StringWriter()) {
+            using (var xw = new XmlTextWriter(sw)) {
+                propSchema.ToXml(xw);
+            }
+            var tmpDoc = new XmlDocument();
+            tmpDoc.LoadXml(sw.ToString());
+            SetSectionInnerXml(doc, "//Game/PropertyDefinitions", tmpDoc.DocumentElement.InnerXml);
+        }
+
+        // Fonts (0=UI 9pt, 1=Dialogue 10pt, 2=Title 12pt)
+        SetSectionInnerXml(doc, "//Game/Fonts",
+            BuildFontXml(0, "Font 0", 9) +
+            BuildFontXml(1, "Font 1", 10) +
+            BuildFontXml(2, "Font 2", 12));
+
+        // Sprites XML
+        SetSectionInnerXml(doc, "//Game/Sprites",
+            "<SpriteFolder Name=\"Main\"><SubFolders /><Sprites>" + sprXmlSb.ToString() + "</Sprites></SpriteFolder>");
+
+        // Views XML (1..12)
+        var viewsSb = new StringBuilder();
+        int viewId = 1;
+        foreach (Dictionary<string, object> vdef in viewsList) {
+            string vname = (string)vdef["name"];
+            var loops = (System.Collections.ArrayList)vdef["loops"];
+            var loopsSb = new StringBuilder();
+            for (int li = 0; li < loops.Count; li++) {
+                var frames = (System.Collections.ArrayList)loops[li];
+                var frSb = new StringBuilder();
+                for (int fi = 0; fi < frames.Count; fi++) {
+                    int sid = Convert.ToInt32(frames[fi]);
+                    frSb.Append(string.Format(
+                        "<ViewFrame><Delay>0</Delay><Flipped>False</Flipped><ID>{0}</ID><Image>{1}</Image><Sound>0</Sound></ViewFrame>",
+                        fi, sid));
+                }
+                loopsSb.Append(string.Format(
+                    "<ViewLoop><ID>{0}</ID><RunNextLoop>False</RunNextLoop><Frames>{1}</Frames></ViewLoop>",
+                    li, frSb.ToString()));
+            }
+            viewsSb.Append(string.Format(
+                "<View><ID>{0}</ID><Name>{1}</Name><Loops>{2}</Loops></View>",
+                viewId, Esc(vname), loopsSb.ToString()));
+            viewId++;
+        }
+        SetSectionInnerXml(doc, "//Game/Views",
+            "<ViewFolder Name=\"Default\"><SubFolders /><Views>" + viewsSb.ToString() + "</Views></ViewFolder>");
+
+        // Characters (cAdria=0, cEliott=1)
+        SetSectionInnerXml(doc, "//Game/Characters",
+            "<CharacterFolder Name=\"Main\"><SubFolders /><Characters>" +
+            BuildChar(0, "cAdria", "ADRIÀ", 1, 2, 11, 1, 210, 152, "cAdria_AnyClick") +
+            BuildChar(1, "cEliott", "ELIOTT", 5, 6, 14, 3, 128, 158, "cEliott_AnyClick") +
+            "</Characters></CharacterFolder>");
+
+        // Inventory Items (1..16)
+        var invSb = new StringBuilder();
+        int itemId = 1;
+        foreach (Dictionary<string, object> idef in itemsList) {
+            string sname = (string)idef["scriptName"];
+            string key = (string)idef["key"];
+            int sid = Convert.ToInt32(idef["spriteId"]);
+            invSb.Append(string.Format(
+                "<InventoryItem><CursorImage>{2}</CursorImage><Description xml:space=\"preserve\">{1}</Description>" +
+                "<HotspotX>16</HotspotX><HotspotY>12</HotspotY><ID>{0}</ID><Image>{2}</Image><Name>{3}</Name>" +
+                "<PlayerStartsWithItem>False</PlayerStartsWithItem><Properties />" +
+                "<Interactions><Event Index=\"0\" /><Event Index=\"1\" /><Event Index=\"2\" /><Event Index=\"3\" /><Event Index=\"4\" /></Interactions>" +
+                "</InventoryItem>",
+                itemId, Esc(key), sid, sname));
+            itemId++;
+        }
+        SetSectionInnerXml(doc, "//Game/InventoryItems",
+            "<InventoryItemFolder Name=\"Main\"><SubFolders /><InventoryItems>" + invSb.ToString() + "</InventoryItems></InventoryItemFolder>");
+
+        // Audio Clips (5 Music + 14 SFX)
+        var musicDefs = new[] {
+            new { name = "aBgmCalm", file = "bgm_palma_calm.ogg" },
+            new { name = "aBgmSuspense", file = "bgm_suspense_low.ogg" },
+            new { name = "aBgmHeat", file = "bgm_heat_rising.ogg" },
+            new { name = "aBgmOverdrive", file = "bgm_overdrive_sauna.ogg" },
+            new { name = "aBgmCredits", file = "bgm_credits_synth.ogg" },
+        };
+        var sfxDefs = new[] {
+            new { name = "aSfxClac", file = "sfx_clac.ogg" },
+            new { name = "aSfxPffft", file = "sfx_pffft_xsss.ogg" },
+            new { name = "aSfxPing", file = "sfx_ping.ogg" },
+            new { name = "aSfxFanHum", file = "sfx_fan_hum.ogg" },
+            new { name = "aSfxBreathing", file = "sfx_breathing.ogg" },
+            new { name = "aSfxBirds", file = "sfx_birds_palma.ogg" },
+            new { name = "aSfxDrill", file = "sfx_drill.ogg" },
+            new { name = "aSfxSizzle", file = "sfx_eyebrow_sizzle.ogg" },
+            new { name = "aSfxGrowl", file = "sfx_stomach_growl.ogg" },
+            new { name = "aSfxDoorSlam", file = "sfx_door_slam.ogg" },
+            new { name = "aSfxCracXsss", file = "sfx_crac_xsss.ogg" },
+            new { name = "aSfxClang", file = "sfx_clang.ogg" },
+            new { name = "aSfxWallapopDing", file = "sfx_wallapop_ding.ogg" },
+            new { name = "aSfxUiClick", file = "sfx_ui_click.ogg" },
+        };
+        var musSb = new StringBuilder();
+        var sfxSb = new StringBuilder();
+        int audioId = 0;
+        foreach (var m in musicDefs) { musSb.Append(BuildAudioClip(audioId, audioId + 1, m.name, m.file, 2, true)); audioId++; }
+        foreach (var s in sfxDefs) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
+        SetSectionInnerXml(doc, "//Game/AudioClips",
+            "<AudioClipFolder Name=\"Main\"><SubFolders>" +
+            "<AudioClipFolder Name=\"Music\"><SubFolders /><AudioClips>" + musSb.ToString() + "</AudioClips>" +
+            "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Inherit</DefaultPriority><DefaultRepeat>True</DefaultRepeat><DefaultType>2</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>" +
+            "<AudioClipFolder Name=\"Sounds\"><SubFolders /><AudioClips>" + sfxSb.ToString() + "</AudioClips>" +
+            "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Inherit</DefaultPriority><DefaultRepeat>False</DefaultRepeat><DefaultType>3</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>" +
+            "</SubFolders><AudioClips />" +
+            "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Normal</DefaultPriority><DefaultRepeat>False</DefaultRepeat><DefaultType>1</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>");
+
+        var sIdx = doc.SelectSingleNode("//Settings/AudioIndexer");
+        if (sIdx != null) sIdx.InnerText = audioId.ToString();
+
+        // 7 GUIs
+        int pAdriaOn = Convert.ToInt32(uiDict["portraitAdriaOn"]);
+        int pEliottOff = Convert.ToInt32(uiDict["portraitEliottOff"]);
+        var guisSb = new StringBuilder();
+
+        // GUI 0: gVerbBar (0,188,480,82)
+        var vb = new StringBuilder();
+        vb.Append(BuildGuiLabel(0, "lblActionLine", 4, 2, 472, 15, 0, 65504, "", "MiddleCenter"));
+        vb.Append(BuildGuiButton(1, "btnVerbGive",   6,  20, 72, 18, 0, 48631, "DONAR", 0, ""));
+        vb.Append(BuildGuiButton(2, "btnVerbOpen",   82, 20, 72, 18, 0, 48631, "OBRIR", 0, ""));
+        vb.Append(BuildGuiButton(3, "btnVerbClose",  158,20, 72, 18, 0, 48631, "TANCAR", 0, ""));
+        vb.Append(BuildGuiButton(4, "btnVerbPickUp", 6,  40, 72, 18, 0, 48631, "AGAFAR", 0, ""));
+        vb.Append(BuildGuiButton(5, "btnVerbLook",   82, 40, 72, 18, 0, 65504, "MIRAR", 0, ""));
+        vb.Append(BuildGuiButton(6, "btnVerbTalk",   158,40, 72, 18, 0, 48631, "PARLAR", 0, ""));
+        vb.Append(BuildGuiButton(7, "btnVerbUse",    6,  60, 72, 18, 0, 48631, "USAR", 0, ""));
+        vb.Append(BuildGuiButton(8, "btnVerbPush",   82, 60, 72, 18, 0, 48631, "EMPÈNYER", 0, ""));
+        vb.Append(BuildGuiButton(9, "btnVerbPull",   158,60, 72, 18, 0, 48631, "ESTIRAR", 0, ""));
+        vb.Append(BuildGuiInvWindow(10, "invWindow", 242, 20, 184, 58, 44, 28));
+        vb.Append(BuildGuiButton(11, "btnInvUp",     430, 20, 22, 26, 0, 65535, "^", 0, ""));
+        vb.Append(BuildGuiButton(12, "btnInvDown",   430, 50, 22, 26, 0, 65535, "v", 0, ""));
+        vb.Append(BuildGuiButton(13, "btnMenu",      456, 20, 20, 56, 0, 65504, "=", 0, ""));
+        guisSb.Append(BuildNormalGui(0, "gVerbBar", 0, 188, 480, 82, 16, 48631, false, vb.ToString()));
+
+        // GUI 1: gCharSwitch (4,4,68,32)
+        var cs = new StringBuilder();
+        cs.Append(BuildGuiButton(0, "btnCharAdria",  0, 0, 28, 28, 0, 65535, "", pAdriaOn, ""));
+        cs.Append(BuildGuiButton(1, "btnCharEliott", 34, 0, 28, 28, 0, 65535, "", pEliottOff, ""));
+        guisSb.Append(BuildNormalGui(1, "gCharSwitch", 4, 4, 68, 32, 0, 0, false, cs.ToString()));
+
+        // GUI 2: gHudTemp (390,4,86,18)
+        guisSb.Append(BuildNormalGui(2, "gHudTemp", 390, 4, 86, 18, 16, 63488, false,
+            BuildGuiLabel(0, "lblTemp", 2, 1, 82, 16, 0, 64512, "TEMP 22 C", "MiddleCenter")));
+
+        // GUI 3: gLangSelect (0,0,480,270)
+        var ls = new StringBuilder();
+        ls.Append(BuildGuiLabel(0, "lblLangTitle", 40, 74, 400, 24, 2, 65504, "TRIA IDIOMA / SELECT LANGUAGE", "MiddleCenter"));
+        ls.Append(BuildGuiButton(1, "btnLangCA", 150, 110, 180, 26, 1, 65535, "CATALÀ", 0, ""));
+        ls.Append(BuildGuiButton(2, "btnLangES", 150, 142, 180, 26, 1, 65535, "CASTELLANO", 0, ""));
+        ls.Append(BuildGuiButton(3, "btnLangEN", 150, 174, 180, 26, 1, 65535, "ENGLISH", 0, ""));
+        ls.Append(BuildGuiButton(4, "btnLangFR", 150, 206, 180, 26, 1, 65535, "FRANÇAIS", 0, ""));
+        guisSb.Append(BuildNormalGui(3, "gLangSelect", 0, 0, 480, 270, 0, 0, true, ls.ToString()));
+
+        // GUI 4: gPauseMenu (130,34,220,202)
+        var pm = new StringBuilder();
+        pm.Append(BuildGuiLabel(0, "lblPauseTitle", 10, 8, 200, 20, 2, 65504, "PAUSA", "MiddleCenter"));
+        pm.Append(BuildGuiButton(1, "btnResume",     20, 34, 180, 20, 0, 65535, "RESUME", 0, ""));
+        pm.Append(BuildGuiButton(2, "btnNewGame",    20, 58, 180, 20, 0, 65535, "NEW GAME", 0, ""));
+        pm.Append(BuildGuiButton(3, "btnSaveMenu",   20, 82, 180, 20, 0, 65535, "SAVE", 0, ""));
+        pm.Append(BuildGuiButton(4, "btnLoadMenu",   20, 106, 180, 20, 0, 65535, "LOAD", 0, ""));
+        pm.Append(BuildGuiButton(5, "btnChangeLang", 20, 130, 180, 20, 0, 65535, "LANGUAGE", 0, ""));
+        pm.Append(BuildGuiButton(6, "btnCredits",    20, 154, 180, 20, 0, 65535, "CREDITS", 0, ""));
+        pm.Append(BuildGuiButton(7, "btnQuit",       20, 178, 180, 20, 0, 63488, "QUIT", 0, ""));
+        guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 34, 220, 202, 16, 65504, false, pm.ToString()));
+
+        // GUI 5: gSaveLoad (90,34,300,202)
+        var sl = new StringBuilder();
+        sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 280, 20, 2, 65504, "SAVE / LOAD", "MiddleCenter"));
+        for (int i = 1; i <= 6; i++) {
+            sl.Append(BuildGuiButton(i, "btnSlot" + i, 16, 12 + i * 24, 268, 20, 0, 65535, "SLOT " + i, 0, ""));
+        }
+        sl.Append(BuildGuiButton(7, "btnSaveCancel", 90, 178, 120, 18, 0, 48631, "CANCEL", 0, ""));
+        guisSb.Append(BuildNormalGui(5, "gSaveLoad", 90, 34, 300, 202, 16, 65504, false, sl.ToString()));
+
+        // GUI 6: gWallapop (110,36,260,186)
+        var wp = new StringBuilder();
+        wp.Append(BuildGuiLabel(0, "lblWallaTitle",  10, 8, 240, 20, 2, 2016, "WALLAPOP", "MiddleCenter"));
+        wp.Append(BuildGuiLabel(1, "lblWallaPrompt", 12, 34, 236, 40, 0, 65535, "", "MiddleCenter"));
+        wp.Append(BuildGuiLabel(2, "lblWallaReview", 12, 76, 236, 36, 0, 48631, "", "MiddleCenter"));
+        for (int st = 1; st <= 5; st++) {
+            wp.Append(BuildGuiButton(2 + st, "btnWallaStar" + st, 42 + (st - 1) * 36, 118, 30, 24, 2, 65504, "★", 0, ""));
+        }
+        wp.Append(BuildGuiButton(8, "btnWallaSend",  40, 152, 110, 22, 0, 65535, "SEND", 0, ""));
+        wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 60, 22, 0, 48631, "X", 0, ""));
+        guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 16, 2016, false, wp.ToString()));
+
+        SetSectionInnerXml(doc, "//Game/GUIs",
+            "<GUIFolder Name=\"Main\"><SubFolders /><GUIs>" + guisSb.ToString() + "</GUIs></GUIFolder>");
+
+        // Scripts in exact dependency order (GlobalScript LAST!)
+        var scriptOrder = new[] {
+            "Constants", "LocaleIds", "CreditsData", "LocaleCA", "LocaleES", "LocaleEN", "LocaleFR",
+            "Localization", "AudioDirector", "GameState", "CulturalGags",
+            "AirfryerLogic", "Menus", "VerbUI", "GlobalScript"
+        };
+        var scSb = new StringBuilder();
+        int skey = 100100;
+        foreach (var sname in scriptOrder) {
+            scSb.Append(BuildScriptPair(sname, skey++));
+        }
+        SetSectionInnerXml(doc, "//Game/Scripts",
+            "<ScriptFolder Name=\"Main\"><SubFolders /><ScriptAndHeaders>" + scSb.ToString() + "</ScriptAndHeaders></ScriptFolder>");
+
+        // 3. Build all 9 Rooms (room1.crm .. room9.crm) with backgrounds, masks, hotspots, objects & interactions
+        var roomsXmlSb = new StringBuilder();
+        foreach (Dictionary<string, object> rdef in roomsList) {
+            int rnum = Convert.ToInt32(rdef["number"]);
+            string rname = (string)rdef["name"];
+            bool showPlayer = Convert.ToBoolean(rdef["showPlayer"]);
+            var bgs = (System.Collections.ArrayList)rdef["bgs"];
+            var hsDefs = (System.Collections.ArrayList)rdef["hotspotDefs"];
+            var objDefs = (System.Collections.ArrayList)rdef["objects"];
+
+            string rAscPath = Path.Combine(projDir, "room" + rnum + ".asc");
+            string rAscText = File.Exists(rAscPath) ? File.ReadAllText(rAscPath, Encoding.UTF8) : "";
+
+            var unloaded = new UnloadedRoom(rnum);
+            unloaded.Description = rname;
+
+            var baseRoom = new Room(rnum);
+            baseRoom.GameID = 545051;
+            baseRoom.Width = 480;
+            baseRoom.Height = 270;
+            baseRoom.ColorDepth = 32;
+            baseRoom.Resolution = RoomResolution.LowRes;
+            baseRoom.MaskResolution = 1;
+            baseRoom.LeftEdgeX = 0;
+            baseRoom.RightEdgeX = 480;
+            baseRoom.TopEdgeY = 0;
+            baseRoom.BottomEdgeY = 270;
+            baseRoom.BackgroundCount = bgs.Count;
+            baseRoom.ShowPlayerCharacter = showPlayer;
+            native.SaveDefaultRoomFile(baseRoom);
+
+            var room = native.LoadRoomForEditing(unloaded, Encoding.UTF8);
+            room.Width = 480;
+            room.Height = 270;
+            room.ColorDepth = 32;
+            room.RightEdgeX = 480;
+            room.BottomEdgeY = 270;
+            room.ShowPlayerCharacter = showPlayer;
+            room.BackgroundCount = bgs.Count;
+
+            // Import background frames
+            for (int bi = 0; bi < bgs.Count; bi++) {
+                string bgPath = Path.Combine(repoRoot, ((string)bgs[bi]).Replace('/', Path.DirectorySeparatorChar));
+                using (var bgBmp = Ensure32Argb(bgPath)) {
+                    native.ImportBackground(room, bi, bgBmp, true, false);
+                }
+            }
+
+            // Import 4 8-bit indexed masks
+            var maskSpecs = new[] {
+                new { key = "walk", type = RoomAreaMaskType.WalkableAreas },
+                new { key = "walkbehind", type = RoomAreaMaskType.WalkBehinds },
+                new { key = "hotspots", type = RoomAreaMaskType.Hotspots },
+                new { key = "regions", type = RoomAreaMaskType.Regions },
+            };
+            foreach (var ms in maskSpecs) {
+                string mp = Path.Combine(repoRoot, ((string)rdef[ms.key]).Replace('/', Path.DirectorySeparatorChar));
+                using (var mbmp = Ensure8bppIndexed(mp)) {
+                    native.ImportAreaMask(room, ms.type, mbmp);
+                }
+            }
+
+            // Wire Room Interactions using exact AGS function suffixes (no leading underscore!)
+            if (ScriptHasFunc(rAscText, "room_Load")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("Load", "room_Load");
+            if (ScriptHasFunc(rAscText, "room_RepExec")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("RepExec", "room_RepExec");
+            if (ScriptHasFunc(rAscText, "room_AfterFadeIn")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("AfterFadeIn", "room_AfterFadeIn");
+            if (ScriptHasFunc(rAscText, "room_Leave")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("Leave", "room_Leave");
+
+            // Wire Hotspots
+            foreach (Dictionary<string, object> hd in hsDefs) {
+                int hid = Convert.ToInt32(hd["id"]);
+                string hname = (string)hd["name"];
+                int wx = Convert.ToInt32(hd["walkX"]);
+                int wy = Convert.ToInt32(hd["walkY"]);
+                if (hid < room.Hotspots.Count) {
+                    var hs = room.Hotspots[hid];
+                    hs.Name = hname;
+                    hs.Description = hname;
+                    hs.WalkToPoint = new Point(wx, wy);
+                    string anyFn = hname + "_AnyClick";
+                    string useFn = hname + "_UseInv";
+                    if (ScriptHasFunc(rAscText, anyFn)) {
+                        foreach (var suf in hs.Interactions.FunctionSuffixes) {
+                            if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "AnyClick" || suf == "PickUp")
+                                hs.Interactions.SetScriptFunctionNameForInteractionSuffix(suf, anyFn);
+                        }
+                    }
+                    if (ScriptHasFunc(rAscText, useFn)) {
+                        hs.Interactions.SetScriptFunctionNameForInteractionSuffix("UseInv", useFn);
+                    } else if (ScriptHasFunc(rAscText, anyFn)) {
+                        hs.Interactions.SetScriptFunctionNameForInteractionSuffix("UseInv", anyFn);
+                    }
+                }
+            }
+
+            // Wire Objects
+            room.Objects.Clear();
+            int oid = 0;
+            foreach (Dictionary<string, object> od in objDefs) {
+                var ro = new RoomObject(null);
+                ro.ID = oid++;
+                ro.Name = (string)od["name"];
+                ro.Description = ro.Name;
+                ro.StartX = Convert.ToInt32(od["x"]);
+                ro.StartY = Convert.ToInt32(od["y"]);
+                ro.Image = Convert.ToInt32(od["sprite"]);
+                ro.Visible = Convert.ToBoolean(od["visible"]);
+                ro.Clickable = Convert.ToBoolean(od["clickable"]);
+                ro.Solid = false;
+                ro.UseRoomAreaLighting = false;
+                ro.UseRoomAreaScaling = false;
+                string anyFn = ro.Name + "_AnyClick";
+                string useFn = ro.Name + "_UseInv";
+                if (ScriptHasFunc(rAscText, anyFn)) {
+                    foreach (var suf in ro.Interactions.FunctionSuffixes) {
+                        if (suf == "Look" || suf == "Interact" || suf == "Talk" || suf == "AnyClick" || suf == "PickUp")
+                            ro.Interactions.SetScriptFunctionNameForInteractionSuffix(suf, anyFn);
+                    }
+                }
+                if (ScriptHasFunc(rAscText, useFn)) {
+                    ro.Interactions.SetScriptFunctionNameForInteractionSuffix("UseInv", useFn);
+                } else if (ScriptHasFunc(rAscText, anyFn)) {
+                    ro.Interactions.SetScriptFunctionNameForInteractionSuffix("UseInv", anyFn);
+                }
+                room.Objects.Add(ro);
+            }
+
+            native.SaveRoomFile(room);
+            native.UnloadRoom(room);
+            roomsXmlSb.Append(string.Format(
+                "<UnloadedRoom><Description xml:space=\"preserve\">{1}</Description><Number>{0}</Number></UnloadedRoom>",
+                rnum, Esc(rname)));
+            Console.WriteLine("  [room] room" + rnum + ".crm (" + rname + ", " + bgs.Count + " bg, " + hsDefs.Count + " hotspots, " + objDefs.Count + " objects)");
+        }
+        SetSectionInnerXml(doc, "//Game/Rooms",
+            "<UnloadedRoomFolder Name=\"Main\"><SubFolders /><UnloadedRooms>" + roomsXmlSb.ToString() + "</UnloadedRooms></UnloadedRoomFolder>");
+
+        doc.Save(agfPath);
+        native.Shutdown();
+        Console.WriteLine("AgsProjectSync complete! Synced Game.agf, acsprset.spr, and all 9 rooms.");
+    }
+}

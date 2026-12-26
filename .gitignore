@@ -1,0 +1,17 @@
+# AGS compiled & build artifacts
+ags-project/Compiled/
+ags-project/_Debug/
+ags-project/*.user
+ags-project/Game.agf.bak
+ags-project/Game.agf.user
+dist/
+tools/bin/
+*.exe
+
+# Python & OS temp files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

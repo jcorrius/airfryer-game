@@ -1,0 +1,20 @@
+// Dynamic 80s synth music & Foley SFX director
+import void PlayMusicTier(int tier);
+import void PlayCreditsMusic();
+import void StopMusic();
+import void PlayClac();
+import void PlayPffft();
+import void PlayPing();
+import void PlayAirfryerTriad();
+import void StartConvectionHum();
+import void StopConvectionHum();
+import void PlayBreathing();
+import void PlayBirds();
+import void PlayDrill();
+import void PlayEyebrowSizzle();
+import void PlayStomachGrowl();
+import void PlayDoorSlam();
+import void PlayCracXsss();
+import void PlayClang();
+import void PlayWallapopDing();
+import void PlayUiClick();
