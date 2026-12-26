@@ -181,7 +181,7 @@ def generate_masks():
     print("Generating exact room masks (walkable, walkbehind, hotspots, regions)...")
     # Kitchen (room3)
     make_indexed_mask("kitchen_walk.png", [
-        (1, "poly", [(72, 130), (295, 130), (368, 185), (42, 185)]),
+        (1, "poly", [(86, 124), (322, 124), (346, 185), (46, 185)]),
     ])
     make_indexed_mask("kitchen_walkbehind.png", [])
     make_indexed_mask("kitchen_hotspots.png", [
@@ -200,9 +200,13 @@ def generate_masks():
         (1, "rect", [0, 118, 86, 186]),      # walk near terrace door
     ])
 
-    # Hallway (room4)
+    # Hallway (room4) — clear of comic bookcases & walls, alcoves at all 4 doors
     make_indexed_mask("hallway_walk.png", [
-        (1, "poly", [(50, 146), (430, 146), (468, 186), (12, 186)]),
+        (1, "poly", [(46, 169), (436, 169), (454, 185), (30, 185)]),
+        (1, "poly", [(42, 164), (78, 164), (78, 185), (28, 185)]),     # bathroom door alcove
+        (1, "rect", [168, 158, 214, 174]),                              # kitchen door alcove
+        (1, "rect", [276, 160, 320, 174]),                              # Eliott's bedroom door alcove
+        (1, "poly", [(408, 164), (446, 164), (456, 185), (408, 185)]), # living room door alcove
     ])
     make_indexed_mask("hallway_walkbehind.png", [])
     make_indexed_mask("hallway_hotspots.png", [
@@ -220,11 +224,16 @@ def generate_masks():
     ])
     make_indexed_mask("hallway_regions.png", [])
 
-    # Terrace (room5)
+    # Terrace (room5) — carve trash bin, parapet pots, and round table + chairs
     make_indexed_mask("terrace_walk.png", [
-        (1, "poly", [(76, 134), (368, 134), (420, 186), (52, 186)]),
+        (1, "poly", [(180, 128), (376, 128), (424, 186), (78, 186), (78, 156)]),
+        (0, "poly", [(0, 0), (212, 124), (212, 130), (172, 136), (150, 148), (126, 158), (78, 160), (78, 187), (0, 187)]),
+        (0, "rect", [238, 122, 354, 146]),
     ])
-    make_indexed_mask("terrace_walkbehind.png", [])
+    make_indexed_mask("terrace_walkbehind.png", [
+        (1, "rect", [240, 86, 344, 144]),    # outdoor table & chairs
+        (2, "rect", [2, 114, 76, 186]),      # foreground trash bin
+    ])
     make_indexed_mask("terrace_hotspots.png", [
         (1, "rect", [6, 114, 78, 186]),      # trash_bin (Final A red LED!)
         (2, "rect", [244, 86, 336, 132]),    # outdoor_table
@@ -235,9 +244,9 @@ def generate_masks():
     ])
     make_indexed_mask("terrace_regions.png", [])
 
-    # Eliott's Bedroom (room6)
+    # Eliott's Bedroom (room6) — clear of bed, toy box, desk & chair, side walls
     make_indexed_mask("bedroom_walk.png", [
-        (1, "poly", [(68, 138), (410, 138), (464, 186), (24, 186)]),
+        (1, "poly", [(78, 152), (222, 152), (286, 150), (368, 154), (376, 144), (450, 186), (36, 186)]),
     ])
     make_indexed_mask("bedroom_walkbehind.png", [])
     make_indexed_mask("bedroom_hotspots.png", [
@@ -251,11 +260,15 @@ def generate_masks():
     ])
     make_indexed_mask("bedroom_regions.png", [])
 
-    # Living Room (room7)
+    # Living Room (room7) — carve coffee table + toolbox & floor lamp base
     make_indexed_mask("living_walk.png", [
-        (1, "poly", [(196, 146), (366, 146), (390, 184), (168, 184)]),
+        (1, "poly", [(196, 138), (360, 138), (392, 185), (178, 185)]),
+        (0, "rect", [210, 148, 282, 178]),   # center coffee table + toolbox
+        (0, "rect", [344, 134, 368, 142]),   # floor lamp base
     ])
-    make_indexed_mask("living_walkbehind.png", [])
+    make_indexed_mask("living_walkbehind.png", [
+        (1, "rect", [208, 108, 282, 178]),   # coffee table + full open toolbox lid
+    ])
     make_indexed_mask("living_hotspots.png", [
         (1, "rect", [372, 62, 434, 108]),    # tv_crt
         (2, "rect", [382, 108, 430, 128]),   # vhs_player
@@ -268,11 +281,14 @@ def generate_masks():
     ])
     make_indexed_mask("living_regions.png", [])
 
-    # Bathroom (room8)
+    # Bathroom (room8) — carve buckets + towel + washing machine, walk-behind sink
     make_indexed_mask("bathroom_walk.png", [
-        (1, "poly", [(88, 144), (402, 144), (446, 186), (36, 186)]),
+        (1, "poly", [(106, 152), (398, 152), (442, 186), (106, 186)]),
+        (0, "rect", [258, 148, 394, 168]),   # buckets + towel + washing machine
     ])
-    make_indexed_mask("bathroom_walkbehind.png", [])
+    make_indexed_mask("bathroom_walkbehind.png", [
+        (1, "rect", [24, 96, 114, 186]),     # foreground pedestal sink
+    ])
     make_indexed_mask("bathroom_hotspots.png", [
         (1, "rect", [14, 12, 88, 86]),       # mirror
         (2, "rect", [88, 26, 124, 72]),      # medicine_cabinet
@@ -935,16 +951,17 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
                 "art/backgrounds/kitchen_soot_morning.png",
             ],
             "walk": "art/masks/kitchen_walk.png", "walkbehind": "art/masks/kitchen_walkbehind.png",
+            "walkBehindBaselines": {},
             "hotspots": "art/masks/kitchen_hotspots.png", "regions": "art/masks/kitchen_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hHallwayDoor", "walkX": 356, "walkY": 168},
+                {"id": 1, "name": "hHallwayDoor", "walkX": 336, "walkY": 168},
                 {"id": 2, "name": "hTerraceDoor", "walkX": 78, "walkY": 158},
                 {"id": 3, "name": "hWoodTable", "walkX": 170, "walkY": 140},
                 {"id": 4, "name": "hAirfryer", "walkX": 172, "walkY": 140},
-                {"id": 5, "name": "hSinkCounter", "walkX": 340, "walkY": 160},
+                {"id": 5, "name": "hSinkCounter", "walkX": 332, "walkY": 160},
                 {"id": 6, "name": "hFreezer", "walkX": 265, "walkY": 136},
-                {"id": 7, "name": "hFaucet", "walkX": 352, "walkY": 162},
-                {"id": 8, "name": "hStove", "walkX": 334, "walkY": 154},
+                {"id": 7, "name": "hFaucet", "walkX": 336, "walkY": 162},
+                {"id": 8, "name": "hStove", "walkX": 328, "walkY": 154},
                 {"id": 9, "name": "hOven", "walkX": 298, "walkY": 138},
                 {"id": 10, "name": "hWallShelves", "walkX": 170, "walkY": 138},
             ],
@@ -967,19 +984,20 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
                 "art/backgrounds/hallway_red_night.png",
             ],
             "walk": "art/masks/hallway_walk.png", "walkbehind": "art/masks/hallway_walkbehind.png",
+            "walkBehindBaselines": {},
             "hotspots": "art/masks/hallway_hotspots.png", "regions": "art/masks/hallway_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hPoster2001", "walkX": 128, "walkY": 154},
-                {"id": 2, "name": "hPosterChristine", "walkX": 192, "walkY": 154},
-                {"id": 3, "name": "hPosterGremlins", "walkX": 246, "walkY": 154},
-                {"id": 4, "name": "hPosterTheThing", "walkX": 364, "walkY": 154},
-                {"id": 5, "name": "hDigitalClock", "walkX": 298, "walkY": 154},
-                {"id": 6, "name": "hKitchenDoor", "walkX": 190, "walkY": 150},
-                {"id": 7, "name": "hEliottDoor", "walkX": 298, "walkY": 150},
-                {"id": 8, "name": "hLivingDoor", "walkX": 420, "walkY": 162},
-                {"id": 9, "name": "hBathroomDoor", "walkX": 58, "walkY": 162},
-                {"id": 10, "name": "hComicsLeft", "walkX": 128, "walkY": 156},
-                {"id": 11, "name": "hComicsRight", "walkX": 364, "walkY": 156},
+                {"id": 1, "name": "hPoster2001", "walkX": 128, "walkY": 174},
+                {"id": 2, "name": "hPosterChristine", "walkX": 192, "walkY": 174},
+                {"id": 3, "name": "hPosterGremlins", "walkX": 246, "walkY": 174},
+                {"id": 4, "name": "hPosterTheThing", "walkX": 364, "walkY": 174},
+                {"id": 5, "name": "hDigitalClock", "walkX": 298, "walkY": 174},
+                {"id": 6, "name": "hKitchenDoor", "walkX": 190, "walkY": 164},
+                {"id": 7, "name": "hEliottDoor", "walkX": 298, "walkY": 166},
+                {"id": 8, "name": "hLivingDoor", "walkX": 424, "walkY": 174},
+                {"id": 9, "name": "hBathroomDoor", "walkX": 58, "walkY": 174},
+                {"id": 10, "name": "hComicsLeft", "walkX": 128, "walkY": 174},
+                {"id": 11, "name": "hComicsRight", "walkX": 364, "walkY": 174},
             ],
             "objects": [],
         },
@@ -990,14 +1008,15 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
                 "art/backgrounds/terrace_morning.png",
             ],
             "walk": "art/masks/terrace_walk.png", "walkbehind": "art/masks/terrace_walkbehind.png",
+            "walkBehindBaselines": {"1": 144, "2": 186},
             "hotspots": "art/masks/terrace_hotspots.png", "regions": "art/masks/terrace_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hTrashBin", "walkX": 82, "walkY": 164},
-                {"id": 2, "name": "hOutdoorTable", "walkX": 286, "walkY": 144},
-                {"id": 3, "name": "hClothesline", "walkX": 102, "walkY": 146},
-                {"id": 4, "name": "hPalmaSkyline", "walkX": 220, "walkY": 140},
-                {"id": 5, "name": "hSlidingDoor", "walkX": 370, "walkY": 154},
-                {"id": 6, "name": "hPottedPlants", "walkX": 146, "walkY": 146},
+                {"id": 1, "name": "hTrashBin", "walkX": 86, "walkY": 168},
+                {"id": 2, "name": "hOutdoorTable", "walkX": 286, "walkY": 152},
+                {"id": 3, "name": "hClothesline", "walkX": 136, "walkY": 164},
+                {"id": 4, "name": "hPalmaSkyline", "walkX": 220, "walkY": 144},
+                {"id": 5, "name": "hSlidingDoor", "walkX": 372, "walkY": 156},
+                {"id": 6, "name": "hPottedPlants", "walkX": 148, "walkY": 156},
             ],
             "objects": [
                 {"name": "oTerraceAirfryer", "x": 274, "y": 106, "sprite": props["af_off"], "visible": False, "clickable": True},
@@ -1009,15 +1028,16 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
             "number": 6, "name": "Eliott Bedroom", "showPlayer": True,
             "bgs": ["art/backgrounds/bedroom_day.png"],
             "walk": "art/masks/bedroom_walk.png", "walkbehind": "art/masks/bedroom_walkbehind.png",
+            "walkBehindBaselines": {},
             "hotspots": "art/masks/bedroom_hotspots.png", "regions": "art/masks/bedroom_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hToyBox", "walkX": 252, "walkY": 144},
-                {"id": 2, "name": "hBed", "walkX": 156, "walkY": 146},
-                {"id": 3, "name": "hMicSpot", "walkX": 116, "walkY": 146},
-                {"id": 4, "name": "hDbzPoster", "walkX": 314, "walkY": 142},
-                {"id": 5, "name": "hWindow", "walkX": 392, "walkY": 150},
-                {"id": 6, "name": "hHallwayDoor", "walkX": 74, "walkY": 158},
-                {"id": 7, "name": "hDesk", "walkX": 324, "walkY": 144},
+                {"id": 1, "name": "hToyBox", "walkX": 252, "walkY": 156},
+                {"id": 2, "name": "hBed", "walkX": 156, "walkY": 158},
+                {"id": 3, "name": "hMicSpot", "walkX": 116, "walkY": 158},
+                {"id": 4, "name": "hDbzPoster", "walkX": 314, "walkY": 158},
+                {"id": 5, "name": "hWindow", "walkX": 394, "walkY": 162},
+                {"id": 6, "name": "hHallwayDoor", "walkX": 74, "walkY": 162},
+                {"id": 7, "name": "hDesk", "walkX": 324, "walkY": 158},
             ],
             "objects": [
                 {"name": "oMicPlush", "x": 106, "y": 106, "sprite": props["micProp"], "visible": True, "clickable": True},
@@ -1027,16 +1047,17 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
             "number": 7, "name": "Living Room", "showPlayer": True,
             "bgs": ["art/backgrounds/living_room_day.png"],
             "walk": "art/masks/living_walk.png", "walkbehind": "art/masks/living_walkbehind.png",
+            "walkBehindBaselines": {"1": 178},
             "hotspots": "art/masks/living_hotspots.png", "regions": "art/masks/living_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hTvCrt", "walkX": 366, "walkY": 154},
-                {"id": 2, "name": "hVhsPlayer", "walkX": 374, "walkY": 154},
-                {"id": 3, "name": "hVhsTapes", "walkX": 400, "walkY": 158},
-                {"id": 4, "name": "hToolbox", "walkX": 248, "walkY": 154},
-                {"id": 5, "name": "hBookshelves", "walkX": 212, "walkY": 150},
-                {"id": 6, "name": "hCrookedFrame", "walkX": 300, "walkY": 150},
-                {"id": 7, "name": "hHallwayDoor", "walkX": 112, "walkY": 152},
-                {"id": 8, "name": "hSofa", "walkX": 156, "walkY": 168},
+                {"id": 1, "name": "hTvCrt", "walkX": 362, "walkY": 156},
+                {"id": 2, "name": "hVhsPlayer", "walkX": 366, "walkY": 158},
+                {"id": 3, "name": "hVhsTapes", "walkX": 376, "walkY": 164},
+                {"id": 4, "name": "hToolbox", "walkX": 292, "walkY": 160},
+                {"id": 5, "name": "hBookshelves", "walkX": 230, "walkY": 142},
+                {"id": 6, "name": "hCrookedFrame", "walkX": 306, "walkY": 146},
+                {"id": 7, "name": "hHallwayDoor", "walkX": 196, "walkY": 164},
+                {"id": 8, "name": "hSofa", "walkX": 194, "walkY": 168},
             ],
             "objects": [],
         },
@@ -1044,16 +1065,17 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
             "number": 8, "name": "Bathroom", "showPlayer": True,
             "bgs": ["art/backgrounds/bathroom_day.png"],
             "walk": "art/masks/bathroom_walk.png", "walkbehind": "art/masks/bathroom_walkbehind.png",
+            "walkBehindBaselines": {"1": 186},
             "hotspots": "art/masks/bathroom_hotspots.png", "regions": "art/masks/bathroom_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hMirror", "walkX": 100, "walkY": 156},
-                {"id": 2, "name": "hMedicineCabinet", "walkX": 118, "walkY": 152},
-                {"id": 3, "name": "hSinkFaucet", "walkX": 104, "walkY": 158},
-                {"id": 4, "name": "hTowelBar", "walkX": 228, "walkY": 150},
-                {"id": 5, "name": "hCleaningBucket", "walkX": 290, "walkY": 158},
-                {"id": 6, "name": "hHallwayDoor", "walkX": 396, "walkY": 164},
-                {"id": 7, "name": "hSlipperSpot", "walkX": 146, "walkY": 164},
-                {"id": 8, "name": "hWashingMachine", "walkX": 344, "walkY": 156},
+                {"id": 1, "name": "hMirror", "walkX": 114, "walkY": 160},
+                {"id": 2, "name": "hMedicineCabinet", "walkX": 124, "walkY": 156},
+                {"id": 3, "name": "hSinkFaucet", "walkX": 114, "walkY": 164},
+                {"id": 4, "name": "hTowelBar", "walkX": 228, "walkY": 158},
+                {"id": 5, "name": "hCleaningBucket", "walkX": 288, "walkY": 174},
+                {"id": 6, "name": "hHallwayDoor", "walkX": 398, "walkY": 174},
+                {"id": 7, "name": "hSlipperSpot", "walkX": 146, "walkY": 166},
+                {"id": 8, "name": "hWashingMachine", "walkX": 344, "walkY": 174},
             ],
             "objects": [],
         },
@@ -1119,10 +1141,17 @@ def verify():
             assert os.path.exists(p), f"Missing mask: {p}"
             im = Image.open(p)
             assert im.size == (W, H) and im.mode == "P", f"Bad mask {mk}: {im.size} {im.mode}"
+        if r.get("showPlayer"):
+            walk_im = Image.open(os.path.join(ROOT, r["walk"]))
+            for hd in r.get("hotspotDefs", []):
+                wx, wy = hd["walkX"], hd["walkY"]
+                assert walk_im.getpixel((wx, wy)) > 0, (
+                    f"Room {r['number']} ({r['name']}) hotspot {hd['name']} walk point ({wx},{wy}) is NOT walkable!"
+                )
     for s in manifest["sprites"]:
         p = os.path.join(ROOT, s["file"])
         assert os.path.exists(p), f"Missing sprite: {p}"
-    print(f"[verify OK] {len(manifest['rooms'])} rooms, {len(manifest['sprites'])} sprites, all dimensions & modes valid.")
+    print(f"[verify OK] {len(manifest['rooms'])} rooms, {len(manifest['sprites'])} sprites, all dimensions, modes & hotspot walk points valid.")
 
 
 if __name__ == "__main__":
@@ -1133,9 +1162,10 @@ if __name__ == "__main__":
         force = "--force" in sys.argv
         chars_only = "--characters-only" in sys.argv
         reproc_bgs = "--reprocess-backgrounds" in sys.argv
+        masks_only = "--masks-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
-        if force or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
+        if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
             generate_masks()
         generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only)
         verify()

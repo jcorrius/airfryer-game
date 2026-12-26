@@ -59,6 +59,10 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 2",
     "ASSERT_ROOM 7",
     "SNAP 05_act2_eliott_start",
+    "# Walk-behind & obstacle-routing check: click behind coffee table (246,147, clear of hToolbox y<=146)",
+    "CLICK 246 147",
+    "WAIT 10",
+    "SNAP 05b_living_walkbehind",
     "# Act 2 starts in Room 7 (Living Room): pick up screwdriver from hToolbox",
     "GUI 0 4",  # PICK UP
     "CLICK 248 124",  # hToolbox -> iScrewdriver

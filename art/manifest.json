@@ -1307,13 +1307,14 @@
       ],
       "walk": "art/masks/kitchen_walk.png",
       "walkbehind": "art/masks/kitchen_walkbehind.png",
+      "walkBehindBaselines": {},
       "hotspots": "art/masks/kitchen_hotspots.png",
       "regions": "art/masks/kitchen_regions.png",
       "hotspotDefs": [
         {
           "id": 1,
           "name": "hHallwayDoor",
-          "walkX": 356,
+          "walkX": 336,
           "walkY": 168
         },
         {
@@ -1337,7 +1338,7 @@
         {
           "id": 5,
           "name": "hSinkCounter",
-          "walkX": 340,
+          "walkX": 332,
           "walkY": 160
         },
         {
@@ -1349,13 +1350,13 @@
         {
           "id": 7,
           "name": "hFaucet",
-          "walkX": 352,
+          "walkX": 336,
           "walkY": 162
         },
         {
           "id": 8,
           "name": "hStove",
-          "walkX": 334,
+          "walkX": 328,
           "walkY": 154
         },
         {
@@ -1456,6 +1457,7 @@
       ],
       "walk": "art/masks/hallway_walk.png",
       "walkbehind": "art/masks/hallway_walkbehind.png",
+      "walkBehindBaselines": {},
       "hotspots": "art/masks/hallway_hotspots.png",
       "regions": "art/masks/hallway_regions.png",
       "hotspotDefs": [
@@ -1463,67 +1465,67 @@
           "id": 1,
           "name": "hPoster2001",
           "walkX": 128,
-          "walkY": 154
+          "walkY": 174
         },
         {
           "id": 2,
           "name": "hPosterChristine",
           "walkX": 192,
-          "walkY": 154
+          "walkY": 174
         },
         {
           "id": 3,
           "name": "hPosterGremlins",
           "walkX": 246,
-          "walkY": 154
+          "walkY": 174
         },
         {
           "id": 4,
           "name": "hPosterTheThing",
           "walkX": 364,
-          "walkY": 154
+          "walkY": 174
         },
         {
           "id": 5,
           "name": "hDigitalClock",
           "walkX": 298,
-          "walkY": 154
+          "walkY": 174
         },
         {
           "id": 6,
           "name": "hKitchenDoor",
           "walkX": 190,
-          "walkY": 150
+          "walkY": 164
         },
         {
           "id": 7,
           "name": "hEliottDoor",
           "walkX": 298,
-          "walkY": 150
+          "walkY": 166
         },
         {
           "id": 8,
           "name": "hLivingDoor",
-          "walkX": 420,
-          "walkY": 162
+          "walkX": 424,
+          "walkY": 174
         },
         {
           "id": 9,
           "name": "hBathroomDoor",
           "walkX": 58,
-          "walkY": 162
+          "walkY": 174
         },
         {
           "id": 10,
           "name": "hComicsLeft",
           "walkX": 128,
-          "walkY": 156
+          "walkY": 174
         },
         {
           "id": 11,
           "name": "hComicsRight",
           "walkX": 364,
-          "walkY": 156
+          "walkY": 174
         }
       ],
       "objects": []
@@ -1538,44 +1540,48 @@
       ],
       "walk": "art/masks/terrace_walk.png",
       "walkbehind": "art/masks/terrace_walkbehind.png",
+      "walkBehindBaselines": {
+        "1": 144,
+        "2": 186
+      },
       "hotspots": "art/masks/terrace_hotspots.png",
       "regions": "art/masks/terrace_regions.png",
       "hotspotDefs": [
         {
           "id": 1,
           "name": "hTrashBin",
-          "walkX": 82,
-          "walkY": 164
+          "walkX": 86,
+          "walkY": 168
         },
         {
           "id": 2,
           "name": "hOutdoorTable",
           "walkX": 286,
-          "walkY": 144
+          "walkY": 152
         },
         {
           "id": 3,
           "name": "hClothesline",
-          "walkX": 102,
-          "walkY": 146
+          "walkX": 136,
+          "walkY": 164
         },
         {
           "id": 4,
           "name": "hPalmaSkyline",
           "walkX": 220,
-          "walkY": 140
+          "walkY": 144
         },
         {
           "id": 5,
           "name": "hSlidingDoor",
-          "walkX": 370,
-          "walkY": 154
+          "walkX": 372,
+          "walkY": 156
         },
         {
           "id": 6,
           "name": "hPottedPlants",
-          "walkX": 146,
-          "walkY": 146
+          "walkX": 148,
+          "walkY": 156
         }
       ],
       "objects": [
@@ -1614,6 +1620,7 @@
       ],
       "walk": "art/masks/bedroom_walk.png",
       "walkbehind": "art/masks/bedroom_walkbehind.png",
+      "walkBehindBaselines": {},
       "hotspots": "art/masks/bedroom_hotspots.png",
       "regions": "art/masks/bedroom_regions.png",
       "hotspotDefs": [
@@ -1621,43 +1628,43 @@
           "id": 1,
           "name": "hToyBox",
           "walkX": 252,
-          "walkY": 144
+          "walkY": 156
         },
         {
           "id": 2,
           "name": "hBed",
           "walkX": 156,
-          "walkY": 146
+          "walkY": 158
         },
         {
           "id": 3,
           "name": "hMicSpot",
           "walkX": 116,
-          "walkY": 146
+          "walkY": 158
         },
         {
           "id": 4,
           "name": "hDbzPoster",
           "walkX": 314,
-          "walkY": 142
+          "walkY": 158
         },
         {
           "id": 5,
           "name": "hWindow",
-          "walkX": 392,
-          "walkY": 150
+          "walkX": 394,
+          "walkY": 162
         },
         {
           "id": 6,
           "name": "hHallwayDoor",
           "walkX": 74,
-          "walkY": 158
+          "walkY": 162
         },
         {
           "id": 7,
           "name": "hDesk",
           "walkX": 324,
-          "walkY": 144
+          "walkY": 158
         }
       ],
       "objects": [
@@ -1680,55 +1687,58 @@
       ],
       "walk": "art/masks/living_walk.png",
       "walkbehind": "art/masks/living_walkbehind.png",
+      "walkBehindBaselines": {
+        "1": 178
+      },
       "hotspots": "art/masks/living_hotspots.png",
       "regions": "art/masks/living_regions.png",
       "hotspotDefs": [
         {
           "id": 1,
           "name": "hTvCrt",
-          "walkX": 366,
-          "walkY": 154
+          "walkX": 362,
+          "walkY": 156
         },
         {
           "id": 2,
           "name": "hVhsPlayer",
-          "walkX": 374,
-          "walkY": 154
+          "walkX": 366,
+          "walkY": 158
         },
         {
           "id": 3,
           "name": "hVhsTapes",
-          "walkX": 400,
-          "walkY": 158
+          "walkX": 376,
+          "walkY": 164
         },
         {
           "id": 4,
           "name": "hToolbox",
-          "walkX": 248,
-          "walkY": 154
+          "walkX": 292,
+          "walkY": 160
         },
         {
           "id": 5,
           "name": "hBookshelves",
-          "walkX": 212,
-          "walkY": 150
+          "walkX": 230,
+          "walkY": 142
         },
         {
           "id": 6,
           "name": "hCrookedFrame",
-          "walkX": 300,
-          "walkY": 150
+          "walkX": 306,
+          "walkY": 146
         },
         {
           "id": 7,
           "name": "hHallwayDoor",
-          "walkX": 112,
-          "walkY": 152
+          "walkX": 196,
+          "walkY": 164
         },
         {
           "id": 8,
           "name": "hSofa",
-          "walkX": 156,
+          "walkX": 194,
           "walkY": 168
         }
       ],
@@ -1743,56 +1753,59 @@
       ],
       "walk": "art/masks/bathroom_walk.png",
       "walkbehind": "art/masks/bathroom_walkbehind.png",
+      "walkBehindBaselines": {
+        "1": 186
+      },
       "hotspots": "art/masks/bathroom_hotspots.png",
       "regions": "art/masks/bathroom_regions.png",
       "hotspotDefs": [
         {
           "id": 1,
           "name": "hMirror",
-          "walkX": 100,
-          "walkY": 156
+          "walkX": 114,
+          "walkY": 160
         },
         {
           "id": 2,
           "name": "hMedicineCabinet",
-          "walkX": 118,
-          "walkY": 152
+          "walkX": 124,
+          "walkY": 156
         },
         {
           "id": 3,
           "name": "hSinkFaucet",
-          "walkX": 104,
-          "walkY": 158
+          "walkX": 114,
+          "walkY": 164
         },
         {
           "id": 4,
           "name": "hTowelBar",
           "walkX": 228,
-          "walkY": 150
+          "walkY": 158
         },
         {
           "id": 5,
           "name": "hCleaningBucket",
-          "walkX": 290,
-          "walkY": 158
+          "walkX": 288,
+          "walkY": 174
         },
         {
           "id": 6,
           "name": "hHallwayDoor",
-          "walkX": 396,
-          "walkY": 164
+          "walkX": 398,
+          "walkY": 174
         },
         {
           "id": 7,
           "name": "hSlipperSpot",
           "walkX": 146,
-          "walkY": 164
+          "walkY": 166
         },
         {
           "id": 8,
           "name": "hWashingMachine",
           "walkX": 344,
-          "walkY": 156
+          "walkY": 174
         }
       ],
       "objects": []

@@ -600,6 +600,18 @@ class AgsProjectSync {
                 }
             }
 
+            // Apply walk-behind depth baselines (furniture Y-occlusion)
+            if (rdef.ContainsKey("walkBehindBaselines") && rdef["walkBehindBaselines"] != null) {
+                var wbDict = (Dictionary<string, object>)rdef["walkBehindBaselines"];
+                foreach (var kv in wbDict) {
+                    int wbId = Convert.ToInt32(kv.Key);
+                    int baseline = Convert.ToInt32(kv.Value);
+                    if (wbId >= 0 && wbId < room.WalkBehinds.Count) {
+                        room.WalkBehinds[wbId].Baseline = baseline;
+                    }
+                }
+            }
+
             // Wire Room Interactions using exact AGS function suffixes (no leading underscore!)
             if (ScriptHasFunc(rAscText, "room_Load")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("Load", "room_Load");
             if (ScriptHasFunc(rAscText, "room_RepExec")) room.Interactions.SetScriptFunctionNameForInteractionSuffix("RepExec", "room_RepExec");
