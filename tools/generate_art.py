@@ -181,9 +181,17 @@ def generate_masks():
     print("Generating exact room masks (walkable, walkbehind, hotspots, regions)...")
     # Kitchen (room3)
     make_indexed_mask("kitchen_walk.png", [
-        (1, "poly", [(86, 124), (322, 124), (346, 185), (46, 185)]),
+        (1, "poly", [(86, 124), (300, 124), (300, 102), (326, 102), (328, 120), (346, 185), (46, 185)]),
+        (1, "poly", [(300, 102), (424, 90), (424, 106), (324, 114), (300, 114)]),
     ])
-    make_indexed_mask("kitchen_walkbehind.png", [])
+    make_indexed_mask("kitchen_walkbehind.png", [
+        (1, "poly", [
+            (329, 71), (366, 71), (372, 68), (392, 68), (398, 71), (401, 76),
+            (412, 81), (424, 87), (438, 94),
+            (441, 90), (447, 86), (456, 86), (462, 90), (464, 98), (464, 108),
+            (479, 117), (479, 187), (354, 187), (329, 114),
+        ]),
+    ])
     make_indexed_mask("kitchen_hotspots.png", [
         (1, "rect", [392, 16, 479, 118]),    # hallway door
         (2, "rect", [8, 10, 104, 160]),      # terrace sliding door & latch
@@ -1861,10 +1869,10 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 "art/backgrounds/kitchen_soot_morning.png",
             ],
             "walk": "art/masks/kitchen_walk.png", "walkbehind": "art/masks/kitchen_walkbehind.png",
-            "walkBehindBaselines": {},
+            "walkBehindBaselines": {"1": 112},
             "hotspots": "art/masks/kitchen_hotspots.png", "regions": "art/masks/kitchen_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hHallwayDoor", "walkX": 336, "walkY": 168},
+                {"id": 1, "name": "hHallwayDoor", "walkX": 416, "walkY": 98},
                 {"id": 2, "name": "hTerraceDoor", "walkX": 78, "walkY": 158},
                 {"id": 3, "name": "hWoodTable", "walkX": 170, "walkY": 140},
                 {"id": 4, "name": "hAirfryer", "walkX": 172, "walkY": 140},

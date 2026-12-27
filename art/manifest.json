@@ -1689,15 +1689,17 @@
       ],
       "walk": "art/masks/kitchen_walk.png",
       "walkbehind": "art/masks/kitchen_walkbehind.png",
-      "walkBehindBaselines": {},
+      "walkBehindBaselines": {
+        "1": 112
+      },
       "hotspots": "art/masks/kitchen_hotspots.png",
       "regions": "art/masks/kitchen_regions.png",
       "hotspotDefs": [
         {
           "id": 1,
           "name": "hHallwayDoor",
-          "walkX": 336,
-          "walkY": 168
+          "walkX": 416,
+          "walkY": 98
         },
         {
           "id": 2,
