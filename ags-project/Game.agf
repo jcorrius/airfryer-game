@@ -1497,7 +1497,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>74</Top>
+                <Top>72</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>400</Width>
@@ -1514,7 +1514,7 @@
                 <ColorStyle>Default</ColorStyle>
                 <Enabled>True</Enabled>
                 <Font>1</Font>
-                <Height>26</Height>
+                <Height>24</Height>
                 <ID>1</ID>
                 <Image>0</Image>
                 <Left>150</Left>
@@ -1538,7 +1538,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>110</Top>
+                <Top>102</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>180</Width>
@@ -1556,7 +1556,7 @@
                 <ColorStyle>Default</ColorStyle>
                 <Enabled>True</Enabled>
                 <Font>1</Font>
-                <Height>26</Height>
+                <Height>24</Height>
                 <ID>2</ID>
                 <Image>0</Image>
                 <Left>150</Left>
@@ -1580,7 +1580,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>142</Top>
+                <Top>130</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>180</Width>
@@ -1598,7 +1598,7 @@
                 <ColorStyle>Default</ColorStyle>
                 <Enabled>True</Enabled>
                 <Font>1</Font>
-                <Height>26</Height>
+                <Height>24</Height>
                 <ID>3</ID>
                 <Image>0</Image>
                 <Left>150</Left>
@@ -1622,7 +1622,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>174</Top>
+                <Top>158</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>180</Width>
@@ -1640,7 +1640,7 @@
                 <ColorStyle>Default</ColorStyle>
                 <Enabled>True</Enabled>
                 <Font>1</Font>
-                <Height>26</Height>
+                <Height>24</Height>
                 <ID>4</ID>
                 <Image>0</Image>
                 <Left>150</Left>
@@ -1664,7 +1664,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>206</Top>
+                <Top>186</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>180</Width>
@@ -1678,7 +1678,7 @@
                 <Clickable>False</Clickable>
                 <Enabled>True</Enabled>
                 <Font>0</Font>
-                <Height>16</Height>
+                <Height>14</Height>
                 <ID>5</ID>
                 <Left>350</Left>
                 <Locked>False</Locked>
@@ -1691,12 +1691,54 @@
                 <TextAlignment>TopRight</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>244</Top>
+                <Top>242</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>106</Width>
                 <ZOrder>5</ZOrder>
               </GUILabel>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>18</Height>
+                <ID>6</ID>
+                <Image>0</Image>
+                <Left>170</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnLangQuit</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text xml:space="preserve">QUIT (ESC)</Text>
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>12</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>222</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>140</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>6</ZOrder>
+              </GUIButton>
             </Controls>
           </GUIMain>
           <GUIMain>

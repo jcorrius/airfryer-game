@@ -534,12 +534,13 @@ class AgsProjectSync {
 
         // GUI 3: gLangSelect (0,0,480,270)
         var ls = new StringBuilder();
-        ls.Append(BuildGuiLabel(0, "lblLangTitle", 40, 74, 400, 24, 2, 22420, "TRIA IDIOMA / SELECT LANGUAGE", "MiddleCenter"));
-        ls.Append(BuildGuiButton(1, "btnLangCA", 150, 110, 180, 26, 1, 65535, "CATALÀ", 0, ""));
-        ls.Append(BuildGuiButton(2, "btnLangES", 150, 142, 180, 26, 1, 65535, "CASTELLANO", 0, ""));
-        ls.Append(BuildGuiButton(3, "btnLangEN", 150, 174, 180, 26, 1, 65535, "ENGLISH", 0, ""));
-        ls.Append(BuildGuiButton(4, "btnLangFR", 150, 206, 180, 26, 1, 65535, "FRANÇAIS", 0, ""));
-        ls.Append(BuildGuiLabel(5, "lblLangVersion", 350, 244, 106, 16, 0, 48631, verDisplay, "TopRight"));
+        ls.Append(BuildGuiLabel(0, "lblLangTitle", 40, 72, 400, 24, 2, 22420, "TRIA IDIOMA / SELECT LANGUAGE", "MiddleCenter"));
+        ls.Append(BuildGuiButton(1, "btnLangCA", 150, 102, 180, 24, 1, 65535, "CATALÀ", 0, ""));
+        ls.Append(BuildGuiButton(2, "btnLangES", 150, 130, 180, 24, 1, 65535, "CASTELLANO", 0, ""));
+        ls.Append(BuildGuiButton(3, "btnLangEN", 150, 158, 180, 24, 1, 65535, "ENGLISH", 0, ""));
+        ls.Append(BuildGuiButton(4, "btnLangFR", 150, 186, 180, 24, 1, 65535, "FRANÇAIS", 0, ""));
+        ls.Append(BuildGuiLabel(5, "lblLangVersion", 350, 242, 106, 14, 0, 48631, verDisplay, "TopRight"));
+        ls.Append(BuildGuiButton(6, "btnLangQuit", 170, 222, 140, 18, 0, 12, "QUIT (ESC)", 0, ""));
         guisSb.Append(BuildNormalGui(3, "gLangSelect", 0, 0, 480, 270, 0, 0, true, ls.ToString()));
 
         // GUI 4: gPauseMenu (130,26,220,218)

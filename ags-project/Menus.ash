@@ -6,3 +6,5 @@ import void CloseSaveLoadMenu();
 import void OpenWallapopOverlay(bool postCreditsMode);
 import void CloseWallapopOverlay();
 import void HandleMenuButtonClick(GUIControl* control);
+import void HandleLanguageScreenEscape();
+import void RefreshLangQuitLabel();
