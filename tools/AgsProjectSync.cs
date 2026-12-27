@@ -480,12 +480,12 @@ class AgsProjectSync {
 
         // GUI 0: gVerbBar (0,188,480,82)
         var vb = new StringBuilder();
-        vb.Append(BuildGuiLabel(0, "lblActionLine", 14, 3, 452, 15, 3, 65504, "", "MiddleCenter"));
+        vb.Append(BuildGuiLabel(0, "lblActionLine", 14, 3, 452, 15, 3, 22420, "", "MiddleCenter"));
         vb.Append(BuildGuiButton(1, "btnVerbGive",   6,   21, 74, 17, 3, 57150, "DONAR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(2, "btnVerbOpen",   83,  21, 74, 17, 3, 57150, "OBRIR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(3, "btnVerbClose",  160, 21, 74, 17, 3, 57150, "TANCAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(4, "btnVerbPickUp", 6,   40, 74, 17, 3, 57150, "AGAFAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
-        vb.Append(BuildGuiButton(5, "btnVerbLook",   83,  40, 74, 17, 3, 65504, "MIRAR",    btnVerbActive, btnVerbHover, btnVerbActive, ""));
+        vb.Append(BuildGuiButton(5, "btnVerbLook",   83,  40, 74, 17, 3, 22420, "MIRAR",    btnVerbActive, btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(6, "btnVerbTalk",   160, 40, 74, 17, 3, 57150, "PARLAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(7, "btnVerbUse",    6,   59, 74, 17, 3, 57150, "USAR",     btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(8, "btnVerbPush",   83,  59, 74, 17, 3, 57150, "EMPÈNYER", btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
@@ -494,7 +494,7 @@ class AgsProjectSync {
         vb.Append(BuildGuiInvWindow(10, "invWindow", 250, 23, 176, 56, 44, 28));
         vb.Append(BuildGuiButton(11, "btnInvUp",     426, 21, 22, 26, 3, 65535, "", btnInvUpSpr,   btnInvUpHi,   btnInvUpHi,   ""));
         vb.Append(BuildGuiButton(12, "btnInvDown",   426, 49, 22, 26, 3, 65535, "", btnInvDownSpr, btnInvDownHi, btnInvDownHi, ""));
-        vb.Append(BuildGuiButton(13, "btnMenu",      452, 21, 22, 54, 3, 65504, "", btnMenuSpr,    btnMenuHi,    btnMenuHi,    ""));
+        vb.Append(BuildGuiButton(13, "btnMenu",      452, 21, 22, 54, 3, 22420, "", btnMenuSpr,    btnMenuHi,    btnMenuHi,    ""));
         guisSb.Append(BuildNormalGui(0, "gVerbBar", 0, 188, 480, 82, 0, 0, verbBarBg, false, vb.ToString()));
 
         // GUI 1: gCharSwitch (4,4,68,32)
@@ -509,7 +509,7 @@ class AgsProjectSync {
 
         // GUI 3: gLangSelect (0,0,480,270)
         var ls = new StringBuilder();
-        ls.Append(BuildGuiLabel(0, "lblLangTitle", 40, 74, 400, 24, 2, 65504, "TRIA IDIOMA / SELECT LANGUAGE", "MiddleCenter"));
+        ls.Append(BuildGuiLabel(0, "lblLangTitle", 40, 74, 400, 24, 2, 22420, "TRIA IDIOMA / SELECT LANGUAGE", "MiddleCenter"));
         ls.Append(BuildGuiButton(1, "btnLangCA", 150, 110, 180, 26, 1, 65535, "CATALÀ", 0, ""));
         ls.Append(BuildGuiButton(2, "btnLangES", 150, 142, 180, 26, 1, 65535, "CASTELLANO", 0, ""));
         ls.Append(BuildGuiButton(3, "btnLangEN", 150, 174, 180, 26, 1, 65535, "ENGLISH", 0, ""));
@@ -519,7 +519,7 @@ class AgsProjectSync {
 
         // GUI 4: gPauseMenu (130,26,220,218)
         var pm = new StringBuilder();
-        pm.Append(BuildGuiLabel(0, "lblPauseTitle",   10, 8,   200, 20, 2, 65504, "PAUSA", "MiddleCenter"));
+        pm.Append(BuildGuiLabel(0, "lblPauseTitle",   10, 8,   200, 20, 2, 22420, "PAUSA", "MiddleCenter"));
         pm.Append(BuildGuiButton(1, "btnResume",      20, 34,  180, 20, 0, 65535, "RESUME",   menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(2, "btnNewGame",     20, 58,  180, 20, 0, 65535, "NEW GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(3, "btnSaveMenu",    20, 82,  180, 20, 0, 65535, "SAVE",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
@@ -532,7 +532,7 @@ class AgsProjectSync {
 
         // GUI 5: gSaveLoad (90,34,300,202)
         var sl = new StringBuilder();
-        sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 280, 20, 2, 65504, "SAVE / LOAD", "MiddleCenter"));
+        sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 280, 20, 2, 22420, "SAVE / LOAD", "MiddleCenter"));
         for (int i = 1; i <= 6; i++) {
             sl.Append(BuildGuiButton(i, "btnSlot" + i, 16, 12 + i * 24, 268, 20, 0, 65535, "SLOT " + i, slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         }

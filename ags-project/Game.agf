@@ -762,7 +762,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text />
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>3</Top>
                 <Translated>True</Translated>
@@ -971,7 +971,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>MIRAR</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>40</Top>
                 <Translated>True</Translated>
@@ -1289,7 +1289,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text />
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>21</Top>
                 <Translated>True</Translated>
@@ -1495,7 +1495,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text xml:space="preserve">TRIA IDIOMA / SELECT LANGUAGE</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>74</Top>
                 <Translated>True</Translated>
@@ -1738,7 +1738,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>PAUSA</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>8</Top>
                 <Translated>True</Translated>
@@ -2107,7 +2107,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text xml:space="preserve">SAVE / LOAD</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65504</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>8</Top>
                 <Translated>True</Translated>

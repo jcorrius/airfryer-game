@@ -795,7 +795,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
 
     cur_hi = cur_norm.copy()
     hd = ImageDraw.Draw(cur_hi)
-    hd.ellipse([4, 4, 10, 10], outline=(255, 210, 60, 255))
+    hd.ellipse([4, 4, 10, 10], outline=(82, 242, 168, 255))
     cur_hi_id = add_spr("cursor_cross_hi.png", cur_hi, subdir="ui")
 
     # --- Brushed-Steel Appliance Console UI Helpers (90s AIRFRYER theme) ---
@@ -841,8 +841,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         draw_recess(pd, 2, 2, 25, 25, fill_col=(36, 28, 38, 255) if active else (18, 20, 26, 255),
                     top_col=(12, 10, 14, 255), bot_col=(78, 86, 104, 255))
         if active:
-            draw_bevel(pd, 1, 1, 26, 26, (242, 201, 76, 255), (176, 128, 36, 255))
-            draw_bevel(pd, 0, 0, 27, 27, (255, 228, 128, 255), (96, 70, 24, 255))
+            draw_bevel(pd, 1, 1, 26, 26, (82, 242, 168, 255), (38, 156, 108, 255))
+            draw_bevel(pd, 0, 0, 27, 27, (132, 255, 202, 255), (24, 96, 68, 255))
         else:
             draw_bevel(pd, 1, 1, 26, 26, (72, 80, 98, 255), (20, 24, 32, 255))
             draw_bevel(pd, 0, 0, 27, 27, (12, 14, 19, 255), (12, 14, 19, 255))
@@ -881,7 +881,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     draw_recess(vbd, 6, 3, 473, 17, fill_col=(12, 15, 22, 255), top_col=(6, 8, 12, 255), bot_col=(71, 80, 99, 255))
     vbd.point([(10, 9), (11, 9), (10, 10), (11, 10)], fill=(255, 68, 48, 255))
     vbd.point([(10, 9)], fill=(255, 180, 160, 255))
-    vbd.point([(468, 9), (469, 9), (468, 10), (469, 10)], fill=(242, 201, 76, 255))
+    vbd.point([(468, 9), (469, 9), (468, 10), (469, 10)], fill=(82, 242, 168, 255))
     # Recessed groove seam between verb grid & inventory
     vbd.line([(238, 20), (238, 77)], fill=(16, 19, 26, 255))
     vbd.line([(239, 20), (239, 77)], fill=(10, 12, 17, 255))
@@ -907,13 +907,13 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             d = ImageDraw.Draw(im)
             draw_bevel(d, 0, 0, 73, 16, (12, 14, 19, 255), (12, 14, 19, 255))
             draw_bevel(d, 1, 1, 72, 15, (141, 155, 181, 255), (30, 34, 44, 255))
-            d.line([(2, 15), (71, 15)], fill=(184, 138, 52, 255))
+            d.line([(2, 15), (71, 15)], fill=(58, 178, 128, 255))
         else:  # active / pressed
-            im = make_brushed_metal(74, 17, base_rgb=(37, 29, 19), seed=113, vgrad=-6)
+            im = make_brushed_metal(74, 17, base_rgb=(17, 36, 30), seed=113, vgrad=-6)
             d = ImageDraw.Draw(im)
             draw_bevel(d, 0, 0, 73, 16, (16, 19, 25, 255), (82, 92, 112, 255))
-            draw_bevel(d, 1, 1, 72, 15, (242, 201, 76, 255), (186, 142, 40, 255))
-            make_led(d, 4, 7, core=(255, 68, 48, 255), halo=(110, 36, 22, 255))
+            draw_bevel(d, 1, 1, 72, 15, (82, 242, 168, 255), (38, 156, 108, 255))
+            make_led(d, 4, 7, core=(118, 255, 196, 255), halo=(28, 118, 84, 255))
         return im
 
     spr_btn_verb_idle = add_spr("btn_verb_idle.png", make_verb_btn("idle"), subdir="ui", alpha=False)
@@ -927,8 +927,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         draw_bevel(d, 0, 0, 21, 25, (12, 14, 19, 255), (12, 14, 19, 255))
         draw_bevel(d, 1, 1, 20, 24, (141, 155, 181, 255) if hover else (92, 104, 128, 255), (20, 24, 32, 255))
         if hover:
-            d.line([(2, 24), (19, 24)], fill=(184, 138, 52, 255))
-        tri_col = (255, 216, 89, 255) if hover else (203, 211, 224, 255)
+            d.line([(2, 24), (19, 24)], fill=(58, 178, 128, 255))
+        tri_col = (104, 248, 182, 255) if hover else (203, 211, 224, 255)
         tri_sh = (16, 18, 24, 255)
         if up:
             pts_sh = [(11, 9), (6, 17), (16, 17)]
@@ -952,13 +952,13 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         draw_bevel(d, 0, 0, 21, 53, (12, 14, 19, 255), (12, 14, 19, 255))
         draw_bevel(d, 1, 1, 20, 52, (141, 155, 181, 255) if hover else (92, 104, 128, 255), (20, 24, 32, 255))
         if hover:
-            d.line([(2, 52), (19, 52)], fill=(184, 138, 52, 255))
+            d.line([(2, 52), (19, 52)], fill=(58, 178, 128, 255))
         # Power LED near top
         make_led(d, 10, 7,
                  core=(255, 90, 69, 255) if hover else (217, 56, 41, 255),
                  halo=(150, 40, 28, 255) if hover else (90, 26, 20, 255))
         # Crisp 3-bar menu icon centered
-        bar_col = (255, 216, 89, 255) if hover else (203, 211, 224, 255)
+        bar_col = (104, 248, 182, 255) if hover else (203, 211, 224, 255)
         for by in (22, 27, 32):
             d.rectangle([5, by + 1, 16, by + 2], fill=(14, 16, 22, 255))
             d.rectangle([5, by, 16, by + 1], fill=bar_col)
@@ -978,7 +978,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         if title_rect is not None:
             tx0, ty0, tx1, ty1 = title_rect
             draw_recess(d, tx0, ty0, tx1, ty1, fill_col=(18, 21, 30, 255), top_col=(8, 10, 15, 255), bot_col=(86, 96, 118, 255))
-            d.line([(tx0 + 1, ty1), (tx1 - 1, ty1)], fill=(196, 152, 48, 255))
+            d.line([(tx0 + 1, ty1), (tx1 - 1, ty1)], fill=(54, 186, 132, 255))
         if well_rect is not None:
             wx0, wy0, wx1, wy1 = well_rect
             draw_recess(d, wx0, wy0, wx1, wy1, fill_col=(14, 17, 24, 255), top_col=(7, 9, 14, 255), bot_col=(72, 82, 100, 255))
@@ -1009,7 +1009,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         draw_bevel(d, 0, 0, w - 1, h - 1, (10, 12, 17, 255), (10, 12, 17, 255))
         draw_bevel(d, 1, 1, w - 2, h - 2, (148, 162, 188, 255) if hover else (86, 98, 120, 255), (18, 22, 30, 255))
         if hover:
-            draw_bevel(d, 1, 1, w - 2, h - 2, (242, 201, 76, 255), (168, 122, 36, 255))
+            draw_bevel(d, 1, 1, w - 2, h - 2, (82, 242, 168, 255), (38, 156, 108, 255))
         return im
 
     spr_menu_btn_idle = add_spr("menu_btn_idle.png", make_wide_btn(180, 20, False, 151), subdir="ui", alpha=False)
