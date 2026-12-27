@@ -1,0 +1,55 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Source, config, and docs (LF)
+*.py text eol=lf
+*.cs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+VERSION text eol=lf
+
+# AGS 3.6.3 Editor XML & scripts (CRLF prevents churn between Linux and Windows)
+*.agf text eol=crlf
+*.ash text eol=crlf
+*.asc text eol=crlf
+
+# Binary AGS project files, executables, and media assets
+*.crm binary
+*.spr binary
+*.dat binary
+*.ags binary
+*.agt binary
+*.exe binary
+*.dll binary
+*.png binary
+*.PNG binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.TTF binary
+*.otf binary
+*.OTF binary
+*.wfn binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.zip binary
+
+# Generated files (hide noisy diffs / exclude from GitHub Linguist stats)
+ags-project/Game.agf linguist-generated=true
+ags-project/Constants.ash linguist-generated=true
+ags-project/LocaleIds.ash linguist-generated=true
+ags-project/Locale*.ash linguist-generated=true
+ags-project/Locale*.asc linguist-generated=true
+ags-project/CreditsData.ash linguist-generated=true
+ags-project/CreditsData.asc linguist-generated=true
+art/manifest.json linguist-generated=true

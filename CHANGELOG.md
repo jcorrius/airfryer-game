@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Dedicated **Beta Testers** section in `locales/credits.json` (`beta_testers.heading` in all 4 languages + `beta_testers.names` list) rendered dynamically in the scrolling credits crawl (`room9.asc`).
 - `CHANGELOG.md` and explicit-only versioning policy in `AGENTS.md`.
 - Isolated automated end-to-end playtest bridge (`PlaytestBot.ash/.asc`) and runner (`tools/playtest.py`) covering both `full_ending_a` and `ending_b` with screenshot captures.
+- `.gitattributes` defining cross-platform Linux/Windows line endings (`LF` for tooling/docs, `CRLF` for AGS `.agf`/`.ash`/`.asc`), binary handling for AGS/media assets, and `linguist-generated` hints for auto-generated files.
 
 ### Changed
 - **90s Brushed-Steel Appliance Console UI redesign:** Added bold 8pt outlined console font (`AGSFNT3.TTF`), pixel-art brushed-gunmetal console panel with recessed sentence trough, indicator LEDs, 8 framed inventory pockets (with top-left icon offset centering), 3-state beveled verb keycaps (idle/hover/active with glowing amber rim & status LED), pixel-art scroll arrows & power-LED menu button, and matching brushed-steel frames/buttons across `gHudTemp`, `gCharSwitch` portraits, `gPauseMenu`, and `gSaveLoad` (`tools/generate_art.py --ui-only`, `tools/AgsProjectSync.cs`, `VerbUI.asc`).
