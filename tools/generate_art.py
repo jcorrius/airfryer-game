@@ -694,7 +694,7 @@ def draw_item_icon(name):
     return img
 
 
-def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
+def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False):
     print("Generating/syncing pixel-art sprites, animations, 16 inventory icons, and UI elements...")
     manifest = {
         "sprites": [],  # list of {id, file, alpha}
@@ -707,7 +707,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
         nonlocal next_id
         folder = os.path.join(ART, subdir)
         path = os.path.join(folder, name)
-        rel = save_spr(img, path, overwrite=(overwrite_all or (overwrite_chars and is_char)))
+        rel = save_spr(
+            img,
+            path,
+            overwrite=(overwrite_all or (overwrite_chars and is_char) or (overwrite_ui and subdir == "ui")),
+        )
         sid = next_id
         next_id += 1
         manifest["sprites"].append({"id": sid, "file": rel, "alpha": alpha})
@@ -728,21 +732,224 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
     hd.ellipse([4, 4, 10, 10], outline=(255, 210, 60, 255))
     cur_hi_id = add_spr("cursor_cross_hi.png", cur_hi, subdir="ui")
 
-    # --- Character Switch Portraits (28x28) ---
+    # --- Brushed-Steel Appliance Console UI Helpers (90s AIRFRYER theme) ---
+    def make_brushed_metal(w, h, base_rgb=(38, 43, 54), seed=42, vgrad=0):
+        rng_m = np.random.default_rng(seed)
+        arr = np.zeros((h, w, 4), dtype=np.uint8)
+        for y in range(h):
+            # Subtle brushed horizontal streak + vertical shading
+            streak = int(rng_m.integers(-3, 4))
+            g_off = int(round((0.5 - y / max(1, h - 1)) * vgrad))
+            row_noise = rng_m.integers(-2, 3, size=w)
+            for c in range(3):
+                arr[y, :, c] = np.clip(base_rgb[c] + streak + g_off + row_noise, 0, 255).astype(np.uint8)
+        arr[:, :, 3] = 255
+        return Image.fromarray(arr, "RGBA")
+
+    def draw_bevel(d, x0, y0, x1, y1, hi, lo):
+        d.line([(x0, y0), (x1, y0)], fill=hi)
+        d.line([(x0, y0), (x0, y1)], fill=hi)
+        d.line([(x0, y1), (x1, y1)], fill=lo)
+        d.line([(x1, y0), (x1, y1)], fill=lo)
+
+    def draw_rivet(d, x, y):
+        d.rectangle([x, y, x + 2, y + 2], fill=(20, 24, 32, 255))
+        d.point([(x, y)], fill=(120, 132, 152, 255))
+        d.point([(x + 1, y + 1)], fill=(66, 74, 92, 255))
+
+    def draw_recess(d, x0, y0, x1, y1, fill_col=(12, 15, 22, 255), top_col=(6, 8, 12, 255), bot_col=(71, 80, 99, 255)):
+        d.rectangle([x0, y0, x1, y1], fill=fill_col)
+        draw_bevel(d, x0, y0, x1, y1, top_col, bot_col)
+
+    def make_led(d, x, y, core=(255, 68, 48, 255), halo=(140, 28, 22, 255)):
+        for lx, ly in [(x - 1, y), (x + 2, y), (x, y - 1), (x + 1, y - 1), (x, y + 2), (x + 1, y + 2), (x - 1, y + 1), (x + 2, y + 1)]:
+            if 0 <= lx and 0 <= ly:
+                d.point([(lx, ly)], fill=halo)
+        d.rectangle([x, y, x + 1, y + 1], fill=core)
+        d.point([(x, y)], fill=(255, 196, 176, 255))
+
+    # --- Character Switch Portraits (28x28, brushed-steel 2px bevel) ---
     def make_portrait(is_adria, active=True):
-        p = Image.new("RGBA", (28, 28), (38, 28, 36, 255) if active else (24, 20, 26, 255))
+        p = make_brushed_metal(28, 28, base_rgb=(42, 46, 58) if active else (26, 29, 38), seed=71 if is_adria else 72, vgrad=10)
         pd = ImageDraw.Draw(p)
-        pd.rectangle([0, 0, 27, 27], outline=(230, 180, 70, 255) if active else (96, 84, 96, 255), width=1)
+        draw_recess(pd, 2, 2, 25, 25, fill_col=(36, 28, 38, 255) if active else (18, 20, 26, 255),
+                    top_col=(12, 10, 14, 255), bot_col=(78, 86, 104, 255))
+        if active:
+            draw_bevel(pd, 1, 1, 26, 26, (242, 201, 76, 255), (176, 128, 36, 255))
+            draw_bevel(pd, 0, 0, 27, 27, (255, 228, 128, 255), (96, 70, 24, 255))
+        else:
+            draw_bevel(pd, 1, 1, 26, 26, (72, 80, 98, 255), (20, 24, 32, 255))
+            draw_bevel(pd, 0, 0, 27, 27, (12, 14, 19, 255), (12, 14, 19, 255))
         src = draw_adria("down", 0, 0, False) if is_adria else draw_eliott("down", 0, 0)
         crop = src.crop((4, 1, 24, 21)) if is_adria else src.crop((1, 1, 19, 19))
-        crop = crop.resize((22, 22), Image.Resampling.NEAREST)
-        p.paste(crop, (3, 3), crop)
+        crop = crop.resize((20, 20), Image.Resampling.NEAREST)
+        p.paste(crop, (4, 4), crop)
+        if active:
+            # Tiny top-right glowing active status LED
+            pd.rectangle([22, 3, 24, 5], fill=(120, 24, 18, 255))
+            pd.point([(23, 4)], fill=(255, 86, 56, 255))
+            pd.point([(22, 3)], fill=(255, 190, 160, 255))
         return p
 
     p_adria_on = add_spr("portrait_adria_on.png", make_portrait(True, True), subdir="ui", is_char=True)
     p_adria_off = add_spr("portrait_adria_off.png", make_portrait(True, False), subdir="ui", is_char=True)
     p_eliott_on = add_spr("portrait_eliott_on.png", make_portrait(False, True), subdir="ui", is_char=True)
     p_eliott_off = add_spr("portrait_eliott_off.png", make_portrait(False, False), subdir="ui", is_char=True)
+
+    # --- 9-Verb Console Backdrop (480x82) ---
+    verb_bg = make_brushed_metal(480, 82, base_rgb=(38, 43, 54), seed=101, vgrad=8)
+    vbd = ImageDraw.Draw(verb_bg)
+    # Top seam & metallic bevel lip
+    vbd.line([(0, 0), (479, 0)], fill=(9, 11, 15, 255))
+    vbd.line([(0, 1), (479, 1)], fill=(104, 115, 138, 255))
+    vbd.line([(0, 2), (479, 2)], fill=(58, 66, 82, 255))
+    # Outer vertical & bottom bevel
+    vbd.line([(0, 2), (0, 81)], fill=(74, 84, 104, 255))
+    vbd.line([(479, 2), (479, 81)], fill=(17, 20, 27, 255))
+    vbd.line([(0, 81), (479, 81)], fill=(14, 16, 22, 255))
+    vbd.line([(1, 80), (478, 80)], fill=(22, 26, 34, 255))
+    # Subtle corner rivets
+    for rx, ry in [(1, 77), (476, 77)]:
+        draw_rivet(vbd, rx, ry)
+    # Recessed Sentence / Action Line trough
+    draw_recess(vbd, 6, 3, 473, 17, fill_col=(12, 15, 22, 255), top_col=(6, 8, 12, 255), bot_col=(71, 80, 99, 255))
+    vbd.point([(10, 9), (11, 9), (10, 10), (11, 10)], fill=(255, 68, 48, 255))
+    vbd.point([(10, 9)], fill=(255, 180, 160, 255))
+    vbd.point([(468, 9), (469, 9), (468, 10), (469, 10)], fill=(242, 201, 76, 255))
+    # Recessed groove seam between verb grid & inventory
+    vbd.line([(238, 20), (238, 77)], fill=(16, 19, 26, 255))
+    vbd.line([(239, 20), (239, 77)], fill=(10, 12, 17, 255))
+    vbd.line([(240, 20), (240, 77)], fill=(76, 85, 104, 255))
+    # 8 recessed inventory pockets aligned to invWindow (244,21,176,56, itemW=44, itemH=28)
+    for col in range(4):
+        for row in range(2):
+            px0 = 244 + col * 44 + 1
+            py0 = 21 + row * 28 + 1
+            draw_recess(vbd, px0, py0, px0 + 41, py0 + 25,
+                        fill_col=(16, 20, 29, 255), top_col=(7, 9, 14, 255), bot_col=(68, 78, 97, 255))
+    spr_verb_bar_bg = add_spr("verb_bar_bg.png", verb_bg, subdir="ui", alpha=False)
+
+    # --- Verb Button Keycaps (74x17, 3 states) ---
+    def make_verb_btn(state):
+        if state == "idle":
+            im = make_brushed_metal(74, 17, base_rgb=(44, 51, 64), seed=111, vgrad=10)
+            d = ImageDraw.Draw(im)
+            draw_bevel(d, 0, 0, 73, 16, (12, 14, 19, 255), (12, 14, 19, 255))
+            draw_bevel(d, 1, 1, 72, 15, (92, 104, 128, 255), (20, 24, 32, 255))
+        elif state == "hover":
+            im = make_brushed_metal(74, 17, base_rgb=(58, 68, 86), seed=112, vgrad=12)
+            d = ImageDraw.Draw(im)
+            draw_bevel(d, 0, 0, 73, 16, (12, 14, 19, 255), (12, 14, 19, 255))
+            draw_bevel(d, 1, 1, 72, 15, (141, 155, 181, 255), (30, 34, 44, 255))
+            d.line([(2, 15), (71, 15)], fill=(184, 138, 52, 255))
+        else:  # active / pressed
+            im = make_brushed_metal(74, 17, base_rgb=(37, 29, 19), seed=113, vgrad=-6)
+            d = ImageDraw.Draw(im)
+            draw_bevel(d, 0, 0, 73, 16, (16, 19, 25, 255), (82, 92, 112, 255))
+            draw_bevel(d, 1, 1, 72, 15, (242, 201, 76, 255), (186, 142, 40, 255))
+            make_led(d, 4, 7, core=(255, 68, 48, 255), halo=(110, 36, 22, 255))
+        return im
+
+    spr_btn_verb_idle = add_spr("btn_verb_idle.png", make_verb_btn("idle"), subdir="ui", alpha=False)
+    spr_btn_verb_hover = add_spr("btn_verb_hover.png", make_verb_btn("hover"), subdir="ui", alpha=False)
+    spr_btn_verb_active = add_spr("btn_verb_active.png", make_verb_btn("active"), subdir="ui", alpha=False)
+
+    # --- Inventory Scroll Buttons (22x26) ---
+    def make_arrow_btn(up=True, hover=False):
+        im = make_brushed_metal(22, 26, base_rgb=(58, 68, 86) if hover else (44, 51, 64), seed=121 if up else 122, vgrad=10)
+        d = ImageDraw.Draw(im)
+        draw_bevel(d, 0, 0, 21, 25, (12, 14, 19, 255), (12, 14, 19, 255))
+        draw_bevel(d, 1, 1, 20, 24, (141, 155, 181, 255) if hover else (92, 104, 128, 255), (20, 24, 32, 255))
+        if hover:
+            d.line([(2, 24), (19, 24)], fill=(184, 138, 52, 255))
+        tri_col = (255, 216, 89, 255) if hover else (203, 211, 224, 255)
+        tri_sh = (16, 18, 24, 255)
+        if up:
+            pts_sh = [(11, 9), (6, 17), (16, 17)]
+            pts = [(11, 8), (6, 16), (16, 16)]
+        else:
+            pts_sh = [(11, 18), (6, 10), (16, 10)]
+            pts = [(11, 17), (6, 9), (16, 9)]
+        d.polygon(pts_sh, fill=tri_sh)
+        d.polygon(pts, fill=tri_col)
+        return im
+
+    spr_btn_inv_up = add_spr("btn_inv_up.png", make_arrow_btn(True, False), subdir="ui", alpha=False)
+    spr_btn_inv_up_hi = add_spr("btn_inv_up_hi.png", make_arrow_btn(True, True), subdir="ui", alpha=False)
+    spr_btn_inv_down = add_spr("btn_inv_down.png", make_arrow_btn(False, False), subdir="ui", alpha=False)
+    spr_btn_inv_down_hi = add_spr("btn_inv_down_hi.png", make_arrow_btn(False, True), subdir="ui", alpha=False)
+
+    # --- Menu Button (22x54) ---
+    def make_menu_btn(hover=False):
+        im = make_brushed_metal(22, 54, base_rgb=(58, 68, 86) if hover else (44, 51, 64), seed=131, vgrad=12)
+        d = ImageDraw.Draw(im)
+        draw_bevel(d, 0, 0, 21, 53, (12, 14, 19, 255), (12, 14, 19, 255))
+        draw_bevel(d, 1, 1, 20, 52, (141, 155, 181, 255) if hover else (92, 104, 128, 255), (20, 24, 32, 255))
+        if hover:
+            d.line([(2, 52), (19, 52)], fill=(184, 138, 52, 255))
+        # Power LED near top
+        make_led(d, 10, 7,
+                 core=(255, 90, 69, 255) if hover else (217, 56, 41, 255),
+                 halo=(150, 40, 28, 255) if hover else (90, 26, 20, 255))
+        # Crisp 3-bar menu icon centered
+        bar_col = (255, 216, 89, 255) if hover else (203, 211, 224, 255)
+        for by in (22, 27, 32):
+            d.rectangle([5, by + 1, 16, by + 2], fill=(14, 16, 22, 255))
+            d.rectangle([5, by, 16, by + 1], fill=bar_col)
+        return im
+
+    spr_btn_menu = add_spr("btn_menu.png", make_menu_btn(False), subdir="ui", alpha=False)
+    spr_btn_menu_hi = add_spr("btn_menu_hi.png", make_menu_btn(True), subdir="ui", alpha=False)
+
+    # --- Matching HUD & Menu Panels ---
+    def make_panel_bg(w, h, seed, title_rect=None, well_rect=None):
+        im = make_brushed_metal(w, h, base_rgb=(38, 43, 54), seed=seed, vgrad=10)
+        d = ImageDraw.Draw(im)
+        draw_bevel(d, 0, 0, w - 1, h - 1, (10, 12, 16, 255), (10, 12, 16, 255))
+        draw_bevel(d, 1, 1, w - 2, h - 2, (112, 124, 148, 255), (18, 21, 28, 255))
+        for rx, ry in [(4, 4), (w - 7, 4), (4, h - 7), (w - 7, h - 7)]:
+            draw_rivet(d, rx, ry)
+        if title_rect is not None:
+            tx0, ty0, tx1, ty1 = title_rect
+            draw_recess(d, tx0, ty0, tx1, ty1, fill_col=(18, 21, 30, 255), top_col=(8, 10, 15, 255), bot_col=(86, 96, 118, 255))
+            d.line([(tx0 + 1, ty1), (tx1 - 1, ty1)], fill=(196, 152, 48, 255))
+        if well_rect is not None:
+            wx0, wy0, wx1, wy1 = well_rect
+            draw_recess(d, wx0, wy0, wx1, wy1, fill_col=(14, 17, 24, 255), top_col=(7, 9, 14, 255), bot_col=(72, 82, 100, 255))
+        return im
+
+    hud_temp = make_brushed_metal(86, 18, base_rgb=(42, 47, 58), seed=141, vgrad=8)
+    htd = ImageDraw.Draw(hud_temp)
+    draw_bevel(htd, 0, 0, 85, 17, (10, 12, 16, 255), (10, 12, 16, 255))
+    draw_bevel(htd, 1, 1, 84, 16, (106, 116, 138, 255), (18, 22, 28, 255))
+    draw_recess(htd, 3, 2, 82, 15, fill_col=(11, 13, 20, 255), top_col=(5, 6, 10, 255), bot_col=(68, 76, 94, 255))
+    make_led(htd, 5, 8, core=(255, 58, 42, 255), halo=(110, 24, 20, 255))
+    spr_hud_temp_bg = add_spr("hud_temp_bg.png", hud_temp, subdir="ui", alpha=False)
+
+    spr_pause_menu_bg = add_spr(
+        "pause_menu_bg.png",
+        make_panel_bg(220, 218, seed=142, title_rect=(10, 7, 209, 27), well_rect=(12, 31, 207, 198)),
+        subdir="ui", alpha=False,
+    )
+    spr_saveload_bg = add_spr(
+        "saveload_bg.png",
+        make_panel_bg(300, 202, seed=143, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
+        subdir="ui", alpha=False,
+    )
+
+    def make_wide_btn(w, h, hover=False, seed=151):
+        im = make_brushed_metal(w, h, base_rgb=(56, 66, 84) if hover else (40, 46, 58), seed=seed, vgrad=10)
+        d = ImageDraw.Draw(im)
+        draw_bevel(d, 0, 0, w - 1, h - 1, (10, 12, 17, 255), (10, 12, 17, 255))
+        draw_bevel(d, 1, 1, w - 2, h - 2, (148, 162, 188, 255) if hover else (86, 98, 120, 255), (18, 22, 30, 255))
+        if hover:
+            draw_bevel(d, 1, 1, w - 2, h - 2, (242, 201, 76, 255), (168, 122, 36, 255))
+        return im
+
+    spr_menu_btn_idle = add_spr("menu_btn_idle.png", make_wide_btn(180, 20, False, 151), subdir="ui", alpha=False)
+    spr_menu_btn_hover = add_spr("menu_btn_hover.png", make_wide_btn(180, 20, True, 152), subdir="ui", alpha=False)
+    spr_slot_btn_idle = add_spr("slot_btn_idle.png", make_wide_btn(268, 20, False, 153), subdir="ui", alpha=False)
+    spr_slot_btn_hover = add_spr("slot_btn_hover.png", make_wide_btn(268, 20, True, 154), subdir="ui", alpha=False)
 
     manifest["ui"] = {
         "cursorNormal": cur_norm_id,
@@ -751,6 +958,23 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
         "portraitAdriaOff": p_adria_off,
         "portraitEliottOn": p_eliott_on,
         "portraitEliottOff": p_eliott_off,
+        "verbBarBg": spr_verb_bar_bg,
+        "btnVerbIdle": spr_btn_verb_idle,
+        "btnVerbHover": spr_btn_verb_hover,
+        "btnVerbActive": spr_btn_verb_active,
+        "btnInvUp": spr_btn_inv_up,
+        "btnInvUpHi": spr_btn_inv_up_hi,
+        "btnInvDown": spr_btn_inv_down,
+        "btnInvDownHi": spr_btn_inv_down_hi,
+        "btnMenu": spr_btn_menu,
+        "btnMenuHi": spr_btn_menu_hi,
+        "hudTempBg": spr_hud_temp_bg,
+        "pauseMenuBg": spr_pause_menu_bg,
+        "saveLoadBg": spr_saveload_bg,
+        "menuBtnIdle": spr_menu_btn_idle,
+        "menuBtnHover": spr_menu_btn_hover,
+        "slotBtnIdle": spr_slot_btn_idle,
+        "slotBtnHover": spr_slot_btn_hover,
     }
 
     # --- 16 Inventory Item Icons ---
@@ -1108,6 +1332,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False):
         f"#define SPR_PORTRAIT_ADRIA_OFF {manifest['ui']['portraitAdriaOff']}",
         f"#define SPR_PORTRAIT_ELIOTT_ON {manifest['ui']['portraitEliottOn']}",
         f"#define SPR_PORTRAIT_ELIOTT_OFF {manifest['ui']['portraitEliottOff']}",
+        f"#define SPR_BTN_VERB_IDLE {manifest['ui']['btnVerbIdle']}",
+        f"#define SPR_BTN_VERB_HOVER {manifest['ui']['btnVerbHover']}",
+        f"#define SPR_BTN_VERB_ACTIVE {manifest['ui']['btnVerbActive']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):
@@ -1163,9 +1390,10 @@ if __name__ == "__main__":
         chars_only = "--characters-only" in sys.argv
         reproc_bgs = "--reprocess-backgrounds" in sys.argv
         masks_only = "--masks-only" in sys.argv
+        ui_only = "--ui-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
         if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
             generate_masks()
-        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only)
+        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only)
         verify()
