@@ -944,6 +944,76 @@
       "id": 189,
       "file": "art/sprites/prop_flying_manual.png",
       "alpha": true
+    },
+    {
+      "id": 190,
+      "file": "art/sprites/patch_bath_no_towel.png",
+      "alpha": false
+    },
+    {
+      "id": 191,
+      "file": "art/sprites/prop_slipper.png",
+      "alpha": true
+    },
+    {
+      "id": 192,
+      "file": "art/sprites/patch_kitchen_no_cloth_0.png",
+      "alpha": false
+    },
+    {
+      "id": 193,
+      "file": "art/sprites/patch_kitchen_no_cloth_1.png",
+      "alpha": false
+    },
+    {
+      "id": 194,
+      "file": "art/sprites/patch_kitchen_no_cloth_2.png",
+      "alpha": false
+    },
+    {
+      "id": 195,
+      "file": "art/sprites/patch_kitchen_no_cloth_3.png",
+      "alpha": false
+    },
+    {
+      "id": 196,
+      "file": "art/sprites/patch_kitchen_no_cloth_4.png",
+      "alpha": false
+    },
+    {
+      "id": 197,
+      "file": "art/sprites/patch_kitchen_no_pot_0.png",
+      "alpha": false
+    },
+    {
+      "id": 198,
+      "file": "art/sprites/patch_kitchen_no_pot_1.png",
+      "alpha": false
+    },
+    {
+      "id": 199,
+      "file": "art/sprites/patch_kitchen_no_pot_2.png",
+      "alpha": false
+    },
+    {
+      "id": 200,
+      "file": "art/sprites/patch_kitchen_no_pot_3.png",
+      "alpha": false
+    },
+    {
+      "id": 201,
+      "file": "art/sprites/patch_kitchen_no_pot_4.png",
+      "alpha": false
+    },
+    {
+      "id": 202,
+      "file": "art/sprites/patch_bedroom_no_toys.png",
+      "alpha": false
+    },
+    {
+      "id": 203,
+      "file": "art/sprites/patch_living_no_tool.png",
+      "alpha": false
     }
   ],
   "views": [
@@ -1356,7 +1426,21 @@
     "micProp": 186,
     "sobrassadaProp": 187,
     "croquettesProp": 188,
-    "flyingManual": 189
+    "flyingManual": 189,
+    "patchNoTowel": 190,
+    "slipperProp": 191,
+    "patchNoCloth0": 192,
+    "patchNoCloth1": 193,
+    "patchNoCloth2": 194,
+    "patchNoCloth3": 195,
+    "patchNoCloth4": 196,
+    "patchNoPot0": 197,
+    "patchNoPot1": 198,
+    "patchNoPot2": 199,
+    "patchNoPot3": 200,
+    "patchNoPot4": 201,
+    "patchNoToys": 202,
+    "patchNoTool": 203
   },
   "rooms": [
     {
@@ -1544,6 +1628,22 @@
           "x": 240,
           "y": 60,
           "sprite": 189,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oPatchNoCloth",
+          "x": 406,
+          "y": 185,
+          "sprite": 192,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oPatchNoPot",
+          "x": 361,
+          "y": 97,
+          "sprite": 197,
           "visible": false,
           "clickable": false
         }
@@ -1777,6 +1877,14 @@
           "sprite": 186,
           "visible": true,
           "clickable": true
+        },
+        {
+          "name": "oPatchNoToys",
+          "x": 230,
+          "y": 138,
+          "sprite": 202,
+          "visible": false,
+          "clickable": false
         }
       ]
     },
@@ -1844,7 +1952,16 @@
           "walkY": 168
         }
       ],
-      "objects": []
+      "objects": [
+        {
+          "name": "oPatchNoTool",
+          "x": 220,
+          "y": 146,
+          "sprite": 203,
+          "visible": false,
+          "clickable": false
+        }
+      ]
     },
     {
       "number": 8,
@@ -1910,7 +2027,24 @@
           "walkY": 174
         }
       ],
-      "objects": []
+      "objects": [
+        {
+          "name": "oPatchNoTowel",
+          "x": 196,
+          "y": 128,
+          "sprite": 190,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oSlipper",
+          "x": 132,
+          "y": 160,
+          "sprite": 191,
+          "visible": true,
+          "clickable": true
+        }
+      ]
     },
     {
       "number": 9,

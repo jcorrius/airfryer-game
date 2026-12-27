@@ -273,8 +273,8 @@ def generate_masks():
         (1, "rect", [372, 62, 434, 108]),    # tv_crt
         (2, "rect", [382, 108, 430, 128]),   # vhs_player
         (3, "rect", [432, 80, 476, 124]),    # vhs_tapes
-        (4, "rect", [218, 104, 280, 146]),   # toolbox
-        (5, "rect", [168, 28, 256, 128]),    # bookshelves (Crumb & Black Hole)
+        (5, "rect", [168, 28, 256, 128]),    # bookshelves (behind toolbox!)
+        (4, "rect", [218, 104, 280, 146]),   # toolbox (drawn on top of shelves)
         (6, "rect", [272, 36, 326, 84]),     # crooked_frame
         (7, "rect", [82, 26, 152, 136]),     # door_hallway
         (8, "rect", [82, 92, 198, 160]),     # sofa
@@ -696,7 +696,7 @@ def draw_item_icon(name):
     return img
 
 
-def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False):
+def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False):
     print("Generating/syncing pixel-art sprites, animations, 16 inventory icons, and UI elements...")
     manifest = {
         "sprites": [],  # list of {id, file, alpha}
@@ -705,14 +705,19 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     }
     next_id = 1
 
-    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False):
+    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False, is_patch=False):
         nonlocal next_id
         folder = os.path.join(ART, subdir)
         path = os.path.join(folder, name)
         rel = save_spr(
             img,
             path,
-            overwrite=(overwrite_all or (overwrite_chars and is_char) or (overwrite_ui and subdir == "ui")),
+            overwrite=(
+                overwrite_all
+                or (overwrite_chars and is_char)
+                or (overwrite_ui and subdir == "ui")
+                or (overwrite_patches and is_patch)
+            ),
         )
         sid = next_id
         next_id += 1
@@ -1153,6 +1158,170 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     fly_man = draw_item_icon("manual").resize((16, 12), Image.Resampling.NEAREST).rotate(22, expand=True)
     props["flyingManual"] = add_spr("prop_flying_manual.png", fly_man)
 
+    # --- Clean-patch sprites so every pickup item visibly vanishes from backgrounds ---
+    def load_bg_arr(name):
+        return np.array(Image.open(os.path.join(BG_DIR, name)).convert("RGBA"), dtype=np.float32)
+
+    # 1. Bathroom empty towel bar (56x68 at x=196, y=128 -> bbox x=196..251, y=61..128)
+    bath_arr = load_bg_arr("bathroom_day.png")
+    bath_patch = np.zeros((68, 56, 4), dtype=np.uint8)
+    tile_src = bath_arr[61:129, 166:196, :3]  # 30px = 2 clean turquoise tile columns
+    for y in range(68):
+        gy = 61 + y
+        # Match warm spotlight gradient across x=195..252
+        l_col = bath_arr[gy, 193:196, :3].mean(axis=0)
+        r_col = bath_arr[gy, 252:255, :3].mean(axis=0)
+        l_lum = max(1.0, float(l_col.mean()))
+        r_lum = max(1.0, float(r_col.mean()))
+        for x in range(56):
+            tx = (x + 2) % 30
+            base = tile_src[y, tx].copy()
+            # Boost center slightly to follow the bathroom overhead spotlight cone
+            t = x / 55.0
+            arch = 1.0 + 0.14 * np.sin(t * np.pi)
+            edge_tint = l_col * (1.0 - t) + r_col * t
+            edge_lum = max(1.0, float(edge_tint.mean()))
+            blended = base * (0.68 * arch) + edge_tint * (0.32 * (base.mean() / edge_lum))
+            bath_patch[y, x, :3] = np.clip(blended, 0, 255).astype(np.uint8)
+            bath_patch[y, x, 3] = 255
+    # Restore continuous chrome towel bar (y=64..70 -> local y=3..9) + subtle shadow below
+    bar_strip = bath_arr[64:71, 189:195, :3].mean(axis=1)  # vertical profile of chrome rod
+    for y_off in range(7):
+        bath_patch[3 + y_off, :, :3] = np.clip(bar_strip[y_off], 0, 255).astype(np.uint8)
+    # Soft 2px drop shadow under chrome rod
+    for sy, mult in [(10, 0.72), (11, 0.86)]:
+        bath_patch[sy, :, :3] = np.clip(bath_patch[sy, :, :3].astype(np.float32) * mult, 0, 255).astype(np.uint8)
+    props["patchNoTowel"] = add_spr("patch_bath_no_towel.png", Image.fromarray(bath_patch, "RGBA"), alpha=False, is_patch=True)
+
+    # 2. Bathroom slipper room prop (visible on bathmat until picked up, 20x12)
+    slip_raw = draw_item_icon("slipper")
+    slip_bbox = slip_raw.getbbox()
+    slip_crop = slip_raw.crop(slip_bbox).resize((18, 9), Image.Resampling.NEAREST)
+    slip_prop = Image.new("RGBA", (20, 12), (0, 0, 0, 0))
+    ImageDraw.Draw(slip_prop).ellipse([2, 8, 18, 11], fill=(30, 22, 16, 85))
+    slip_prop.paste(slip_crop, (1, 1), slip_crop)
+    props["slipperProp"] = add_spr("prop_slipper.png", slip_prop, alpha=True, is_patch=True)
+
+    # 3. Kitchen empty marble counter (56x32 at x=406, y=185 -> 5 lighting frames)
+    kitchen_bg_names = [
+        "kitchen_sunset.png",
+        "kitchen_night.png",
+        "kitchen_afternoon.png",
+        "kitchen_overdrive.png",
+        "kitchen_soot_morning.png",
+    ]
+    for ki, kbname in enumerate(kitchen_bg_names):
+        karr = load_bg_arr(kbname)
+        rng_k = np.random.default_rng(500 + ki)
+        cp = np.zeros((32, 56, 4), dtype=np.uint8)
+        top_ref = karr[150:154, 406:462, :3].mean(axis=0)
+        for y in range(32):
+            gy = 154 + y
+            l_ref = karr[gy, 400:405, :3].mean(axis=0)
+            r_ref = karr[gy, 463:468, :3].mean(axis=0)
+            for x in range(56):
+                t = x / 55.0
+                horiz = l_ref * (1.0 - t) + r_ref * t
+                vert_w = 0.28 * (1.0 - y / 31.0)
+                col = horiz * (1.0 - vert_w) + top_ref[x] * vert_w
+                # Subtle marble vein wave + deterministic grain
+                vein = 2.0 * np.sin((x + y * 1.4) * 0.22) + float(rng_k.integers(-2, 3))
+                cp[y, x, :3] = np.clip(col + vein, 0, 255).astype(np.uint8)
+                cp[y, x, 3] = 255
+        props[f"patchNoCloth{ki}"] = add_spr(f"patch_kitchen_no_cloth_{ki}.png", Image.fromarray(cp, "RGBA"), alpha=False, is_patch=True)
+
+    # 4. Kitchen empty stovetop burner (44x36 at x=361, y=97 -> 5 lighting frames)
+    for ki, kbname in enumerate(kitchen_bg_names):
+        karr = load_bg_arr(kbname)
+        pp = np.zeros((36, 44, 4), dtype=np.uint8)
+        # Rows 0..9 (y=62..71): cabinet on left, dark wall/door trim on right
+        for y in range(10):
+            gy = 62 + y
+            cab_col = karr[gy, 349:360, :3].mean(axis=0)
+            for x in range(44):
+                gx = 361 + x
+                if x < 11:
+                    pp[y, x, :3] = np.clip(karr[gy, 349 + x, :3], 0, 255).astype(np.uint8)
+                elif x == 11:
+                    pp[y, x, :3] = np.clip(cab_col * 0.85, 0, 255).astype(np.uint8)
+                else:
+                    # Copy clean dark wall / door trim from y=54..61 right above pot
+                    pp[y, x, :3] = np.clip(karr[54 + (y % 8), gx, :3], 0, 255).astype(np.uint8)
+                pp[y, x, 3] = 255
+        # Rows 10..21 (y=72..83): marble counter + diagonal back edge
+        for y in range(10, 22):
+            gy = 62 + y
+            l_ref = karr[gy, 348:359, :3].mean(axis=0)
+            r_ref = karr[gy, 407:416, :3].mean(axis=0)
+            for x in range(44):
+                t = x / 43.0
+                # Diagonal back-edge cutoff to dark wall on far right
+                if x > 22 + (y - 10) * 1.4:
+                    pp[y, x, :3] = np.clip(karr[54 + (y % 8), 361 + x, :3], 0, 255).astype(np.uint8)
+                else:
+                    pp[y, x, :3] = np.clip(l_ref * (1.0 - t * 0.35) + r_ref * (t * 0.35), 0, 255).astype(np.uint8)
+                pp[y, x, 3] = 255
+        # Rows 22..35 (y=84..97): cast-iron gas grate sampled from clean front grate (y=98..104)
+        for y in range(22, 36):
+            sy = 98 + ((y - 22) % 6)
+            for x in range(44):
+                gx = 361 + x
+                if x < 4:
+                    pp[y, x, :3] = np.clip(karr[62 + y, 355 + x, :3], 0, 255).astype(np.uint8)
+                else:
+                    pp[y, x, :3] = np.clip(karr[sy, gx, :3], 0, 255).astype(np.uint8)
+                pp[y, x, 3] = 255
+        # Dark oval gas burner cap in center of empty grate
+        p_im = Image.fromarray(pp, "RGBA")
+        pd_k = ImageDraw.Draw(p_im)
+        pd_k.ellipse([14, 25, 30, 32], fill=(24, 20, 22, 255), outline=(62, 54, 52, 255))
+        pd_k.ellipse([17, 26, 27, 30], fill=(38, 32, 34, 255))
+        # Subtle metallic crossbars over burner
+        pd_k.line([(12, 28), (32, 28)], fill=(48, 42, 42, 255), width=1)
+        pd_k.line([(22, 23), (22, 34)], fill=(48, 42, 42, 255), width=1)
+        props[f"patchNoPot{ki}"] = add_spr(f"patch_kitchen_no_pot_{ki}.png", p_im, alpha=False, is_patch=True)
+
+    # 5. Bedroom empty toy box & clean rug (60x48 at x=230, y=138 -> bbox x=230..289, y=91..138)
+    bed_arr = load_bg_arr("bedroom_day.png")
+    bed_patch = bed_arr[91:139, 230:290].copy()
+    # Replace toys poking above chest lip (x=233..271 -> local x=3..41, y=91..101 -> local y=0..10)
+    dark_row = bed_arr[86:91, 234:270, :3].mean(axis=0)  # clean dark brown interior strip
+    for y in range(11):
+        darken = 0.92 - (y * 0.03)
+        for x in range(3, 42):
+            sx = min(35, max(0, x - 4))
+            bed_patch[y, x, :3] = np.clip(dark_row[sx] * darken, 0, 255)
+    # Erase red car (local x=33..57, y=28..45): restore chest bottom-right wood + woven rug bands
+    for y in range(27, 37):
+        for x in range(33, 44):
+            bed_patch[y, x, :3] = bed_arr[91 + y, 252 + (x - 33) % 10, :3]
+    for y in range(35, 46):
+        for x in range(33, 58):
+            # Mirror clean left side of the symmetric woven rug (center around global x=256 -> local x=26)
+            src_x = max(218, min(255, 256 - (230 + x - 256)))
+            bed_patch[y, x, :3] = bed_arr[91 + y, src_x, :3]
+    props["patchNoToys"] = add_spr("patch_bedroom_no_toys.png", Image.fromarray(bed_patch.astype(np.uint8), "RGBA"), alpha=False, is_patch=True)
+
+    # 6. Living room clean coffee table (28x12 at x=220, y=146 -> bbox x=220..247, y=135..146)
+    liv_arr = load_bg_arr("living_room_day.png")
+    liv_patch = np.zeros((12, 28, 4), dtype=np.uint8)
+    for y in range(12):
+        gy = 135 + y
+        l_col = liv_arr[140:145, 215:220, :3].mean(axis=(0, 1))
+        r_col = liv_arr[140:145, 250:258, :3].mean(axis=(0, 1))
+        for x in range(28):
+            t = x / 27.0
+            bot_ref = liv_arr[147:149, 220 + x, :3].mean(axis=0)
+            col = (l_col * (1.0 - t) + r_col * t) * 0.65 + bot_ref * 0.35
+            # Keep soft shadow only right under toolbox corner (upper right edge)
+            if y == 0 and x >= 12:
+                col = col * 0.68
+            elif y == 1 and x >= 18:
+                col = col * 0.80
+            liv_patch[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+            liv_patch[y, x, 3] = 255
+    props["patchNoTool"] = add_spr("patch_living_no_tool.png", Image.fromarray(liv_patch, "RGBA"), alpha=False, is_patch=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -1208,6 +1377,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
                 {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
+                {"name": "oPatchNoCloth", "x": 406, "y": 185, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
+                {"name": "oPatchNoPot", "x": 361, "y": 97, "sprite": props["patchNoPot0"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -1274,6 +1445,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             ],
             "objects": [
                 {"name": "oMicPlush", "x": 106, "y": 106, "sprite": props["micProp"], "visible": True, "clickable": True},
+                {"name": "oPatchNoToys", "x": 230, "y": 138, "sprite": props["patchNoToys"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -1292,7 +1464,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 7, "name": "hHallwayDoor", "walkX": 196, "walkY": 164},
                 {"id": 8, "name": "hSofa", "walkX": 194, "walkY": 168},
             ],
-            "objects": [],
+            "objects": [
+                {"name": "oPatchNoTool", "x": 220, "y": 146, "sprite": props["patchNoTool"], "visible": False, "clickable": False},
+            ],
         },
         {
             "number": 8, "name": "Bathroom", "showPlayer": True,
@@ -1310,7 +1484,10 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 7, "name": "hSlipperSpot", "walkX": 146, "walkY": 166},
                 {"id": 8, "name": "hWashingMachine", "walkX": 344, "walkY": 174},
             ],
-            "objects": [],
+            "objects": [
+                {"name": "oPatchNoTowel", "x": 196, "y": 128, "sprite": props["patchNoTowel"], "visible": False, "clickable": False},
+                {"name": "oSlipper", "x": 132, "y": 160, "sprite": props["slipperProp"], "visible": True, "clickable": True},
+            ],
         },
         {
             "number": 9, "name": "Credits", "showPlayer": False,
@@ -1344,6 +1521,16 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_BTN_VERB_IDLE {manifest['ui']['btnVerbIdle']}",
         f"#define SPR_BTN_VERB_HOVER {manifest['ui']['btnVerbHover']}",
         f"#define SPR_BTN_VERB_ACTIVE {manifest['ui']['btnVerbActive']}",
+        f"#define SPR_PATCH_NO_CLOTH_0 {manifest['props']['patchNoCloth0']}",
+        f"#define SPR_PATCH_NO_CLOTH_1 {manifest['props']['patchNoCloth1']}",
+        f"#define SPR_PATCH_NO_CLOTH_2 {manifest['props']['patchNoCloth2']}",
+        f"#define SPR_PATCH_NO_CLOTH_3 {manifest['props']['patchNoCloth3']}",
+        f"#define SPR_PATCH_NO_CLOTH_4 {manifest['props']['patchNoCloth4']}",
+        f"#define SPR_PATCH_NO_POT_0 {manifest['props']['patchNoPot0']}",
+        f"#define SPR_PATCH_NO_POT_1 {manifest['props']['patchNoPot1']}",
+        f"#define SPR_PATCH_NO_POT_2 {manifest['props']['patchNoPot2']}",
+        f"#define SPR_PATCH_NO_POT_3 {manifest['props']['patchNoPot3']}",
+        f"#define SPR_PATCH_NO_POT_4 {manifest['props']['patchNoPot4']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):
@@ -1400,9 +1587,10 @@ if __name__ == "__main__":
         reproc_bgs = "--reprocess-backgrounds" in sys.argv
         masks_only = "--masks-only" in sys.argv
         ui_only = "--ui-only" in sys.argv
+        patches_only = "--patches-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
         if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
             generate_masks()
-        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only)
+        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only)
         verify()

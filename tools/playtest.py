@@ -65,8 +65,9 @@ SCRIPT_FULL_ENDING_A = [
     "SNAP 05b_living_walkbehind",
     "# Act 2 starts in Room 7 (Living Room): pick up screwdriver from hToolbox",
     "GUI 0 4",  # PICK UP
-    "CLICK 248 124",  # hToolbox -> iScrewdriver
+    "CLICK 258 126",  # hToolbox -> iScrewdriver
     "WAIT 3",
+    "SNAP 05c_living_no_tool",
     "# Exit Living Room to Hallway via left archway",
     "CLICK 116 80",
     "WAIT 4",
@@ -82,6 +83,7 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 3",
     "CLICK 114 112",  # oMicPlush
     "WAIT 3",
+    "SNAP 07b_bedroom_no_toys",
     "CLICK 46 90",  # back to Hallway
     "WAIT 4",
     "# Bathroom (door_bathroom 14..82, 36..166)",
@@ -94,6 +96,7 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 3",
     "CLICK 130 152",  # hSlipperSpot -> iSlipper
     "WAIT 3",
+    "SNAP 08b_bathroom_items_taken",
     "CLICK 436 90",  # back to Hallway
     "WAIT 4",
     "# Return to Kitchen (door_kitchen 160..222, 56..148)",
@@ -157,6 +160,7 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 4",  # PICK UP
     "CLICK 380 86",  # hStove -> iMetalPot (14)
     "WAIT 3",
+    "SNAP 13b_kitchen_items_taken",
     "GUI 0 7",  # USE
     "INV 14",
     "CLICK 450 108",  # hFaucet -> iPotWithWater (15)
