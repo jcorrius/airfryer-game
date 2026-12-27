@@ -187,8 +187,8 @@ def generate_masks():
     make_indexed_mask("kitchen_hotspots.png", [
         (1, "rect", [392, 16, 466, 118]),    # hallway door
         (2, "rect", [8, 10, 104, 160]),      # terrace sliding door & latch
-        (3, "rect", [118, 52, 228, 92]),     # wood table
-        (4, "rect", [148, 22, 200, 68]),     # airfryer spot (on tabletop!)
+        (3, "rect", [120, 52, 226, 72]),     # wood table
+        (4, "rect", [162, 28, 198, 62]),     # airfryer spot (on tabletop!)
         (5, "rect", [340, 82, 472, 148]),    # marble counter & sink
         (6, "rect", [244, 26, 290, 68]),     # freezer (top of fridge)
         (7, "rect", [430, 86, 472, 128]),    # sink faucet
@@ -501,8 +501,8 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
 
 
 def draw_airfryer(mode="off", frame=0):
-    """Draw the giant retro-industrial brushed-steel Airfryer (36x38 px)."""
-    img = Image.new("RGBA", (36, 38), (0, 0, 0, 0))
+    """Draw the retro-industrial brushed-steel Airfryer (32x31 px)."""
+    img = Image.new("RGBA", (32, 31), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     dx = 0
     if mode == "cooking":
@@ -510,33 +510,35 @@ def draw_airfryer(mode="off", frame=0):
     elif mode == "overdrive":
         dx = -1 if frame % 2 == 0 else 1
 
+    # Soft tabletop contact shadow
+    d.ellipse([3 + dx, 27, 28 + dx, 30], fill=(16, 10, 8, 95))
     # Rubber feet
-    d.rectangle([7 + dx, 33, 11 + dx, 36], fill=(24, 24, 28, 255))
-    d.rectangle([25 + dx, 33, 29 + dx, 36], fill=(24, 24, 28, 255))
+    d.rectangle([6 + dx, 26, 10 + dx, 29], fill=(24, 24, 28, 255))
+    d.rectangle([21 + dx, 26, 25 + dx, 29], fill=(24, 24, 28, 255))
     # Main brushed-steel industrial body
     body_col = (68, 72, 80, 255)
     if mode == "overdrive":
         body_col = (118, 56, 48, 255)
     elif mode == "destroyed":
         body_col = (44, 42, 46, 255)
-    d.rounded_rectangle([4 + dx, 4, 31 + dx, 34], radius=4, fill=body_col, outline=(18, 18, 22, 255))
-    d.rectangle([6 + dx, 6, 12 + dx, 32], fill=(92, 96, 106, 255) if mode != "destroyed" else (58, 54, 58, 255))
+    d.rounded_rectangle([3 + dx, 1, 28 + dx, 27], radius=3, fill=body_col, outline=(18, 18, 22, 255))
+    d.rectangle([5 + dx, 3, 10 + dx, 25], fill=(92, 96, 106, 255) if mode != "destroyed" else (58, 54, 58, 255))
     # Side cooling vents
-    for vy in (10, 14, 18):
-        d.line([(26 + dx, vy), (30 + dx, vy)], fill=(24, 24, 28, 255))
+    for vy in (6, 9, 12):
+        d.line([(23 + dx, vy), (26 + dx, vy)], fill=(24, 24, 28, 255))
 
     # Basket seam
-    basket_dy = 4 if mode == "open_trap" else 0
-    d.rectangle([7 + dx, 20 + basket_dy, 27 + dx, 32 + basket_dy], fill=(48, 50, 56, 255), outline=(18, 18, 22, 255))
+    basket_dy = 3 if mode == "open_trap" else 0
+    d.rectangle([6 + dx, 16 + basket_dy, 25 + dx, 25 + basket_dy], fill=(48, 50, 56, 255), outline=(18, 18, 22, 255))
     # Basket dark opening when open_trap
     if mode == "open_trap":
-        d.rectangle([8 + dx, 18, 26 + dx, 22], fill=(32, 10, 8, 255))
-        d.line([(10 + dx, 19), (24 + dx, 19)], fill=(220, 90, 40, 255))
+        d.rectangle([7 + dx, 14, 24 + dx, 18], fill=(32, 10, 8, 255))
+        d.line([(9 + dx, 16), (22 + dx, 16)], fill=(220, 90, 40, 255))
         # Steam wisps
         sy = frame * 2
-        d.point([(12, 14 - sy), (18, 12 - sy), (22, 15 - sy)], fill=(245, 232, 210, 190))
+        d.point([(11, 11 - sy), (16, 9 - sy), (20, 12 - sy)], fill=(245, 232, 210, 190))
     # Handle
-    d.rectangle([13 + dx, 23 + basket_dy, 21 + dx, 29 + basket_dy], fill=(28, 28, 32, 255), outline=(130, 134, 144, 255))
+    d.rectangle([12 + dx, 18 + basket_dy, 19 + dx, 23 + basket_dy], fill=(28, 28, 32, 255), outline=(130, 134, 144, 255))
 
     # Central HAL-9000 red rotary dial
     eye_outer = (108, 20, 20, 255)
@@ -555,14 +557,14 @@ def draw_airfryer(mode="off", frame=0):
         eye_outer = (32, 26, 26, 255)
         eye_core = (20, 18, 18, 255)
 
-    d.ellipse([12 + dx, 7, 22 + dx, 17], fill=eye_outer, outline=(18, 18, 22, 255))
-    d.ellipse([14 + dx, 9, 20 + dx, 15], fill=eye_core)
+    d.ellipse([11 + dx, 4, 20 + dx, 13], fill=eye_outer, outline=(18, 18, 22, 255))
+    d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
     if mode in ("red_eye", "cooking", "open_trap", "overdrive"):
-        d.point([(16 + dx, 10)], fill=(255, 230, 210, 255))
+        d.point([(14 + dx, 7)], fill=(255, 230, 210, 255))
     if mode == "destroyed":
         # Cracks & smoke
-        d.line([(9, 8), (18, 15), (25, 11)], fill=(200, 220, 255, 180) if frame == 0 else (90, 90, 95, 220))
-        d.ellipse([14, 0 if frame else 2, 20, 6], fill=(130, 130, 138, 150))
+        d.line([(8, 5), (16, 11), (22, 8)], fill=(200, 220, 255, 180) if frame == 0 else (90, 90, 95, 220))
+        d.ellipse([12, 0 if frame else 1, 18, 5], fill=(130, 130, 138, 150))
     return img
 
 
@@ -1055,13 +1057,20 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         af_loops.append(frames)
     manifest["views"].append({"name": "vAirfryer", "loops": af_loops})
 
-    # Dangling unplugged cable
-    cable = Image.new("RGBA", (14, 20), (0, 0, 0, 0))
+    # Connected power cord exiting airfryer right side, draping over table edge (22x26 px)
+    cable = Image.new("RGBA", (22, 26), (0, 0, 0, 0))
     cd = ImageDraw.Draw(cable)
-    cd.line([(3, 0), (5, 8), (4, 15)], fill=(20, 20, 24, 255), width=2)
-    cd.rectangle([2, 14, 7, 19], fill=(38, 38, 44, 255), outline=(14, 14, 16, 255))
-    cd.line([(3, 19), (3, 20)], fill=(190, 196, 204, 255))
-    cd.line([(6, 19), (6, 20)], fill=(190, 196, 204, 255))
+    cord_pts = [(0, 3), (5, 5), (10, 7), (12, 12), (11, 18)]
+    # Subtle contact shadow offset +1px right/down
+    shadow_pts = [(x + 1, y + 1) for (x, y) in cord_pts]
+    cd.line(shadow_pts, fill=(18, 10, 6, 95), width=2)
+    # Main dark charcoal cord + subtle specular highlight on tabletop curve
+    cd.line(cord_pts, fill=(22, 22, 26, 255), width=2)
+    cd.line([(1, 2), (5, 4), (9, 6)], fill=(62, 66, 74, 255), width=1)
+    # Crisp 2-prong Euro plug body & metallic prongs
+    cd.rectangle([8, 18, 14, 23], fill=(38, 40, 46, 255), outline=(14, 14, 18, 255))
+    cd.line([(10, 23), (10, 25)], fill=(204, 210, 218, 255))
+    cd.line([(12, 23), (12, 25)], fill=(204, 210, 218, 255))
     props["cableUnplugged"] = add_spr("prop_cable_unplugged.png", cable)
 
     # Scorched floor drag smudges (organic perspective-angled translucent soot)
@@ -1190,14 +1199,14 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 10, "name": "hWallShelves", "walkX": 170, "walkY": 138},
             ],
             "objects": [
-                {"name": "oAirfryer", "x": 156, "y": 62, "sprite": props["af_off"], "visible": True, "clickable": True},
-                {"name": "oManual", "x": 130, "y": 62, "sprite": props["manualProp"], "visible": True, "clickable": True},
-                {"name": "oCable", "x": 194, "y": 82, "sprite": props["cableUnplugged"], "visible": True, "clickable": True},
+                {"name": "oAirfryer", "x": 166, "y": 60, "sprite": props["af_off"], "visible": True, "clickable": True},
+                {"name": "oManual", "x": 136, "y": 59, "sprite": props["manualProp"], "visible": True, "clickable": True},
+                {"name": "oCable", "x": 193, "y": 78, "sprite": props["cableUnplugged"], "visible": True, "clickable": True},
                 {"name": "oCockroach", "x": 240, "y": 168, "sprite": props["cockroach"], "visible": False, "clickable": True},
                 {"name": "oScorchMarks", "x": 54, "y": 152, "sprite": props["scorchMarks"], "visible": False, "clickable": False},
                 {"name": "oRedHotLatch", "x": 400, "y": 84, "sprite": props["redHotLatch"], "visible": False, "clickable": False},
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
-                {"name": "oCroquettesPlate", "x": 198, "y": 62, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
+                {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
             ],
         },
@@ -1243,7 +1252,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 6, "name": "hPottedPlants", "walkX": 148, "walkY": 156},
             ],
             "objects": [
-                {"name": "oTerraceAirfryer", "x": 274, "y": 106, "sprite": props["af_off"], "visible": False, "clickable": True},
+                {"name": "oTerraceAirfryer", "x": 276, "y": 105, "sprite": props["af_off"], "visible": False, "clickable": True},
                 {"name": "oTrashLed", "x": 38, "y": 134, "sprite": props["trashLed"], "visible": False, "clickable": False},
                 {"name": "oSobrassadaPlate", "x": 280, "y": 108, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
             ],

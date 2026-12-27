@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed `gPendingItem` `UseInv` race condition in `VerbUI.asc` / `GlobalScript.asc` by deferring cleanup to the next `repeatedly_execute()` tick via `gClearPendingNextTick`.
 - Locked the Kitchen terrace door throughout Act 3 (`room3.asc`) so players cannot walk back out after locking the airfryer outside at the end of Act 2.
 - Guarded `LoseInventory` calls for `iToyGoku`, `iToyBatman`, and `iToyRedCar` in `room3.asc` with `HasInventory` checks (and guarded `ActiveInventory` in `VerbUI.asc`) to eliminate runtime warnings.
+- Fixed Kitchen airfryer proportions (`32×31px` with tabletop contact shadow), redrew the power cord (`22×26px`) so it physically exits the airfryer's lower-right side and drapes over the table edge into a crisp 2-prong Euro plug, and realigned `oAirfryer`, `oCable`, `oManual`, `oCroquettesPlate`, `oTerraceAirfryer`, and `kitchen_hotspots.png` (`tools/generate_art.py`, `tools/playtest.py`).
 - Fixed Kitchen object bottom-left Y coordinates (`oAirfryer`, `oManual`, `oCroquettesPlate`, `oCable`), `kitchen_hotspots.png`, and Living Room walkable mask (`living_walk.png`) / door entry coordinates (`room4.asc`, `room7.asc`).
 
 ## [0.1.0] - 2026-12-26

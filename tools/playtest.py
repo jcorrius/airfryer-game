@@ -32,7 +32,7 @@ SCRIPT_FULL_ENDING_A = [
     "BANNER_SNAP 03c_banner_legibility",
     "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & give/talk to Eliott",
     "GUI 0 4",  # PICK UP
-    "CLICK 138 56",
+    "CLICK 144 52",
     "WAIT 4",
     "GUI 0 7",  # USE
     "INV 1",    # iManual
@@ -45,13 +45,13 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 4",
     "GUI 0 7",  # USE
     "INV 2",    # iCroquettes
-    "CLICK 172 46",  # oAirfryer
+    "CLICK 180 46",  # oAirfryer
     "WAIT 6",
     "LOG_STATE after_p12",
     "SNAP 04_act1_eyebrow_burned",
     "# Puzzle 1.3: Pull unplugged cable (oCable at 194,82 bottom-left) & leave via Hallway door",
     "GUI 0 9",  # PULL
-    "CLICK 200 72",
+    "CLICK 204 72",
     "WAIT 4",
     "CLICK 430 68",  # hHallwayDoor -> triggers PING! and Act 2!",
     "WAIT 6",
@@ -103,14 +103,14 @@ SCRIPT_FULL_ENDING_A = [
     "# Puzzle 2.1: Use toy (iToyGoku=5) on Airfryer",
     "GUI 0 7",  # USE
     "INV 5",
-    "CLICK 172 46",
+    "CLICK 180 46",
     "WAIT 8",
     "LOG_STATE after_p21",
     "SNAP 10_act2_night_cockroach",
     "# Puzzle 2.2: Use golden sculpture (8) on Airfryer -> cockroach hunted",
     "GUI 0 7",  # USE
     "INV 8",
-    "CLICK 172 46",
+    "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p22",
     "# Puzzle 2.3: Switch to Adria (TAB), pick up kitchen cloth, use on Airfryer -> Terrace",
@@ -121,7 +121,7 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 2",
     "GUI 0 7",  # USE
     "INV 3",
-    "CLICK 172 46",  # Airfryer -> carried to Terrace
+    "CLICK 180 46",  # Airfryer -> carried to Terrace
     "WAIT 5",
     "ASSERT_ROOM 5",
     "SNAP 11_terrace_night",
@@ -139,7 +139,7 @@ SCRIPT_FULL_ENDING_A = [
     "# Puzzle 3.1: Use smartphone (13) on Airfryer -> photo + Eliott trapped",
     "GUI 0 7",  # USE
     "INV 13",
-    "CLICK 172 46",
+    "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p31_trap",
     "SNAP 13_act3_eliott_trapped",
@@ -163,11 +163,11 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 3",
     "GUI 0 7",  # USE
     "INV 15",
-    "CLICK 172 46",  # Airfryer -> CRAC-XSSS!
+    "CLICK 180 46",  # Airfryer -> CRAC-XSSS!
     "WAIT 6",
     "GUI 0 7",  # USE
     "INV 14",
-    "CLICK 172 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue!
+    "CLICK 180 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue!
     "WAIT 8",
     "LOG_STATE epilogue_start",
     "ASSERT_ACT 4",
