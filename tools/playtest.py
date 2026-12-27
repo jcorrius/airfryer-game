@@ -36,12 +36,15 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 6",  # TALK TO
     "CLICK 128 140",  # Eliott (hints yellow manual on table)
     "WAIT 2",
-    "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & give/talk to Eliott",
+    "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & test real screen-coord inventory clicks",
     "GUI 0 4",  # PICK UP
     "CLICK 144 52",
     "WAIT 4",
+    "GUI 0 5",  # LOOK AT
+    "INV_AT 272 225",  # examine iSmartphone (slot 1) via screen coords!
+    "WAIT 2",
     "GUI 0 7",  # USE
-    "INV 1",    # iManual
+    "INV_AT 316 225",  # select iManual (slot 2) via screen coords!
     "CLICK 128 140",  # Eliott
     "WAIT 4",
     "LOG_STATE after_p11",
@@ -293,7 +296,7 @@ def run_scenario(name, lines, seed_save_from=None):
 
     print(f"\n=== Running playtest scenario: {name} ===")
     cmd = [
-        "timeout", "120",
+        "timeout", "180",
         "/usr/bin/ags",
         "--windowed",
         "--background",

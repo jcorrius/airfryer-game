@@ -23,6 +23,7 @@ import void ClearPendingVerb();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);
+import void HandleInventoryScreenClick(int sx, int sy, MouseButton button);
 import void HandlePlayAreaClick(int sx, int sy, MouseButton button);
 import void HandleGuiClickByIds(int guiId, int ctrlId);
 import bool IsTwoStepVerb(VerbId v);
