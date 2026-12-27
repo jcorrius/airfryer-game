@@ -241,6 +241,14 @@
     "gag_cannot_leave_terrace": "¡Primero deja la airfryer en la mesa exterior!",
     "act2_night_hallway": "Papá, ¿has oído ese CLAC en la cocina? ¡La máquina se ha encendido sola!",
     "act3_hallway_adria": "¿Treinta y ocho grados en el pasillo a las tres de la madrugada?! ¿Por qué sale esa luz roja de la cocina?!",
-    "act3_hallway_eliott": "Te lo dije, papá... ha vuelto a entrar. Y tiene hambre."
+    "act3_hallway_eliott": "Te lo dije, papá... ha vuelto a entrar. Y tiene hambre.",
+    "door_closed_adria": "Está cerrada.",
+    "door_closed_eliott": "Está cerrada, papá.",
+    "door_open_look_adria": "Está abierta de par en par.",
+    "door_open_look_eliott": "¡Está abierta!",
+    "door_already_open": "Ya está abierta.",
+    "door_already_closed": "Ya está cerrada.",
+    "door_no_door_archway": "Es un arco abierto, aquí no hay puerta que abrir ni cerrar.",
+    "act3_terrace_locked": "Cerrada a cal y canto desde anoche... ¡y el marco arde!"
   }
 }

@@ -243,5 +243,13 @@ enum LocaleKey {
   eStr_dlg_act2_night_hallway = 233,
   eStr_dlg_act3_hallway_adria = 234,
   eStr_dlg_act3_hallway_eliott = 235,
-  eStr_Count = 236
+  eStr_dlg_door_closed_adria = 236,
+  eStr_dlg_door_closed_eliott = 237,
+  eStr_dlg_door_open_look_adria = 238,
+  eStr_dlg_door_open_look_eliott = 239,
+  eStr_dlg_door_already_open = 240,
+  eStr_dlg_door_already_closed = 241,
+  eStr_dlg_door_no_door_archway = 242,
+  eStr_dlg_act3_terrace_locked = 243,
+  eStr_Count = 244
 };

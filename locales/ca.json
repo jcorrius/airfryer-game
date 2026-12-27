@@ -241,6 +241,14 @@
     "gag_cannot_leave_terrace": "Primer deixa l'airfryer a la taula d'exterior!",
     "act2_night_hallway": "Papa, has sentit aquest CLAC dins sa cuina? Sa màquina s’ha despertat tota sola!",
     "act3_hallway_adria": "Trenta-vuit graus al passadís a les tres de la matinada?! Per què surt aquesta llum vermella de la cuina?!",
-    "act3_hallway_eliott": "T’ho he dit, papa... ha tornat a entrar. I té gana."
+    "act3_hallway_eliott": "T’ho he dit, papa... ha tornat a entrar. I té gana.",
+    "door_closed_adria": "Està tancada.",
+    "door_closed_eliott": "És tancada, papa.",
+    "door_open_look_adria": "Està oberta de bat a bat.",
+    "door_open_look_eliott": "Idò és oberta!",
+    "door_already_open": "Ja està oberta.",
+    "door_already_closed": "Ja està tancada.",
+    "door_no_door_archway": "És un arc obert, aquí no hi ha cap porta per obrir ni tancar.",
+    "act3_terrace_locked": "Tancada amb pany i forrellat des d'ahir... i el marc crema!"
   }
 }

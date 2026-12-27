@@ -75,6 +75,11 @@ import bool gAct2LivingPlayed;
 import bool gAct2NightHallwayPlayed;
 import bool gAct3HallwayPlayed;
 
+import bool gDoorKitchenOpen;
+import bool gDoorBedroomOpen;
+import bool gDoorBathroomOpen;
+import bool gDoorTerraceOpen;
+
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;
 import int gPendingAdriaX;
@@ -97,6 +102,8 @@ import void UpdateMusicForState();
 import void SayActive(LocaleKey key);
 import void SayAdria(LocaleKey key);
 import void SayEliott(LocaleKey key);
+import void SayDoorClosed();
+import void SayDoorOpenLook();
 import void HideAllGameplayUI();
 import void TransitionToRoom(int targetRoom, int x, int y, CharacterDirection dir);
 import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay, CharacterDirection adir, int ex, int ey, CharacterDirection edir, CharacterId activeChar);

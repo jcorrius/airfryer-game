@@ -241,6 +241,14 @@
     "gag_cannot_leave_terrace": "Put the airfryer down on the outdoor table first!",
     "act2_night_hallway": "Dad, did you hear that CLAC from the kitchen? The machine woke up on its own!",
     "act3_hallway_adria": "Thirty-eight degrees in the hallway at three in the morning?! Why is there red light pouring out of the kitchen?!",
-    "act3_hallway_eliott": "I told you, Dad... it came back inside. And it’s hungry."
+    "act3_hallway_eliott": "I told you, Dad... it came back inside. And it’s hungry.",
+    "door_closed_adria": "It's closed.",
+    "door_closed_eliott": "It's closed, Dad.",
+    "door_open_look_adria": "It's wide open.",
+    "door_open_look_eliott": "It's open!",
+    "door_already_open": "It's already open.",
+    "door_already_closed": "It's already closed.",
+    "door_no_door_archway": "It's an open archway—there's no door to open or close.",
+    "act3_terrace_locked": "Locked tight from last night—and the metal frame is burning hot!"
   }
 }

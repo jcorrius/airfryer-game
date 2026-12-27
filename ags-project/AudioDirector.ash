@@ -18,3 +18,6 @@ import void PlayCracXsss();
 import void PlayClang();
 import void PlayWallapopDing();
 import void PlayUiClick();
+import void PlayDoorOpen();
+import void PlayDoorClose();
+import void PlayDoorSlide();

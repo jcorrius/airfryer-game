@@ -753,7 +753,7 @@ def draw_item_icon(name):
     return img
 
 
-def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False):
+def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False, overwrite_doors=False):
     print("Generating/syncing pixel-art sprites, animations, 16 inventory icons, and UI elements...")
     manifest = {
         "sprites": [],  # list of {id, file, alpha}
@@ -762,7 +762,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     }
     next_id = 1
 
-    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False, is_patch=False):
+    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False, is_patch=False, is_door=False):
         nonlocal next_id
         folder = os.path.join(ART, subdir)
         path = os.path.join(folder, name)
@@ -774,6 +774,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 or (overwrite_chars and is_char)
                 or (overwrite_ui and subdir == "ui")
                 or (overwrite_patches and is_patch)
+                or (overwrite_doors and is_door)
             ),
         )
         sid = next_id
@@ -1379,6 +1380,306 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             liv_patch[y, x, 3] = 255
     props["patchNoTool"] = add_spr("patch_living_no_tool.png", Image.fromarray(liv_patch, "RGBA"), alpha=False, is_patch=True)
 
+    # --- Pixel-matched, lighting-matched Door Overlays (20 sprites) ---
+    hall_bg_names = ["hallway_normal.png", "hallway_red_night.png"]
+    terrace_bg_names = ["terrace_night.png", "terrace_morning.png"]
+
+    def make_panel_door_rgb(w, h, base_col, dark_col, hi_col, edge_col, handle_side="right", handle_y_frac=0.54, under_glow=None):
+        """Draw a crisp 4-panel wooden door matching the repo's 90s LucasArts pixel-art style."""
+        im = Image.new("RGBA", (w, h), (*base_col, 255))
+        d = ImageDraw.Draw(im)
+        # Subtle vertical wood grain
+        rng_w = np.random.default_rng(w * 31 + h)
+        for x in range(w):
+            delta = int(rng_w.integers(-5, 6))
+            col = tuple(int(np.clip(c + delta, 0, 255)) for c in base_col) + (255,)
+            d.line([(x, 0), (x, h - 1)], fill=col)
+        # Outer frame outline
+        d.rectangle([0, 0, w - 1, h - 1], outline=(*edge_col, 255))
+        d.line([(1, 1), (w - 2, 1)], fill=(*hi_col, 255))
+        # 4 recessed panels (2x2 or 1x2 when narrow)
+        px_l = max(5, w // 7)
+        px_r = w - 1 - px_l
+        mid_x = w // 2
+        top_y0 = max(6, int(h * 0.08))
+        top_y1 = int(h * 0.44)
+        bot_y0 = int(h * 0.56)
+        bot_y1 = min(h - 7, int(h * 0.90))
+        panels = []
+        if w >= 42:
+            panels = [
+                (px_l, top_y0, mid_x - 2, top_y1),
+                (mid_x + 2, top_y0, px_r, top_y1),
+                (px_l, bot_y0, mid_x - 2, bot_y1),
+                (mid_x + 2, bot_y0, px_r, bot_y1),
+            ]
+        else:
+            panels = [(px_l, top_y0, px_r, top_y1), (px_l, bot_y0, px_r, bot_y1)]
+        for x0, y0, x1, y1 in panels:
+            d.rectangle([x0, y0, x1, y1], fill=(*dark_col, 255), outline=(*edge_col, 255))
+            d.line([(x0 + 1, y1 - 1), (x1 - 1, y1 - 1)], fill=(*hi_col, 255))
+            d.line([(x1 - 1, y0 + 1), (x1 - 1, y1 - 1)], fill=(*hi_col, 255))
+            d.rectangle([x0 + 2, y0 + 2, x1 - 2, y1 - 2], fill=(*base_col, 255))
+        # Brass knob or metallic lever handle
+        hy = int(h * handle_y_frac)
+        if handle_side == "right":
+            hx = w - max(6, w // 8)
+            d.ellipse([hx - 2, hy - 2, hx + 2, hy + 2], fill=(214, 168, 72, 255), outline=(*edge_col, 255))
+            d.point([(hx - 1, hy - 1)], fill=(252, 224, 146, 255))
+        else:
+            hx = max(6, w // 8)
+            d.rectangle([hx - 2, hy - 2, hx + 2, hy + 3], fill=(168, 174, 184, 255), outline=(*edge_col, 255))
+            d.rectangle([hx - 1, hy, hx + 6, hy + 2], fill=(208, 214, 224, 255), outline=(*edge_col, 255))
+        if under_glow is not None:
+            d.rectangle([1, h - 3, w - 2, h - 2], fill=(*under_glow, 255))
+        return im
+
+    # 1. Hallway -> Bathroom closed door (57x171 at x=28, y=186, 2 lighting frames)
+    for hi, hname in enumerate(hall_bg_names):
+        harr = load_bg_arr(hname)
+        wood_sample = harr[50:120, 278:320, :3]
+        base_c = tuple(int(np.clip(v * (0.76 if hi == 1 else 0.90), 0, 255)) for v in np.median(wood_sample.reshape(-1, 3), axis=0))
+        dark_c = tuple(int(np.clip(c * 0.66, 0, 255)) for c in base_c)
+        hi_c = tuple(int(np.clip(c * 1.24, 0, 255)) for c in base_c)
+        edge_c = tuple(int(np.clip(c * 0.30, 0, 255)) for c in base_c)
+        door_flat = make_panel_door_rgb(57, 171, base_c, dark_c, hi_c, edge_c, handle_side="right", handle_y_frac=0.52)
+        # Apply subtle natural depth vignette (top/bottom doorway shadow) so it sits natively in frame
+        df_arr = np.array(door_flat, dtype=np.float32)
+        for ly in range(171):
+            v_shade = 1.0 - 0.22 * (ly / 170.0) ** 1.8
+            if ly < 10:
+                v_shade *= 0.72 + 0.28 * (ly / 10.0)
+            df_arr[ly, :, :3] *= v_shade
+        for lx in range(57):
+            h_shade = 0.88 + 0.12 * np.sin((lx / 56.0) * np.pi)
+            df_arr[:, lx, :3] *= h_shade
+        src_arr = np.clip(df_arr, 0, 255).astype(np.uint8)
+        # Perspective shear matching exact measured blue opening (28,16)->(84,35)
+        dst_arr = np.zeros((171, 57, 4), dtype=np.uint8)
+        for lx in range(57):
+            t = lx / 56.0
+            y_top = int(round(0 + 19.0 * t))
+            y_bot = 170
+            span = max(1, y_bot - y_top + 1)
+            for ly in range(y_top, y_bot + 1):
+                sy = int(round((ly - y_top) / max(1, span - 1) * 170))
+                dst_arr[ly, lx] = src_arr[min(170, max(0, sy)), lx]
+        # Crisp dark outline along inner frame edge + subtle threshold shadow
+        bath_closed = Image.fromarray(dst_arr, "RGBA")
+        bd = ImageDraw.Draw(bath_closed)
+        bd.line([(0, 0), (56, 19)], fill=(*edge_c, 255), width=2)
+        bd.line([(0, 0), (0, 170)], fill=(*edge_c, 255))
+        bd.line([(56, 19), (56, 170)], fill=(*edge_c, 255))
+        bd.line([(0, 170), (56, 170)], fill=(18, 8, 6, 255))
+        props[f"doorHallBathClosed{hi}"] = add_spr(f"door_hall_bath_closed_{hi}.png", bath_closed, alpha=True, is_door=True)
+
+    # 2. Hallway -> Kitchen closed door (59x129 at x=163, y=166, 2 lighting frames)
+    for hi, hname in enumerate(hall_bg_names):
+        harr = load_bg_arr(hname)
+        bed_crop = harr[38:167, 271:327, :3].astype(np.uint8)
+        kit_door = Image.fromarray(bed_crop, "RGB").resize((59, 129), Image.Resampling.NEAREST).convert("RGBA")
+        kd = ImageDraw.Draw(kit_door)
+        kd.rectangle([0, 0, 58, 128], outline=(24, 10, 8, 255))
+        if hi == 1:
+            # Eerie crimson Act 3 sauna light leaking under the closed kitchen door!
+            kd.rectangle([2, 126, 56, 128], fill=(255, 58, 30, 255))
+            kd.line([(4, 125), (54, 125)], fill=(195, 28, 16, 255))
+        props[f"doorHallKitchenClosed{hi}"] = add_spr(f"door_hall_kitchen_closed_{hi}.png", kit_door, alpha=False, is_door=True)
+
+    # 3. Hallway -> Eliott's Bedroom open doorway (56x127 at x=272, y=165, 2 lighting frames)
+    bed_full = load_bg_arr("bedroom_day.png")
+    for hi, hname in enumerate(hall_bg_names):
+        # Crop warm bedroom interior (wall, bed edge, terracotta tiles, window light)
+        peek = bed_full[36:182, 82:216, :3].astype(np.float32)
+        if hi == 1:
+            # Match red-night hallway lighting
+            peek[:, :, 0] = np.clip(peek[:, :, 0] * 0.62 + 24, 0, 255)
+            peek[:, :, 1] = np.clip(peek[:, :, 1] * 0.24, 0, 255)
+            peek[:, :, 2] = np.clip(peek[:, :, 2] * 0.22, 0, 255)
+        else:
+            peek = np.clip(peek * 0.86, 0, 255)
+        peek_im = Image.fromarray(peek.astype(np.uint8), "RGB").resize((56, 127), Image.Resampling.BILINEAR).convert("RGBA")
+        # Darken top & left edges for doorway depth
+        pd_arr = np.array(peek_im, dtype=np.float32)
+        for y in range(14):
+            pd_arr[y, :, :3] *= 0.62 + 0.38 * (y / 14.0)
+        for x in range(8):
+            pd_arr[:, x, :3] *= 0.60 + 0.40 * (x / 8.0)
+        peek_im = Image.fromarray(np.clip(pd_arr, 0, 255).astype(np.uint8), "RGBA")
+        # Draw inward-swung wooden door edge along right jamb (mirrors open Kitchen door next to it!)
+        harr = load_bg_arr(hname)
+        wood_col = tuple(int(v) for v in np.median(harr[50:120, 210:218, :3].reshape(-1, 3), axis=0))
+        wood_dark = tuple(int(np.clip(c * 0.58, 0, 255)) for c in wood_col)
+        wood_hi = tuple(int(np.clip(c * 1.25, 0, 255)) for c in wood_col)
+        od = ImageDraw.Draw(peek_im)
+        od.polygon([(46, 8), (55, 0), (55, 126), (46, 118)], fill=(*wood_col, 255), outline=(28, 12, 8, 255))
+        od.line([(46, 8), (46, 118)], fill=(*wood_hi, 255))
+        od.rectangle([48, 20, 53, 56], fill=(*wood_dark, 255))
+        od.rectangle([48, 68, 53, 108], fill=(*wood_dark, 255))
+        # Tiny inner brass knob
+        od.ellipse([47, 61, 49, 64], fill=(216, 174, 80, 255))
+        # Dark top lintel bevel
+        od.line([(0, 0), (55, 0)], fill=(20, 8, 6, 255))
+        od.line([(0, 0), (0, 126)], fill=(28, 12, 8, 255))
+        props[f"doorHallEliottOpen{hi}"] = add_spr(f"door_hall_eliott_open_{hi}.png", peek_im, alpha=False, is_door=True)
+
+    # 4. Bedroom -> Hallway open doorway (55x188 at x=26, y=187, 1 frame)
+    hall_full = load_bg_arr("hallway_normal.png")
+    bed_peek_src = hall_full[16:184, 326:412, :3].astype(np.float32)
+    bed_peek = np.array(Image.fromarray(np.clip(bed_peek_src, 0, 255).astype(np.uint8), "RGB").resize((55, 188), Image.Resampling.BILINEAR).convert("RGBA"))
+    bed_open_arr = np.zeros((188, 55, 4), dtype=np.uint8)
+    for lx in range(55):
+        t = lx / 54.0
+        # Exact slanted door bottom measured in bedroom_day.png: (26,187) -> (80,150)
+        y_bot = int(round(187.0 - 35.0 * t))
+        for ly in range(0, min(188, y_bot + 1)):
+            # Slight interior depth shadow toward hinge jamb
+            shade = 0.78 + 0.22 * (1.0 - t * 0.65)
+            bed_open_arr[ly, lx, :3] = np.clip(bed_peek[ly, lx, :3] * shade, 0, 255).astype(np.uint8)
+            bed_open_arr[ly, lx, 3] = 255
+    bed_open_im = Image.fromarray(bed_open_arr, "RGBA")
+    bod = ImageDraw.Draw(bed_open_im)
+    # Inward-swung wooden door edge along right hinge jamb
+    bod.polygon([(46, 0), (54, 0), (54, 152), (46, 158)], fill=(196, 102, 42, 255), outline=(74, 24, 14, 255))
+    bod.line([(47, 0), (47, 157)], fill=(236, 144, 68, 255))
+    bod.line([(0, 187), (54, 152)], fill=(74, 24, 14, 255), width=2)
+    bod.line([(0, 0), (0, 187)], fill=(74, 24, 14, 255))
+    props["doorBedroomHallOpen"] = add_spr("door_bedroom_hall_open.png", bed_open_im, alpha=True, is_door=True)
+
+    # 5. Bathroom -> Hallway open doorway (53x188 at x=408, y=187, 1 frame)
+    bath_peek_src = hall_full[16:184, 88:162, :3].astype(np.float32)
+    bath_peek = np.array(Image.fromarray(np.clip(bath_peek_src, 0, 255).astype(np.uint8), "RGB").resize((53, 188), Image.Resampling.BILINEAR).convert("RGBA"))
+    bath_open_arr = np.zeros((188, 53, 4), dtype=np.uint8)
+    for lx in range(53):
+        t = lx / 52.0
+        # Exact slanted door bottom measured in bathroom_day.png: (408,165) -> (460,187)
+        y_bot = int(round(166.0 + 21.0 * t))
+        for ly in range(0, min(188, y_bot + 1)):
+            shade = 0.80 + 0.20 * (t * 0.7 + 0.3)
+            bath_open_arr[ly, lx, :3] = np.clip(bath_peek[ly, lx, :3] * shade, 0, 255).astype(np.uint8)
+            bath_open_arr[ly, lx, 3] = 255
+    bath_open_im = Image.fromarray(bath_open_arr, "RGBA")
+    btod = ImageDraw.Draw(bath_open_im)
+    # Inward-swung wooden door edge along left inner hinge jamb
+    btod.polygon([(0, 0), (8, 0), (8, 169), (0, 166)], fill=(168, 118, 58, 255), outline=(68, 41, 49, 255))
+    btod.line([(7, 0), (7, 168)], fill=(208, 156, 88, 255))
+    btod.line([(0, 166), (52, 187)], fill=(68, 41, 49, 255), width=2)
+    btod.line([(52, 0), (52, 187)], fill=(68, 41, 49, 255))
+    props["doorBathHallOpen"] = add_spr("door_bath_hall_open.png", bath_open_im, alpha=True, is_door=True)
+
+    # 6. Kitchen -> Terrace open sliding glass door (93x163 at x=14, y=162, 5 lighting frames)
+    for ki, kbname in enumerate(kitchen_bg_names):
+        karr = load_bg_arr(kbname)
+        op = np.zeros((163, 93, 4), dtype=np.uint8)
+        for ly in range(163):
+            gy = ly
+            # Clear central vertical mullion (local x=40..52 -> global x=54..66) by interpolating clean terrace outside
+            l_col = karr[gy, 46:53, :3].mean(axis=0)
+            r_col = karr[gy, 66:73, :3].mean(axis=0)
+            for lx in range(93):
+                gx = 14 + lx
+                # Exact measured bottom sill line: (x=20,y=141) -> (x=98,y=108)
+                sill_y = 141.0 - (gx - 20.0) * (33.0 / 78.0)
+                if ly > sill_y + 1:
+                    continue
+                if lx >= 40 and lx <= 52:
+                    t = (lx - 40) / 12.0
+                    rgb = l_col * (1.0 - t) + r_col * t
+                    op[ly, lx, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+                    op[ly, lx, 3] = 255
+                elif lx > 52 and gx <= 100:
+                    # Slight bright crispness on the open-air right side (no glass tint!)
+                    rgb = np.clip(karr[gy, gx, :3] * 1.07 + 5, 0, 255)
+                    op[ly, lx, :3] = rgb.astype(np.uint8)
+                    op[ly, lx, 3] = 255
+        op_im = Image.fromarray(op, "RGBA")
+        od_k = ImageDraw.Draw(op_im)
+        frame_dark = (52, 48, 56, 255) if ki != 3 else (74, 34, 34, 255)
+        frame_hi = (146, 134, 138, 255) if ki != 3 else (196, 118, 102, 255)
+        # Stacked sliding frame behind left fixed pane (stops cleanly at exact sill_y ~126)
+        od_k.rectangle([38, 0, 44, 126], fill=(*frame_dark[:3], 255), outline=(22, 18, 24, 255))
+        od_k.line([(42, 0), (42, 126)], fill=frame_hi)
+        # Vertical pull handle on left stacked door edge
+        od_k.rectangle([35, 58, 37, 74], fill=(184, 188, 198, 255), outline=(28, 24, 30, 255))
+        # Subtle recessed bright aluminum track right along exact sill (x=58..100 -> local 44..86)
+        od_k.line([(44, 125), (86, 107)], fill=(120, 116, 124, 210), width=2)
+        od_k.line([(44, 127), (86, 109)], fill=(36, 30, 38, 210), width=2)
+        # Thin white glint indicating glass ONLY on left stacked pane (0..38)
+        od_k.line([(8, 22), (24, 6)], fill=(255, 248, 232, 95), width=2)
+        od_k.line([(12, 30), (30, 12)], fill=(255, 248, 232, 70), width=1)
+        props[f"doorKitchenTerraceOpen{ki}"] = add_spr(f"door_kitchen_terrace_open_{ki}.png", op_im, alpha=True, is_door=True)
+
+    # 7. Kitchen -> Hallway closed door (79x119 at x=394, y=118, 5 lighting frames)
+    k_sunset = load_bg_arr("kitchen_sunset.png")
+    for ki, kbname in enumerate(kitchen_bg_names):
+        karr = load_bg_arr(kbname)
+        wood_s = karr[14:64, 446:466, :3]
+        base_c = tuple(int(v) for v in np.median(wood_s.reshape(-1, 3), axis=0))
+        dark_c = tuple(int(np.clip(c * 0.65, 0, 255)) for c in base_c)
+        hi_c = tuple(int(np.clip(c * 1.24, 0, 255)) for c in base_c)
+        edge_c = tuple(int(np.clip(c * 0.34, 0, 255)) for c in base_c)
+        wall_col = tuple(int(v) for v in np.median(karr[12:58, 384:391, :3].reshape(-1, 3), axis=0))
+
+        kh = Image.new("RGBA", (79, 119), (0, 0, 0, 0))
+        # Paint clean kitchen wall where the old swung-open door sat (local x=48..78 -> global x=442..472)
+        khd = ImageDraw.Draw(kh)
+        khd.rectangle([48, 0, 78, 102], fill=(*wall_col, 255))
+        # Subtle wall trim seam
+        khd.line([(48, 0), (48, 102)], fill=(*edge_c, 255))
+
+        # Paint closed paneled wooden door across dark hallway opening (local x=2..48 -> global x=396..442)
+        door_im = make_panel_door_rgb(47, 98, base_c, dark_c, hi_c, edge_c, handle_side="left", handle_y_frac=0.57)
+        kh.paste(door_im, (2, 0))
+
+        # Foreground counter & faucet alpha mask using kitchen_sunset reference silhouette
+        kh_arr = np.array(kh)
+        for ly in range(119):
+            gy = ly
+            for lx in range(79):
+                gx = 394 + lx
+                # Mask out everything strictly below the diagonal marble counter edge
+                counter_y = 68.0 if gx < 398 else (77.0 + (gx - 400) * 0.34)
+                if gy >= counter_y:
+                    kh_arr[ly, lx, 3] = 0
+                elif gy >= 66 and k_sunset[gy, gx, :3].mean() > 118 and k_sunset[gy, gx, 2] > 95:
+                    # Preserve foreground faucet chrome / marble lip highlights cleanly
+                    kh_arr[ly, lx, 3] = 0
+        props[f"doorKitchenHallClosed{ki}"] = add_spr(
+            f"door_kitchen_hall_closed_{ki}.png",
+            Image.fromarray(kh_arr, "RGBA"),
+            alpha=True,
+            is_door=True,
+        )
+
+    # 8. Terrace -> Kitchen closed sliding glass door (54x188 at x=426, y=187, 2 lighting frames)
+    for ti, tname in enumerate(terrace_bg_names):
+        tarr = load_bg_arr(tname)
+        sc = np.zeros((188, 54, 4), dtype=np.uint8)
+        tint = np.array([115, 145, 185], dtype=np.float32) if ti == 0 else np.array([196, 224, 242], dtype=np.float32)
+        alpha_glass = 115 if ti == 0 else 96
+        for ly in range(188):
+            for lx in range(54):
+                # Slanted bottom aluminum rail matching terrace door track
+                rail_y = int(round(170.0 + 16.0 * (lx / 53.0)))
+                if lx >= 6 and ly < rail_y:
+                    sc[ly, lx, :3] = tint.astype(np.uint8)
+                    sc[ly, lx, 3] = alpha_glass
+        sc_im = Image.fromarray(sc, "RGBA")
+        scd = ImageDraw.Draw(sc_im)
+        # Outer dark aluminum vertical door stile (left edge of closed sliding pane)
+        scd.rectangle([2, 0, 8, 174], fill=(56, 62, 76, 255), outline=(22, 24, 34, 255))
+        scd.line([(6, 0), (6, 172)], fill=(122, 134, 152, 255))
+        # Vertical metallic pull handle
+        scd.rectangle([9, 82, 12, 108], fill=(182, 190, 202, 255), outline=(26, 28, 36, 255))
+        # Diagonal crisp white specular reflection streaks across closed glass
+        scd.line([(16, 48), (44, 12)], fill=(245, 250, 255, 130), width=3)
+        scd.line([(20, 62), (48, 26)], fill=(245, 250, 255, 95), width=2)
+        scd.line([(18, 138), (42, 106)], fill=(245, 250, 255, 85), width=2)
+        # Bottom aluminum rail
+        scd.line([(2, 171), (53, 186)], fill=(48, 54, 68, 255), width=5)
+        scd.line([(2, 169), (53, 184)], fill=(132, 144, 162, 255), width=1)
+        props[f"doorTerraceSlidingClosed{ti}"] = add_spr(f"door_terrace_sliding_closed_{ti}.png", sc_im, alpha=True, is_door=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -1430,12 +1731,14 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oCable", "x": 193, "y": 78, "sprite": props["cableUnplugged"], "visible": True, "clickable": True},
                 {"name": "oCockroach", "x": 240, "y": 168, "sprite": props["cockroach"], "visible": False, "clickable": True},
                 {"name": "oScorchMarks", "x": 54, "y": 152, "sprite": props["scorchMarks"], "visible": False, "clickable": False},
-                {"name": "oRedHotLatch", "x": 400, "y": 84, "sprite": props["redHotLatch"], "visible": False, "clickable": False},
+                {"name": "oRedHotLatch", "x": 397, "y": 63, "sprite": props["redHotLatch"], "visible": False, "clickable": False},
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
                 {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
                 {"name": "oPatchNoCloth", "x": 406, "y": 185, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
                 {"name": "oPatchNoPot", "x": 361, "y": 97, "sprite": props["patchNoPot0"], "visible": False, "clickable": False},
+                {"name": "oDoorTerraceOpen", "x": 14, "y": 162, "sprite": props["doorKitchenTerraceOpen0"], "visible": False, "clickable": False},
+                {"name": "oDoorHallwayClosed", "x": 394, "y": 118, "sprite": props["doorKitchenHallClosed0"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -1460,7 +1763,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 10, "name": "hComicsLeft", "walkX": 128, "walkY": 174},
                 {"id": 11, "name": "hComicsRight", "walkX": 364, "walkY": 174},
             ],
-            "objects": [],
+            "objects": [
+                {"name": "oDoorBathClosed", "x": 28, "y": 186, "sprite": props["doorHallBathClosed0"], "visible": True, "clickable": False},
+                {"name": "oDoorKitchenClosed", "x": 163, "y": 166, "sprite": props["doorHallKitchenClosed0"], "visible": False, "clickable": False},
+                {"name": "oDoorEliottOpen", "x": 272, "y": 165, "sprite": props["doorHallEliottOpen0"], "visible": False, "clickable": False},
+            ],
         },
         {
             "number": 5, "name": "Terrace", "showPlayer": True,
@@ -1483,6 +1790,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oTerraceAirfryer", "x": 276, "y": 105, "sprite": props["af_off"], "visible": False, "clickable": True},
                 {"name": "oTrashLed", "x": 38, "y": 134, "sprite": props["trashLed"], "visible": False, "clickable": False},
                 {"name": "oSobrassadaPlate", "x": 280, "y": 108, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
+                {"name": "oDoorSlidingClosed", "x": 426, "y": 187, "sprite": props["doorTerraceSlidingClosed0"], "visible": True, "clickable": False},
             ],
         },
         {
@@ -1503,6 +1811,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "objects": [
                 {"name": "oMicPlush", "x": 106, "y": 106, "sprite": props["micProp"], "visible": True, "clickable": True},
                 {"name": "oPatchNoToys", "x": 230, "y": 138, "sprite": props["patchNoToys"], "visible": False, "clickable": False},
+                {"name": "oDoorHallwayOpen", "x": 26, "y": 187, "sprite": props["doorBedroomHallOpen"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -1544,6 +1853,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "objects": [
                 {"name": "oPatchNoTowel", "x": 196, "y": 128, "sprite": props["patchNoTowel"], "visible": False, "clickable": False},
                 {"name": "oSlipper", "x": 132, "y": 160, "sprite": props["slipperProp"], "visible": True, "clickable": True},
+                {"name": "oDoorHallwayOpen", "x": 408, "y": 187, "sprite": props["doorBathHallOpen"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -1601,6 +1911,26 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_PATCH_NO_POT_2 {manifest['props']['patchNoPot2']}",
         f"#define SPR_PATCH_NO_POT_3 {manifest['props']['patchNoPot3']}",
         f"#define SPR_PATCH_NO_POT_4 {manifest['props']['patchNoPot4']}",
+        f"#define SPR_DOOR_HALL_BATH_CLOSED_0 {manifest['props']['doorHallBathClosed0']}",
+        f"#define SPR_DOOR_HALL_BATH_CLOSED_1 {manifest['props']['doorHallBathClosed1']}",
+        f"#define SPR_DOOR_HALL_KITCHEN_CLOSED_0 {manifest['props']['doorHallKitchenClosed0']}",
+        f"#define SPR_DOOR_HALL_KITCHEN_CLOSED_1 {manifest['props']['doorHallKitchenClosed1']}",
+        f"#define SPR_DOOR_HALL_ELIOTT_OPEN_0 {manifest['props']['doorHallEliottOpen0']}",
+        f"#define SPR_DOOR_HALL_ELIOTT_OPEN_1 {manifest['props']['doorHallEliottOpen1']}",
+        f"#define SPR_DOOR_BEDROOM_HALL_OPEN {manifest['props']['doorBedroomHallOpen']}",
+        f"#define SPR_DOOR_BATH_HALL_OPEN {manifest['props']['doorBathHallOpen']}",
+        f"#define SPR_DOOR_KITCHEN_TERRACE_OPEN_0 {manifest['props']['doorKitchenTerraceOpen0']}",
+        f"#define SPR_DOOR_KITCHEN_TERRACE_OPEN_1 {manifest['props']['doorKitchenTerraceOpen1']}",
+        f"#define SPR_DOOR_KITCHEN_TERRACE_OPEN_2 {manifest['props']['doorKitchenTerraceOpen2']}",
+        f"#define SPR_DOOR_KITCHEN_TERRACE_OPEN_3 {manifest['props']['doorKitchenTerraceOpen3']}",
+        f"#define SPR_DOOR_KITCHEN_TERRACE_OPEN_4 {manifest['props']['doorKitchenTerraceOpen4']}",
+        f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_0 {manifest['props']['doorKitchenHallClosed0']}",
+        f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_1 {manifest['props']['doorKitchenHallClosed1']}",
+        f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_2 {manifest['props']['doorKitchenHallClosed2']}",
+        f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_3 {manifest['props']['doorKitchenHallClosed3']}",
+        f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_4 {manifest['props']['doorKitchenHallClosed4']}",
+        f"#define SPR_DOOR_TERRACE_SLIDING_CLOSED_0 {manifest['props']['doorTerraceSlidingClosed0']}",
+        f"#define SPR_DOOR_TERRACE_SLIDING_CLOSED_1 {manifest['props']['doorTerraceSlidingClosed1']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):
@@ -1658,6 +1988,7 @@ if __name__ == "__main__":
         masks_only = "--masks-only" in sys.argv
         ui_only = "--ui-only" in sys.argv
         patches_only = "--patches-only" in sys.argv
+        doors_only = "--doors-only" in sys.argv
         chapters_only = "--chapters-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
@@ -1665,5 +1996,5 @@ if __name__ == "__main__":
             generate_chapter_cards()
         if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "chapter_walk.png")):
             generate_masks()
-        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only)
+        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only, overwrite_doors=doors_only)
         verify()

@@ -241,6 +241,14 @@
     "gag_cannot_leave_terrace": "Pose d'abord la friteuse sur la table extérieure !",
     "act2_night_hallway": "Papa, t’as entendu ce CLAC dans la cuisine ? La machine s’est réveillée toute seule !",
     "act3_hallway_adria": "Trente-huit degrés dans le couloir à trois heures du matin ?! Pourquoi cette lumière rouge sort-elle de la cuisine ?!",
-    "act3_hallway_eliott": "Je te l’avais dit, papa... elle est rentrée. Et elle a faim."
+    "act3_hallway_eliott": "Je te l’avais dit, papa... elle est rentrée. Et elle a faim.",
+    "door_closed_adria": "Elle est fermée.",
+    "door_closed_eliott": "Elle est fermée, papa.",
+    "door_open_look_adria": "Elle est grande ouverte.",
+    "door_open_look_eliott": "Elle est ouverte !",
+    "door_already_open": "Elle est déjà ouverte.",
+    "door_already_closed": "Elle est déjà fermée.",
+    "door_no_door_archway": "C'est une arche ouverte, il n'y a aucune porte ici.",
+    "act3_terrace_locked": "Verrouillée à double tour depuis hier... et le cadre est brûlant !"
   }
 }

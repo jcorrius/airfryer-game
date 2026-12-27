@@ -1014,6 +1014,106 @@
       "id": 203,
       "file": "art/sprites/patch_living_no_tool.png",
       "alpha": false
+    },
+    {
+      "id": 204,
+      "file": "art/sprites/door_hall_bath_closed_0.png",
+      "alpha": true
+    },
+    {
+      "id": 205,
+      "file": "art/sprites/door_hall_bath_closed_1.png",
+      "alpha": true
+    },
+    {
+      "id": 206,
+      "file": "art/sprites/door_hall_kitchen_closed_0.png",
+      "alpha": false
+    },
+    {
+      "id": 207,
+      "file": "art/sprites/door_hall_kitchen_closed_1.png",
+      "alpha": false
+    },
+    {
+      "id": 208,
+      "file": "art/sprites/door_hall_eliott_open_0.png",
+      "alpha": false
+    },
+    {
+      "id": 209,
+      "file": "art/sprites/door_hall_eliott_open_1.png",
+      "alpha": false
+    },
+    {
+      "id": 210,
+      "file": "art/sprites/door_bedroom_hall_open.png",
+      "alpha": true
+    },
+    {
+      "id": 211,
+      "file": "art/sprites/door_bath_hall_open.png",
+      "alpha": true
+    },
+    {
+      "id": 212,
+      "file": "art/sprites/door_kitchen_terrace_open_0.png",
+      "alpha": true
+    },
+    {
+      "id": 213,
+      "file": "art/sprites/door_kitchen_terrace_open_1.png",
+      "alpha": true
+    },
+    {
+      "id": 214,
+      "file": "art/sprites/door_kitchen_terrace_open_2.png",
+      "alpha": true
+    },
+    {
+      "id": 215,
+      "file": "art/sprites/door_kitchen_terrace_open_3.png",
+      "alpha": true
+    },
+    {
+      "id": 216,
+      "file": "art/sprites/door_kitchen_terrace_open_4.png",
+      "alpha": true
+    },
+    {
+      "id": 217,
+      "file": "art/sprites/door_kitchen_hall_closed_0.png",
+      "alpha": true
+    },
+    {
+      "id": 218,
+      "file": "art/sprites/door_kitchen_hall_closed_1.png",
+      "alpha": true
+    },
+    {
+      "id": 219,
+      "file": "art/sprites/door_kitchen_hall_closed_2.png",
+      "alpha": true
+    },
+    {
+      "id": 220,
+      "file": "art/sprites/door_kitchen_hall_closed_3.png",
+      "alpha": true
+    },
+    {
+      "id": 221,
+      "file": "art/sprites/door_kitchen_hall_closed_4.png",
+      "alpha": true
+    },
+    {
+      "id": 222,
+      "file": "art/sprites/door_terrace_sliding_closed_0.png",
+      "alpha": true
+    },
+    {
+      "id": 223,
+      "file": "art/sprites/door_terrace_sliding_closed_1.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -1440,7 +1540,27 @@
     "patchNoPot3": 200,
     "patchNoPot4": 201,
     "patchNoToys": 202,
-    "patchNoTool": 203
+    "patchNoTool": 203,
+    "doorHallBathClosed0": 204,
+    "doorHallBathClosed1": 205,
+    "doorHallKitchenClosed0": 206,
+    "doorHallKitchenClosed1": 207,
+    "doorHallEliottOpen0": 208,
+    "doorHallEliottOpen1": 209,
+    "doorBedroomHallOpen": 210,
+    "doorBathHallOpen": 211,
+    "doorKitchenTerraceOpen0": 212,
+    "doorKitchenTerraceOpen1": 213,
+    "doorKitchenTerraceOpen2": 214,
+    "doorKitchenTerraceOpen3": 215,
+    "doorKitchenTerraceOpen4": 216,
+    "doorKitchenHallClosed0": 217,
+    "doorKitchenHallClosed1": 218,
+    "doorKitchenHallClosed2": 219,
+    "doorKitchenHallClosed3": 220,
+    "doorKitchenHallClosed4": 221,
+    "doorTerraceSlidingClosed0": 222,
+    "doorTerraceSlidingClosed1": 223
   },
   "rooms": [
     {
@@ -1601,8 +1721,8 @@
         },
         {
           "name": "oRedHotLatch",
-          "x": 400,
-          "y": 84,
+          "x": 397,
+          "y": 63,
           "sprite": 170,
           "visible": false,
           "clickable": false
@@ -1644,6 +1764,22 @@
           "x": 361,
           "y": 97,
           "sprite": 197,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oDoorTerraceOpen",
+          "x": 14,
+          "y": 162,
+          "sprite": 212,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oDoorHallwayClosed",
+          "x": 394,
+          "y": 118,
+          "sprite": 217,
           "visible": false,
           "clickable": false
         }
@@ -1730,7 +1866,32 @@
           "walkY": 174
         }
       ],
-      "objects": []
+      "objects": [
+        {
+          "name": "oDoorBathClosed",
+          "x": 28,
+          "y": 186,
+          "sprite": 204,
+          "visible": true,
+          "clickable": false
+        },
+        {
+          "name": "oDoorKitchenClosed",
+          "x": 163,
+          "y": 166,
+          "sprite": 206,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oDoorEliottOpen",
+          "x": 272,
+          "y": 165,
+          "sprite": 208,
+          "visible": false,
+          "clickable": false
+        }
+      ]
     },
     {
       "number": 5,
@@ -1810,6 +1971,14 @@
           "sprite": 187,
           "visible": false,
           "clickable": true
+        },
+        {
+          "name": "oDoorSlidingClosed",
+          "x": 426,
+          "y": 187,
+          "sprite": 222,
+          "visible": true,
+          "clickable": false
         }
       ]
     },
@@ -1883,6 +2052,14 @@
           "x": 230,
           "y": 138,
           "sprite": 202,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oDoorHallwayOpen",
+          "x": 26,
+          "y": 187,
+          "sprite": 210,
           "visible": false,
           "clickable": false
         }
@@ -2043,6 +2220,14 @@
           "sprite": 191,
           "visible": true,
           "clickable": true
+        },
+        {
+          "name": "oDoorHallwayOpen",
+          "x": 408,
+          "y": 187,
+          "sprite": 211,
+          "visible": false,
+          "clickable": false
         }
       ]
     },

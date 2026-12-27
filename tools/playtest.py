@@ -72,7 +72,14 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 4",
     "ASSERT_ROOM 4",
     "SNAP 06_hallway",
-    "# Eliott's Bedroom (door_eliott 268..328, 52..148)",
+    "# Eliott's Bedroom (door_eliott 268..328, 52..148) — verify closed-door refusal then OPEN!",
+    "CLICK 298 100",
+    "WAIT 4",
+    "ASSERT_ROOM 4",
+    "GUI 0 2",  # OPEN
+    "CLICK 298 100",
+    "WAIT 4",
+    "SNAP 06b_hallway_bedroom_open",
     "CLICK 298 100",
     "WAIT 4",
     "ASSERT_ROOM 6",
@@ -83,9 +90,12 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 114 112",  # oMicPlush
     "WAIT 3",
     "SNAP 07b_bedroom_no_toys",
-    "CLICK 46 90",  # back to Hallway
+    "CLICK 46 90",  # back to Hallway (door stays open!)
     "WAIT 4",
-    "# Bathroom (door_bathroom 14..82, 36..166)",
+    "# Bathroom (door_bathroom 14..82, 36..166) — OPEN first, then enter!",
+    "GUI 0 2",  # OPEN
+    "CLICK 48 100",
+    "WAIT 4",
     "CLICK 48 100",
     "WAIT 4",
     "ASSERT_ROOM 8",
@@ -138,11 +148,12 @@ SCRIPT_FULL_ENDING_A = [
     "SNAP 11_terrace_night",
     "CLICK 290 110",  # hOutdoorTable -> place Airfryer
     "WAIT 4",
-    "CLICK 430 92",  # hSlidingDoor -> back to Kitchen
+    "CLICK 430 92",  # hSlidingDoor -> back to Kitchen (terrace door stays open!)
     "WAIT 4",
     "ASSERT_ROOM 3",
+    "SNAP 11b_kitchen_terrace_open",
     "GUI 0 3",  # CLOSE
-    "CLICK 56 85",  # hTerraceDoor -> lock door -> Act III 03:14 Chapter Card -> Red-Lit Hallway (Room 4)!",
+    "CLICK 56 85",  # hTerraceDoor -> visually close & lock door -> Act III 03:14 Chapter Card -> Red-Lit Hallway (Room 4)!",
     "WAIT 10",
     "LOG_STATE act3_start",
     "ASSERT_ACT 3",
@@ -160,6 +171,11 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 6",
     "LOG_STATE after_p31_trap",
     "SNAP 13_act3_eliott_trapped",
+    "# Verify red-hot slammed Kitchen hallway door cannot be opened!",
+    "GUI 0 2",  # OPEN
+    "CLICK 430 68",
+    "WAIT 3",
+    "ASSERT_ROOM 3",
     "# Puzzle 3.2: Wet kitchen cloth (3) at faucet (450,108) -> use iWetCloth (4) on Eliott",
     "GUI 0 7",  # USE
     "INV 3",

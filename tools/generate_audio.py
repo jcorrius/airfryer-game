@@ -338,6 +338,40 @@ def generate_sfx():
     wood = bandpass(rng.standard_normal(n), 180, 1400) * np.exp(-t * 18)
     write_ogg("sfx_door_slam.ogg", add_reverb(bang * 1.2 + wood * 0.9, (43, 97), (0.35, 0.18)), gain=0.94)
 
+    # Door open (brass latch snick + short wooden hinge creak)
+    n = int(0.32 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    latch_env = np.exp(-t / 0.015) * (t < 0.06)
+    latch_sig = bandpass(rng.standard_normal(n), 1400, 3800) * latch_env * 1.2
+    creak_t = np.clip((t - 0.08) / 0.22, 0.0, 1.0)
+    creak_gate = ((t >= 0.08) & (t <= 0.30)).astype(np.float64) * np.sin(np.pi * creak_t)
+    creak_freq = np.where(creak_t < 0.5, 240.0 + 240.0 * creak_t, 360.0 - 140.0 * (creak_t - 0.5))
+    creak_phase = np.cumsum(creak_freq) / SAMPLE_RATE
+    creak_raw = (2.0 * (creak_phase % 1.0) - 1.0) * 0.55 + np.where((creak_phase % 1.0) < 0.3, 0.45, -0.45)
+    creak_sig = bandpass(creak_raw, 300, 1600) * creak_gate * 0.55
+    write_ogg("sfx_door_open.ogg", add_reverb(latch_sig + creak_sig, (29, 61), (0.22, 0.10)), gain=0.78)
+
+    # Door close (solid wooden panel thud + latch snick)
+    n = int(0.28 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    thud = np.sin(2.0 * np.pi * np.cumsum(95.0 - 53.0 * np.clip(t / 0.12, 0.0, 1.0)) / SAMPLE_RATE) * np.exp(-t * 16.0)
+    thud_wood = bandpass(rng.standard_normal(n), 180, 900) * np.exp(-t * 22.0) * 0.85
+    snick_t = np.maximum(t - 0.06, 0.0)
+    snick = bandpass(rng.standard_normal(n), 1600, 4200) * np.exp(-snick_t / 0.010) * (t >= 0.06) * 0.75
+    write_ogg("sfx_door_close.ogg", add_reverb(thud * 1.1 + thud_wood + snick, (31, 67), (0.24, 0.10)), gain=0.84)
+
+    # Sliding glass door (aluminum track rumble + rail hiss + frame stop)
+    n = int(0.42 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    slide_env = np.clip(t / 0.04, 0.0, 1.0) * np.clip((0.36 - t) / 0.04, 0.0, 1.0) * (t <= 0.36)
+    noise_s = rng.standard_normal(n)
+    rumble = bandpass(noise_s, 260, 1100) * slide_env * 0.75
+    hiss = bandpass(rng.standard_normal(n), 1800, 3200) * slide_env * 0.35
+    stop_t = np.maximum(t - 0.36, 0.0)
+    stop_thud = np.sin(2.0 * np.pi * np.cumsum(140.0 * np.exp(-stop_t * 35.0) + 45.0) / SAMPLE_RATE) * np.exp(-stop_t * 36.0) * (t >= 0.36) * 0.9
+    stop_clink = bandpass(rng.standard_normal(n), 900, 2600) * np.exp(-stop_t * 48.0) * (t >= 0.36) * 0.55
+    write_ogg("sfx_door_slide.ogg", add_reverb(rumble + hiss + stop_thud + stop_clink, (23, 53), (0.18, 0.08)), gain=0.80)
+
     # CRAC-XSSS! (cold water thermal shock + massive steam cloud)
     n = int(1.8 * SAMPLE_RATE)
     t = np.arange(n) / SAMPLE_RATE

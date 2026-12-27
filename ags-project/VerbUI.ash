@@ -15,6 +15,7 @@ import VerbId gCurrentVerb;
 import InventoryItem* gPendingItem;
 import bool gVerbBarEnabled;
 import bool gClearPendingNextTick;
+import bool gRightClickLook;
 
 import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);

@@ -435,6 +435,9 @@ class AgsProjectSync {
             new { name = "aSfxClang", file = "sfx_clang.ogg" },
             new { name = "aSfxWallapopDing", file = "sfx_wallapop_ding.ogg" },
             new { name = "aSfxUiClick", file = "sfx_ui_click.ogg" },
+            new { name = "aSfxDoorOpen", file = "sfx_door_open.ogg" },
+            new { name = "aSfxDoorClose", file = "sfx_door_close.ogg" },
+            new { name = "aSfxDoorSlide", file = "sfx_door_slide.ogg" },
         };
         var musSb = new StringBuilder();
         var sfxSb = new StringBuilder();
