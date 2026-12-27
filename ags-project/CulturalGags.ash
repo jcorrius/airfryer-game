@@ -7,4 +7,5 @@ import void InteractPosterTheThing();
 import void InteractComics();
 import void InteractComicsRight();
 import void SayShortMovieEasterEgg();
+import void SayRubberChickenUseGag();
 import void InteractDigitalClock();

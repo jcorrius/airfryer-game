@@ -190,7 +190,7 @@ def generate_masks():
         (3, "rect", [120, 52, 226, 72]),     # wood table
         (4, "rect", [162, 28, 198, 62]),     # airfryer spot (on tabletop!)
         (5, "rect", [340, 82, 472, 148]),    # marble counter & sink
-        (6, "rect", [244, 26, 290, 68]),     # freezer (top of fridge)
+        (6, "rect", [246, 2, 290, 38]),      # freezer (actual upper silver door)
         (7, "rect", [430, 86, 472, 128]),    # sink faucet
         (8, "rect", [355, 66, 405, 106]),    # stove / metal pot
         (9, "rect", [294, 48, 336, 86]),     # built-in oven (eyebrow reflection!)
@@ -750,6 +750,27 @@ def draw_item_icon(name):
         d.rounded_rectangle([5, 7, 26, 18], radius=3, fill=(198, 146, 82, 255), outline=ol)
         d.rounded_rectangle([7, 9, 24, 16], radius=2, fill=(216, 62, 34, 255))  # Mallorcan sobrassada!
         d.point([(11, 11), (18, 13), (21, 11)], fill=(238, 110, 62, 255))
+    elif name == "rubber_chicken":
+        # Classic LucasArts Rubber Chicken with a Pulley in the Middle!
+        yel = (248, 212, 52, 255)
+        yel_sh = (206, 160, 26, 255)
+        org = (232, 116, 36, 255)
+        red = (212, 46, 40, 255)
+        # Neck & body leaning horizontally like a zip-line trophy
+        d.ellipse([17, 7, 26, 15], fill=yel, outline=ol)  # plump body
+        d.rectangle([10, 9, 19, 13], fill=yel, outline=ol)  # neck
+        d.ellipse([5, 7, 12, 14], fill=yel, outline=ol)  # goofy head
+        d.line([(6, 6), (8, 5), (10, 6)], fill=red, width=2)  # red comb
+        d.polygon([(5, 10), (2, 11), (5, 13)], fill=org, outline=ol)  # beak
+        d.point([(8, 9), (9, 9)], fill=(255, 255, 255, 255))
+        d.point([(8, 10)], fill=ol)
+        d.line([(25, 9), (29, 7)], fill=yel_sh, width=2)  # tail
+        d.line([(25, 12), (29, 13)], fill=org, width=2)  # rubber legs
+        # Steel pulley wheel strapped cleanly to its middle!
+        d.rectangle([14, 7, 17, 16], fill=(104, 114, 128, 255), outline=ol)
+        d.ellipse([12, 13, 19, 20], fill=(168, 178, 194, 255), outline=ol)
+        d.ellipse([14, 15, 17, 18], fill=(42, 48, 58, 255))
+        d.point([(13, 14)], fill=(238, 244, 252, 255))
     return img
 
 
@@ -1086,6 +1107,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         ("iMetalPot", "metal_pot"),
         ("iPotWithWater", "pot_with_water"),
         ("iSobrassadaToast", "sobrassada_toast"),
+        ("iRubberChicken", "rubber_chicken"),
     ]
     for script_name, key in item_defs:
         sid = add_spr(f"item_{key}.png", draw_item_icon(key), subdir="items")
@@ -1161,6 +1183,95 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     cd.line([(10, 23), (10, 25)], fill=(204, 210, 218, 255))
     cd.line([(12, 23), (12, 25)], fill=(204, 210, 218, 255))
     props["cableUnplugged"] = add_spr("prop_cable_unplugged.png", cable)
+
+    # Plugged-in power cord (same (193,78) bottom-left anchor -> top y=43, sweeps right into wall outlet!)
+    cable_p = Image.new("RGBA", (48, 36), (0, 0, 0, 0))
+    cpd = ImageDraw.Draw(cable_p)
+    pcord_pts = [(0, 13), (10, 18), (22, 19), (33, 15), (41, 9), (44, 5)]
+    cpd.line([(x + 1, y + 1) for (x, y) in pcord_pts], fill=(18, 10, 6, 85), width=2)
+    cpd.line(pcord_pts, fill=(22, 22, 26, 255), width=2)
+    cpd.line([(1, 12), (10, 17), (22, 18), (33, 14), (40, 8)], fill=(66, 70, 78, 255), width=1)
+    # Black Euro plug seated squarely in oWallOutlet center (44,5 -> screen 237,47)
+    cpd.rectangle([41, 2, 47, 7], fill=(38, 40, 46, 255), outline=(14, 14, 18, 255))
+    cpd.point([(43, 3), (45, 3)], fill=(96, 102, 114, 255))
+    props["cablePlugged"] = add_spr("prop_cable_plugged.png", cable_p, is_prop=True)
+
+    # Recessed 90s Euro wall outlet (10x10 at x=233, y=52 -> covers x=233..242, y=43..52)
+    outlet = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    otd = ImageDraw.Draw(outlet)
+    otd.rectangle([1, 1, 9, 9], fill=(92, 68, 52, 90))
+    otd.rounded_rectangle([0, 0, 8, 8], radius=1, fill=(242, 236, 222, 255), outline=(88, 76, 66, 255))
+    otd.ellipse([2, 2, 6, 6], fill=(214, 206, 192, 255), outline=(138, 128, 116, 255))
+    otd.point([(3, 4), (5, 4)], fill=(28, 24, 26, 255))
+    props["wallOutlet"] = add_spr("prop_wall_outlet.png", outlet, is_prop=True)
+
+    # Open Kitchen freezer overlays (58x36 at x=246, y=36 -> top y=1, 5 lighting frames)
+    def load_bg_arr(name):
+        return np.array(Image.open(os.path.join(BG_DIR, name)).convert("RGBA"), dtype=np.float32)
+
+    kitchen_bg_names = [
+        "kitchen_sunset.png",
+        "kitchen_night.png",
+        "kitchen_afternoon.png",
+        "kitchen_overdrive.png",
+        "kitchen_soot_morning.png",
+    ]
+    freezer_tints = [
+        (188, 218, 242),  # 0: sunset
+        (110, 134, 178),  # 1: night
+        (206, 234, 250),  # 2: afternoon
+        (216, 116, 112),  # 3: overdrive red sauna
+        (164, 184, 198),  # 4: soot morning
+    ]
+    for ki, kbname in enumerate(kitchen_bg_names):
+        karr = load_bg_arr(kbname)
+        fr_im = Image.new("RGBA", (58, 36), (0, 0, 0, 0))
+        fd = ImageDraw.Draw(fr_im)
+        ice_c = freezer_tints[ki]
+        ice_dk = tuple(int(np.clip(c * 0.72, 0, 255)) for c in ice_c)
+        ice_hi = tuple(int(np.clip(c * 1.12, 0, 255)) for c in ice_c)
+        # Frost-lit interior compartment (local x=2..40, y=1..33 -> screen 248..286, y=2..34)
+        fd.rectangle([2, 1, 40, 33], fill=(*ice_c, 255), outline=(36, 30, 44, 255))
+        fd.rectangle([3, 2, 39, 9], fill=(*ice_dk, 255))
+        fd.line([(3, 17), (39, 17)], fill=(*ice_hi, 255), width=2)  # frosty wire shelf
+        fd.line([(3, 19), (39, 19)], fill=(*ice_dk, 255))
+        # Subtle frost specks
+        fd.point([(7, 4), (18, 5), (34, 4), (6, 24), (36, 27)], fill=(255, 255, 255, 200))
+        # Swung-open brushed steel door on right (local x=41..56 -> screen 287..302)
+        metal_s = karr[8:30, 258:282, :3]
+        door_c = tuple(int(np.clip(v * 0.92, 0, 255)) for v in np.median(metal_s.reshape(-1, 3), axis=0))
+        door_dk = tuple(int(np.clip(c * 0.65, 0, 255)) for c in door_c)
+        door_gasket = (232, 236, 242, 255) if ki != 3 else (224, 152, 146, 255)
+        fd.polygon([(41, 1), (56, 3), (56, 34), (41, 33)], fill=(*door_c, 255), outline=(32, 24, 34, 255))
+        fd.line([(42, 2), (42, 32)], fill=door_gasket, width=2)
+        fd.line([(53, 5), (53, 32)], fill=(*door_dk, 255))
+        props[f"freezerOpen{ki}"] = add_spr(f"door_kitchen_freezer_open_{ki}.png", fr_im, alpha=True, is_prop=True)
+
+    # 3 clickable items inside open freezer
+    broth_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
+    btd = ImageDraw.Draw(broth_im)
+    btd.rounded_rectangle([1, 3, 14, 11], radius=2, fill=(164, 114, 58, 255), outline=(36, 26, 28, 255))
+    btd.rectangle([0, 1, 15, 4], fill=(208, 62, 52, 255), outline=(36, 20, 22, 255))
+    btd.line([(3, 6), (12, 6)], fill=(214, 236, 248, 200))  # frost glaze
+    props["freezerBroth"] = add_spr("prop_freezer_broth.png", broth_im, is_prop=True)
+
+    peas_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
+    psd = ImageDraw.Draw(peas_im)
+    psd.rounded_rectangle([1, 1, 14, 11], radius=2, fill=(68, 154, 72, 255), outline=(26, 48, 30, 255))
+    psd.ellipse([4, 3, 7, 6], fill=(116, 202, 108, 255))
+    psd.ellipse([8, 4, 11, 7], fill=(116, 202, 108, 255))
+    psd.ellipse([5, 6, 8, 9], fill=(96, 182, 92, 255))
+    psd.line([(2, 2), (13, 2)], fill=(224, 242, 252, 200))  # icy sheen
+    props["freezerPeas"] = add_spr("prop_freezer_peas.png", peas_im, is_prop=True)
+
+    fcroq_im = Image.new("RGBA", (30, 13), (0, 0, 0, 0))
+    fcd = ImageDraw.Draw(fcroq_im)
+    fcd.rounded_rectangle([1, 1, 28, 12], radius=2, fill=(242, 226, 188, 255), outline=(54, 38, 28, 255))
+    fcd.rectangle([2, 2, 27, 4], fill=(64, 128, 204, 255))  # frozen-food blue stripe
+    for cx_c in (8, 15, 22):
+        fcd.ellipse([cx_c - 3, 5, cx_c + 3, 10], fill=(214, 152, 58, 255), outline=(104, 62, 24, 255))
+    fcd.point([(5, 3), (24, 3), (12, 6)], fill=(240, 248, 255, 255))
+    props["freezerCroquettes"] = add_spr("prop_freezer_croquettes.png", fcroq_im, is_prop=True)
 
     # Scorched floor drag smudges (organic perspective-angled translucent soot)
     scorch = Image.new("RGBA", (120, 16), (0, 0, 0, 0))
@@ -1772,12 +1883,17 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oScorchMarks", "x": 54, "y": 152, "sprite": props["scorchMarks"], "visible": False, "clickable": False},
                 {"name": "oRedHotLatch", "x": 397, "y": 63, "sprite": props["redHotLatch"], "visible": False, "clickable": False},
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
-                {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": False},
+                {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": True},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
                 {"name": "oPatchNoCloth", "x": 406, "y": 185, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
                 {"name": "oPatchNoPot", "x": 361, "y": 97, "sprite": props["patchNoPot0"], "visible": False, "clickable": False},
                 {"name": "oDoorTerraceOpen", "x": 14, "y": 162, "sprite": props["doorKitchenTerraceOpen0"], "visible": False, "clickable": False},
                 {"name": "oDoorHallwayClosed", "x": 394, "y": 118, "sprite": props["doorKitchenHallClosed0"], "visible": False, "clickable": False},
+                {"name": "oWallOutlet", "x": 233, "y": 52, "sprite": props["wallOutlet"], "visible": True, "clickable": True},
+                {"name": "oFreezerOpen", "x": 246, "y": 36, "sprite": props["freezerOpen0"], "visible": False, "clickable": False},
+                {"name": "oFreezerBroth", "x": 250, "y": 16, "sprite": props["freezerBroth"], "visible": False, "clickable": True},
+                {"name": "oFreezerPeas", "x": 269, "y": 16, "sprite": props["freezerPeas"], "visible": False, "clickable": True},
+                {"name": "oFreezerCroquettes", "x": 252, "y": 31, "sprite": props["freezerCroquettes"], "visible": False, "clickable": True},
             ],
         },
         {
@@ -1971,6 +2087,13 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_DOOR_KITCHEN_HALL_CLOSED_4 {manifest['props']['doorKitchenHallClosed4']}",
         f"#define SPR_DOOR_TERRACE_SLIDING_CLOSED_0 {manifest['props']['doorTerraceSlidingClosed0']}",
         f"#define SPR_DOOR_TERRACE_SLIDING_CLOSED_1 {manifest['props']['doorTerraceSlidingClosed1']}",
+        f"#define SPR_CABLE_UNPLUGGED {manifest['props']['cableUnplugged']}",
+        f"#define SPR_CABLE_PLUGGED {manifest['props']['cablePlugged']}",
+        f"#define SPR_FREEZER_OPEN_0 {manifest['props']['freezerOpen0']}",
+        f"#define SPR_FREEZER_OPEN_1 {manifest['props']['freezerOpen1']}",
+        f"#define SPR_FREEZER_OPEN_2 {manifest['props']['freezerOpen2']}",
+        f"#define SPR_FREEZER_OPEN_3 {manifest['props']['freezerOpen3']}",
+        f"#define SPR_FREEZER_OPEN_4 {manifest['props']['freezerOpen4']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):

@@ -48,19 +48,35 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 128 140",  # Eliott
     "WAIT 4",
     "LOG_STATE after_p11",
-    "# Puzzle 1.2: Open freezer (244..290, 26..68) & cook croquettes in Airfryer (156,62 bottom-left)",
+    "# Puzzle 1.2: Open freezer (246..290, 2..38), inspect broth/peas, take croquettes, close, PLUG IN cord & cook!",
     "GUI 0 2",  # OPEN
-    "CLICK 266 48",
+    "CLICK 266 20",  # hFreezer -> swings open!
     "WAIT 4",
+    "SNAP 03c_freezer_open",
+    "GUI 0 5",  # LOOK AT
+    "CLICK 258 10",  # oFreezerBroth
+    "WAIT 2",
+    "CLICK 277 10",  # oFreezerPeas
+    "WAIT 2",
+    "GUI 0 4",  # PICK UP
+    "CLICK 266 25",  # oFreezerCroquettes -> iCroquettes
+    "WAIT 3",
+    "GUI 0 3",  # CLOSE
+    "CLICK 266 20",  # hFreezer -> closes!
+    "WAIT 3",
+    "GUI 0 7",  # USE
+    "CLICK 204 72",  # oCable (unplugged) -> plugs into wall outlet!
+    "WAIT 4",
+    "SNAP 03d_cable_plugged",
     "GUI 0 7",  # USE
     "INV 2",    # iCroquettes
     "CLICK 180 46",  # oAirfryer
     "WAIT 6",
     "LOG_STATE after_p12",
     "SNAP 04_act1_eyebrow_burned",
-    "# Puzzle 1.3: Pull unplugged cable (oCable at 194,82 bottom-left) & leave via Hallway door",
+    "# Puzzle 1.3: Pull plugged Euro plug seated in wall outlet (237,47) & leave via Hallway door",
     "GUI 0 9",  # PULL
-    "CLICK 204 72",
+    "CLICK 237 47",
     "WAIT 4",
     "CLICK 430 68",  # hHallwayDoor -> triggers PING! and Act 2!",
     "WAIT 6",
@@ -115,6 +131,12 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 3",
     "CLICK 130 152",  # hSlipperSpot -> iSlipper
     "WAIT 3",
+    "GUI 0 2",  # OPEN
+    "CLICK 106 50",  # hMedicineCabinet -> mysterious Rubber Chicken with a Pulley (item 17)!
+    "WAIT 3",
+    "GUI 0 5",  # LOOK AT
+    "INV 17",   # iRubberChicken
+    "WAIT 2",
     "SNAP 08b_bathroom_items_taken",
     "CLICK 436 90",  # back to Hallway
     "WAIT 4",

@@ -80,6 +80,11 @@ import bool gDoorBedroomOpen;
 import bool gDoorBathroomOpen;
 import bool gDoorTerraceOpen;
 
+import bool gFreezerOpen;
+import bool gCroquettesTaken;
+import bool gAirfryerPlugged;
+import bool gChickenTaken;
+
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;
 import int gPendingAdriaX;
