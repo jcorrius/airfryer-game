@@ -2059,6 +2059,24 @@
       "regions": "art/masks/credits_regions.png",
       "hotspotDefs": [],
       "objects": []
+    },
+    {
+      "number": 10,
+      "name": "Chapter Card",
+      "showPlayer": false,
+      "bgs": [
+        "art/backgrounds/bg_chapter_0.png",
+        "art/backgrounds/bg_chapter_1.png",
+        "art/backgrounds/bg_chapter_2.png",
+        "art/backgrounds/bg_chapter_3.png",
+        "art/backgrounds/bg_chapter_4.png"
+      ],
+      "walk": "art/masks/chapter_walk.png",
+      "walkbehind": "art/masks/chapter_walkbehind.png",
+      "hotspots": "art/masks/chapter_hotspots.png",
+      "regions": "art/masks/chapter_regions.png",
+      "hotspotDefs": [],
+      "objects": []
     }
   ]
 }

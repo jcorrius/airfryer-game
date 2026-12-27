@@ -38,7 +38,17 @@
     "credits_insp": "INSPIRACIÓN — 2001, Christine, Gremlins, The Thing & LucasArts",
     "credits_thanks": "AGRADECIMIENTO ESPECIAL — A las croquetas y al vendedor de Wallapop",
     "credits_end": "FIN",
-    "lang_title": "ELIGE IDIOMA / SELECT LANGUAGE"
+    "lang_title": "ELIGE IDIOMA / SELECT LANGUAGE",
+    "chapter_act1_heading": "ACTO I",
+    "chapter_act1_title": "LA GANGA DEL SIGLO",
+    "chapter_act2_heading": "ACTO II",
+    "chapter_act2_sub": "EL EXPERIMENTO DEL NIÑO",
+    "chapter_act2_night_heading": "ACTO II — NOCHE",
+    "chapter_act2_night_sub": "LA ESCALADA MACABRA",
+    "chapter_act3_heading": "ACTO III",
+    "chapter_act3_sub": "LA TRAMPA",
+    "chapter_epilogue_heading": "EPÍLOGO",
+    "chapter_epilogue_sub": "PALMA, 09:30"
   },
   "items": {
     "manual": "Manual amarillento",
@@ -228,6 +238,9 @@
     "gag_give_wrong": "No creo que quiera eso ahora.",
     "gag_already_have": "Ya lo llevo encima.",
     "gag_locked_act2": "Papá está en el salón. ¡Mejor experimentar con la máquina!",
-    "gag_cannot_leave_terrace": "¡Primero deja la airfryer en la mesa exterior!"
+    "gag_cannot_leave_terrace": "¡Primero deja la airfryer en la mesa exterior!",
+    "act2_night_hallway": "Papá, ¿has oído ese CLAC en la cocina? ¡La máquina se ha encendido sola!",
+    "act3_hallway_adria": "¿Treinta y ocho grados en el pasillo a las tres de la madrugada?! ¿Por qué sale esa luz roja de la cocina?!",
+    "act3_hallway_eliott": "Te lo dije, papá... ha vuelto a entrar. Y tiene hambre."
   }
 }

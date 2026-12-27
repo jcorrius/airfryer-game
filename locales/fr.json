@@ -38,7 +38,17 @@
     "credits_insp": "INSPIRATION — 2001, Christine, Gremlins, The Thing & LucasArts",
     "credits_thanks": "REMERCIEMENTS — Aux croquettes et au vendeur Wallapop",
     "credits_end": "FIN",
-    "lang_title": "CHOISIR LA LANGUE"
+    "lang_title": "CHOISIR LA LANGUE",
+    "chapter_act1_heading": "ACTE I",
+    "chapter_act1_title": "L’AFFAIRE DU SIÈCLE",
+    "chapter_act2_heading": "ACTE II",
+    "chapter_act2_sub": "L’EXPÉRIENCE DU GARÇON",
+    "chapter_act2_night_heading": "ACTE II — NUIT",
+    "chapter_act2_night_sub": "L’ESCALADE MACABRE",
+    "chapter_act3_heading": "ACTE III",
+    "chapter_act3_sub": "LE PIÈGE",
+    "chapter_epilogue_heading": "ÉPILOGUE",
+    "chapter_epilogue_sub": "PALMA, 09:30"
   },
   "items": {
     "manual": "Manuel jauni",
@@ -228,6 +238,9 @@
     "gag_give_wrong": "Je ne crois pas que ça l'intéresse maintenant.",
     "gag_already_have": "Je l'ai déjà sur moi.",
     "gag_locked_act2": "Papa bricole au salon. À moi de tester la machine !",
-    "gag_cannot_leave_terrace": "Pose d'abord la friteuse sur la table extérieure !"
+    "gag_cannot_leave_terrace": "Pose d'abord la friteuse sur la table extérieure !",
+    "act2_night_hallway": "Papa, t’as entendu ce CLAC dans la cuisine ? La machine s’est réveillée toute seule !",
+    "act3_hallway_adria": "Trente-huit degrés dans le couloir à trois heures du matin ?! Pourquoi cette lumière rouge sort-elle de la cuisine ?!",
+    "act3_hallway_eliott": "Je te l’avais dit, papa... elle est rentrée. Et elle a faim."
   }
 }

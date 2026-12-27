@@ -38,7 +38,17 @@
     "credits_insp": "INSPIRACIÓ — 2001, Christine, Gremlins, The Thing & LucasArts",
     "credits_thanks": "AGRAÏMENT ESPECIAL — A les croquetes i al venedor de Wallapop",
     "credits_end": "FI",
-    "lang_title": "TRIA IDIOMA / SELECT LANGUAGE"
+    "lang_title": "TRIA IDIOMA / SELECT LANGUAGE",
+    "chapter_act1_heading": "ACTE I",
+    "chapter_act1_title": "LA GANGA DEL SEGLE",
+    "chapter_act2_heading": "ACTE II",
+    "chapter_act2_sub": "L’EXPERIMENT DEL NEN",
+    "chapter_act2_night_heading": "ACTE II — NIT",
+    "chapter_act2_night_sub": "L’ESCALADA MACABRA",
+    "chapter_act3_heading": "ACTE III",
+    "chapter_act3_sub": "LA TRAMPA",
+    "chapter_epilogue_heading": "EPÍLEG",
+    "chapter_epilogue_sub": "PALMA, 09:30"
   },
   "items": {
     "manual": "Manual groguenc",
@@ -228,6 +238,9 @@
     "gag_give_wrong": "No crec que vulgui això ara.",
     "gag_already_have": "Ja ho porto a sobre.",
     "gag_locked_act2": "El papa treballa al menjador. Millor experimentar amb sa màquina!",
-    "gag_cannot_leave_terrace": "Primer deixa l'airfryer a la taula d'exterior!"
+    "gag_cannot_leave_terrace": "Primer deixa l'airfryer a la taula d'exterior!",
+    "act2_night_hallway": "Papa, has sentit aquest CLAC dins sa cuina? Sa màquina s’ha despertat tota sola!",
+    "act3_hallway_adria": "Trenta-vuit graus al passadís a les tres de la matinada?! Per què surt aquesta llum vermella de la cuina?!",
+    "act3_hallway_eliott": "T’ho he dit, papa... ha tornat a entrar. I té gana."
   }
 }

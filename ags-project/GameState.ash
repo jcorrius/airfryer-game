@@ -21,6 +21,14 @@ enum EndingId {
   eEndingCyborgB = 2
 };
 
+enum ChapterId {
+  eChapterAct1 = 0,
+  eChapterAct2 = 1,
+  eChapterAct2Night = 2,
+  eChapterAct3 = 3,
+  eChapterEpilogue = 4
+};
+
 struct GameFlags {
   bool introDone;
   bool manualRead;
@@ -63,6 +71,21 @@ import bool gCharacterSwitchUnlocked;
 import bool gAct3ClimaxActive;
 import bool gWallapopPostCreditsMode;
 
+import bool gAct2LivingPlayed;
+import bool gAct2NightHallwayPlayed;
+import bool gAct3HallwayPlayed;
+
+import ChapterId gPendingChapter;
+import int gPendingTargetRoom;
+import int gPendingAdriaX;
+import int gPendingAdriaY;
+import CharacterDirection gPendingAdriaDir;
+import int gPendingEliottX;
+import int gPendingEliottY;
+import CharacterDirection gPendingEliottDir;
+import CharacterId gPendingActiveChar;
+import bool gChapterSwitchPending;
+
 import void ResetGameState();
 import void SetKitchenTemp(int tempC);
 import void UpdateCharacterViews();
@@ -74,5 +97,6 @@ import void UpdateMusicForState();
 import void SayActive(LocaleKey key);
 import void SayAdria(LocaleKey key);
 import void SayEliott(LocaleKey key);
-import void ShowBannerWithSnap(LocaleKey key, int ticks, String snapName);
-import void ShowBanner(LocaleKey key, int ticks);
+import void HideAllGameplayUI();
+import void TransitionToRoom(int targetRoom, int x, int y, CharacterDirection dir);
+import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay, CharacterDirection adir, int ex, int ey, CharacterDirection edir, CharacterId activeChar);

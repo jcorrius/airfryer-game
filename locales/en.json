@@ -38,7 +38,17 @@
     "credits_insp": "INSPIRED BY — 2001, Christine, Gremlins, The Thing & LucasArts",
     "credits_thanks": "SPECIAL THANKS — To frozen croquettes & the Wallapop seller",
     "credits_end": "THE END",
-    "lang_title": "SELECT LANGUAGE"
+    "lang_title": "SELECT LANGUAGE",
+    "chapter_act1_heading": "ACT I",
+    "chapter_act1_title": "THE BARGAIN OF THE CENTURY",
+    "chapter_act2_heading": "ACT II",
+    "chapter_act2_sub": "THE BOY’S EXPERIMENT",
+    "chapter_act2_night_heading": "ACT II — NIGHT",
+    "chapter_act2_night_sub": "THE MACABRE ESCALATION",
+    "chapter_act3_heading": "ACT III",
+    "chapter_act3_sub": "THE TRAP",
+    "chapter_epilogue_heading": "EPILOGUE",
+    "chapter_epilogue_sub": "PALMA, 09:30"
   },
   "items": {
     "manual": "Yellowed manual",
@@ -228,6 +238,9 @@
     "gag_give_wrong": "I don't think they want that right now.",
     "gag_already_have": "Already carrying that.",
     "gag_locked_act2": "Dad's busy in the living room. Time to test the machine!",
-    "gag_cannot_leave_terrace": "Put the airfryer down on the outdoor table first!"
+    "gag_cannot_leave_terrace": "Put the airfryer down on the outdoor table first!",
+    "act2_night_hallway": "Dad, did you hear that CLAC from the kitchen? The machine woke up on its own!",
+    "act3_hallway_adria": "Thirty-eight degrees in the hallway at three in the morning?! Why is there red light pouring out of the kitchen?!",
+    "act3_hallway_eliott": "I told you, Dad... it came back inside. And it’s hungry."
   }
 }

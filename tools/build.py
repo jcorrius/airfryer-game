@@ -58,12 +58,11 @@ def main():
     manifest = os.path.join(ROOT, "art", "manifest.json")
     run(["wine", to_win_path(sync_exe), to_win_path(proj_dir), to_win_path(manifest)], env=env)
 
-    # 5. Force room1.asc..room9.asc mtimes newer than room*.crm so AGSEditor compiles ALL room scripts
+    # 5. Force all room*.asc mtimes newer than room*.crm so AGSEditor compiles ALL room scripts
     future_t = time.time() + 5.0
-    for rnum in range(1, 10):
-        rasc = os.path.join(proj_dir, f"room{rnum}.asc")
-        if os.path.exists(rasc):
-            os.utime(rasc, (future_t, future_t))
+    for fn in os.listdir(proj_dir):
+        if fn.startswith("room") and fn.endswith(".asc"):
+            os.utime(os.path.join(proj_dir, fn), (future_t, future_t))
     compiled_dir = os.path.join(proj_dir, "Compiled")
     if os.path.isdir(compiled_dir):
         shutil.rmtree(compiled_dir)

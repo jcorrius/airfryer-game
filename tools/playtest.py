@@ -29,7 +29,6 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 1",
     "SNAP 03_act1_kitchen",
     "SPEECH_SNAP 03b_speech_legibility",
-    "BANNER_SNAP 03c_banner_legibility",
     "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & give/talk to Eliott",
     "GUI 0 4",  # PICK UP
     "CLICK 144 52",
@@ -103,12 +102,18 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 190 100",
     "WAIT 4",
     "ASSERT_ROOM 3",
-    "# Puzzle 2.1: Use toy (iToyGoku=5) on Airfryer",
+    "# Puzzle 2.1: Use toy (iToyGoku=5) on Airfryer -> Act II Night Chapter Card -> Hallway (Room 4)",
     "GUI 0 7",  # USE
     "INV 5",
     "CLICK 180 46",
-    "WAIT 8",
+    "WAIT 10",
     "LOG_STATE after_p21",
+    "ASSERT_ROOM 4",
+    "SNAP 09b_act2_night_hallway",
+    "# Enter Kitchen from Hallway for cockroach hunt",
+    "CLICK 190 100",
+    "WAIT 6",
+    "ASSERT_ROOM 3",
     "SNAP 10_act2_night_cockroach",
     "# Puzzle 2.2: Use golden sculpture (8) on Airfryer -> cockroach hunted",
     "GUI 0 7",  # USE
@@ -116,9 +121,12 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p22",
-    "# Puzzle 2.3: Switch to Adria (TAB), pick up kitchen cloth, use on Airfryer -> Terrace",
+    "# Puzzle 2.3: Switch to Adria (TAB — currently in Hallway), enter Kitchen, pick up kitchen cloth, use on Airfryer -> Terrace",
     "TAB",
-    "WAIT 2",
+    "WAIT 4",
+    "CLICK 190 100",  # hKitchenDoor in Hallway
+    "WAIT 6",
+    "ASSERT_ROOM 3",
     "GUI 0 4",  # PICK UP
     "CLICK 400 118",  # hSinkCounter -> iKitchenCloth (3)
     "WAIT 2",
@@ -134,10 +142,16 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 4",
     "ASSERT_ROOM 3",
     "GUI 0 3",  # CLOSE
-    "CLICK 56 85",  # hTerraceDoor -> lock door -> Act 3!
-    "WAIT 6",
+    "CLICK 56 85",  # hTerraceDoor -> lock door -> Act III 03:14 Chapter Card -> Red-Lit Hallway (Room 4)!",
+    "WAIT 10",
     "LOG_STATE act3_start",
     "ASSERT_ACT 3",
+    "ASSERT_ROOM 4",
+    "SNAP 12a_act3_red_hallway",
+    "# Walk down Red-Lit Hallway into sauna Kitchen (Room 3)",
+    "CLICK 190 100",
+    "WAIT 8",
+    "ASSERT_ROOM 3",
     "SNAP 12_act3_sauna",
     "# Puzzle 3.1: Use smartphone (13) on Airfryer -> photo + Eliott trapped",
     "GUI 0 7",  # USE
@@ -171,8 +185,8 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 6",
     "GUI 0 7",  # USE
     "INV 14",
-    "CLICK 180 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue!
-    "WAIT 8",
+    "CLICK 180 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue Card -> Terrace!
+    "WAIT 12",
     "LOG_STATE epilogue_start",
     "ASSERT_ACT 4",
     "ASSERT_ROOM 5",

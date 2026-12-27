@@ -301,12 +301,69 @@ def generate_masks():
     ])
     make_indexed_mask("bathroom_regions.png", [])
 
-    # Utility blank masks for room1, room2, room9
-    for name in ["lang", "intro", "credits"]:
+    # Utility blank masks for room1, room2, room9, room10
+    for name in ["lang", "intro", "credits", "chapter"]:
         make_indexed_mask(f"{name}_walk.png", [])
         make_indexed_mask(f"{name}_walkbehind.png", [])
         make_indexed_mask(f"{name}_hotspots.png", [])
         make_indexed_mask(f"{name}_regions.png", [])
+
+
+def generate_chapter_cards():
+    """Generate 5 themed 480x270 full-screen LucasArts-style Chapter Title Card backgrounds."""
+    print("Generating 5 themed full-screen LucasArts Chapter Card backgrounds...")
+    themes = [
+        # (center_rgb, edge_rgb, outer_frame, inner_frame, accent_rgb, med_dot_rgb, scanlines)
+        ((48, 22, 30), (14, 7, 12), (232, 184, 75), (140, 90, 30), (206, 152, 58), (246, 210, 110), False),    # 0: Act I Sunset Gold
+        ((46, 31, 18), (16, 11, 8), (224, 150, 56), (122, 72, 24), (196, 122, 46), (242, 188, 96), False),    # 1: Act II Afternoon Amber
+        ((16, 24, 48), (6, 9, 18), (154, 176, 212), (60, 77, 114), (112, 136, 182), (228, 48, 40), False),    # 2: Act II Night Indigo
+        ((58, 12, 16), (14, 3, 5), (232, 48, 40), (122, 18, 20), (198, 42, 34), (255, 86, 56), True),         # 3: Act III Crimson 03:14
+        ((24, 42, 68), (10, 18, 30), (242, 204, 92), (100, 164, 216), (218, 186, 96), (255, 228, 132), False), # 4: Epilogue Dawn
+    ]
+    yy, xx = np.mgrid[0:H, 0:W]
+    nx = (xx - W * 0.5) / (W * 0.52)
+    ny = (yy - H * 0.5) / (H * 0.56)
+    rad = np.clip(np.sqrt(nx * nx + ny * ny), 0.0, 1.0)
+    vig = np.power(rad, 1.45)
+
+    for idx, (c_rgb, e_rgb, out_f, in_f, acc, dot, scan) in enumerate(themes):
+        arr = np.zeros((H, W, 4), dtype=np.uint8)
+        for ch in range(3):
+            vals = c_rgb[ch] * (1.0 - vig) + e_rgb[ch] * vig
+            if idx == 4:
+                # Subtle warm Mediterranean dawn horizon glow near bottom third
+                glow = np.exp(-((yy - 208.0) / 56.0) ** 2) * (1.0 - vig * 0.5)
+                dawn_rgb = (186, 132, 68)
+                vals = vals * (1.0 - glow * 0.35) + dawn_rgb[ch] * (glow * 0.35)
+            arr[:, :, ch] = np.clip(vals, 0, 255).astype(np.uint8)
+        if scan:
+            # Subtle CRT / heat scanline mood for 03:14 horror card
+            arr[::2, :, :3] = (arr[::2, :, :3].astype(np.float32) * 0.86).astype(np.uint8)
+        arr[:, :, 3] = 255
+        im = Image.fromarray(arr, "RGBA")
+        d = ImageDraw.Draw(im)
+
+        # Ornate retro double beveled frame
+        d.rectangle([16, 14, W - 17, H - 15], outline=(*out_f, 255), width=2)
+        d.rectangle([22, 20, W - 23, H - 21], outline=(*in_f, 255), width=1)
+
+        # Corner diamond / medallion filigree
+        for cx, cy in [(22, 20), (W - 23, 20), (22, H - 21), (W - 23, H - 21)]:
+            d.polygon([(cx, cy - 5), (cx + 5, cy), (cx, cy + 5), (cx - 5, cy)], fill=(*out_f, 255), outline=(*e_rgb, 255))
+            d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(*dot, 255))
+
+        # Top & bottom center indicator medallions
+        for mx, my in [(W // 2, 14), (W // 2, H - 15)]:
+            d.polygon([(mx, my - 4), (mx + 6, my), (mx, my + 4), (mx - 6, my)], fill=(*out_f, 255), outline=(*e_rgb, 255))
+            d.rectangle([mx - 1, my - 1, mx + 1, my + 1], fill=(*dot, 255))
+
+        # Symmetrical ornamental horizontal divider lines framing the title block
+        for ly in (103, 147):
+            d.line([(92, ly), (W - 93, ly)], fill=(*acc, 255), width=1)
+            d.polygon([(88, ly), (92, ly - 3), (96, ly), (92, ly + 3)], fill=(*out_f, 255))
+            d.polygon([(W - 89, ly), (W - 93, ly - 3), (W - 97, ly), (W - 93, ly + 3)], fill=(*out_f, 255))
+
+        im.save(os.path.join(BG_DIR, f"bg_chapter_{idx}.png"), "PNG")
 
 
 # --- Crisp Pixel Art Sprite Builders ---
@@ -1496,6 +1553,19 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "hotspots": "art/masks/credits_hotspots.png", "regions": "art/masks/credits_regions.png",
             "hotspotDefs": [], "objects": [],
         },
+        {
+            "number": 10, "name": "Chapter Card", "showPlayer": False,
+            "bgs": [
+                "art/backgrounds/bg_chapter_0.png",
+                "art/backgrounds/bg_chapter_1.png",
+                "art/backgrounds/bg_chapter_2.png",
+                "art/backgrounds/bg_chapter_3.png",
+                "art/backgrounds/bg_chapter_4.png",
+            ],
+            "walk": "art/masks/chapter_walk.png", "walkbehind": "art/masks/chapter_walkbehind.png",
+            "hotspots": "art/masks/chapter_hotspots.png", "regions": "art/masks/chapter_regions.png",
+            "hotspotDefs": [], "objects": [],
+        },
     ]
 
     with open(os.path.join(ART, "manifest.json"), "w", encoding="utf-8") as f:
@@ -1588,9 +1658,12 @@ if __name__ == "__main__":
         masks_only = "--masks-only" in sys.argv
         ui_only = "--ui-only" in sys.argv
         patches_only = "--patches-only" in sys.argv
+        chapters_only = "--chapters-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
-        if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "kitchen_hotspots.png")) or not os.path.exists(os.path.join(MASK_DIR, "living_walk.png")):
+        if force or chapters_only or not os.path.exists(os.path.join(BG_DIR, "bg_chapter_0.png")):
+            generate_chapter_cards()
+        if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "chapter_walk.png")):
             generate_masks()
         generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only)
         verify()

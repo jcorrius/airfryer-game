@@ -46,7 +46,7 @@ airfryer-game/
 │   ├── Menus.ash/.asc          # ESC pause menu, 6-slot Save/Load, Wallapop overlay
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
-│   ├── room1..room9.crm/.asc   # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits
+│   ├── room1..room10.crm/.asc  # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits, ChapterCard
 │   └── Audio/                  # 19 OGG music & Foley SFX files (bundled InGameEXE)
 ├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
 │   ├── README.md               # Artist guide + hotspot mask color-index legend
