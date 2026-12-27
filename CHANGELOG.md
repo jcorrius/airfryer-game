@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed `living_hotspots.png` draw order so `hToolbox` takes priority over `hBookshelves` on the left half of the toolbox.
 - Fixed Kitchen object bottom-left Y coordinates (`oAirfryer`, `oManual`, `oCroquettesPlate`, `oCable`), `kitchen_hotspots.png`, and Living Room walkable mask (`living_walk.png`) / door entry coordinates (`room4.asc`, `room7.asc`).
 - Redrew `prop_sobrassada.png` as a `24×14` ceramic plate with contact shadow and aligned both `oSobrassadaPlate` (`276, 96`) and `oTerraceAirfryer` (`273, 97`) squarely onto the round Terrace tabletop (`tools/generate_art.py --props-only`, `tools/playtest.py`).
+- **Fixed invisible cursor on Linux (and across all GUIs/wait states):** Populated `Game.agf` `<Cursors>` with non-zero sprite IDs and exact click hotspots for all 10 cursor modes (`tools/AgsProjectSync.cs`), upgraded `cursor_cross.png` and `cursor_cross_hi.png` with crisp dark outlines for contrast on light and dark backgrounds, added a classic pixel-art `cursor_pointer.png` arrow (`SPR_CURSOR_POINTER`, tip `(1, 1)`) for GUIs/menus/verb bar (`tools/generate_art.py --ui-only`), and bound all cursor mode graphics & hotspots explicitly in `GlobalScript.asc`.
 
 ## [0.1.0] - 2026-12-26
 

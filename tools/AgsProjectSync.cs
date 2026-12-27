@@ -209,6 +209,16 @@ class AgsProjectSync {
         );
     }
 
+    static string BuildCursorXml(int id, string name, int image, int hx, int hy, bool stdMode) {
+        return string.Format(
+            "<MouseCursor><Animate>False</Animate><AnimateOnlyOnHotspots>False</AnimateOnlyOnHotspots>" +
+            "<AnimateOnlyWhenMoving>False</AnimateOnlyWhenMoving><AnimationDelay>5</AnimationDelay>" +
+            "<HotspotX>{3}</HotspotX><HotspotY>{4}</HotspotY><ID>{0}</ID><Image>{2}</Image>" +
+            "<Name xml:space=\"preserve\">{1}</Name><StandardMode>{5}</StandardMode><View>0</View></MouseCursor>",
+            id, Esc(name), image, hx, hy, stdMode ? "True" : "False"
+        );
+    }
+
     static bool ScriptHasFunc(string scriptText, string funcName) {
         return Regex.IsMatch(scriptText, @"\bfunction\s+" + Regex.Escape(funcName) + @"\s*\(");
     }
@@ -385,6 +395,21 @@ class AgsProjectSync {
         }
         SetSectionInnerXml(doc, "//Game/Views",
             "<ViewFolder Name=\"Default\"><SubFolders /><Views>" + viewsSb.ToString() + "</Views></ViewFolder>");
+
+        // Cursors (all 10 modes assigned visible sprites & exact click hotspots!)
+        int curNorm = Convert.ToInt32(uiDict["cursorNormal"]);
+        int curPtr = Convert.ToInt32(uiDict["cursorPointer"]);
+        SetSectionInnerXml(doc, "//Game/Cursors",
+            BuildCursorXml(0, "Walk to",   curNorm, 7, 7, true) +
+            BuildCursorXml(1, "Look at",   curNorm, 7, 7, true) +
+            BuildCursorXml(2, "Interact",  curNorm, 7, 7, true) +
+            BuildCursorXml(3, "Talk to",   curNorm, 7, 7, true) +
+            BuildCursorXml(4, "Use inv",   curNorm, 7, 7, false) +
+            BuildCursorXml(5, "Pick up",   curNorm, 7, 7, false) +
+            BuildCursorXml(6, "Pointer",   curPtr,  1, 1, false) +
+            BuildCursorXml(7, "Wait",      curNorm, 7, 7, false) +
+            BuildCursorXml(8, "Usermode1", curNorm, 7, 7, false) +
+            BuildCursorXml(9, "Usermode2", curNorm, 7, 7, false));
 
         // Characters (cAdria=0, cEliott=1)
         SetSectionInnerXml(doc, "//Game/Characters",
