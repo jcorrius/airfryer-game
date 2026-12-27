@@ -251,9 +251,9 @@ SCRIPT_ENGLISH_ENDING_B = [
     "WAIT 5",
     "ASSERT_ROOM 5",
     "ASSERT_ACT 4",
-    "# Click oSobrassadaPlate (280,108 bottom-left, 22x16 -> center 290,100) to trigger Final B!",
+    "# Click oSobrassadaPlate (276,96 bottom-left, 24x14 -> center 288,90) to trigger Final B!",
     "GUI 0 5",  # LOOK AT
-    "CLICK 290 100",
+    "CLICK 288 90",
     "WAIT 6",
     "SNAP 20_final_b_cyborg",
     "WAIT 6",

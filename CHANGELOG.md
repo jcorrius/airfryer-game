@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Pickupable room items now visibly disappear when taken:** Added pixel-matched clean-patch overlays for the Bathroom towel (`oPatchNoTowel` leaving an empty chrome bar over tiles), Bedroom toys & red car (`oPatchNoToys` emptying the toy box and restoring the rug), Living Room coffee-table tool (`oPatchNoTool`), and Kitchen tea towel (`oPatchNoCloth`) & metal pot (`oPatchNoPot`) across all 5 lighting modes; added a visible-then-vanishing Bathroom slipper prop (`oSlipper`); and hid `oSobrassadaPlate` on pickup (`tools/generate_art.py --patches-only`, `room3.asc`, `room5.asc`, `room6.asc`, `room7.asc`, `room8.asc`).
 - Fixed `living_hotspots.png` draw order so `hToolbox` takes priority over `hBookshelves` on the left half of the toolbox.
 - Fixed Kitchen object bottom-left Y coordinates (`oAirfryer`, `oManual`, `oCroquettesPlate`, `oCable`), `kitchen_hotspots.png`, and Living Room walkable mask (`living_walk.png`) / door entry coordinates (`room4.asc`, `room7.asc`).
+- Redrew `prop_sobrassada.png` as a `24×14` ceramic plate with contact shadow and aligned both `oSobrassadaPlate` (`276, 96`) and `oTerraceAirfryer` (`273, 97`) squarely onto the round Terrace tabletop (`tools/generate_art.py --props-only`, `tools/playtest.py`).
 
 ## [0.1.0] - 2026-12-26
 

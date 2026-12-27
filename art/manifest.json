@@ -1950,8 +1950,8 @@
       "objects": [
         {
           "name": "oTerraceAirfryer",
-          "x": 276,
-          "y": 105,
+          "x": 273,
+          "y": 97,
           "sprite": 154,
           "visible": false,
           "clickable": true
@@ -1966,8 +1966,8 @@
         },
         {
           "name": "oSobrassadaPlate",
-          "x": 280,
-          "y": 108,
+          "x": 276,
+          "y": 96,
           "sprite": 187,
           "visible": false,
           "clickable": true

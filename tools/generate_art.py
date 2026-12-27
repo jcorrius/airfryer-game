@@ -753,7 +753,7 @@ def draw_item_icon(name):
     return img
 
 
-def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False, overwrite_doors=False):
+def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False, overwrite_doors=False, overwrite_props=False):
     print("Generating/syncing pixel-art sprites, animations, 16 inventory icons, and UI elements...")
     manifest = {
         "sprites": [],  # list of {id, file, alpha}
@@ -762,7 +762,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     }
     next_id = 1
 
-    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False, is_patch=False, is_door=False):
+    def add_spr(name, img, subdir="sprites", alpha=True, is_char=False, is_patch=False, is_door=False, is_prop=False):
         nonlocal next_id
         folder = os.path.join(ART, subdir)
         path = os.path.join(folder, name)
@@ -775,6 +775,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 or (overwrite_ui and subdir == "ui")
                 or (overwrite_patches and is_patch)
                 or (overwrite_doors and is_door)
+                or (overwrite_props and is_prop)
             ),
         )
         sid = next_id
@@ -1204,9 +1205,22 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     mic_prop = draw_item_icon("mic_plush").resize((18, 14), Image.Resampling.NEAREST)
     props["micProp"] = add_spr("prop_mic_plush.png", mic_prop)
 
-    # Sobrassada plate room prop (terrace table Epilogue)
-    sob_prop = draw_item_icon("sobrassada_toast").resize((22, 16), Image.Resampling.NEAREST)
-    props["sobrassadaProp"] = add_spr("prop_sobrassada.png", sob_prop)
+    # Sobrassada plate room prop (24x14 ceramic plate with toasted bread & Mallorcan sobrassada)
+    sob_prop = Image.new("RGBA", (24, 14), (0, 0, 0, 0))
+    spd = ImageDraw.Draw(sob_prop)
+    # Soft tabletop contact shadow
+    spd.ellipse([2, 9, 21, 13], fill=(40, 32, 56, 85))
+    # Ceramic plate with subtle Mediterranean blue inner rim
+    spd.ellipse([1, 6, 22, 12], fill=(246, 244, 248, 255), outline=(58, 52, 72, 255))
+    spd.ellipse([3, 7, 20, 11], outline=(112, 148, 198, 255))
+    # Rustic golden toast slice + crust shading
+    spd.rounded_rectangle([5, 3, 18, 9], radius=2, fill=(198, 138, 72, 255), outline=(66, 36, 24, 255))
+    spd.line([(6, 8), (17, 8)], fill=(154, 96, 44, 255))
+    # Rich Mallorcan red-orange sobrassada spread with highlights
+    spd.rounded_rectangle([6, 4, 17, 7], radius=1, fill=(214, 58, 30, 255))
+    spd.point([(8, 5), (12, 6), (15, 5)], fill=(242, 112, 62, 255))
+    spd.point([(9, 6), (14, 4)], fill=(176, 38, 20, 255))
+    props["sobrassadaProp"] = add_spr("prop_sobrassada.png", sob_prop, is_prop=True)
 
     # Croquette plate prop (Act 1)
     croq_prop = draw_item_icon("croquettes").resize((20, 14), Image.Resampling.NEAREST)
@@ -1787,9 +1801,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 6, "name": "hPottedPlants", "walkX": 148, "walkY": 156},
             ],
             "objects": [
-                {"name": "oTerraceAirfryer", "x": 276, "y": 105, "sprite": props["af_off"], "visible": False, "clickable": True},
+                {"name": "oTerraceAirfryer", "x": 273, "y": 97, "sprite": props["af_off"], "visible": False, "clickable": True},
                 {"name": "oTrashLed", "x": 38, "y": 134, "sprite": props["trashLed"], "visible": False, "clickable": False},
-                {"name": "oSobrassadaPlate", "x": 280, "y": 108, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
+                {"name": "oSobrassadaPlate", "x": 276, "y": 96, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
                 {"name": "oDoorSlidingClosed", "x": 426, "y": 187, "sprite": props["doorTerraceSlidingClosed0"], "visible": True, "clickable": False},
             ],
         },
@@ -1989,6 +2003,7 @@ if __name__ == "__main__":
         ui_only = "--ui-only" in sys.argv
         patches_only = "--patches-only" in sys.argv
         doors_only = "--doors-only" in sys.argv
+        props_only = "--props-only" in sys.argv
         chapters_only = "--chapters-only" in sys.argv
         if force or reproc_bgs or not os.path.exists(os.path.join(BG_DIR, "kitchen_sunset.png")):
             generate_backgrounds()
@@ -1996,5 +2011,5 @@ if __name__ == "__main__":
             generate_chapter_cards()
         if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "chapter_walk.png")):
             generate_masks()
-        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only, overwrite_doors=doors_only)
+        generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only, overwrite_doors=doors_only, overwrite_props=props_only)
         verify()
