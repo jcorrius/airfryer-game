@@ -543,7 +543,7 @@ class AgsProjectSync {
         ls.Append(BuildGuiButton(6, "btnLangQuit", 170, 222, 140, 18, 0, 12, "QUIT (ESC)", 0, ""));
         guisSb.Append(BuildNormalGui(3, "gLangSelect", 0, 0, 480, 270, 0, 0, true, ls.ToString()));
 
-        // GUI 4: gPauseMenu (130,26,220,218)
+        // GUI 4: gPauseMenu (130,38,220,194)
         var pm = new StringBuilder();
         pm.Append(BuildGuiLabel(0, "lblPauseTitle",   10, 8,   200, 20, 2, 22420, "PAUSA", "MiddleCenter"));
         pm.Append(BuildGuiButton(1, "btnResume",      20, 34,  180, 20, 0, 65535, "RESUME",   menuBtnIdle, menuBtnHover, menuBtnHover, ""));
@@ -551,10 +551,9 @@ class AgsProjectSync {
         pm.Append(BuildGuiButton(3, "btnSaveMenu",    20, 82,  180, 20, 0, 65535, "SAVE",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(4, "btnLoadMenu",    20, 106, 180, 20, 0, 65535, "LOAD",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(5, "btnChangeLang",  20, 130, 180, 20, 0, 65535, "LANGUAGE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        pm.Append(BuildGuiButton(6, "btnCredits",     20, 154, 180, 20, 0, 65535, "CREDITS",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        pm.Append(BuildGuiButton(7, "btnQuit",        20, 178, 180, 20, 0, 12,    "QUIT",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        pm.Append(BuildGuiLabel(8, "lblPauseVersion", 10, 200, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
-        guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 26, 220, 218, 0, 0, pauseMenuBg, false, pm.ToString()));
+        pm.Append(BuildGuiButton(6, "btnQuit",        20, 154, 180, 20, 0, 12,    "QUIT",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        pm.Append(BuildGuiLabel(7, "lblPauseVersion", 10, 176, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
+        guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 38, 220, 194, 0, 0, pauseMenuBg, false, pm.ToString()));
 
         // GUI 5: gSaveLoad (90,34,300,202)
         var sl = new StringBuilder();

@@ -1039,7 +1039,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
 
     spr_pause_menu_bg = add_spr(
         "pause_menu_bg.png",
-        make_panel_bg(220, 218, seed=142, title_rect=(10, 7, 209, 27), well_rect=(12, 31, 207, 198)),
+        make_panel_bg(220, 194, seed=142, title_rect=(10, 7, 209, 27), well_rect=(12, 31, 207, 174)),
         subdir="ui", alpha=False,
     )
     spr_saveload_bg = add_spr(

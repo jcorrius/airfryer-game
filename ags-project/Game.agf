@@ -1747,7 +1747,7 @@
               <BackgroundImage>19</BackgroundImage>
               <BorderColor>0</BorderColor>
               <Clickable>True</Clickable>
-              <Height>218</Height>
+              <Height>194</Height>
               <ID>4</ID>
               <Left>130</Left>
               <Name>gPauseMenu</Name>
@@ -1755,7 +1755,7 @@
               <PopupStyle>Normal</PopupStyle>
               <PopupYPos>0</PopupYPos>
               <ScriptModule>GlobalScript.asc</ScriptModule>
-              <Top>26</Top>
+              <Top>38</Top>
               <Transparency>0</Transparency>
               <Visible>False</Visible>
               <Width>220</Width>
@@ -2018,48 +2018,6 @@
                 <MouseOverBorderColor>0</MouseOverBorderColor>
                 <MouseOverTextColor>0</MouseOverTextColor>
                 <MouseoverImage>22</MouseoverImage>
-                <Name>btnCredits</Name>
-                <NewModeNumber>0</NewModeNumber>
-                <OnClick />
-                <PaddingX>0</PaddingX>
-                <PaddingY>0</PaddingY>
-                <PushedBackgroundColor>0</PushedBackgroundColor>
-                <PushedBorderColor>0</PushedBorderColor>
-                <PushedImage>22</PushedImage>
-                <PushedTextColor>0</PushedTextColor>
-                <ShowBorder>False</ShowBorder>
-                <SolidBackground>False</SolidBackground>
-                <Text>CREDITS</Text>
-                <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>65535</TextColor>
-                <TextOutlineColor>0</TextOutlineColor>
-                <Top>154</Top>
-                <Translated>True</Translated>
-                <Visible>True</Visible>
-                <Width>180</Width>
-                <WrapText>False</WrapText>
-                <ZOrder>6</ZOrder>
-              </GUIButton>
-              <GUIButton>
-                <BackgroundColor>0</BackgroundColor>
-                <BorderColor>0</BorderColor>
-                <BorderShadeColor>0</BorderShadeColor>
-                <BorderWidth>0</BorderWidth>
-                <ClickAction>RunScript</ClickAction>
-                <Clickable>True</Clickable>
-                <ClipImage>False</ClipImage>
-                <ColorStyle>Default</ColorStyle>
-                <Enabled>True</Enabled>
-                <Font>0</Font>
-                <Height>20</Height>
-                <ID>7</ID>
-                <Image>21</Image>
-                <Left>20</Left>
-                <Locked>False</Locked>
-                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
-                <MouseOverBorderColor>0</MouseOverBorderColor>
-                <MouseOverTextColor>0</MouseOverTextColor>
-                <MouseoverImage>22</MouseoverImage>
                 <Name>btnQuit</Name>
                 <NewModeNumber>0</NewModeNumber>
                 <OnClick />
@@ -2075,12 +2033,12 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>12</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>178</Top>
+                <Top>154</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>180</Width>
                 <WrapText>False</WrapText>
-                <ZOrder>7</ZOrder>
+                <ZOrder>6</ZOrder>
               </GUIButton>
               <GUILabel>
                 <BackgroundColor>0</BackgroundColor>
@@ -2090,7 +2048,7 @@
                 <Enabled>True</Enabled>
                 <Font>0</Font>
                 <Height>14</Height>
-                <ID>8</ID>
+                <ID>7</ID>
                 <Left>10</Left>
                 <Locked>False</Locked>
                 <Name>lblPauseVersion</Name>
@@ -2102,11 +2060,11 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>200</Top>
+                <Top>176</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>200</Width>
-                <ZOrder>8</ZOrder>
+                <ZOrder>7</ZOrder>
               </GUILabel>
             </Controls>
           </GUIMain>
@@ -4241,12 +4199,12 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="19" Width="220" Height="218" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="19" Width="220" Height="194" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\ui\pause_menu_bg.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>218</ImportHeight>
+              <ImportHeight>194</ImportHeight>
               <ImportWidth>220</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
