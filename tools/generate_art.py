@@ -185,7 +185,7 @@ def generate_masks():
     ])
     make_indexed_mask("kitchen_walkbehind.png", [])
     make_indexed_mask("kitchen_hotspots.png", [
-        (1, "rect", [392, 16, 466, 118]),    # hallway door
+        (1, "rect", [392, 16, 479, 118]),    # hallway door
         (2, "rect", [8, 10, 104, 160]),      # terrace sliding door & latch
         (3, "rect", [120, 52, 226, 72]),     # wood table
         (4, "rect", [162, 28, 198, 62]),     # airfryer spot (on tabletop!)
