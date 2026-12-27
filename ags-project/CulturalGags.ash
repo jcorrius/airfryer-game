@@ -5,4 +5,6 @@ import void InteractPosterChristine();
 import void InteractPosterGremlins();
 import void InteractPosterTheThing();
 import void InteractComics();
+import void InteractComicsRight();
+import void SayShortMovieEasterEgg();
 import void InteractDigitalClock();

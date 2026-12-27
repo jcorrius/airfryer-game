@@ -29,6 +29,13 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 1",
     "SNAP 03_act1_kitchen",
     "SPEECH_SNAP 03b_speech_legibility",
+    "# Verify warm father-son LOOK AT & TALK TO banter + puzzle hint in Act 1",
+    "GUI 0 5",  # LOOK AT
+    "CLICK 128 140",  # Eliott (central defender proud-dad line!)
+    "WAIT 2",
+    "GUI 0 6",  # TALK TO
+    "CLICK 128 140",  # Eliott (hints yellow manual on table)
+    "WAIT 2",
     "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & give/talk to Eliott",
     "GUI 0 4",  # PICK UP
     "CLICK 144 52",
@@ -207,6 +214,15 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 4",
     "ASSERT_ROOM 5",
     "SNAP 14_epilogue_morning",
+    "# Verify Terrace LOOK AT lines + Epilogue short horror movie Easter egg",
+    "GUI 0 5",  # LOOK AT
+    "CLICK 60 50",  # hClothesline
+    "WAIT 2",
+    "CLICK 140 90",  # hPottedPlants
+    "WAIT 2",
+    "GUI 0 6",  # TALK TO
+    "CLICK 316 140",  # Eliott -> short horror movie Easter egg!
+    "WAIT 2",
     "# Save slot 2 for Ending B check!",
     "SAVE 2",
     "WAIT 2",
