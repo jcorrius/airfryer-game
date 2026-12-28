@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
 ### Added
 - **Expanded Spanish underground & Bruguera comic references:** Added 11 rotating, character-aware dialogue keys (`399` → `410` keys per language) for Hallway (`hComicsLeft`, `hComicsRight`) and Living Room (`hBookshelves`) comic shelves referencing *El Víbora*, Max (*Peter Pank*), Nazario (*Anarcoma*), Gallardo (*Makoki*), Martí (*Taxista*), Ceesepe, Carlos Azagra, *TMEO*, Mauro Entrialgo, Montesol, Francisco Ibáñez (*Mortadelo y Filemón*, *13, Rue del Percebe*), Josep Escobar (*Zipi y Zape*, *Carpanta*), Jan (*Superlópez*), and Vázquez (*Anacleto*), plus Eliott's Uncle Jesús (*tiet Jesús*) Christmas card Easter egg (`locales/*.json`, `GameState.ash/.asc`, `CulturalGags.asc`).
 - **Wrapped Airfryer inventory item (`iWrappedAirfryer`):** Picking up the hot Airfryer with a kitchen cloth or towel in Puzzle 2.3 swaps the cloth into item #18 (`"Airfryer dressed in a kitchen cloth"`, with a bespoke `32×24` pixel-art icon `art/items/item_wrapped_airfryer.png` and localized examine text `look_wrapped_airfryer`, `396` → `398` locale keys per language). Placing it on the Terrace table removes `iWrappedAirfryer` and restores the exact cloth/towel (`gWrappedClothType`) so Act 3.2 never soft-locks (`tools/generate_art.py`, `locales/*.json`, `Localization.asc`, `AirfryerLogic.asc`, `GameState.ash/.asc`, `room3.asc`, `room5.asc`, `tools/playtest.py`, `AGENTS.md`).
@@ -85,5 +87,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Topical LucasArts-style scrolling credits (`locales/credits.json`, `room9.asc`):** 17 story-flavored roles in all 4 languages with centralized placeholder names, hold-to-fast-forward/skip controls, and interactive Wallapop 1–5 star post-credits `PING!` gag.
 - **Cross-platform build & release pipeline:** `tools/AgsProjectSync.cs`, `tools/compile_locales.py`, `tools/build.py`, `tools/package_windows.py` (`AttachDataToExe=True` producing `AIRFRYER-Windows.zip` and `AIRFRYER-Linux-Data.zip`), `.github/workflows/release.yml`, `AGENTS.md`, and `README.md`.
 
-[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/jcorrius/airfryer-game/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jcorrius/airfryer-game/releases/tag/v0.1.0
