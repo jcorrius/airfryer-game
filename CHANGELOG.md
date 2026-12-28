@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Fixed
-- **Windows CI release workflow (`.github/workflows/release.yml`):** Fixed the AGS 3.6.3.17 download URL (`v3.6.3.17/AGS-3.6.3.17.zip` instead of the broken `v.3.6.3.17/AGS-3.6.3.17-win32.zip`), removed the silent failing `winget` fallback, located `AGSEditor.exe` recursively under `C:\AGS`, and added explicit `$LASTEXITCODE` checks after `csc.exe` and `AgsProjectSync.exe`.
+- **Windows CI release workflow (`.github/workflows/release.yml` & `tools/AgsProjectSync.cs`):** Fixed the AGS 3.6.3.17 download URL (`v3.6.3.17/AGS-3.6.3.17.zip` instead of the broken `v.3.6.3.17/AGS-3.6.3.17-win32.zip`), removed the silent failing `winget` fallback, located `AGSEditor.exe` recursively under `C:\AGS`, added `AGS_DIR` env var override support in `AgsProjectSync.cs` (and prepended `$agsDir` to `PATH`), and added explicit `$LASTEXITCODE` checks after `csc.exe` and `AgsProjectSync.exe`.
 
 ## [0.1.1] - 2026-12-28
 

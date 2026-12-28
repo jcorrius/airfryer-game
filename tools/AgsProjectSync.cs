@@ -14,7 +14,9 @@ using AGS.Native;
 using AGS.Types;
 
 class AgsProjectSync {
-    static string AgsDir = @"C:\Program Files (x86)\Adventure Game Studio 3.6.3";
+    static string AgsDir = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AGS_DIR"))
+        ? Environment.GetEnvironmentVariable("AGS_DIR")
+        : @"C:\Program Files (x86)\Adventure Game Studio 3.6.3";
 
     static void Main(string[] args) {
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => {

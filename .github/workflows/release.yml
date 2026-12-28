@@ -52,6 +52,8 @@ jobs:
           $editor = Get-ChildItem "C:\AGS" -Filter "AGSEditor.exe" -Recurse | Select-Object -First 1
           if (-not $editor) { throw "AGSEditor.exe not found under C:\AGS" }
           $agsDir = $editor.DirectoryName
+          $env:AGS_DIR = $agsDir
+          $env:PATH = "$agsDir;$env:PATH"
           $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
           New-Item -ItemType Directory -Force -Path "tools\bin" | Out-Null
           & $csc /nologo /platform:x86 `
