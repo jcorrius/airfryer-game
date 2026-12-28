@@ -364,7 +364,7 @@
     "croquettes_plate_use": "Miam ! Une de plus et on explose. On a déjà très bien dîné !",
     "cable_plug_act1": "CLAC ! Branchée au mur. Prête pour les croquettes !",
     "cable_plug_act2": "CLAC ! Branchée... mais pourquoi je donne du courant à ce monstre ?",
-    "cable_plug_act3_refuse": "Elle est à 58 degrés débranchée ! Pas question de lui donner du jus !",
+    "cable_plug_act3_refuse": "Cette cuisine est un sauna alors qu'elle est débranchée ! Pas question de lui donner du jus !",
     "cable_unplug_normal": "CLAC ! Débranchée de la prise murale.",
     "cable_look_plugged": "La prise européenne est bien branchée au mur. Efficacité totale.",
     "cable_need_plug_to_cook": "Elle est encore débranchée ! Branche d'abord le câble noir au mur.",
@@ -389,6 +389,7 @@
     "gag_mirror_eliott": "Cette mèche blonde et mon regard de défenseur central... imbattable !",
     "act2_af_use_toys": "J'ai les jouets ! Je dois juste UTILISER un jouet AVEC l'airfryer.",
     "give_item_to_adria": "Tiens, papa ! Garde-le, toi qui es plus grand.",
-    "give_item_to_eliott": "Tiens, champion, garde-le un instant—super travail d'équipe !"
+    "give_item_to_eliott": "Tiens, champion, garde-le un instant—super travail d'équipe !",
+    "act3_photo_already": "J'ai déjà la photo pour Wallapop ! Il faut arrêter ce monstre !"
   }
 }

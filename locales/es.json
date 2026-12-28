@@ -364,7 +364,7 @@
     "croquettes_plate_use": "¡Ñam! Una más y reventamos. ¡Ya hemos cenado de maravilla!",
     "cable_plug_act1": "¡CLAC! Enchufada a la pared. ¡Lista para hacer croquetas!",
     "cable_plug_act2": "¡CLAC! Enchufada... espera, ¿por qué le doy más electricidad a este monstruo?",
-    "cable_plug_act3_refuse": "¡Está a 58 grados desenchufada! ¡Ni loco le doy corriente!",
+    "cable_plug_act3_refuse": "¡Esta cocina es una sauna y está desenchufada! ¡Ni loco le doy corriente!",
     "cable_unplug_normal": "¡CLAC! Desenchufada de la pared.",
     "cable_look_plugged": "El enchufe europeo bien metido en la pared. Eficiencia total.",
     "cable_need_plug_to_cook": "¡Aún está desenchufada! Primero enchufa el cable negro en la pared.",
@@ -389,6 +389,7 @@
     "gag_mirror_eliott": "Este mechón rubio y mi cara de defensa central... ¡imparable!",
     "act2_af_use_toys": "¡Ya tengo los juguetes! Solo tengo que USAR un juguete CON la airfryer.",
     "give_item_to_adria": "¡Toma, papá! Guárdalo tú que eres más alto.",
-    "give_item_to_eliott": "Toma, campeón, guárdamelo un momento. ¡Buen trabajo en equipo!"
+    "give_item_to_eliott": "Toma, campeón, guárdamelo un momento. ¡Buen trabajo en equipo!",
+    "act3_photo_already": "¡Ya tengo la foto para Wallapop! ¡Ahora toca detener a este monstruo!"
   }
 }

@@ -364,7 +364,7 @@
     "croquettes_plate_use": "Mmm! One more and we'll burst. Dinner is officially conquered!",
     "cable_plug_act1": "CLAC! Plugged into the wall. Ready for croquettes!",
     "cable_plug_act2": "CLAC! Plugged in... wait, why am I giving this monster MORE electricity?",
-    "cable_plug_act3_refuse": "It's 58 degrees unplugged! No way I'm giving it electricity!",
+    "cable_plug_act3_refuse": "This kitchen's a sauna while it's UNPLUGGED! No way I'm giving it electricity!",
     "cable_unplug_normal": "CLAC! Unplugged from the wall socket.",
     "cable_look_plugged": "The Euro plug is firmly seated in the wall outlet. Peak efficiency.",
     "cable_need_plug_to_cook": "It's still unplugged! Plug the black cord into the wall outlet first.",
@@ -389,6 +389,7 @@
     "gag_mirror_eliott": "This blond hair tuft and my central-defender game face... unstoppable!",
     "act2_af_use_toys": "I've got the toys! Just need to USE a toy WITH the airfryer.",
     "give_item_to_adria": "Here you go, Dad! You hold onto it.",
-    "give_item_to_eliott": "Here, buddy, hold onto this for a second—great teamwork!"
+    "give_item_to_eliott": "Here, buddy, hold onto this for a second—great teamwork!",
+    "act3_photo_already": "I've already got the Wallapop photo! Time to stop this monster!"
   }
 }

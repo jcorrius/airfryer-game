@@ -391,5 +391,6 @@ enum LocaleKey {
   eStr_dlg_act2_af_use_toys = 381,
   eStr_dlg_give_item_to_adria = 382,
   eStr_dlg_give_item_to_eliott = 383,
-  eStr_Count = 384
+  eStr_dlg_act3_photo_already = 384,
+  eStr_Count = 385
 };

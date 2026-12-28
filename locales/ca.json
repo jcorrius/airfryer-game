@@ -364,7 +364,7 @@
     "croquettes_plate_use": "Nyam! Una altra i explotem. Ja hem sopat de meravella!",
     "cable_plug_act1": "CLAC! Endollat a la paret. Ja està llesta per fer croquetes!",
     "cable_plug_act2": "CLAC! Endollada... espera, per què li dono més electricitat a aquest monstre?",
-    "cable_plug_act3_refuse": "Està a 58 graus desendollada! Ni boig li dono corrent!",
+    "cable_plug_act3_refuse": "Aquesta cuina és una sauna i està desendollada! Ni boig li dono corrent!",
     "cable_unplug_normal": "CLAC! Desendollada de la paret.",
     "cable_look_plugged": "L'endoll europeu ben clavat a la presa de paret. Eficiència total.",
     "cable_need_plug_to_cook": "Encara està desendollada! Primer endolla el cable negre a la paret.",
@@ -389,6 +389,7 @@
     "gag_mirror_eliott": "Aquest floc ros i sa meva cara de defensa central... imparable!",
     "act2_af_use_toys": "Ja tenc ses joguines! Només he d'USAR una joguina AMB s'airfryer.",
     "give_item_to_adria": "Té, papa! Guarda-ho tu que ets més alt.",
-    "give_item_to_eliott": "Té, campió, guarda-m'ho un moment, bon treball d'equip!"
+    "give_item_to_eliott": "Té, campió, guarda-m'ho un moment, bon treball d'equip!",
+    "act3_photo_already": "Ja tinc la foto per a Wallapop! Ara toca aturar aquest monstre!"
   }
 }
