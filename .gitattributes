@@ -40,6 +40,7 @@ VERSION text eol=lf
 *.OTF binary
 *.wfn binary
 *.ogg binary
+*.ogv binary
 *.wav binary
 *.mp3 binary
 *.zip binary

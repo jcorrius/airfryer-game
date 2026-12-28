@@ -112,3 +112,4 @@ import void SayDoorOpenLook();
 import void HideAllGameplayUI();
 import void TransitionToRoom(int targetRoom, int x, int y, CharacterDirection dir);
 import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay, CharacterDirection adir, int ex, int ey, CharacterDirection edir, CharacterId activeChar);
+import void PlayEndingVideo(String filename);

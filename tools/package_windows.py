@@ -2,11 +2,13 @@
 """Packages Compiled/Windows/ and Compiled/Data/ into downloadable release ZIPs."""
 
 import os
+import shutil
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIN_DIR = os.path.join(ROOT, "ags-project", "Compiled", "Windows")
 DATA_DIR = os.path.join(ROOT, "ags-project", "Compiled", "Data")
+VIDEO_DIR = os.path.join(ROOT, "video")
 DIST_DIR = os.path.join(ROOT, "dist")
 WIN_ZIP_PATH = os.path.join(DIST_DIR, "AIRFRYER-Windows.zip")
 LINUX_ZIP_PATH = os.path.join(DIST_DIR, "AIRFRYER-Linux-Data.zip")
@@ -27,7 +29,7 @@ CONTROLS
 - Left-click: Walk / execute selected verb / use item
 - Right-click: Smart Look At / cancel selected item
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load / Language / Credits / Quit)
+- ESC: Pause menu (Save / Load / Settings / Quit)
 - F5 / F9: Quick Save / Quick Load
 
 Credits & Original Story: Jesús Corrius i Llavina
@@ -48,7 +50,7 @@ CONTROLS
 - Left-click: Walk / execute selected verb / use item
 - Right-click: Smart Look At / cancel selected item
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load / Language / Credits / Quit)
+- ESC: Pause menu (Save / Load / Settings / Quit)
 - F5 / F9: Quick Save / Quick Load
 
 Credits & Original Story: Jesús Corrius i Llavina
@@ -80,6 +82,18 @@ def main():
 
     exe_path = os.path.join(WIN_DIR, "AIRFRYER.exe")
     assert os.path.isfile(exe_path), f"Missing Windows executable: {exe_path}"
+
+    # Copy cross-platform Ogg Theora ending videos alongside both Windows & Linux builds
+    if os.path.isdir(VIDEO_DIR):
+        ogvs = sorted(f for f in os.listdir(VIDEO_DIR) if f.lower().endswith(".ogv"))
+        for fname in ogvs:
+            src = os.path.join(VIDEO_DIR, fname)
+            shutil.copy2(src, os.path.join(WIN_DIR, fname))
+            if os.path.isdir(DATA_DIR):
+                shutil.copy2(src, os.path.join(DATA_DIR, fname))
+        if ogvs:
+            print(f"  [video] bundled {len(ogvs)} OGV clip(s): {', '.join(ogvs)}")
+
     exe_size = os.path.getsize(exe_path)
     data_attached = exe_size > 4_500_000
     print(f"  [win] AIRFRYER.exe size: {exe_size / (1024*1024):.2f} MB (data attached: {data_attached})")
