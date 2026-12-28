@@ -18,9 +18,10 @@ This file contains all project context, architecture invariants, build commands,
   - **Catalan (`ca`) Dialect Contrast:** **Adrià** speaks central Barcelona / Poble-sec Catalan (*"de trinca"*, *"al Poble-sec"*, *"no diguis bajanades"*). **Eliott** speaks Palma Mallorcan with *article salat* (*es*, *sa*, *ses*, *idò*, *moix*, *encalentesc*).
 - **Character Visual Canon:**
   - **Adrià** (45, Barcelona dad): **bald** with a smooth rounded scalp and prominent eyebrows (right eyebrow becomes a **charred singed stub** from Act 1 after the croquette blast!).
-  - **Eliott** (6, Palma boy): **blond** hair with a messy tuft; orange tee, blue shorts. Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
+  - **Eliott** (6, Palma boy): **blond** hair with a messy tuft; orange tee, blue shorts. Plays **central defender** in soccer (referenced in father–son `LOOK AT` / `TALK TO` banter). Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
 - **Design Rules:**
   - **Zero soft-locks** (LucasArts golden rule): player cannot die or get stuck. Alternate solutions work (`iKitchenCloth` OR `iBathroomTowel` for heat handling; `iGoldenSculpture` OR croquette crumbs for cockroach bait).
+  - **Character item ownership:** Adrià cannot pick up Eliott's bedroom items (`iToyGoku`, `iToyBatman`, `iToyRedCar`, `iMicPlush`) so they stay available for Eliott's inventory.
   - **Puzzle 3.2 Design (Screenplay + GDD reconciliation):** Both Adrià and Eliott are trapped inside the kitchen (hallway door slams shut with fused red-hot latch). Soaking `iKitchenCloth` or `iBathroomTowel` at the sink faucet produces `iWetCloth`, used on Eliott to free his arm and trigger the convection vortex callback (*"Papa, papa... m'està fregint..."*) before Puzzle 3.3 (cold water pot + smashing the panel).
 
 ---
@@ -33,7 +34,7 @@ airfryer-game/
 ├── ags-project/                # Standard AGS 3.6.3 project (opens directly in Windows AGSEditor.exe)
 │   ├── Game.agf                # AGS XML project (generated/synced by tools/AgsProjectSync.cs)
 │   ├── acsprset.spr / sprindex.dat
-│   ├── AGSFNT0..2.TTF          # DejaVuSans / DejaVuSans-Bold (UTF-8 full diacritic coverage)
+│   ├── AGSFNT0..3.TTF          # DejaVuSans / DejaVuSans-Bold (UTF-8; AGSFNT3.TTF = 8pt bold console font)
 │   ├── Constants.ash/.asc      # Auto-generated sprite & view IDs from art/manifest.json
 │   ├── LocaleIds.ash/.asc      # Auto-generated LocaleKey enum from locales/*.json
 │   ├── CreditsData.ash/.asc    # Auto-generated LucasArts credits from locales/credits.json
@@ -43,33 +44,38 @@ airfryer-game/
 │   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, AirfryerState, GameFlags
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
 │   ├── AirfryerLogic.ash/.asc  # Airfryer FSM visuals/audio & item examine logic
-│   ├── Menus.ash/.asc          # ESC pause menu, 6-slot Save/Load, Wallapop overlay
+│   ├── Menus.ash/.asc          # ESC pause menu, 6-slot Save/Load, Settings menu (gSettings), Wallapop overlay
+│   ├── PlaytestBot.ash/.asc    # Automated end-to-end playtest bridge (both endings + screenshots)
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
 │   ├── room1..room10.crm/.asc  # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits, ChapterCard
-│   └── Audio/                  # 19 OGG music & Foley SFX files (bundled InGameEXE)
+│   └── Audio/                  # 22 OGG music & Foley SFX files (5 BGM + 17 SFX, bundled InGameEXE)
 ├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
 │   ├── README.md               # Artist guide + hotspot mask color-index legend
-│   ├── raw/                    # Source 16:9 room illustrations (bg_*.png)
+│   ├── raw/                    # Source 16:9 room illustrations (bg_*.png) & ending close-ups (ending_{a,b}_closeup.png)
 │   ├── backgrounds/            # 480x270 canvases (top 480x188 playfield) + lighting variants
 │   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
 │   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
-│   ├── items/                  # 16 inventory icons (32x24 RGBA PNG)
-│   ├── ui/                     # Cursors (15x15), character portraits (28x28)
+│   ├── items/                  # 17 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png)
+│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, hud_temp_bg)
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
+├── video/                      # ending_a.ogv, ending_b.ogv, README.md — 480x272 Ogg Theora shock-ending stings
 ├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 223 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 369 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
 │   ├── compile_locales.py      # Validates key parity & TTF glyphs; generates Locale* & CreditsData
-│   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --force / --verify
-│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 14 Foley SFX (.ogg via ffmpeg)
+│   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --chapters-only / --masks-only / --ui-only / --patches-only / --doors-only / --props-only / --force / --verify
+│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 17 Foley SFX (.ogg via ffmpeg)
+│   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
+│   ├── playtest.py             # Automated headless playtest runner for Final A & Final B
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
 │   └── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
+├── .gitattributes              # Cross-platform LF/CRLF rules, binary media/OGV/AGS flags, linguist-generated hints
 ├── .github/workflows/release.yml  # Tag-triggered Windows build & GitHub Release workflow
 ├── dist/                       # Git-ignored build output ZIPs
 └── README.md                   # User-facing documentation & downloads
@@ -100,6 +106,7 @@ airfryer-game/
   ```bash
   python3 tools/compile_locales.py --check
   python3 tools/generate_art.py --verify
+  python3 tools/generate_videos.py --verify
   ```
 - **Automated end-to-end playtest suite (both endings + screenshots):**
   ```bash
@@ -113,18 +120,20 @@ airfryer-game/
 1. **UTF-8 NO BOM on all `.ash` / `.asc` files:** A BOM (`\xEF\xBB\xBF`) causes AGS compiler error `Parse error: unexpected '?' at line 1`. Always write scripts with UTF-8 without BOM (`encoding="utf-8"` in Python or `new UTF8Encoding(false)` in C#).
 2. **Explicit `export` for shared global variables:** Functions export automatically, **globals do not**. Every `import` variable in a `.ash` header must have a matching `export varName;` in its `.asc` file (see `GameState.asc`, `Localization.asc`, `VerbUI.asc`), or native AGS fails at runtime with `unresolved import`.
 3. **Script dependency order in `<Scripts>`:** AGS compiles each `.asc` with only *preceding* `.ash` headers in scope. Keep `GlobalScript` **last** (order is managed in `tools/AgsProjectSync.cs`).
-4. **Room script mtime forcing:** `AGSEditor.exe /compile` skips compiling `roomN.asc` if `roomN.crm` has a newer mtime (leaving `roominst == null` → runtime `SIGSEGV`). `tools/build.py` intentionally bumps `room1.asc`–`room9.asc` mtimes ahead of `room*.crm` right after `AgsProjectSync.exe` runs.
+4. **Room script mtime forcing:** `AGSEditor.exe /compile` skips compiling `roomN.asc` if `roomN.crm` has a newer mtime (leaving `roominst == null` → runtime `SIGSEGV`). `tools/build.py` intentionally bumps `room1.asc`–`room10.asc` mtimes ahead of `room*.crm` right after `AgsProjectSync.exe` runs.
 5. **AGS event suffix names have NO leading underscore:** Use `Load`, `RepExec`, `AfterFadeIn`, `Leave`, `Look`, `Interact`, `Talk`, `AnyClick`, `PickUp`, `UseInv` (never `_Load`).
 6. **No initializers on global object pointers:** Write `AudioChannel* gBgmChannel;` (NOT `= null;`).
 7. **No method chaining off static calls:** Store `Character* ch = Character.GetAtScreenXY(...)` before calling `ch.RunInteraction(...)`.
-8. **`AudioClip` indexing:** `ID` is 0-indexed (`0..18`), `Index` is 1-indexed (`1..19` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 19 OGG clips use `BundlingType = InGameEXE`.
-9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
+8. **`AudioClip` indexing:** `ID` is 0-indexed (`0..21`), `Index` is 1-indexed (`1..22` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 22 OGG clips use `BundlingType = InGameEXE`.
+9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. `tools/package_windows.py` also copies `video/*.ogv` alongside both `AIRFRYER.exe` and `AIRFRYER.ags`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
+10. **Ogg Theora Video Encoding (`TheoraPlayer` compatibility):** Ending videos must be `.ogv` with `libtheora`, pixel format **`yuv420p`**, dimensions divisible by **16** (`480x272`), and 44.1 kHz stereo `libvorbis` audio. Always play via `PlayEndingVideo()` (which checks `$INSTALLDIR$` and falls back cleanly to a `PING!` sting if missing).
 
 ---
 
 ## 5. Common Maintenance Tasks
 
-- **Replace art without losing custom work:** Edit/replace PNGs in `art/` (see `art/README.md`) and run `python3 tools/build.py`. `generate_art.py` never overwrites existing files unless explicitly given `--force`, `--characters-only`, or `--reprocess-backgrounds`.
+- **Replace art without losing custom work:** Edit/replace PNGs in `art/` (see `art/README.md`) and run `python3 tools/build.py`. `generate_art.py` never overwrites existing files unless explicitly given `--force`, `--characters-only`, `--reprocess-backgrounds`, or one of the scoped flags listed in `art/README.md`.
+- **Replace or regenerate ending videos:** See `video/README.md`; replace `art/raw/ending_{a,b}_closeup.png` and run `python3 tools/generate_videos.py --force` (or drop custom `.ogv` files into `video/`) followed by `python3 tools/generate_videos.py --verify` and `python3 tools/build.py`.
 - **Replace credits names & beta testers:** Edit the `"name"` fields in `locales/credits.json` (one line per role) and add friend names to `beta_testers.names`, then run `python3 tools/build.py`.
 - **Versioning & Changelog Policy (Strict):**
   - **Always update `CHANGELOG.md` under `## [Unreleased]`** for every code, content, art, audio, or tooling change.
