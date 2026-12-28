@@ -9,7 +9,32 @@ Based on the original Catalan Bible, Screenplay, and GDD in [`reference/`](refer
 Pre-built releases are published on GitHub Releases:
 - **[Latest Release](https://github.com/jcorrius/airfryer-game/releases/latest)**
   - **`AIRFRYER-Windows.zip`** — Standalone Windows build (`AIRFRYER.exe` with game data attached + `SDL2.dll` + ending shock videos `ending_a.ogv` & `ending_b.ogv`). Extract and run `AIRFRYER.exe`.
-  - **`AIRFRYER-Linux-Data.zip`** — Data pack for the native Linux AGS interpreter (`AIRFRYER.ags` + `ending_a.ogv` & `ending_b.ogv`; run `ags AIRFRYER.ags`).
+  - **`AIRFRYER-Linux-Data.zip`** — Cross-platform AGS data pack for native Linux / macOS AGS 3.6.3+ runtimes (`AIRFRYER.ags` + `ending_a.ogv` & `ending_b.ogv`; run `ags AIRFRYER.ags`).
+
+### Installing AGS 3.6.3+ (Linux & macOS)
+
+> **Note:** Pre-built **AGS 3.6.3+** packages are required. To edit `Game.agf` itself, the **AGS Editor** ([AGS website](https://www.adventuregamestudio.co.uk/site/ags/) / [GitHub Releases](https://github.com/adventuregamestudio/ags/releases)) is Windows-only and runs on Linux/macOS via [Wine](https://www.winehq.org/).
+
+- **Fedora Linux:** Install the official `ags` package ([Fedora Packages: `ags`](https://packages.fedoraproject.org/pkgs/ags/ags/)):
+  ```bash
+  sudo dnf install ags
+  ```
+- **Debian / Ubuntu Linux:** `ags` is not in the default Debian repositories, so grab the official `.deb` (`ags_<version>_amd64.deb` or `_i386.deb`) from the [official AGS GitHub Releases](https://github.com/adventuregamestudio/ags/releases) page:
+  ```bash
+  # After downloading ags_<version>_amd64.deb from the releases page above:
+  sudo apt install ./ags_*_amd64.deb
+  ```
+  Alternatively, extract the portable `ags_<version>_linux.tar.gz` release archive and run `./ags AIRFRYER.ags`. To build from source instead, see the official [AGS Linux build guide](https://github.com/adventuregamestudio/ags/blob/master/debian/README.md) and [CMake guide](https://github.com/adventuregamestudio/ags/blob/master/CMAKE.md).
+- **macOS:** Official AGS GitHub Releases do not currently ship a pre-built macOS binary. Two options:
+  1. **Build the native `AGS.app` with CMake (official):** Install Xcode Command Line Tools (`xcode-select --install`) and [CMake](https://cmake.org/download/) (`brew install cmake`), per the official [AGS macOS build guide](https://github.com/adventuregamestudio/ags/blob/master/OSX/README.md) and [CMake guide](https://github.com/adventuregamestudio/ags/blob/master/CMAKE.md):
+     ```bash
+     git clone --depth 1 --branch v3.6.3.17 https://github.com/adventuregamestudio/ags.git
+     cd ags && mkdir build_Release && cd build_Release
+     cmake -DCMAKE_BUILD_TYPE=Release ..
+     cmake --build . -j $(sysctl -n hw.ncpu)
+     ./AGS.app/Contents/MacOS/AGS /path/to/AIRFRYER/AIRFRYER.ags
+     ```
+  2. **No-compile alternatives:** Extract `AIRFRYER-Windows.zip` and run `AIRFRYER.exe` via [Wine](https://www.winehq.org/) (`brew install --cask wine-stable`) / [CrossOver](https://www.codeweavers.com/crossover), or play the data pack in [ScummVM](https://www.scummvm.org/) (`brew install --cask scummvm`, requires a recent build with AGS 3.6.3 support).
 
 ## Highlights
 
