@@ -405,5 +405,6 @@ enum LocaleKey {
   eStr_dlg_act2_roach_af_hint = 395,
   eStr_dlg_act3_hallway_focus_kitchen = 396,
   eStr_dlg_look_wrapped_airfryer = 397,
-  eStr_Count = 398
+  eStr_dlg_look_screwdriver = 398,
+  eStr_Count = 399
 };
