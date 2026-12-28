@@ -37,20 +37,21 @@ jobs:
       - name: Install Adventure Game Studio 3.6.3
         shell: pwsh
         run: |
-          $url = "https://github.com/adventuregamestudio/ags/releases/download/v.3.6.3.17/AGS-3.6.3.17-win32.zip"
-          try {
-            Invoke-WebRequest -Uri $url -OutFile ags.zip
-          } catch {
-            Write-Host "Falling back to AGS 3.6.3 installer via winget or manual release."
-            winget install --id AdventureGameStudio.AGS --version 3.6.3 --silent --accept-package-agreements --accept-source-agreements
-            exit 0
-          }
+          $url = "https://github.com/adventuregamestudio/ags/releases/download/v3.6.3.17/AGS-3.6.3.17.zip"
+          Invoke-WebRequest -Uri $url -OutFile ags.zip
           Expand-Archive ags.zip -DestinationPath "C:\AGS" -Force
+          $editor = Get-ChildItem "C:\AGS" -Filter "AGSEditor.exe" -Recurse | Select-Object -First 1
+          if (-not $editor) {
+            throw "AGSEditor.exe not found under C:\AGS after extracting $url"
+          }
+          Write-Host "Found AGS Editor at $($editor.FullName)"
 
       - name: Sync & compile AGS project
         shell: pwsh
         run: |
-          $agsDir = if (Test-Path "C:\AGS\AGSEditor.exe") { "C:\AGS" } else { "C:\Program Files (x86)\Adventure Game Studio 3.6.3" }
+          $editor = Get-ChildItem "C:\AGS" -Filter "AGSEditor.exe" -Recurse | Select-Object -First 1
+          if (-not $editor) { throw "AGSEditor.exe not found under C:\AGS" }
+          $agsDir = $editor.DirectoryName
           $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
           New-Item -ItemType Directory -Force -Path "tools\bin" | Out-Null
           & $csc /nologo /platform:x86 `
@@ -58,7 +59,9 @@ jobs:
             /r:"$agsDir\AGS.Native.dll" `
             /r:System.Drawing.dll /r:System.Xml.dll /r:System.Web.Extensions.dll `
             /out:"tools\bin\AgsProjectSync.exe" "tools\AgsProjectSync.cs"
+          if ($LASTEXITCODE -ne 0) { throw "Failed to compile AgsProjectSync.exe (exit $LASTEXITCODE)" }
           & "tools\bin\AgsProjectSync.exe" "$PWD\ags-project" "$PWD\art\manifest.json"
+          if ($LASTEXITCODE -ne 0) { throw "AgsProjectSync.exe failed (exit $LASTEXITCODE)" }
           $now = (Get-Date).AddSeconds(5)
           Get-ChildItem "ags-project\room*.asc" | ForEach-Object { $_.LastWriteTime = $now }
           if (Test-Path "ags-project\Compiled") { Remove-Item -Recurse -Force "ags-project\Compiled" }
