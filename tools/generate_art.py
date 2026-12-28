@@ -1055,6 +1055,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         make_panel_bg(300, 202, seed=143, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
         subdir="ui", alpha=False,
     )
+    spr_settings_bg = add_spr(
+        "settings_bg.png",
+        make_panel_bg(300, 202, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
+        subdir="ui", alpha=False,
+    )
 
     def make_wide_btn(w, h, hover=False, seed=151):
         im = make_brushed_metal(w, h, base_rgb=(56, 66, 84) if hover else (40, 46, 58), seed=seed, vgrad=10)
@@ -1091,6 +1096,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         "hudTempBg": spr_hud_temp_bg,
         "pauseMenuBg": spr_pause_menu_bg,
         "saveLoadBg": spr_saveload_bg,
+        "settingsBg": spr_settings_bg,
         "menuBtnIdle": spr_menu_btn_idle,
         "menuBtnHover": spr_menu_btn_hover,
         "slotBtnIdle": spr_slot_btn_idle,

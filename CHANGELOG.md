@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- **Brushed-steel Settings menu (`gSettings`):** Replaced the Pause Menu's standalone `LANGUAGE` button with `SETTINGS` opening a matching `300×202` panel featuring persistent **Text Speed** (`Slow` / `Normal` / `Fast` / `Click`, wired to `Game.TextReadingSpeed`, `Game.MinimumTextDisplayTimeMs`, and `Speech.SkipStyle`), **Music Volume** & **SFX Volume** (`0–100%` in 25% steps via `Game.SetAudioTypeVolume`), **Display Mode** (`Windowed` / `Fullscreen` via `System.Windowed`), and **Language** (opening Room 1 and returning to the current room). Extended `$SAVEGAMEDIR$/settings.json` in a backward-compatible format and re-applied user settings on `eEventRestoreGame` (`tools/generate_art.py --ui-only`, `tools/AgsProjectSync.cs`, `Localization.ash/.asc`, `Menus.ash/.asc`, `GlobalScript.asc`, `GameState.asc`, `VerbUI.asc`, `room1.asc`, `room9.asc`, `PlaytestBot.asc`, `locales/*.json` → 369 keys each, `tools/playtest.py`).
 - Single-source `VERSION` file displayed on the startup/language menu (`gLangSelect`), `ESC` pause menu (`gPauseMenu`), `Game.agf` EXE metadata, and packaged release `README.txt` files.
 - Dedicated **Beta Testers** section in `locales/credits.json` (`beta_testers.heading` in all 4 languages + `beta_testers.names` list) rendered dynamically in the scrolling credits crawl (`room9.asc`).
 - `CHANGELOG.md` and explicit-only versioning policy in `AGENTS.md`.

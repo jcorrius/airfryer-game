@@ -497,6 +497,7 @@ class AgsProjectSync {
         int hudTempBg = Convert.ToInt32(uiDict["hudTempBg"]);
         int pauseMenuBg = Convert.ToInt32(uiDict["pauseMenuBg"]);
         int saveLoadBg = Convert.ToInt32(uiDict["saveLoadBg"]);
+        int settingsBg = Convert.ToInt32(uiDict["settingsBg"]);
         int menuBtnIdle = Convert.ToInt32(uiDict["menuBtnIdle"]);
         int menuBtnHover = Convert.ToInt32(uiDict["menuBtnHover"]);
         int slotBtnIdle = Convert.ToInt32(uiDict["slotBtnIdle"]);
@@ -550,7 +551,7 @@ class AgsProjectSync {
         pm.Append(BuildGuiButton(2, "btnNewGame",     20, 58,  180, 20, 0, 65535, "NEW GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(3, "btnSaveMenu",    20, 82,  180, 20, 0, 65535, "SAVE",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(4, "btnLoadMenu",    20, 106, 180, 20, 0, 65535, "LOAD",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        pm.Append(BuildGuiButton(5, "btnChangeLang",  20, 130, 180, 20, 0, 65535, "LANGUAGE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        pm.Append(BuildGuiButton(5, "btnSettings",    20, 130, 180, 20, 0, 65535, "SETTINGS", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(6, "btnQuit",        20, 154, 180, 20, 0, 12,    "QUIT",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiLabel(7, "lblPauseVersion", 10, 176, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
         guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 38, 220, 194, 0, 0, pauseMenuBg, false, pm.ToString()));
@@ -575,6 +576,17 @@ class AgsProjectSync {
         wp.Append(BuildGuiButton(8, "btnWallaSend",  40, 152, 110, 22, 0, 65535, "SEND", 0, ""));
         wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 60, 22, 0, 48631, "X", 0, ""));
         guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 16, 2016, false, wp.ToString()));
+
+        // GUI 7: gSettings (90,34,300,202)
+        var stg = new StringBuilder();
+        stg.Append(BuildGuiLabel(0, "lblSettingsTitle", 10, 8,   280, 20, 2, 22420, "SETTINGS", "MiddleCenter"));
+        stg.Append(BuildGuiButton(1, "btnSetTextSpeed", 16, 38,  268, 20, 0, 65535, "TEXT SPEED: NORMAL", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(2, "btnSetMusicVol",  16, 64,  268, 20, 0, 65535, "MUSIC: 100%",        slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(3, "btnSetSfxVol",    16, 90,  268, 20, 0, 65535, "SFX: 100%",          slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(4, "btnSetDisplay",   16, 116, 268, 20, 0, 65535, "DISPLAY: WINDOWED",  slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(5, "btnSetLanguage",  16, 142, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 178, 120, 18, 0, 48631, "BACK", 0, ""));
+        guisSb.Append(BuildNormalGui(7, "gSettings", 90, 34, 300, 202, 0, 0, settingsBg, false, stg.ToString()));
 
         SetSectionInnerXml(doc, "//Game/GUIs",
             "<GUIFolder Name=\"Main\"><SubFolders /><GUIs>" + guisSb.ToString() + "</GUIs></GUIFolder>");

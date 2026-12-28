@@ -255,7 +255,12 @@ SCRIPT_FULL_ENDING_A = [
     "ESC",
     "WAIT 3",
     "SNAP 15_pause_menu",
-    "ESC",
+    "GUI 4 5",  # btnSettings -> open brushed-steel Settings menu
+    "WAIT 3",
+    "SNAP 15b_settings_menu",
+    "ESC",  # back to Pause Menu
+    "WAIT 2",
+    "ESC",  # close Pause Menu
     "WAIT 2",
     "# Final A: Open Wallapop overlay via Smartphone (13), send 1-star, inspect Trash Bin",
     "GUI 0 7",  # USE
