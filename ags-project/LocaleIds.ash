@@ -417,5 +417,8 @@ enum LocaleKey {
   eStr_dlg_gag_comics_eliott_3 = 407,
   eStr_dlg_gag_comics_eliott_4 = 408,
   eStr_dlg_gag_comics_eliott_5 = 409,
-  eStr_Count = 410
+  eStr_dlg_act3_eliott_handoff_cloth = 410,
+  eStr_dlg_act3_eliott_handoff_pot = 411,
+  eStr_dlg_act3_pot_on_eliott = 412,
+  eStr_Count = 413
 };
