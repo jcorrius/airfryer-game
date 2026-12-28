@@ -390,6 +390,10 @@
     "act2_af_use_toys": "I've got the toys! Just need to USE a toy WITH the airfryer.",
     "give_item_to_adria": "Here you go, Dad! You hold onto it.",
     "give_item_to_eliott": "Here, buddy, hold onto this for a second—great teamwork!",
-    "act3_photo_already": "I've already got the Wallapop photo! Time to stop this monster!"
+    "act3_photo_already": "I've already got the Wallapop photo! Time to stop this monster!",
+    "final_a_trash_glow": "Wait... why is there a glowing red eye staring back at me from the scrap metal?!",
+    "look_sobrassada_plate": "Country bread with Mallorcan sobrassada... a bit cold, yet it looks amazing!",
+    "pickup_sobrassada_toast": "Grabbed the sobrassada toast. Shame it's cold... maybe I'll share it with Eliott.",
+    "epilogue_review_already_sent": "Already sent the 1-star review! Wait... what's that red light glowing in the trash bin?"
   }
 }

@@ -392,5 +392,9 @@ enum LocaleKey {
   eStr_dlg_give_item_to_adria = 382,
   eStr_dlg_give_item_to_eliott = 383,
   eStr_dlg_act3_photo_already = 384,
-  eStr_Count = 385
+  eStr_dlg_final_a_trash_glow = 385,
+  eStr_dlg_look_sobrassada_plate = 386,
+  eStr_dlg_pickup_sobrassada_toast = 387,
+  eStr_dlg_epilogue_review_already_sent = 388,
+  eStr_Count = 389
 };

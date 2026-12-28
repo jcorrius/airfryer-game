@@ -74,6 +74,12 @@ import bool gWallapopPostCreditsMode;
 import bool gAct2LivingPlayed;
 import bool gAct2NightHallwayPlayed;
 import bool gAct3HallwayPlayed;
+import bool gAct1IntroPlayed;
+import bool gAct2NightPlayed;
+import bool gAct3IntroPlayed;
+import bool gAct3TrapPlayed;
+import bool gEpilogueIntroPlayed;
+import bool gCreditsSkipRequested;
 
 import bool gDoorKitchenOpen;
 import bool gDoorBedroomOpen;
@@ -113,3 +119,4 @@ import void HideAllGameplayUI();
 import void TransitionToRoom(int targetRoom, int x, int y, CharacterDirection dir);
 import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay, CharacterDirection adir, int ex, int ey, CharacterDirection edir, CharacterId activeChar);
 import void PlayEndingVideo(String filename);
+import void TriggerFinalB();

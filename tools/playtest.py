@@ -308,13 +308,23 @@ SCRIPT_ENGLISH_ENDING_B = [
     "WAIT 5",
     "ASSERT_ROOM 5",
     "ASSERT_ACT 4",
-    "# Click oSobrassadaPlate (276,96 bottom-left, 24x14 -> center 288,90) to trigger Final B!",
+    "# Verify LOOK AT on oSobrassadaPlate (288,90) does not trigger Final B, then PICK UP and GIVE to Eliott",
     "GUI 0 5",  # LOOK AT
     "CLICK 288 90",
+    "WAIT 2",
+    "ASSERT_ROOM 5",
+    "GUI 0 4",  # PICK UP
+    "CLICK 288 90",
+    "WAIT 4",
+    "GUI 0 8",  # GIVE
+    "INV 16",
+    "CLICK 316 140",
     "WAIT 6",
     "SNAP 20_final_b_cyborg",
     "WAIT 6",
     "ASSERT_ENDING 2",
+    "SKIP_CREDITS",
+    "WAIT 2",
     "LOG_STATE final_b_complete",
     "QUIT",
 ]
