@@ -294,13 +294,16 @@ def generate_masks():
     ])
     make_indexed_mask("living_regions.png", [])
 
-    # Bathroom (room8) — carve buckets + towel + washing machine, walk-behind sink
+    # Bathroom (room8) — carve buckets + towel + washing machine, tight walk-behind sink silhouette
     make_indexed_mask("bathroom_walk.png", [
-        (1, "poly", [(106, 152), (398, 152), (442, 186), (106, 186)]),
+        (1, "poly", [(116, 152), (398, 152), (442, 186), (98, 186), (98, 170)]),
         (0, "rect", [258, 148, 394, 168]),   # buckets + towel + washing machine
     ])
     make_indexed_mask("bathroom_walkbehind.png", [
-        (1, "rect", [24, 96, 114, 186]),     # foreground pedestal sink
+        # Porcelain sink basin (overhangs to x=114 only at y=96..105)
+        (1, "poly", [(26, 102), (72, 94), (114, 96), (114, 105), (96, 120), (82, 126), (30, 126), (26, 114)]),
+        # Porcelain pedestal column & flared base (x=54..90)
+        (1, "poly", [(56, 124), (82, 124), (86, 174), (90, 186), (54, 186), (54, 174)]),
     ])
     make_indexed_mask("bathroom_hotspots.png", [
         (1, "rect", [14, 12, 88, 86]),       # mirror
@@ -1461,53 +1464,52 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         props[f"patchNoCloth{ki}"] = add_spr(f"patch_kitchen_no_cloth_{ki}.png", Image.fromarray(cp, "RGBA"), alpha=True, is_patch=True)
 
     # 4. Kitchen empty stovetop burner (44x36 at x=361, y=97 -> 5 lighting frames)
+    # Tightly alpha-masked to the pot + both handles; column-matches cabinet/wall/doorframe
+    # and perspective-clones the clean front burner row onto the rear grate.
+    pot_mask_im = Image.new("L", (44, 36), 0)
+    pmd = ImageDraw.Draw(pot_mask_im)
+    pmd.rectangle([2, 9, 6, 15], fill=255)    # left handle (gx=363..367, gy=71..77)
+    pmd.rectangle([5, 5, 41, 35], fill=255)   # pot rim & body (gx=366..402, gy=67..97)
+    pmd.rectangle([37, 11, 43, 17], fill=255) # right handle (gx=398..404, gy=73..79)
+    pot_mask = np.array(pot_mask_im)
+
     for ki, kbname in enumerate(kitchen_bg_names):
         karr = load_bg_arr(kbname)
+        rng_p = np.random.default_rng(600 + ki)
         pp = np.zeros((36, 44, 4), dtype=np.uint8)
-        wall_col = karr[58:66, 386:395, :3].mean(axis=(0, 1))
-        # Rows 0..4 (y=62..66): left transparent so wall/doorway stay untouched
-        # Rows 5..9 (y=67..71): upper pot rim — paint only x=4..39 (avoid dark doorway frame at x>=40)
-        for y in range(5, 10):
+        for y in range(36):
             gy = 62 + y
-            cab_col = karr[gy, 349:360, :3].mean(axis=0)
-            for x in range(4, 40):
-                if x < 11:
-                    pp[y, x, :3] = np.clip(karr[gy, 349 + x, :3], 0, 255).astype(np.uint8)
-                elif x == 11:
-                    pp[y, x, :3] = np.clip(cab_col * 0.85, 0, 255).astype(np.uint8)
-                else:
-                    pp[y, x, :3] = np.clip(wall_col, 0, 255).astype(np.uint8)
-                pp[y, x, 3] = 255
-        # Rows 10..21 (y=72..83): marble counter + diagonal back edge
-        for y in range(10, 22):
-            gy = 62 + y
-            l_ref = karr[gy, 348:358, :3].mean(axis=0)
-            r_ref = karr[gy, 405:413, :3].mean(axis=0)
-            for x in range(4, 44):
-                t = x / 43.0
-                if x > 29 + (y - 10) * 1.5:
-                    if y <= 17 and x <= 42:
-                        pp[y, x, :3] = np.clip(wall_col, 0, 255).astype(np.uint8)
-                        pp[y, x, 3] = 255
-                else:
-                    pp[y, x, :3] = np.clip(l_ref * (1.0 - t * 0.35) + r_ref * (t * 0.35), 0, 255).astype(np.uint8)
-                    pp[y, x, 3] = 255
-        # Rows 22..35 (y=84..97): cast-iron gas grate sampled from clean front grate (y=98..104)
-        for y in range(22, 36):
-            sy = 98 + ((y - 22) % 6)
-            for x in range(4, 44):
+            for x in range(44):
+                if pot_mask[y, x] == 0:
+                    continue
                 gx = 361 + x
-                pp[y, x, :3] = np.clip(karr[sy, gx, :3], 0, 255).astype(np.uint8)
+                edge_y = 72.0 if gx <= 393 else 72.0 + (gx - 393) * 0.52
+                edge_yi = int(round(edge_y))
+                stove_right_x = 401.0 + (gy - 89) * 0.90 if gy >= 89 else -1.0
+                if gy < edge_yi - 1:
+                    # Above counter: cream cabinet, cabinet outline, wall, brown doorframe, hallway
+                    if gx <= 371:
+                        col = karr[gy, 350 + (gx - 361) % 10, :3]
+                    elif gx == 372:
+                        col = karr[62, 372, :3]
+                    else:
+                        col = karr[60 + ((gy - 67) % 4), gx, :3]
+                    pp[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+                elif gy == edge_yi - 1:
+                    # 1px natural counter back-edge shadow line
+                    pp[y, x, :3] = np.clip(karr[71, 350 + (x % 8), :3], 0, 255).astype(np.uint8)
+                elif gy < 89 or gx > stove_right_x:
+                    # Clean bright marble counter surface
+                    grain = float(rng_p.integers(-2, 3))
+                    col = karr[min(gy, 87), 344 + (x % 14), :3].astype(np.float32) + grain
+                    pp[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+                else:
+                    # Empty rear stovetop burners: perspective-clone clean front burner row
+                    sy = min(karr.shape[0] - 1, gy + 10)
+                    sx = min(karr.shape[1] - 1, gx + 10)
+                    pp[y, x, :3] = np.clip(karr[sy, sx, :3], 0, 255).astype(np.uint8)
                 pp[y, x, 3] = 255
-        # Dark oval gas burner cap in center of empty grate
-        p_im = Image.fromarray(pp, "RGBA")
-        pd_k = ImageDraw.Draw(p_im)
-        pd_k.ellipse([14, 25, 30, 32], fill=(24, 20, 22, 255), outline=(62, 54, 52, 255))
-        pd_k.ellipse([17, 26, 27, 30], fill=(38, 32, 34, 255))
-        # Subtle metallic crossbars over burner
-        pd_k.line([(12, 28), (32, 28)], fill=(48, 42, 42, 255), width=1)
-        pd_k.line([(22, 23), (22, 34)], fill=(48, 42, 42, 255), width=1)
-        props[f"patchNoPot{ki}"] = add_spr(f"patch_kitchen_no_pot_{ki}.png", p_im, alpha=True, is_patch=True)
+        props[f"patchNoPot{ki}"] = add_spr(f"patch_kitchen_no_pot_{ki}.png", Image.fromarray(pp, "RGBA"), alpha=True, is_patch=True)
 
     # 5. Bedroom empty toy box & clean rug (60x48 at x=230, y=138 -> bbox x=230..289, y=91..138)
     bed_arr = load_bg_arr("bedroom_day.png")
@@ -2032,9 +2034,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "walkBehindBaselines": {"1": 186},
             "hotspots": "art/masks/bathroom_hotspots.png", "regions": "art/masks/bathroom_regions.png",
             "hotspotDefs": [
-                {"id": 1, "name": "hMirror", "walkX": 114, "walkY": 160},
-                {"id": 2, "name": "hMedicineCabinet", "walkX": 124, "walkY": 156},
-                {"id": 3, "name": "hSinkFaucet", "walkX": 114, "walkY": 164},
+                {"id": 1, "name": "hMirror", "walkX": 122, "walkY": 162},
+                {"id": 2, "name": "hMedicineCabinet", "walkX": 128, "walkY": 156},
+                {"id": 3, "name": "hSinkFaucet", "walkX": 122, "walkY": 166},
                 {"id": 4, "name": "hTowelBar", "walkX": 228, "walkY": 158},
                 {"id": 5, "name": "hCleaningBucket", "walkX": 288, "walkY": 174},
                 {"id": 6, "name": "hHallwayDoor", "walkX": 398, "walkY": 174},

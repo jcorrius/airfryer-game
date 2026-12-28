@@ -2288,20 +2288,20 @@
         {
           "id": 1,
           "name": "hMirror",
-          "walkX": 114,
-          "walkY": 160
+          "walkX": 122,
+          "walkY": 162
         },
         {
           "id": 2,
           "name": "hMedicineCabinet",
-          "walkX": 124,
+          "walkX": 128,
           "walkY": 156
         },
         {
           "id": 3,
           "name": "hSinkFaucet",
-          "walkX": 114,
-          "walkY": 164
+          "walkX": 122,
+          "walkY": 166
         },
         {
           "id": 4,

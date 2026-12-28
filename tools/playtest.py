@@ -143,6 +143,8 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 5",  # LOOK AT
     "INV 17",   # iRubberChicken
     "WAIT 2",
+    "CLICK 50 50",  # hMirror -> walk onto bath mat facing left
+    "WAIT 4",
     "SNAP 08b_bathroom_items_taken",
     "# Verify LOOK AT on open hallway door stays in Bathroom, then GO TO exits cleanly",
     "CLICK 436 90",

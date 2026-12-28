@@ -396,5 +396,11 @@ enum LocaleKey {
   eStr_dlg_look_sobrassada_plate = 386,
   eStr_dlg_pickup_sobrassada_toast = 387,
   eStr_dlg_epilogue_review_already_sent = 388,
-  eStr_Count = 389
+  eStr_dlg_act3_intro_adria_2 = 389,
+  eStr_dlg_act3_trap_hint = 390,
+  eStr_dlg_act3_climax_hint_adria = 391,
+  eStr_dlg_act3_need_smash = 392,
+  eStr_dlg_act2_roach_hint = 393,
+  eStr_dlg_act2_roach_af_hint = 394,
+  eStr_Count = 395
 };
