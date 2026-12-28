@@ -1,13 +1,13 @@
 // Classic 9-verb SCUMM-lite interface (480x270)
 enum VerbId {
-  eVerbGive = 0,
+  eVerbGoTo = 0,
   eVerbOpen = 1,
   eVerbClose = 2,
   eVerbPickUp = 3,
   eVerbLookAt = 4,
   eVerbTalkTo = 5,
   eVerbUse = 6,
-  eVerbPush = 7,
+  eVerbGive = 7,
   eVerbPull = 8
 };
 

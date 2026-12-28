@@ -507,14 +507,14 @@ class AgsProjectSync {
         // GUI 0: gVerbBar (0,188,480,82)
         var vb = new StringBuilder();
         vb.Append(BuildGuiLabel(0, "lblActionLine", 14, 3, 452, 15, 3, 22420, "", "MiddleCenter"));
-        vb.Append(BuildGuiButton(1, "btnVerbGive",   6,   21, 74, 17, 3, 57150, "DONAR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
+        vb.Append(BuildGuiButton(1, "btnVerbGoTo",   6,   21, 74, 17, 3, 22420, "ANAR A",   btnVerbActive, btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(2, "btnVerbOpen",   83,  21, 74, 17, 3, 57150, "OBRIR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(3, "btnVerbClose",  160, 21, 74, 17, 3, 57150, "TANCAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(4, "btnVerbPickUp", 6,   40, 74, 17, 3, 57150, "AGAFAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
-        vb.Append(BuildGuiButton(5, "btnVerbLook",   83,  40, 74, 17, 3, 22420, "MIRAR",    btnVerbActive, btnVerbHover, btnVerbActive, ""));
+        vb.Append(BuildGuiButton(5, "btnVerbLook",   83,  40, 74, 17, 3, 57150, "MIRAR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(6, "btnVerbTalk",   160, 40, 74, 17, 3, 57150, "PARLAR",   btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(7, "btnVerbUse",    6,   59, 74, 17, 3, 57150, "USAR",     btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
-        vb.Append(BuildGuiButton(8, "btnVerbPush",   83,  59, 74, 17, 3, 57150, "EMPÈNYER", btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
+        vb.Append(BuildGuiButton(8, "btnVerbGive",   83,  59, 74, 17, 3, 57150, "DONAR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(9, "btnVerbPull",   160, 59, 74, 17, 3, 57150, "ESTIRAR",  btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         // Offset invWindow by (+6,+2) because AGS top-left-aligns 32x24 icons inside 44x28 cells
         vb.Append(BuildGuiInvWindow(10, "invWindow", 250, 23, 176, 56, 44, 28));

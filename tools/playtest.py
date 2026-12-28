@@ -29,6 +29,10 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 1",
     "SNAP 03_act1_kitchen",
     "SPEECH_SNAP 03b_speech_legibility",
+    "# Verify Pure SCUMM default GO TO on non-door hotspot walks without opening freezer",
+    "CLICK 266 20",
+    "WAIT 4",
+    "ASSERT_ROOM 3",
     "# Verify warm father-son LOOK AT & TALK TO banter + puzzle hint in Act 1",
     "GUI 0 5",  # LOOK AT
     "CLICK 128 140",  # Eliott (central defender proud-dad line!)
@@ -94,6 +98,7 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 3",
     "SNAP 05c_living_no_tool",
     "# Exit Living Room to Hallway via left archway",
+    "GUI 0 1",  # GO TO
     "CLICK 116 80",
     "WAIT 4",
     "ASSERT_ROOM 4",
@@ -116,6 +121,7 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 114 112",  # oMicPlush
     "WAIT 3",
     "SNAP 07b_bedroom_no_toys",
+    "GUI 0 1",  # GO TO
     "CLICK 46 90",  # back to Hallway (door stays open!)
     "WAIT 4",
     "# Bathroom (door_bathroom 14..82, 36..166) — OPEN first, then enter!",
@@ -138,6 +144,11 @@ SCRIPT_FULL_ENDING_A = [
     "INV 17",   # iRubberChicken
     "WAIT 2",
     "SNAP 08b_bathroom_items_taken",
+    "# Verify LOOK AT on open hallway door stays in Bathroom, then GO TO exits cleanly",
+    "CLICK 436 90",
+    "WAIT 2",
+    "ASSERT_ROOM 8",
+    "GUI 0 1",  # GO TO
     "CLICK 436 90",  # back to Hallway
     "WAIT 4",
     "# Return to Kitchen (door_kitchen 160..222, 56..148)",

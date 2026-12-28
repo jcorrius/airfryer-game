@@ -783,14 +783,14 @@
                 <Font>3</Font>
                 <Height>17</Height>
                 <ID>1</ID>
-                <Image>9</Image>
+                <Image>11</Image>
                 <Left>6</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
                 <MouseOverTextColor>0</MouseOverTextColor>
                 <MouseoverImage>10</MouseoverImage>
-                <Name>btnVerbGive</Name>
+                <Name>btnVerbGoTo</Name>
                 <NewModeNumber>0</NewModeNumber>
                 <OnClick />
                 <PaddingX>0</PaddingX>
@@ -801,9 +801,9 @@
                 <PushedTextColor>0</PushedTextColor>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text>DONAR</Text>
+                <Text xml:space="preserve">ANAR A</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>57150</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>21</Top>
                 <Translated>True</Translated>
@@ -951,7 +951,7 @@
                 <Font>3</Font>
                 <Height>17</Height>
                 <ID>5</ID>
-                <Image>11</Image>
+                <Image>9</Image>
                 <Left>83</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
@@ -971,7 +971,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>MIRAR</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>22420</TextColor>
+                <TextColor>57150</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>40</Top>
                 <Translated>True</Translated>
@@ -1084,7 +1084,7 @@
                 <MouseOverBorderColor>0</MouseOverBorderColor>
                 <MouseOverTextColor>0</MouseOverTextColor>
                 <MouseoverImage>10</MouseoverImage>
-                <Name>btnVerbPush</Name>
+                <Name>btnVerbGive</Name>
                 <NewModeNumber>0</NewModeNumber>
                 <OnClick />
                 <PaddingX>0</PaddingX>
@@ -1095,7 +1095,7 @@
                 <PushedTextColor>0</PushedTextColor>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text>EMPÈNYER</Text>
+                <Text>DONAR</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>57150</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
