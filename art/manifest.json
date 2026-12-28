@@ -2199,7 +2199,7 @@
       "walk": "art/masks/living_walk.png",
       "walkbehind": "art/masks/living_walkbehind.png",
       "walkBehindBaselines": {
-        "1": 178
+        "1": 181
       },
       "hotspots": "art/masks/living_hotspots.png",
       "regions": "art/masks/living_regions.png",
@@ -2232,7 +2232,7 @@
           "id": 5,
           "name": "hBookshelves",
           "walkX": 230,
-          "walkY": 142
+          "walkY": 140
         },
         {
           "id": 6,

@@ -270,12 +270,16 @@ def generate_masks():
 
     # Living Room (room7) — carve coffee table + toolbox & floor lamp base
     make_indexed_mask("living_walk.png", [
-        (1, "poly", [(196, 138), (360, 138), (392, 185), (178, 185)]),
-        (0, "rect", [210, 148, 282, 178]),   # center coffee table + toolbox
-        (0, "rect", [344, 134, 368, 142]),   # floor lamp base
+        (1, "poly", [(196, 134), (360, 134), (392, 185), (178, 185)]),
+        (0, "rect", [211, 146, 278, 186]),   # center coffee table + toolbox (blocks unusable 5px foreground gap)
+        (0, "rect", [344, 132, 368, 140]),   # floor lamp base
     ])
     make_indexed_mask("living_walkbehind.png", [
-        (1, "rect", [208, 108, 282, 178]),   # coffee table + full open toolbox lid
+        (1, "poly", [(228, 120), (242, 114), (245, 105), (278, 113), (272, 126), (268, 136), (254, 142), (228, 136)]),  # open toolbox + lid
+        (1, "poly", [(221, 122), (270, 122), (277, 148), (277, 156), (211, 156), (211, 148)]),                          # tabletop + front apron
+        (1, "rect", [215, 154, 221, 181]),   # left front leg
+        (1, "rect", [267, 154, 273, 181]),   # right front leg
+        (1, "rect", [220, 167, 268, 173]),   # lower shelf bar
     ])
     make_indexed_mask("living_hotspots.png", [
         (1, "rect", [372, 62, 434, 108]),    # tv_crt
@@ -2000,14 +2004,14 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "number": 7, "name": "Living Room", "showPlayer": True,
             "bgs": ["art/backgrounds/living_room_day.png"],
             "walk": "art/masks/living_walk.png", "walkbehind": "art/masks/living_walkbehind.png",
-            "walkBehindBaselines": {"1": 178},
+            "walkBehindBaselines": {"1": 181},
             "hotspots": "art/masks/living_hotspots.png", "regions": "art/masks/living_regions.png",
             "hotspotDefs": [
                 {"id": 1, "name": "hTvCrt", "walkX": 362, "walkY": 156},
                 {"id": 2, "name": "hVhsPlayer", "walkX": 366, "walkY": 158},
                 {"id": 3, "name": "hVhsTapes", "walkX": 376, "walkY": 164},
                 {"id": 4, "name": "hToolbox", "walkX": 292, "walkY": 160},
-                {"id": 5, "name": "hBookshelves", "walkX": 230, "walkY": 142},
+                {"id": 5, "name": "hBookshelves", "walkX": 230, "walkY": 140},
                 {"id": 6, "name": "hCrookedFrame", "walkX": 306, "walkY": 146},
                 {"id": 7, "name": "hHallwayDoor", "walkX": 196, "walkY": 164},
                 {"id": 8, "name": "hSofa", "walkX": 194, "walkY": 168},
