@@ -402,5 +402,6 @@ enum LocaleKey {
   eStr_dlg_act3_need_smash = 392,
   eStr_dlg_act2_roach_hint = 393,
   eStr_dlg_act2_roach_af_hint = 394,
-  eStr_Count = 395
+  eStr_dlg_act3_hallway_focus_kitchen = 395,
+  eStr_Count = 396
 };

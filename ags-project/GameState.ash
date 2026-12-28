@@ -80,6 +80,10 @@ import bool gAct3IntroPlayed;
 import bool gAct3TrapPlayed;
 import bool gEpilogueIntroPlayed;
 import bool gCreditsSkipRequested;
+import bool gLocaleDirty;
+import int gLookPartnerIdx;
+import int gEpilogueTalkIdx;
+import int gChickenUseIdx;
 
 import bool gDoorKitchenOpen;
 import bool gDoorBedroomOpen;

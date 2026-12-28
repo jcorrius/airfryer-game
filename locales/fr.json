@@ -400,6 +400,7 @@
     "act3_climax_hint_adria": "Soixante-dix-huit degrés et même pas branchée ! Si je prends la marmite en métal sur les plaques et la remplis d'eau froide à l'évier, le choc thermique la fera éclater !",
     "act3_need_smash": "Elle est fissurée et fumante ! Plus qu'à UTILISER la marmite en métal dessus pour exploser son panneau !",
     "act2_roach_hint": "Bien trop rapide pour l'attraper... Et si je posais un appât croustillant comme la croquette de jouets dans le panier ouvert de l'airfryer pour qu'il y entre tout seul ?",
-    "act2_roach_af_hint": "Le panier est ouvert comme un piège ! Si j'UTILISE la croquette de jouets AVEC l'airfryer comme appât, ce cafard foncera droit dedans !"
+    "act2_roach_af_hint": "Le panier est ouvert comme un piège ! Si j'UTILISE la croquette de jouets AVEC l'airfryer comme appât, ce cafard foncera droit dedans !",
+    "act3_hallway_focus_kitchen": "Pas le temps pour ça ! Cette lueur rouge et cette chaleur viennent droit de la cuisine !"
   }
 }
