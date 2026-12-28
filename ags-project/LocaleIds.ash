@@ -380,5 +380,12 @@ enum LocaleKey {
   eStr_dlg_chicken_use_2 = 370,
   eStr_dlg_chicken_use_clothesline = 371,
   eStr_dlg_chicken_give_partner = 372,
-  eStr_Count = 373
+  eStr_dlg_gag_wet_cloth_early = 373,
+  eStr_dlg_gag_fill_pot_early = 374,
+  eStr_dlg_gag_pickup_pot_early = 375,
+  eStr_dlg_gag_look_airfryer_plugged_hot = 376,
+  eStr_dlg_act1_manual_item_look_unread = 377,
+  eStr_dlg_act1_manual_adria_recall = 378,
+  eStr_dlg_act1_manual_handoff = 379,
+  eStr_Count = 380
 };

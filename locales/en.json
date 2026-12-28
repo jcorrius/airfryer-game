@@ -378,6 +378,13 @@
     "chicken_use_1": "Pretty sure Guybrush Threepwood is missing this right now...",
     "chicken_use_2": "I don't see any zip-line cable stretching across Palma.",
     "chicken_use_clothesline": "Tempting! Zip-lining down the Palma clothesline with a rubber chicken... maybe after breakfast!",
-    "chicken_give_partner": "A rubber chicken with a pulley! Zero idea why we have it, yet it feels oddly professional!"
+    "chicken_give_partner": "A rubber chicken with a pulley! Zero idea why we have it, yet it feels oddly professional!",
+    "gag_wet_cloth_early": "Why would I soak a perfectly dry cloth right now? Nothing's on fire!",
+    "gag_fill_pot_early": "No reason to haul a heavy pot full of water around the flat right now.",
+    "gag_pickup_pot_early": "I'll take this heavy metal pot. Always handy to have solid steel around.",
+    "gag_look_airfryer_plugged_hot": "Still plugged in with that crimson eye glowing... better unplug it before bed!",
+    "act1_manual_item_look_unread": "Tiny text and bizarre drawings of a chicken... Eliott will definitely make sense of this better than me.",
+    "act1_manual_adria_recall": "I remember Eliott's translation: the panicked chicken means crank the temperature to max!",
+    "act1_manual_handoff": "Eliott, buddy, take a look at these diagrams in the manual!"
   }
 }

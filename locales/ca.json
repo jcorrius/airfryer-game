@@ -378,6 +378,13 @@
     "chicken_use_1": "Juraria que en Guybrush Threepwood està buscant això ara mateix...",
     "chicken_use_2": "No veig cap tirolina que travessi Palma des d'aquí.",
     "chicken_use_clothesline": "Quina temptació baixar fent tirolina per l'estenedor de Palma! Potser després d'esmorzar...",
-    "chicken_give_partner": "Un pollastre de goma amb politja! No sabem per què el tenim, però ens fa sentir professionals!"
+    "chicken_give_partner": "Un pollastre de goma amb politja! No sabem per què el tenim, però ens fa sentir professionals!",
+    "gag_wet_cloth_early": "Per què voldria xopar un drap sec ara? No tinc pas foc a la cuina!",
+    "gag_fill_pot_early": "No cal anar passejant una olla plena d'aigua per casa sense motiu.",
+    "gag_pickup_pot_early": "M'emporto aquesta olla metàl·lica. Sempre va bé tenir una bona eina d'acer a mà.",
+    "gag_look_airfryer_plugged_hot": "Continua endollada i amb aquell ull vermell encès... millor que la desendolli abans d'anar a dormir!",
+    "act1_manual_item_look_unread": "Lletres diminutes i dibuixos estranys d'un pollastre... Segur que l'Eliott ho entén millor que jo.",
+    "act1_manual_adria_recall": "Ja me'n recordo del que ha dit l'Eliott: el pollastre en pànic vol dir posar la temperatura al màxim!",
+    "act1_manual_handoff": "Eliott, fill, dona-hi un cop d'ull a aquests dibuixos del manual!"
   }
 }
