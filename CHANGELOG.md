@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Softened Act 3 Kitchen floor scorch marks (`prop_scorch_marks.png`) from solid horizontal bars into organic perspective-angled translucent soot smudges in `tools/generate_art.py`.
 
 ### Fixed
+- **Distinct Act 1 croquette dialogue per verb & state:** Added 5 new localized dialogue keys (`freezer_look_croquettes`, `croquettes_item_look`, `croquettes_item_open`, `croquettes_plate_take`, `croquettes_plate_use`, `368` → `373` keys per language) so `LOOK AT`, `PICK UP`, `USE`, and `OPEN` on the freezer croquette bag, inventory item, and cooked plate no longer repeat the same line (`locales/*.json`, `room3.asc`, `AirfryerLogic.asc`, `VerbUI.asc`, `AGENTS.md`).
 - **Interaction double-fire bug:** Removed redundant `AnyClick` event bindings on hotspots, objects, and characters in `tools/AgsProjectSync.cs` so `RunInteraction(eModeInteract)` no longer invokes `*_AnyClick()` twice (which previously re-triggered the terrace door on the Act 2→3 transition and stranded Adrià back on the Terrace).
 - Replaced blocking modal `DisplayAt()` / `Display()` calls in the Prologue (`room2.asc`) and Act transition banners (`room3.asc`) with non-blocking timed overlays (`ShowBanner`).
 - Fixed `gPendingItem` `UseInv` race condition in `VerbUI.asc` / `GlobalScript.asc` by deferring cleanup to the next `repeatedly_execute()` tick via `gClearPendingNextTick`.
