@@ -78,7 +78,8 @@
     "metal_pot": "Olla metàl·lica",
     "pot_with_water": "Olla amb aigua freda",
     "sobrassada_toast": "Pa amb sobrassada",
-    "rubber_chicken": "Pollastre de goma amb politja"
+    "rubber_chicken": "Pollastre de goma amb politja",
+    "wrapped_airfryer": "Airfryer vestida amb un drap de cuina"
   },
   "hotspots": {
     "kitchen_hallway_door": "Porta del passadís",
@@ -401,6 +402,7 @@
     "act3_need_smash": "Està esquerdada i fumejant! Ara només falta USAR l'olla metàl·lica amb l'airfryer per rebentar-li el panell!",
     "act2_roach_hint": "És massa ràpida per agafar-la... Potser si poso un esquer crocant com la croqueta de joguines dins la cistella oberta de l'airfryer, hi entrarà sola!",
     "act2_roach_af_hint": "La cistella està oberta com una trampa! Si USO la croqueta de joguines AMB l'airfryer com a esquer, la panerola hi caurà de quatre grapes!",
-    "act3_hallway_focus_kitchen": "No hi ha temps per això! Aquesta llum vermella i aquesta calor surten de la cuina!"
+    "act3_hallway_focus_kitchen": "No hi ha temps per això! Aquesta llum vermella i aquesta calor surten de la cuina!",
+    "look_wrapped_airfryer": "L'airfryer maleïda vestida amb un drap de cuina com un nadó radioactiu. Deixem-la a la taula de la terrassa abans que em cremi!"
   }
 }

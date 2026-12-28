@@ -78,7 +78,8 @@
     "metal_pot": "Olla metálica",
     "pot_with_water": "Olla con agua fría",
     "sobrassada_toast": "Pan con sobrasada",
-    "rubber_chicken": "Pollo de goma con polea"
+    "rubber_chicken": "Pollo de goma con polea",
+    "wrapped_airfryer": "Airfryer vestida con un paño de cocina"
   },
   "hotspots": {
     "kitchen_hallway_door": "Puerta del pasillo",
@@ -401,6 +402,7 @@
     "act3_need_smash": "¡Está agrietada y humeante! ¡Ahora solo falta USAR la olla metálica con la airfryer para reventarle el panel!",
     "act2_roach_hint": "Es demasiado rápida para atraparla... ¡Quizá si pongo un cebo crujiente como la croqueta de juguetes dentro de la cesta abierta de la airfryer, entrará sola!",
     "act2_roach_af_hint": "¡La cesta está abierta como una trampa! ¡Si USO la croqueta de juguetes CON la airfryer como cebo, la cucaracha caerá de cabeza!",
-    "act3_hallway_focus_kitchen": "¡No hay tiempo para eso! ¡Esa luz roja y ese calor salen de la cocina!"
+    "act3_hallway_focus_kitchen": "¡No hay tiempo para eso! ¡Esa luz roja y ese calor salen de la cocina!",
+    "look_wrapped_airfryer": "La airfryer maldita vestida con un paño de cocina como un bebé radiactivo. ¡Dejémosla en la mesa de la terraza antes de que me queme!"
   }
 }

@@ -787,11 +787,34 @@ def draw_item_icon(name):
         d.ellipse([12, 13, 19, 20], fill=(168, 178, 194, 255), outline=ol)
         d.ellipse([14, 15, 17, 18], fill=(42, 48, 58, 255))
         d.point([(13, 14)], fill=(238, 244, 252, 255))
+    elif name == "wrapped_airfryer":
+        # Matte-black Airfryer dressed in a cream-and-red-striped kitchen cloth
+        body_col = (34, 36, 42, 255)
+        body_hi = (68, 74, 84, 255)
+        cloth_bg = (238, 232, 220, 255)
+        stripe = (196, 62, 54, 255)
+        # Main rounded airfryer silhouette
+        d.rounded_rectangle([9, 2, 22, 21], radius=3, fill=body_col, outline=ol)
+        d.line([(11, 3), (20, 3)], fill=body_hi, width=1)
+        d.line([(10, 4), (10, 9)], fill=body_hi, width=1)
+        # Glowing crimson HAL-9000 eye peeking above the cloth wrap
+        d.rectangle([14, 5, 17, 7], fill=(255, 52, 36, 255))
+        d.point([(15, 5)], fill=(255, 190, 170, 255))
+        # Folded cloth handles/corners tucked on left & right
+        d.rounded_rectangle([4, 11, 7, 15], radius=1, fill=cloth_bg, outline=ol)
+        d.rounded_rectangle([24, 11, 27, 15], radius=1, fill=cloth_bg, outline=ol)
+        # Kitchen cloth draped snugly around lower/mid body
+        d.polygon([(6, 9), (25, 9), (27, 20), (4, 20)], fill=cloth_bg, outline=ol)
+        d.line([(10, 10), (10, 19)], fill=stripe, width=2)
+        d.line([(20, 10), (20, 19)], fill=stripe, width=2)
+        # Subtle dark hem shadow along bottom fold
+        d.line([(5, 19), (26, 19)], fill=(186, 176, 162, 255), width=1)
+        d.line([(7, 10), (24, 10)], fill=(250, 246, 238, 255), width=1)
     return img
 
 
 def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrite_ui=False, overwrite_patches=False, overwrite_doors=False, overwrite_props=False):
-    print("Generating/syncing pixel-art sprites, animations, 16 inventory icons, and UI elements...")
+    print("Generating/syncing pixel-art sprites, animations, 18 inventory icons, and UI elements...")
     manifest = {
         "sprites": [],  # list of {id, file, alpha}
         "views": [],    # list of {name, loops: [[spriteId, ...]]}
@@ -1111,7 +1134,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         "slotBtnHover": spr_slot_btn_hover,
     }
 
-    # --- 16 Inventory Item Icons ---
+    # --- 18 Inventory Item Icons ---
     item_defs = [
         ("iManual", "manual"),
         ("iCroquettes", "croquettes"),
@@ -1130,6 +1153,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         ("iPotWithWater", "pot_with_water"),
         ("iSobrassadaToast", "sobrassada_toast"),
         ("iRubberChicken", "rubber_chicken"),
+        ("iWrappedAirfryer", "wrapped_airfryer"),
     ]
     for script_name, key in item_defs:
         sid = add_spr(f"item_{key}.png", draw_item_icon(key), subdir="items")

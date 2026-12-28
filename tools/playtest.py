@@ -191,7 +191,11 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 5",
     "ASSERT_ROOM 5",
     "SNAP 11_terrace_night",
-    "CLICK 290 110",  # hOutdoorTable -> place Airfryer
+    "RINV 18",  # Examine iWrappedAirfryer ("Airfryer dressed in a kitchen cloth")
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "INV 18",   # iWrappedAirfryer
+    "CLICK 290 110",  # hOutdoorTable -> place Airfryer & restore iKitchenCloth (3)
     "WAIT 4",
     "CLICK 430 92",  # hSlidingDoor -> back to Kitchen (terrace door stays open!)
     "WAIT 4",

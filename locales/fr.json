@@ -78,7 +78,8 @@
     "metal_pot": "Marmite en métal",
     "pot_with_water": "Marmite d'eau froide",
     "sobrassada_toast": "Pain à la sobrassada",
-    "rubber_chicken": "Poulet en caoutchouc à poulie"
+    "rubber_chicken": "Poulet en caoutchouc à poulie",
+    "wrapped_airfryer": "Airfryer habillée d'un torchon de cuisine"
   },
   "hotspots": {
     "kitchen_hallway_door": "Porte du couloir",
@@ -401,6 +402,7 @@
     "act3_need_smash": "Elle est fissurée et fumante ! Plus qu'à UTILISER la marmite en métal dessus pour exploser son panneau !",
     "act2_roach_hint": "Bien trop rapide pour l'attraper... Et si je posais un appât croustillant comme la croquette de jouets dans le panier ouvert de l'airfryer pour qu'il y entre tout seul ?",
     "act2_roach_af_hint": "Le panier est ouvert comme un piège ! Si j'UTILISE la croquette de jouets AVEC l'airfryer comme appât, ce cafard foncera droit dedans !",
-    "act3_hallway_focus_kitchen": "Pas le temps pour ça ! Cette lueur rouge et cette chaleur viennent droit de la cuisine !"
+    "act3_hallway_focus_kitchen": "Pas le temps pour ça ! Cette lueur rouge et cette chaleur viennent droit de la cuisine !",
+    "look_wrapped_airfryer": "L'airfryer maudite habillée d'un torchon comme un bébé radioactif. Posons-la sur la table de la terrasse avant qu'elle ne me brûle !"
   }
 }

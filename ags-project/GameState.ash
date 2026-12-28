@@ -94,6 +94,7 @@ import bool gFreezerOpen;
 import bool gCroquettesTaken;
 import bool gAirfryerPlugged;
 import bool gChickenTaken;
+import int gWrappedClothType;
 
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;
