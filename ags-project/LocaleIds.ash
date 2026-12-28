@@ -406,5 +406,16 @@ enum LocaleKey {
   eStr_dlg_act3_hallway_focus_kitchen = 396,
   eStr_dlg_look_wrapped_airfryer = 397,
   eStr_dlg_look_screwdriver = 398,
-  eStr_Count = 399
+  eStr_dlg_gag_comics_vibora = 399,
+  eStr_dlg_gag_comics_ibanez = 400,
+  eStr_dlg_gag_comics_underground_es = 401,
+  eStr_dlg_gag_comics_escobar = 402,
+  eStr_dlg_gag_comics_bruguera = 403,
+  eStr_dlg_gag_comics_tmeo = 404,
+  eStr_dlg_gag_comics_eliott_1 = 405,
+  eStr_dlg_gag_comics_eliott_2 = 406,
+  eStr_dlg_gag_comics_eliott_3 = 407,
+  eStr_dlg_gag_comics_eliott_4 = 408,
+  eStr_dlg_gag_comics_eliott_5 = 409,
+  eStr_Count = 410
 };

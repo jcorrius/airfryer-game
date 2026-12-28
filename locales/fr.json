@@ -404,6 +404,17 @@
     "act2_roach_af_hint": "Le panier est ouvert comme un piège ! Si j'UTILISE la croquette de jouets AVEC l'airfryer comme appât, ce cafard foncera droit dedans !",
     "act3_hallway_focus_kitchen": "Pas le temps pour ça ! Cette lueur rouge et cette chaleur viennent droit de la cuisine !",
     "look_wrapped_airfryer": "L'airfryer maudite habillée d'un torchon comme un bébé radioactif. Posons-la sur la table de la terrasse avant qu'elle ne me brûle !",
-    "look_screwdriver": "Un tournevis plat classique à manche rouge. Indispensable pour le bricolage... et pour démonter des appareils louches."
+    "look_screwdriver": "Un tournevis plat classique à manche rouge. Indispensable pour le bricolage... et pour démonter des appareils louches.",
+    "gag_comics_vibora": "Des numéros originaux d'El Víbora ! 'Peter Pank' de Max, 'Anarcoma' de Nazario et 'Makoki' de Gallardo. La crème de l'underground barcelonais.",
+    "gag_comics_ibanez": "Les classiques de Francisco Ibáñez : 'Mortadelo y Filemón' et '13, Rue del Percebe' ! Au moins les inventions du professeur Bacterio ne hantaient pas la cuisine.",
+    "gag_comics_underground_es": "'Taxista' de Martí, Ceesepe et 'Pedro Pico y Pico Vena' de Carlos Azagra... L'époque où la BD espagnole sentait l'encre et la rébellion.",
+    "gag_comics_escobar": "'Zipi y Zape' et 'Carpanta' de Josep Escobar ! Franchement, Carpanta aurait même dévoré nos croquettes cramées sans cligner des yeux.",
+    "gag_comics_bruguera": "'Superlópez' de Jan et 'Anacleto' de Vázquez. Si seulement Superlópez pouvait passer balancer cette airfryer maudite dans le soleil.",
+    "gag_comics_tmeo": "Des piles de 'TMEO', Mauro Entrialgo et des fanzines de Montesol coincés entre des vinyles d'horreur des années 80. Un vrai sanctuaire underground.",
+    "gag_comics_eliott_1": "Les BD 'Mortadelo y Filemón' d'Ibáñez ! Papa dit que je suis encore trop petit pour regarder les bizarres tout en haut.",
+    "gag_comics_eliott_2": "'Zipi y Zape' d'Escobar ! Je suis bien plus sage que ces jumeaux... presque toujours. Et les couvertures d'El Víbora avec 'Peter Pank' de Max ont l'air folles !",
+    "gag_comics_eliott_3": "'Superlópez' de Jan ! S'il sait voler, il pourrait emmener cette airfryer flippante très loin de Palma !",
+    "gag_comics_eliott_4": "'Makoki' de Gallardo, les vieux vinyles de papa et ce monsieur Robert Crumb... Certains dessins underground font plus peur que les affiches !",
+    "gag_comics_eliott_5": "Dans cette BD, il y a une carte de Noël de tonton Jesús."
   }
 }

@@ -84,6 +84,8 @@ import bool gLocaleDirty;
 import int gLookPartnerIdx;
 import int gEpilogueTalkIdx;
 import int gChickenUseIdx;
+import int gComicsLeftIdx;
+import int gComicsRightIdx;
 
 import bool gDoorKitchenOpen;
 import bool gDoorBedroomOpen;
