@@ -385,6 +385,10 @@
     "gag_look_airfryer_plugged_hot": "Toujours branchée avec cet œil rouge allumé... mieux vaut la débrancher avant d'aller dormir !",
     "act1_manual_item_look_unread": "Texte minuscule et dessins bizarres d'un poulet... Eliott y comprendra sûrement plus que moi.",
     "act1_manual_adria_recall": "Je me souviens de la traduction d'Eliott : le poulet paniqué veut dire thermostat au maximum !",
-    "act1_manual_handoff": "Eliott, fiston, jette un œil à ces schémas du manuel !"
+    "act1_manual_handoff": "Eliott, fiston, jette un œil à ces schémas du manuel !",
+    "gag_mirror_eliott": "Cette mèche blonde et mon regard de défenseur central... imbattable !",
+    "act2_af_use_toys": "J'ai les jouets ! Je dois juste UTILISER un jouet AVEC l'airfryer.",
+    "give_item_to_adria": "Tiens, papa ! Garde-le, toi qui es plus grand.",
+    "give_item_to_eliott": "Tiens, champion, garde-le un instant—super travail d'équipe !"
   }
 }

@@ -387,5 +387,9 @@ enum LocaleKey {
   eStr_dlg_act1_manual_item_look_unread = 377,
   eStr_dlg_act1_manual_adria_recall = 378,
   eStr_dlg_act1_manual_handoff = 379,
-  eStr_Count = 380
+  eStr_dlg_gag_mirror_eliott = 380,
+  eStr_dlg_act2_af_use_toys = 381,
+  eStr_dlg_give_item_to_adria = 382,
+  eStr_dlg_give_item_to_eliott = 383,
+  eStr_Count = 384
 };
