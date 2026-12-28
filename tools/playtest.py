@@ -181,7 +181,7 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 6",
     "ASSERT_ROOM 3",
     "GUI 0 4",  # PICK UP
-    "CLICK 400 118",  # hSinkCounter -> iKitchenCloth (3)
+    "CLICK 434 170",  # hKitchenCloth -> iKitchenCloth (3)
     "WAIT 2",
     "GUI 0 7",  # USE
     "INV 3",
@@ -232,7 +232,7 @@ SCRIPT_FULL_ENDING_A = [
     "# Puzzle 3.3: Pick up metal pot (14) from stove -> fill at faucet -> shock -> smash!",
     "GUI 0 4",  # PICK UP
     "CLICK 380 86",  # hStove -> iMetalPot (14)
-    "WAIT 3",
+    "WAIT 8",
     "SNAP 13b_kitchen_items_taken",
     "GUI 0 7",  # USE
     "INV 14",

@@ -7476,7 +7476,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="205" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="205" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_cloth_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7489,10 +7489,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="206" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="206" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_cloth_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7505,10 +7505,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="207" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="207" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_cloth_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7521,10 +7521,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="208" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="208" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_cloth_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7537,10 +7537,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="209" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="209" Width="56" Height="32" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_cloth_4.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7553,10 +7553,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="210" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="210" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7569,10 +7569,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="211" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="211" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7585,10 +7585,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="212" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="212" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7601,10 +7601,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="213" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="213" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7617,10 +7617,10 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="214" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="214" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_4.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7633,7 +7633,7 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
           <Sprite Slot="215" Width="60" Height="48" ColorDepth="32" Resolution="Real" AlphaChannel="False">
@@ -7652,7 +7652,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="216" Width="28" Height="12" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="216" Width="28" Height="12" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_living_no_tool.png</FileName>
               <OffsetX>0</OffsetX>
@@ -7665,7 +7665,7 @@
               <RemapToRoomPalette>False</RemapToRoomPalette>
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
-              <ImportAlphaChannel>False</ImportAlphaChannel>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
           <Sprite Slot="217" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">

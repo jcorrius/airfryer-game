@@ -1023,52 +1023,52 @@
     {
       "id": 205,
       "file": "art/sprites/patch_kitchen_no_cloth_0.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 206,
       "file": "art/sprites/patch_kitchen_no_cloth_1.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 207,
       "file": "art/sprites/patch_kitchen_no_cloth_2.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 208,
       "file": "art/sprites/patch_kitchen_no_cloth_3.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 209,
       "file": "art/sprites/patch_kitchen_no_cloth_4.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 210,
       "file": "art/sprites/patch_kitchen_no_pot_0.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 211,
       "file": "art/sprites/patch_kitchen_no_pot_1.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 212,
       "file": "art/sprites/patch_kitchen_no_pot_2.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 213,
       "file": "art/sprites/patch_kitchen_no_pot_3.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 214,
       "file": "art/sprites/patch_kitchen_no_pot_4.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 215,
@@ -1078,7 +1078,7 @@
     {
       "id": 216,
       "file": "art/sprites/patch_living_no_tool.png",
-      "alpha": false
+      "alpha": true
     },
     {
       "id": 217,
@@ -1760,6 +1760,12 @@
           "name": "hWallShelves",
           "walkX": 170,
           "walkY": 138
+        },
+        {
+          "id": 11,
+          "name": "hKitchenCloth",
+          "walkX": 332,
+          "walkY": 160
         }
       ],
       "objects": [

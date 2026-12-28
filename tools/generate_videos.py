@@ -8,6 +8,7 @@ Non-destructive by default (skips existing .ogv files unless --force is passed).
 """
 
 import argparse
+from collections import deque
 import math
 import os
 import shutil
@@ -416,6 +417,80 @@ def generate_ending_a(force=False):
     print(f"[video OK] {out_path} ({os.path.getsize(out_path) / 1024:.1f} KB, {total_frames} frames)")
 
 
+def strip_ending_b_background(img_rgb):
+    """Flood-fill remove the sunny terrace background around Eliott onto a pure-black void."""
+    arr = np.array(img_rgb.convert("RGB"), dtype=np.uint8)
+    h, w, _ = arr.shape
+    dark = arr.max(axis=2) < 48
+
+    x0 = int(w * 0.287)
+    x1 = int(w * 0.745)
+    bot_l = int(w * 0.316)
+    bot_r = int(w * 0.628)
+
+    bg = np.zeros((h, w), dtype=bool)
+    bg[:, :x0] = True
+    bg[:, x1:] = True
+
+    q = deque()
+    for y in range(h):
+        for x in (x0, x1 - 1):
+            if not dark[y, x] and not bg[y, x]:
+                bg[y, x] = True
+                q.append((y, x))
+    for x in range(x0, x1):
+        if not dark[0, x] and not bg[0, x]:
+            bg[0, x] = True
+            q.append((0, x))
+    for x in range(x0, bot_l):
+        if not dark[h - 1, x] and not bg[h - 1, x]:
+            bg[h - 1, x] = True
+            q.append((h - 1, x))
+    for x in range(bot_r, x1):
+        if not dark[h - 1, x] and not bg[h - 1, x]:
+            bg[h - 1, x] = True
+            q.append((h - 1, x))
+
+    while q:
+        cy, cx = q.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < h and x0 <= nx < x1 and not bg[ny, nx] and not dark[ny, nx]:
+                bg[ny, nx] = True
+                q.append((ny, nx))
+
+    fg = ~bg
+    # Keep only the single largest 4-connected foreground component (Eliott)
+    visited = np.zeros((h, w), dtype=bool)
+    best_count = 0
+    best_coords = None
+    for sy in range(h):
+        for sx in range(x0, x1):
+            if fg[sy, sx] and not visited[sy, sx]:
+                comp = [(sy, sx)]
+                visited[sy, sx] = True
+                idx = 0
+                while idx < len(comp):
+                    cy, cx = comp[idx]
+                    idx += 1
+                    for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                        if 0 <= ny < h and x0 <= nx < x1 and fg[ny, nx] and not visited[ny, nx]:
+                            visited[ny, nx] = True
+                            comp.append((ny, nx))
+                if len(comp) > best_count:
+                    best_count = len(comp)
+                    best_coords = comp
+
+    keep = np.zeros((h, w), dtype=bool)
+    if best_coords:
+        ys, xs = zip(*best_coords)
+        keep[np.array(ys), np.array(xs)] = True
+
+    out = np.zeros((h, w, 4), dtype=np.uint8)
+    out[:, :, 3] = 255
+    out[keep, :3] = arr[keep]
+    return Image.fromarray(out, "RGBA")
+
+
 def generate_ending_b(force=False):
     out_path = os.path.join(VIDEO_DIR, "ending_b.ogv")
     if os.path.exists(out_path) and not force:
@@ -423,7 +498,8 @@ def generate_ending_b(force=False):
         return
     src_path = os.path.join(RAW_DIR, "ending_b_closeup.png")
     assert os.path.exists(src_path), f"Missing {src_path}"
-    base = Image.open(src_path).convert("RGBA").resize((WORK_W, WORK_H), Image.Resampling.LANCZOS)
+    raw_im = Image.open(src_path).convert("RGB")
+    base = strip_ending_b_background(raw_im).resize((WORK_W, WORK_H), Image.Resampling.LANCZOS)
 
     duration_s = 6.5
     total_frames = int(round(duration_s * FPS))
