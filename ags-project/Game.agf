@@ -7668,13 +7668,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="217" Width="57" Height="171" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="217" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_hall_bath_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>171</ImportHeight>
-              <ImportWidth>57</ImportWidth>
+              <ImportHeight>173</ImportHeight>
+              <ImportWidth>56</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7684,13 +7684,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="218" Width="57" Height="171" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="218" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_hall_bath_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>171</ImportHeight>
-              <ImportWidth>57</ImportWidth>
+              <ImportHeight>173</ImportHeight>
+              <ImportWidth>56</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7700,13 +7700,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="219" Width="59" Height="129" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="219" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_kitchen_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>129</ImportHeight>
-              <ImportWidth>59</ImportWidth>
+              <ImportHeight>126</ImportHeight>
+              <ImportWidth>54</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7716,13 +7716,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="220" Width="59" Height="129" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="220" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_kitchen_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>129</ImportHeight>
-              <ImportWidth>59</ImportWidth>
+              <ImportHeight>126</ImportHeight>
+              <ImportWidth>54</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7732,13 +7732,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="221" Width="56" Height="127" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="221" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_eliott_open_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>127</ImportHeight>
-              <ImportWidth>56</ImportWidth>
+              <ImportHeight>126</ImportHeight>
+              <ImportWidth>54</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7748,13 +7748,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="222" Width="56" Height="127" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="222" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_eliott_open_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>127</ImportHeight>
-              <ImportWidth>56</ImportWidth>
+              <ImportHeight>126</ImportHeight>
+              <ImportWidth>54</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7764,13 +7764,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="223" Width="55" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="223" Width="42" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_bedroom_hall_open.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
               <ImportHeight>188</ImportHeight>
-              <ImportWidth>55</ImportWidth>
+              <ImportWidth>42</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7780,13 +7780,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="224" Width="53" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="224" Width="40" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_bath_hall_open.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
               <ImportHeight>188</ImportHeight>
-              <ImportWidth>53</ImportWidth>
+              <ImportWidth>40</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7956,13 +7956,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="235" Width="54" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="235" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_terrace_sliding_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
               <ImportHeight>188</ImportHeight>
-              <ImportWidth>54</ImportWidth>
+              <ImportWidth>48</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -7972,13 +7972,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="236" Width="54" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="236" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_terrace_sliding_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
               <ImportHeight>188</ImportHeight>
-              <ImportWidth>54</ImportWidth>
+              <ImportWidth>48</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
