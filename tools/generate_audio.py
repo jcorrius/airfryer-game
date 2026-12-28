@@ -404,6 +404,25 @@ def generate_sfx():
     click = np.sin(2 * np.pi * 1100 * t) * np.exp(-t * 90)
     write_ogg("sfx_ui_click.ogg", click, gain=0.55)
 
+    # Loopable running cold tap water (Act 3 kitchen sink)
+    rng_w = np.random.default_rng(777)
+    n = int(2.0 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    n1 = rng_w.standard_normal(n)
+    n2 = rng_w.standard_normal(n)
+    n3 = rng_w.standard_normal(n)
+    stream = bandpass(n1, 750, 3600) * 0.65
+    burble = bandpass(n2, 240, 680) * (0.45 + 0.15 * np.sin(2.0 * np.pi * 5.5 * t))
+    drops = bandpass(n3, 3400, 6500) * 0.25 * (0.7 + 0.3 * np.sin(2.0 * np.pi * 11.0 * t))
+    water = stream + burble + drops
+    # 60ms circular overlap crossfade for click-free looping
+    xf = int(0.06 * SAMPLE_RATE)
+    fade = np.linspace(0.0, 1.0, xf)
+    tail = water[-xf:].copy()
+    water[:xf] = water[:xf] * fade + tail * (1.0 - fade)
+    water = water[:-xf]
+    write_ogg("sfx_faucet_water.ogg", water, gain=0.78)
+
 
 if __name__ == "__main__":
     generate_bgm()

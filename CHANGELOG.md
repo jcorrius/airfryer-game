@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- **Animated running Kitchen faucet water & Foley SFX:** Added a 4-frame `24×40` pixel-art animated water stream (`vFaucetWater` / `oFaucetWater`, aligned to the chrome faucet spout and sink basin) and a loopable synthesized cold-water Foley clip (`sfx_faucet_water.ogg` / `aSfxFaucetWater`). Automatically bursts during Act 3 cloth-soaking and pot-filling, and supports manual `OPEN`/`CLOSE` toggling of the Kitchen tap with clean channel teardown (`tools/generate_art.py`, `tools/generate_audio.py`, `tools/AgsProjectSync.cs`, `AudioDirector.ash/.asc`, `GameState.ash/.asc`, `room1.asc`, `room2.asc`, `room3.asc`, `room10.asc`, `tools/playtest.py`).
+
 ### Fixed
 - **Windows CI release workflow (`.github/workflows/release.yml` & `tools/AgsProjectSync.cs`):** Fixed the AGS 3.6.3.17 download URL (`v3.6.3.17/AGS-3.6.3.17.zip` instead of the broken `v.3.6.3.17/AGS-3.6.3.17-win32.zip`), removed the silent failing `winget` fallback, located `AGSEditor.exe` recursively under `C:\AGS`, added `AGS_DIR` env var override support in `AgsProjectSync.cs` (and prepended `$agsDir` to `PATH`), and added explicit `$LASTEXITCODE` checks after `csc.exe` and `AgsProjectSync.exe`.
 

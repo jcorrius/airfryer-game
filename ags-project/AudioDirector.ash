@@ -21,3 +21,5 @@ import void PlayUiClick();
 import void PlayDoorOpen();
 import void PlayDoorClose();
 import void PlayDoorSlide();
+import void StartFaucetWater(int vol);
+import void StopFaucetWater();

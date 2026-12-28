@@ -1891,6 +1891,49 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         scd.line([(1, 171), (24, 187)], fill=(132, 144, 162, 255), width=1)
         props[f"doorTerraceSlidingClosed{ti}"] = add_spr(f"door_terrace_sliding_closed_{ti}.png", sc_im, alpha=True, is_door=True)
 
+    # 9. Running Kitchen faucet water stream (4-frame 24x40 animation aligned to spout at (439..440, 109))
+    def draw_faucet_water_frame(frame_idx):
+        im = Image.new("RGBA", (24, 40), (0, 0, 0, 0))
+        wd = ImageDraw.Draw(im)
+        shift = 2 * frame_idx
+        # Straight, seamless icy-blue water column + bright cyan-white core (no horizontal kink)
+        wd.rectangle([10, 0, 13, 35], fill=(120, 214, 255, 195))
+        wd.rectangle([11, 0, 12, 35], fill=(220, 248, 255, 235))
+        # Downward-scrolling translucent 1px edge shimmer along left/right edges (ly >= 8)
+        for sy in range(shift, 35, 8):
+            if sy >= 8:
+                wd.line([(9, sy), (9, min(34, sy + 2))], fill=(135, 222, 255, 130))
+            ry = sy + 4
+            if 8 <= ry < 35:
+                wd.line([(14, ry), (14, min(34, ry + 2))], fill=(135, 222, 255, 130))
+        # Downward-scrolling bright white foam/droplet highlights every 8px
+        for sy in range(shift, 35, 8):
+            wd.line([(11, sy), (12, min(35, sy + 2))], fill=(255, 255, 255, 250))
+        # Animated splash crown & concentric basin ripples centered inside the sink (ly=34..39)
+        rx_out = (7, 9, 8, 6)[frame_idx]
+        rx_in = (3, 4, 5, 4)[frame_idx]
+        wd.ellipse([11 - rx_out, 35, 12 + rx_out, 39], outline=(180, 238, 255, 185))
+        wd.ellipse([11 - rx_in, 34, 12 + rx_in, 37], fill=(235, 252, 255, 235), outline=(255, 255, 255, 245))
+        # Sparkling flying spray droplets cycling positions per frame
+        drops = [
+            [(7, 30), (17, 29), (5, 34), (19, 33), (9, 27)],
+            [(6, 28), (18, 31), (4, 33), (17, 35), (15, 27)],
+            [(8, 31), (16, 28), (6, 35), (18, 32), (10, 29)],
+            [(5, 30), (19, 29), (7, 34), (16, 33), (14, 28)],
+        ][frame_idx]
+        for dx, dy in drops:
+            wd.point([(dx, dy)], fill=(245, 253, 255, 240))
+            if (dx + dy + frame_idx) % 2 == 0:
+                wd.point([(dx, dy + 1)], fill=(120, 214, 255, 170))
+        return im
+
+    water_frames = []
+    for fr in range(4):
+        sid = add_spr(f"faucet_water_{fr}.png", draw_faucet_water_frame(fr), is_prop=True)
+        water_frames.append(sid)
+    props["faucetWater0"] = water_frames[0]
+    manifest["views"].append({"name": "vFaucetWater", "loops": [water_frames]})
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -1956,6 +1999,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oFreezerBroth", "x": 250, "y": 16, "sprite": props["freezerBroth"], "visible": False, "clickable": True},
                 {"name": "oFreezerPeas", "x": 269, "y": 16, "sprite": props["freezerPeas"], "visible": False, "clickable": True},
                 {"name": "oFreezerCroquettes", "x": 252, "y": 31, "sprite": props["freezerCroquettes"], "visible": False, "clickable": True},
+                {"name": "oFaucetWater", "x": 428, "y": 148, "sprite": props["faucetWater0"], "visible": False, "clickable": False},
             ],
         },
         {

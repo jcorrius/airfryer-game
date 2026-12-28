@@ -59,3 +59,4 @@
 #define V_AIRFRYER 10
 #define V_COCKROACH 11
 #define V_TITLE_MELT 12
+#define V_FAUCET_WATER 13

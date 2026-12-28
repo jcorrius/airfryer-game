@@ -465,6 +465,7 @@ class AgsProjectSync {
             new { name = "aSfxDoorOpen", file = "sfx_door_open.ogg" },
             new { name = "aSfxDoorClose", file = "sfx_door_close.ogg" },
             new { name = "aSfxDoorSlide", file = "sfx_door_slide.ogg" },
+            new { name = "aSfxFaucetWater", file = "sfx_faucet_water.ogg" },
         };
         var musSb = new StringBuilder();
         var sfxSb = new StringBuilder();

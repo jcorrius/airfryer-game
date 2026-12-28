@@ -1184,6 +1184,26 @@
       "id": 237,
       "file": "art/sprites/door_terrace_sliding_closed_1.png",
       "alpha": true
+    },
+    {
+      "id": 238,
+      "file": "art/sprites/faucet_water_0.png",
+      "alpha": true
+    },
+    {
+      "id": 239,
+      "file": "art/sprites/faucet_water_1.png",
+      "alpha": true
+    },
+    {
+      "id": 240,
+      "file": "art/sprites/faucet_water_2.png",
+      "alpha": true
+    },
+    {
+      "id": 241,
+      "file": "art/sprites/faucet_water_3.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -1467,6 +1487,17 @@
           199
         ]
       ]
+    },
+    {
+      "name": "vFaucetWater",
+      "loops": [
+        [
+          238,
+          239,
+          240,
+          241
+        ]
+      ]
     }
   ],
   "items": [
@@ -1652,7 +1683,8 @@
     "doorKitchenHallClosed3": 234,
     "doorKitchenHallClosed4": 235,
     "doorTerraceSlidingClosed0": 236,
-    "doorTerraceSlidingClosed1": 237
+    "doorTerraceSlidingClosed1": 237,
+    "faucetWater0": 238
   },
   "rooms": [
     {
@@ -1922,6 +1954,14 @@
           "sprite": 180,
           "visible": false,
           "clickable": true
+        },
+        {
+          "name": "oFaucetWater",
+          "x": 428,
+          "y": 148,
+          "sprite": 238,
+          "visible": false,
+          "clickable": false
         }
       ]
     },

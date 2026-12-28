@@ -97,6 +97,7 @@ import bool gCroquettesTaken;
 import bool gAirfryerPlugged;
 import bool gChickenTaken;
 import int gWrappedClothType;
+import bool gFaucetRunning;
 
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;

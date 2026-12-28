@@ -240,10 +240,17 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 380 86",  # hStove -> iMetalPot (14)
     "WAIT 8",
     "SNAP 13b_kitchen_items_taken",
+    "GUI 0 2",  # OPEN
+    "CLICK 450 108",  # hFaucet -> turn on running water visual & sound
+    "WAIT 4",
+    "SNAP 13c_act3_faucet_water",
     "GUI 0 7",  # USE
     "INV 14",
     "CLICK 450 108",  # hFaucet -> iPotWithWater (15)
     "WAIT 3",
+    "GUI 0 3",  # CLOSE
+    "CLICK 450 108",  # hFaucet -> turn off running water
+    "WAIT 2",
     "GUI 0 7",  # USE
     "INV 15",
     "CLICK 180 46",  # Airfryer -> CRAC-XSSS!
