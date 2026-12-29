@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Animated running Kitchen faucet water & Foley SFX:** Added a 4-frame `24×40` pixel-art animated water stream (`vFaucetWater` / `oFaucetWater`, aligned to the chrome faucet spout and sink basin) and a loopable synthesized cold-water Foley clip (`sfx_faucet_water.ogg` / `aSfxFaucetWater`). Automatically bursts during Act 3 cloth-soaking and pot-filling, and supports manual `OPEN`/`CLOSE` toggling of the Kitchen tap with clean channel teardown (`tools/generate_art.py`, `tools/generate_audio.py`, `tools/AgsProjectSync.cs`, `AudioDirector.ash/.asc`, `GameState.ash/.asc`, `room1.asc`, `room2.asc`, `room3.asc`, `room10.asc`, `tools/playtest.py`).
 
 ### Changed
+- **Subtler Act 3 final-fight hints:** Toned down 10 overly explicit Act 3 dialogue/prompt lines (`act3_intro_adria_2`, `act3_trap_hint`, `act3_pull_bare_fail`, `act3_climax_hint_adria`, `act3_need_water`, `act3_water_shock`, `act3_need_smash`, `talk_p32_adria`, `talk_p33a_adria`, `talk_p33b_eliott`) across all 4 languages so they communicate the physical puzzle goal without spelling out exact items or verbs (`locales/*.json`).
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
