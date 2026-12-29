@@ -441,8 +441,14 @@
     "tv_turn_off": "¡Clic! Mejor apagada. Ya tenemos bastantes electrodomésticos malditos en este piso.",
     "frame_straighten_ok": "¡Clavo apretado y cuadro recto! Uy, se cayó el recibo de 15 € de Wallapop: 'Sin devoluciones ni exorcismos.'",
     "frame_already_straight": "Recto a nivel. Al menos una cosa en este piso obedece las leyes de la física.",
-    "mic_airfryer_gag": "¡Ni hablar! ¡Mic no se acerca a ese monstruo! ¡Hasta Mic dice que es malvada!",
+    "mic_airfryer_gag": "¡Ni hablar! ¡El Mic es de lana naranja, si se acerca a esta freidora acabará hecho un jersey churruscado! ¡Y hasta él dice que da mal rollo!",
     "eliott_pot_too_heavy": "¡Uf! ¡Esta olla pesa demasiado para mí! Eso tiene que cogerlo papá.",
-    "act3_cloth_on_eliott": "La encimera está vacía... ¡Eliott aún lleva el trapo en el bolsillo! ¡Mejor le hablo o se lo cojo!"
+    "act3_cloth_on_eliott": "La encimera está vacía... ¡Eliott aún lleva el trapo en el bolsillo! ¡Mejor le hablo o se lo cojo!",
+    "look_item_mic": "¡El Mic de lana naranja, con sus orejas verdes y sus zapatillas blancas! ¡Mac, mec, mic, toca't el melic!",
+    "mic_talk_eliott": "¡Hola, Mic! Si hoy ves a la freidora hacer cosas raras, ¡tú di «mac, mec, mic» y avísame!",
+    "mic_talk_adria": "Hola, Mic. Vigílame al niño que hoy lo veo demasiado interesado en la freidora...",
+    "mic_give_adria": "¡Gracias, campeón, pero quédate tú al Mic! Si no, ¿quién cantará lo de «mac, mec, mic, toca't el melic» antes de dormir?",
+    "mic_tv_gag": "¡Mira, Mic, la tele! Ahora solo hay nieve... ¡a ver si esta tarde echan tu programa en TV3!",
+    "mic_cockroach_gag": "¡Uy no! El Mic tiene amigos como el Caracol y la Mosca, ¡pero esta cucaracha mallorquina da demasiado miedo hasta para él!"
   }
 }

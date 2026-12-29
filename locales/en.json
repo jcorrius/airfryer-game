@@ -441,8 +441,14 @@
     "tv_turn_off": "Click! Better off. We've got enough haunted appliances in this flat already.",
     "frame_straighten_ok": "Tightened the nail! Hey, a crumpled €15 Wallapop receipt fell out: 'Sold as-is, no exorcisms.'",
     "frame_already_straight": "Perfectly level now. At least one thing in this apartment obeys the laws of physics.",
-    "mic_airfryer_gag": "No way! Mic is NOT going anywhere near that red-eyed monster! Even Mic says it's evil!",
+    "mic_airfryer_gag": "No way! Mic is knitted orange wool—one second near this airfryer and he'd be a toasted sweater! Even he says it's bad news!",
     "eliott_pot_too_heavy": "Oof! That pot's way too heavy for me! Dad'll have to lift that one.",
-    "act3_cloth_on_eliott": "The counter's empty—Eliott still has the cloth in his pocket! I'd better talk to him or grab it from him!"
+    "act3_cloth_on_eliott": "The counter's empty—Eliott still has the cloth in his pocket! I'd better talk to him or grab it from him!",
+    "look_item_mic": "My orange-wool Mic from Catalan TV, with his green ears, white sneakers, and spiral belly button! 'Mac, mec, mic, toca't el melic!'",
+    "mic_talk_eliott": "Hey, Mic! If that airfryer does anything weird today, just shout 'mac, mec, mic' and warn me!",
+    "mic_talk_adria": "Hey there, Mic. Keep an eye on the kid—he's way too curious about that airfryer today...",
+    "mic_give_adria": "Thanks, champ, but you hang on to Mic! Who else is going to sing 'mac, mec, mic, toca't el melic' at bedtime?",
+    "mic_tv_gag": "Look, Mic, the TV! Just static right now... maybe your show is on Catalan TV later!",
+    "mic_cockroach_gag": "No way! Mic's friends with a snail and a fly on TV, sure—but this giant Mallorcan cockroach is way too scary even for him!"
   }
 }

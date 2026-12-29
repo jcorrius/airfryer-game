@@ -445,5 +445,11 @@ enum LocaleKey {
   eStr_dlg_mic_airfryer_gag = 435,
   eStr_dlg_eliott_pot_too_heavy = 436,
   eStr_dlg_act3_cloth_on_eliott = 437,
-  eStr_Count = 438
+  eStr_dlg_look_item_mic = 438,
+  eStr_dlg_mic_talk_eliott = 439,
+  eStr_dlg_mic_talk_adria = 440,
+  eStr_dlg_mic_give_adria = 441,
+  eStr_dlg_mic_tv_gag = 442,
+  eStr_dlg_mic_cockroach_gag = 443,
+  eStr_Count = 444
 };
