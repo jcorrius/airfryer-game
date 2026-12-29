@@ -501,6 +501,8 @@ class AgsProjectSync {
         int pauseMenuBg = Convert.ToInt32(uiDict["pauseMenuBg"]);
         int saveLoadBg = Convert.ToInt32(uiDict["saveLoadBg"]);
         int settingsBg = Convert.ToInt32(uiDict["settingsBg"]);
+        int infoOverlayBg = Convert.ToInt32(uiDict["infoOverlayBg"]);
+        int manualPopupBg = Convert.ToInt32(uiDict["manualPopupBg"]);
         int menuBtnIdle = Convert.ToInt32(uiDict["menuBtnIdle"]);
         int menuBtnHover = Convert.ToInt32(uiDict["menuBtnHover"]);
         int slotBtnIdle = Convert.ToInt32(uiDict["slotBtnIdle"]);
@@ -544,7 +546,6 @@ class AgsProjectSync {
         ls.Append(BuildGuiButton(3, "btnLangEN", 150, 158, 180, 24, 1, 65535, "ENGLISH", 0, ""));
         ls.Append(BuildGuiButton(4, "btnLangFR", 150, 186, 180, 24, 1, 65535, "FRANÇAIS", 0, ""));
         ls.Append(BuildGuiLabel(5, "lblLangVersion", 350, 242, 106, 14, 0, 48631, verDisplay, "TopRight"));
-        ls.Append(BuildGuiButton(6, "btnLangQuit", 170, 222, 140, 18, 0, 12, "QUIT (ESC)", 0, ""));
         guisSb.Append(BuildNormalGui(3, "gLangSelect", 0, 0, 480, 270, 0, 0, true, ls.ToString()));
 
         // GUI 4: gPauseMenu (130,38,220,194)
@@ -590,6 +591,31 @@ class AgsProjectSync {
         stg.Append(BuildGuiButton(5, "btnSetLanguage",  16, 142, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 178, 120, 18, 0, 48631, "BACK", 0, ""));
         guisSb.Append(BuildNormalGui(7, "gSettings", 90, 34, 300, 202, 0, 0, settingsBg, false, stg.ToString()));
+
+        // GUI 8: gMainMenu (0,0,480,270, transparent over Room 1 frame 1)
+        var mm = new StringBuilder();
+        mm.Append(BuildGuiLabel(0, "lblMainSubtitle",  40,  58, 400, 18, 1, 65024, "THE POINT & CLICK ADVENTURE", "MiddleCenter"));
+        mm.Append(BuildGuiButton(1, "btnMainNewGame",  150, 90,  180, 20, 0, 65535, "NEW GAME",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(2, "btnMainLoad",     150, 116, 180, 20, 0, 65535, "LOAD GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(3, "btnMainSettings", 150, 142, 180, 20, 0, 65535, "SETTINGS",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(4, "btnMainHelp",     150, 168, 180, 20, 0, 65535, "HELP",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(5, "btnMainQuit",     150, 194, 180, 20, 0, 12,    "QUIT",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiLabel(6, "lblMainVersion",   350, 246, 116, 14, 0, 48631, verDisplay, "TopRight"));
+        mm.Append(BuildGuiLabel(7, "lblMainEndings",   14,  246, 220, 14, 0, 22420, "", "TopLeft"));
+        guisSb.Append(BuildNormalGui(8, "gMainMenu", 0, 0, 480, 270, 0, 0, false, mm.ToString()));
+
+        // GUI 9: gManualPopup (80,18,320,234)
+        var manGui = new StringBuilder();
+        manGui.Append(BuildGuiLabel(0, "lblManualCaption", 18, 164, 284, 34, 0, 0, "", "MiddleCenter"));
+        manGui.Append(BuildGuiButton(1, "btnManualClose",  70, 205, 180, 20, 0, 65535, "CLOSE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        guisSb.Append(BuildNormalGui(9, "gManualPopup", 80, 18, 320, 234, 0, 0, manualPopupBg, false, manGui.ToString()));
+
+        // GUI 10: gInfoOverlay (60,24,360,222 — Help & Wallapop Seller Chat)
+        var infoGui = new StringBuilder();
+        infoGui.Append(BuildGuiLabel(0, "lblInfoTitle",  16, 8,   328, 20, 2, 22420, "HELP", "MiddleCenter"));
+        infoGui.Append(BuildGuiLabel(1, "lblInfoBody",   18, 38,  324, 148, 0, 65535, "", "TopLeft"));
+        infoGui.Append(BuildGuiButton(2, "btnInfoClose", 90, 194, 180, 20, 0, 65535, "CLOSE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        guisSb.Append(BuildNormalGui(10, "gInfoOverlay", 60, 24, 360, 222, 0, 0, infoOverlayBg, false, infoGui.ToString()));
 
         SetSectionInnerXml(doc, "//Game/GUIs",
             "<GUIFolder Name=\"Main\"><SubFolders /><GUIs>" + guisSb.ToString() + "</GUIs></GUIFolder>");

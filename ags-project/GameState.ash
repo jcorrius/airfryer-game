@@ -98,6 +98,9 @@ import bool gAirfryerPlugged;
 import bool gChickenTaken;
 import int gWrappedClothType;
 import bool gFaucetRunning;
+import bool gTvOn;
+import bool gFrameStraightened;
+import bool gOpenMainMenuOnRoom1;
 
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;

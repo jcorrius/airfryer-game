@@ -223,7 +223,7 @@ def generate_masks():
         (2, "rect", [158, 14, 226, 52]),     # poster_christine
         (3, "rect", [228, 48, 264, 96]),     # poster_gremlins
         (4, "rect", [336, 44, 392, 106]),    # poster_thething
-        (5, "rect", [278, 22, 322, 44]),     # digital_clock
+        (5, "rect", [278, 0, 320, 20]),      # digital_clock
         (6, "rect", [160, 56, 222, 148]),    # door_kitchen
         (7, "rect", [268, 52, 328, 148]),    # door_eliott
         (8, "rect", [416, 44, 476, 166]),    # door_living_room
@@ -323,6 +323,98 @@ def generate_masks():
         make_indexed_mask(f"{name}_walkbehind.png", [])
         make_indexed_mask(f"{name}_hotspots.png", [])
         make_indexed_mask(f"{name}_regions.png", [])
+
+
+def generate_main_menu_bg():
+    """Generate the atmospheric 480x270 Main Menu backdrop (Room 1 frame 1)."""
+    from PIL import ImageFont
+    im = Image.new("RGB", (W, H), (14, 15, 22))
+    arr = np.zeros((H, W, 3), dtype=np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    # Dark brushed gunmetal gradient with faint crimson warmth from the left
+    base_r = 16.0 + 18.0 * (yy / H)
+    base_g = 17.0 + 9.0 * (yy / H)
+    base_b = 26.0 + 10.0 * (yy / H)
+    dist_eye = np.sqrt((xx - 76.0) ** 2 + (yy - 128.0) ** 2)
+    halo = np.exp(-(dist_eye ** 2) / (2.0 * 78.0 ** 2))
+    base_r += 96.0 * halo
+    base_g += 10.0 * halo
+    base_b += 12.0 * halo
+    # Subtle Palma warm amber moonlight glow at far right
+    dist_r = np.sqrt((xx - 452.0) ** 2 + (yy - 70.0) ** 2)
+    moon = np.exp(-(dist_r ** 2) / (2.0 * 92.0 ** 2))
+    base_r += 34.0 * moon
+    base_g += 28.0 * moon
+    base_b += 18.0 * moon
+    # Dark corner vignette
+    dx = (xx - W * 0.5) / (W * 0.55)
+    dy = (yy - H * 0.5) / (H * 0.62)
+    vig = np.clip(1.0 - 0.42 * (dx * dx + dy * dy), 0.45, 1.0)
+    arr[:, :, 0] = np.clip(base_r * vig, 0, 255)
+    arr[:, :, 1] = np.clip(base_g * vig, 0, 255)
+    arr[:, :, 2] = np.clip(base_b * vig, 0, 255)
+    im = Image.fromarray(arr.astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(im)
+
+    # Subtle brushed horizontal scanlines
+    for y in range(0, H, 2):
+        d.line([(0, y), (W - 1, y)], fill=tuple(max(0, c - 3) for c in im.getpixel((W // 2, y))), width=1) if False else None
+
+    # Right-side Palma rooftop silhouette balancing the airfryer on the left
+    d.polygon([(352, 270), (352, 210), (378, 210), (378, 178), (404, 178), (404, 152), (424, 152), (424, 178), (452, 178), (452, 200), (480, 200), (480, 270)], fill=(10, 11, 16))
+    for wx, wy in [(386, 186), (394, 186), (410, 162), (434, 190), (460, 210)]:
+        d.rectangle([wx, wy, wx + 4, wy + 6], fill=(120, 88, 44))
+    # Subtle table shelf horizon line
+    d.line([(0, 240), (W - 1, 240)], fill=(48, 22, 26), width=2)
+    d.line([(0, 242), (W - 1, 242)], fill=(12, 10, 14), width=2)
+
+    # Left-side oversized retro-industrial Airfryer silhouette + glowing HAL eye
+    d.rounded_rectangle([24, 78, 128, 242], radius=16, fill=(22, 24, 30), outline=(6, 7, 10), width=2)
+    d.rounded_rectangle([28, 82, 124, 238], radius=13, fill=(32, 35, 44), outline=(64, 70, 84), width=1)
+    # Brushed steel top vent slots
+    for vx in range(44, 112, 9):
+        d.rectangle([vx, 89, vx + 4, 96], fill=(12, 14, 18))
+    # Menacing crimson HAL-9000 circular eye
+    d.ellipse([54, 106, 98, 150], fill=(12, 12, 16), outline=(88, 96, 112), width=2)
+    d.ellipse([59, 111, 93, 145], fill=(64, 8, 10))
+    d.ellipse([63, 115, 89, 141], fill=(180, 20, 22))
+    d.ellipse([68, 120, 84, 136], fill=(255, 58, 38))
+    d.ellipse([72, 123, 79, 130], fill=(255, 198, 168))
+    # Basket recess & handle
+    d.rounded_rectangle([38, 164, 114, 226], radius=6, fill=(18, 20, 26), outline=(58, 64, 78), width=1)
+    d.rounded_rectangle([62, 178, 90, 212], radius=4, fill=(44, 48, 58), outline=(10, 12, 16), width=1)
+    d.line([(68, 184), (68, 206)], fill=(96, 106, 124), width=2)
+    # Subtle red convection glow seam around basket
+    d.line([(42, 164), (110, 164)], fill=(210, 42, 34), width=1)
+    d.line([(42, 225), (110, 225)], fill=(140, 28, 24), width=1)
+    # Rising heat-shimmer arcs above the airfryer
+    for hx, hy in [(50, 62), (76, 56), (102, 62)]:
+        d.arc([hx - 6, hy, hx + 6, hy + 16], 110, 250, fill=(190, 56, 42), width=1)
+
+    # Bold blood-red AIRFRYER title banner centered at top (y=12..54)
+    font_path = os.path.join(ROOT, "ags-project", "AGSFNT2.TTF")
+    try:
+        title_font = ImageFont.truetype(font_path, 38)
+    except Exception:
+        title_font = ImageFont.load_default()
+    title_txt = "AIRFRYER"
+    tb = d.textbbox((0, 0), title_txt, font=title_font)
+    tw = tb[2] - tb[0]
+    tx = (W - tw) // 2
+    ty = 10
+    d.text((tx + 2, ty + 3), title_txt, font=title_font, fill=(10, 6, 8))
+    d.text((tx + 1, ty + 1), title_txt, font=title_font, fill=(92, 10, 12))
+    d.text((tx, ty), title_txt, font=title_font, fill=(238, 42, 36))
+    # Subtle crisp highlight stripe across upper third
+    hl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    hld = ImageDraw.Draw(hl)
+    hld.text((tx, ty), title_txt, font=title_font, fill=(255, 168, 120, 180))
+    hl_arr = np.array(hl)
+    hl_arr[ty + 18:, :, 3] = 0
+    hl_arr[:ty + 5, :, 3] = 0
+    im_rgba = im.convert("RGBA")
+    im_rgba.alpha_composite(Image.fromarray(hl_arr, "RGBA"))
+    im_rgba.convert("RGB").save(os.path.join(BG_DIR, "bg_main_menu.png"), "PNG")
 
 
 def generate_chapter_cards():
@@ -1091,6 +1183,75 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         make_panel_bg(300, 202, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
         subdir="ui", alpha=False,
     )
+    info_bg = make_panel_bg(360, 222, seed=145, title_rect=(12, 7, 347, 28), well_rect=(12, 33, 347, 190))
+    idraw = ImageDraw.Draw(info_bg)
+    make_led(idraw, 20, 17, core=(255, 58, 42, 255), halo=(110, 24, 20, 255))
+    make_led(idraw, 339, 17, core=(82, 242, 168, 255), halo=(28, 118, 84, 255))
+    spr_info_overlay_bg = add_spr("info_overlay_bg.png", info_bg, subdir="ui", alpha=False)
+
+    # Aged yellowed paper manual close-up (320x234) with panicked chicken inside airfryer basket
+    man_bg = Image.new("RGBA", (320, 234), (234, 218, 162, 255))
+    md = ImageDraw.Draw(man_bg)
+    # Subtle vintage paper speckle & crease folds
+    rng_m = np.random.default_rng(901)
+    m_arr = np.array(man_bg, dtype=np.int16)
+    noise_m = rng_m.integers(-6, 7, size=(234, 320, 1))
+    m_arr[:, :, :3] = np.clip(m_arr[:, :, :3] + noise_m, 0, 255)
+    man_bg = Image.fromarray(m_arr.astype(np.uint8), "RGBA")
+    md = ImageDraw.Draw(man_bg)
+    # Outer aged border & center fold crease
+    md.rectangle([0, 0, 319, 233], outline=(92, 68, 38, 255), width=3)
+    md.rectangle([6, 6, 313, 227], outline=(146, 116, 68, 255), width=1)
+    md.line([(160, 4), (160, 230)], fill=(198, 176, 120, 255), width=2)
+    md.line([(161, 4), (161, 230)], fill=(246, 232, 180, 255), width=1)
+    # Faint coffee stain ring in top-right corner
+    md.ellipse([246, 14, 298, 66], outline=(188, 152, 98, 255), width=3)
+    md.ellipse([249, 17, 295, 63], outline=(212, 184, 128, 255), width=1)
+    # Illegible foreign instruction pseudo-glyph bars across top
+    for gy, gx1 in [(18, 138), (26, 122), (34, 146)]:
+        md.rectangle([20, gy, gx1, gy + 3], fill=(98, 76, 48, 255))
+    # Diagram panel frame
+    md.rounded_rectangle([32, 46, 288, 158], radius=4, fill=(246, 236, 194, 255), outline=(72, 52, 32, 255), width=2)
+    # Airfryer basket cross-section (center-left)
+    md.rounded_rectangle([84, 72, 200, 146], radius=8, fill=(58, 60, 68, 255), outline=(22, 20, 24, 255), width=3)
+    md.rounded_rectangle([92, 82, 192, 138], radius=4, fill=(238, 116, 52, 255), outline=(146, 42, 24, 255), width=2)
+    # Swirling heat wave lines inside basket
+    for wx in (104, 124, 162, 180):
+        md.arc([wx - 6, 92, wx + 6, 128], 100, 260, fill=(255, 224, 110, 255), width=2)
+    # Panicked cartoon chicken inside basket!
+    ol = (26, 20, 18, 255)
+    # Flapping wings
+    md.polygon([(112, 112), (96, 98), (104, 118)], fill=(255, 244, 196, 255), outline=ol)
+    md.polygon([(172, 112), (188, 98), (180, 118)], fill=(255, 244, 196, 255), outline=ol)
+    # Plump body & head
+    md.ellipse([114, 96, 170, 134], fill=(255, 246, 204, 255), outline=ol, width=2)
+    md.ellipse([122, 62, 162, 102], fill=(255, 246, 204, 255), outline=ol, width=2)
+    # Bright red comb
+    md.polygon([(130, 64), (134, 52), (140, 62), (145, 50), (150, 62), (155, 55), (156, 65)], fill=(224, 42, 34, 255), outline=ol)
+    # Huge horrified eyes + tiny pupils
+    md.ellipse([127, 72, 141, 86], fill=(255, 255, 255, 255), outline=ol, width=2)
+    md.ellipse([143, 72, 157, 86], fill=(255, 255, 255, 255), outline=ol, width=2)
+    md.ellipse([132, 77, 136, 81], fill=ol)
+    md.ellipse([148, 77, 152, 81], fill=ol)
+    # Screaming open beak
+    md.polygon([(136, 86), (148, 86), (142, 98)], fill=(238, 126, 28, 255), outline=ol)
+    md.polygon([(139, 89), (145, 89), (142, 94)], fill=(140, 26, 26, 255))
+    # Flying sweat drops
+    for sx, sy in [(112, 68), (118, 58), (168, 66), (173, 78)]:
+        md.ellipse([sx, sy, sx + 4, sy + 6], fill=(92, 178, 246, 255), outline=(36, 88, 146, 255))
+    # Three bold red exclamation marks (!!!)
+    for ex in (48, 60, 72):
+        md.rectangle([ex, 62, ex + 6, 92], fill=(214, 34, 28, 255), outline=ol)
+        md.rectangle([ex, 97, ex + 6, 104], fill=(214, 34, 28, 255), outline=ol)
+    # Red MAX dial on right side
+    md.ellipse([216, 76, 272, 132], fill=(44, 46, 54, 255), outline=ol, width=3)
+    md.arc([220, 80, 268, 128], 135, 405, fill=(228, 44, 34, 255), width=4)
+    md.ellipse([228, 88, 260, 120], fill=(82, 86, 98, 255), outline=ol, width=2)
+    md.line([(244, 104), (262, 118)], fill=(255, 68, 44, 255), width=4)
+    md.ellipse([240, 100, 248, 108], fill=(238, 242, 248, 255))
+    # Caption tray box at bottom for lblManualCaption
+    md.rounded_rectangle([16, 162, 304, 198], radius=3, fill=(246, 236, 194, 255), outline=(146, 116, 68, 255), width=1)
+    spr_manual_popup_bg = add_spr("manual_popup_bg.png", man_bg, subdir="ui", alpha=False)
 
     def make_wide_btn(w, h, hover=False, seed=151):
         im = make_brushed_metal(w, h, base_rgb=(56, 66, 84) if hover else (40, 46, 58), seed=seed, vgrad=10)
@@ -1128,6 +1289,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         "pauseMenuBg": spr_pause_menu_bg,
         "saveLoadBg": spr_saveload_bg,
         "settingsBg": spr_settings_bg,
+        "infoOverlayBg": spr_info_overlay_bg,
+        "manualPopupBg": spr_manual_popup_bg,
         "menuBtnIdle": spr_menu_btn_idle,
         "menuBtnHover": spr_menu_btn_hover,
         "slotBtnIdle": spr_slot_btn_idle,
@@ -1934,13 +2097,129 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     props["faucetWater0"] = water_frames[0]
     manifest["views"].append({"name": "vFaucetWater", "loops": [water_frames]})
 
+    # 10. Hallway unified blinking red 7-segment digital clock (5 loops x 2 frames, 31x13 inside x=284..314, y=3..15)
+    seg_map = {
+        "0": ["a", "b", "c", "d", "e", "f"],
+        "1": ["b", "c"],
+        "2": ["a", "b", "g", "e", "d"],
+        "3": ["a", "b", "c", "d", "g"],
+        "4": ["b", "c", "f", "g"],
+        "5": ["a", "f", "g", "c", "d"],
+        "6": ["a", "f", "g", "c", "d", "e"],
+        "7": ["a", "b", "c"],
+        "8": ["a", "b", "c", "d", "e", "f", "g"],
+        "9": ["a", "b", "c", "d", "f", "g"],
+    }
+    def draw_7seg_digit(dd, ox, oy, ch, col):
+        segs = {
+            "a": (ox + 1, oy, ox + 3, oy),
+            "b": (ox + 4, oy + 1, ox + 4, oy + 3),
+            "c": (ox + 4, oy + 5, ox + 4, oy + 7),
+            "d": (ox + 1, oy + 8, ox + 3, oy + 8),
+            "e": (ox, oy + 5, ox, oy + 7),
+            "f": (ox, oy + 1, ox, oy + 3),
+            "g": (ox + 1, oy + 4, ox + 3, oy + 4),
+        }
+        for sname in seg_map.get(ch, []):
+            dd.line(segs[sname], fill=col, width=1)
+
+    clock_specs = [
+        # (digits, prefix, glass_col, inner_col, ghost_col, led_col, colon_off_col)
+        ("0314", "hallway_clock",       (22, 5, 7, 255), (38, 8, 10, 255), (54, 14, 14, 255), (255, 62, 44, 255), (96, 18, 16, 255)),  # Loop 0: Act 3 crimson
+        ("2015", "hallway_clock_act1",  (20, 7, 8, 255), (26, 9, 10, 255), (44, 14, 14, 255), (238, 66, 48, 255), (62, 18, 16, 255)),  # Loop 1: Act 1 sunset
+        ("1730", "hallway_clock_act2",  (20, 7, 8, 255), (26, 9, 10, 255), (44, 14, 14, 255), (238, 66, 48, 255), (62, 18, 16, 255)),  # Loop 2: Act 2 afternoon
+        ("2340", "hallway_clock_act2n", (20, 7, 8, 255), (26, 9, 10, 255), (44, 14, 14, 255), (238, 66, 48, 255), (62, 18, 16, 255)),  # Loop 3: Act 2 night
+        ("0930", "hallway_clock_act4",  (20, 7, 8, 255), (26, 9, 10, 255), (44, 14, 14, 255), (238, 66, 48, 255), (62, 18, 16, 255)),  # Loop 4: Act 4 epilogue
+    ]
+    clock_loops = []
+    for digits, prefix, glass_col, inner_col, ghost_col, led_col, colon_off_col in clock_specs:
+        loop_frames = []
+        for cf in range(2):
+            cim = Image.new("RGBA", (31, 13), glass_col)
+            cd = ImageDraw.Draw(cim)
+            cd.rectangle([1, 1, 29, 11], fill=inner_col)
+            digit_xs = [2, 9, 17, 24]
+            for ox in digit_xs:
+                draw_7seg_digit(cd, ox, 2, "8", ghost_col)
+            for ox, ch in zip(digit_xs, digits):
+                draw_7seg_digit(cd, ox, 2, ch, led_col)
+            if cf == 0:
+                cd.point([(15, 4), (15, 8)], fill=led_col)
+            else:
+                cd.point([(15, 4), (15, 8)], fill=colon_off_col)
+            loop_frames.append(add_spr(f"{prefix}_{cf}.png", cim, is_prop=True))
+        clock_loops.append(loop_frames)
+    props["hallwayClock0"] = clock_loops[0][0]
+    manifest["views"].append({"name": "vHallwayClock", "loops": clock_loops})
+
+    # 11. Living Room CRT TV static (4-frame 30x42 masked to exact inner CRT glass)
+    tv_mask_im = Image.new("L", (30, 42), 0)
+    ImageDraw.Draw(tv_mask_im).polygon([(1, 1), (29, 0), (29, 41), (1, 37)], fill=255)
+    tv_mask = np.array(tv_mask_im)
+    tv_frames = []
+    for tf in range(4):
+        rng_tv = np.random.default_rng(880 + tf)
+        arr_tv = np.zeros((42, 30, 4), dtype=np.uint8)
+        snow = rng_tv.integers(95, 228, size=(42, 30)).astype(np.int16)
+        bar_y = (tf * 11 + 4) % 42
+        for y in range(42):
+            scan_mult = 0.72 if (y % 2 == 1) else 1.0
+            if abs(y - bar_y) <= 2:
+                scan_mult += 0.25
+            for x in range(30):
+                if tv_mask[y, x] == 0:
+                    continue
+                v = int(np.clip(snow[y, x] * scan_mult, 20, 250))
+                arr_tv[y, x, 0] = int(v * 0.78)
+                arr_tv[y, x, 1] = int(v * 0.90)
+                arr_tv[y, x, 2] = v
+                arr_tv[y, x, 3] = 240
+        tv_im = Image.fromarray(arr_tv, "RGBA")
+        # Subtle eerie HAL-9000 crimson eye glint on frame 2
+        if tf == 2:
+            td = ImageDraw.Draw(tv_im)
+            td.ellipse([12, 17, 18, 23], fill=(220, 32, 28, 210))
+            td.ellipse([14, 19, 16, 21], fill=(255, 190, 160, 235))
+        tv_frames.append(add_spr(f"tv_static_{tf}.png", tv_im, is_prop=True))
+    props["tvStatic0"] = tv_frames[0]
+    manifest["views"].append({"name": "vTvStatic", "loops": [tv_frames]})
+
+    # 12. Living Room straightened picture frame patch (54x60 at x=272, y=70)
+    liv_arr = np.array(Image.open(os.path.join(BG_DIR, "living_room_day.png")).convert("RGBA"), dtype=np.float32)
+    wall_p = np.zeros((60, 54, 4), dtype=np.uint8)
+    for y in range(60):
+        gy = 11 + y
+        l_col = liv_arr[gy, 263:271, :3].mean(axis=0)
+        r_col = liv_arr[gy, 326:334, :3].mean(axis=0)
+        for x in range(54):
+            t = x / 53.0
+            wall_p[y, x, :3] = np.clip(l_col * (1.0 - t) + r_col * t, 0, 255).astype(np.uint8)
+            wall_p[y, x, 3] = 255
+    # Crop crooked frame, rotate counter-clockwise +5.5 deg to straighten, paste with soft shadow
+    crop_f = Image.open(os.path.join(BG_DIR, "living_room_day.png")).convert("RGBA").crop((273, 13, 325, 68))
+    rot_f = crop_f.rotate(5.5, resample=Image.Resampling.BICUBIC, expand=True)
+    # Trim slightly to clean inner wooden rectangle avoiding tilted cream wall corners
+    rw, rh = rot_f.size
+    straight_f = rot_f.crop((9, 8, rw - 9, rh - 8)).resize((42, 48), Image.Resampling.NEAREST)
+    patch_im = Image.fromarray(wall_p, "RGBA")
+    pd_f = ImageDraw.Draw(patch_im)
+    pd_f.rectangle([7, 7, 48, 54], fill=(120, 92, 62, 255))
+    patch_im.paste(straight_f, (6, 6), straight_f)
+    # Feather outer 2px edges for seamless blend into living_room_day.png
+    fmask = Image.new("L", (54, 60), 0)
+    ImageDraw.Draw(fmask).rectangle([2, 2, 51, 57], fill=255)
+    fmask = fmask.filter(ImageFilter.GaussianBlur(radius=1.0))
+    pa = np.array(patch_im)
+    pa[:, :, 3] = np.array(fmask)
+    props["frameStraight"] = add_spr("patch_living_frame_straight.png", Image.fromarray(pa, "RGBA"), alpha=True, is_patch=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
     manifest["rooms"] = [
         {
             "number": 1, "name": "Language Select", "showPlayer": False,
-            "bgs": ["art/backgrounds/bg_language.png"],
+            "bgs": ["art/backgrounds/bg_language.png", "art/backgrounds/bg_main_menu.png"],
             "walk": "art/masks/lang_walk.png", "walkbehind": "art/masks/lang_walkbehind.png",
             "hotspots": "art/masks/lang_hotspots.png", "regions": "art/masks/lang_regions.png",
             "hotspotDefs": [], "objects": [],
@@ -2028,6 +2307,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oDoorBathClosed", "x": 29, "y": 187, "sprite": props["doorHallBathClosed0"], "visible": True, "clickable": False},
                 {"name": "oDoorKitchenClosed", "x": 164, "y": 163, "sprite": props["doorHallKitchenClosed0"], "visible": False, "clickable": False},
                 {"name": "oDoorEliottOpen", "x": 272, "y": 163, "sprite": props["doorHallEliottOpen0"], "visible": False, "clickable": False},
+                {"name": "oHallwayClock", "x": 284, "y": 15, "sprite": props["hallwayClock0"], "visible": True, "clickable": False},
             ],
         },
         {
@@ -2093,6 +2373,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             ],
             "objects": [
                 {"name": "oPatchNoTool", "x": 220, "y": 146, "sprite": props["patchNoTool"], "visible": False, "clickable": False},
+                {"name": "oTvStatic", "x": 380, "y": 92, "sprite": props["tvStatic0"], "visible": False, "clickable": False},
+                {"name": "oFrameStraight", "x": 272, "y": 70, "sprite": props["frameStraight"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -2264,6 +2546,8 @@ if __name__ == "__main__":
             generate_backgrounds()
         if force or chapters_only or not os.path.exists(os.path.join(BG_DIR, "bg_chapter_0.png")):
             generate_chapter_cards()
+        if force or not os.path.exists(os.path.join(BG_DIR, "bg_main_menu.png")):
+            generate_main_menu_bg()
         if force or masks_only or not os.path.exists(os.path.join(MASK_DIR, "kitchen_walk.png")) or not os.path.exists(os.path.join(MASK_DIR, "chapter_walk.png")):
             generate_masks()
         generate_sprites_and_ui(overwrite_all=force, overwrite_chars=chars_only, overwrite_ui=ui_only, overwrite_patches=patches_only, overwrite_doors=doors_only, overwrite_props=props_only)

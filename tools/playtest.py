@@ -21,7 +21,16 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 6",
     "SNAP 01_lang_menu",
     "ASSERT_ROOM 1",
-    "GUI 3 1",  # CATALÀ -> enters Room 2 Prologue (room2 saves 02_prologue_title.png mid-drip)
+    "GUI 3 1",  # CATALÀ -> Screen 2: localized Main Menu (Room 1 frame 1)
+    "WAIT 3",
+    "ASSERT_ROOM 1",
+    "SNAP 01b_main_menu",
+    "GUI 8 4",  # HELP -> Help & Shortcuts overlay
+    "WAIT 2",
+    "SNAP 01c_help",
+    "GUI 10 2",  # Close HELP
+    "WAIT 2",
+    "GUI 8 1",  # NEW GAME -> enters Room 2 Prologue (room2 saves 02_prologue_title.png mid-drip)
     "WAIT 4",
     "# Now in Room 3 Kitchen Act 1",
     "LOG_STATE act1_start",
@@ -44,6 +53,18 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 4",  # PICK UP
     "CLICK 144 52",
     "WAIT 4",
+    "GUI 0 2",  # OPEN
+    "INV 1",    # iManual -> illustrated Yellowed Manual close-up popup
+    "WAIT 2",
+    "SNAP 03e_manual_popup",
+    "GUI 9 1",  # Close gManualPopup
+    "WAIT 2",
+    "GUI 0 2",  # OPEN
+    "INV 13",   # iSmartphone -> Wallapop seller chat overlay
+    "WAIT 2",
+    "SNAP 03f_wallapop_chat",
+    "GUI 10 2",  # Close gInfoOverlay
+    "WAIT 2",
     "GUI 0 5",  # LOOK AT
     "INV_AT 272 225",  # examine iSmartphone (slot 1) via screen coords!
     "WAIT 2",
@@ -97,6 +118,15 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 258 126",  # hToolbox -> iScrewdriver
     "WAIT 3",
     "SNAP 05c_living_no_tool",
+    "# Toggle Living Room CRT TV static ON & straighten crooked frame with iScrewdriver (10)",
+    "GUI 0 7",  # USE
+    "CLICK 396 76",  # hTvCrt -> static flickering ON
+    "WAIT 4",
+    "GUI 0 7",  # USE
+    "INV 10",   # iScrewdriver
+    "CLICK 298 48",  # hCrookedFrame -> straightened!
+    "WAIT 4",
+    "SNAP 05d_living_tv_frame",
     "# Exit Living Room to Hallway via left archway",
     "GUI 0 1",  # GO TO
     "CLICK 116 80",
@@ -312,7 +342,9 @@ SCRIPT_FULL_ENDING_A = [
 # Quick check for English UI + Final B (Cyborg Eliott)
 SCRIPT_ENGLISH_ENDING_B = [
     "WAIT 4",
-    "GUI 3 3",  # ENGLISH
+    "GUI 3 3",  # ENGLISH -> Main Menu
+    "WAIT 2",
+    "GUI 8 1",  # NEW GAME -> Prologue -> Kitchen
     "WAIT 6",
     "SNAP 19_english_kitchen",
     "ASSERT_ROOM 3",

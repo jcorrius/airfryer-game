@@ -59,7 +59,25 @@
     "chapter_act3_heading": "ACTO III",
     "chapter_act3_sub": "LA TRAMPA",
     "chapter_epilogue_heading": "EPÍLOGO",
-    "chapter_epilogue_sub": "PALMA, 09:30"
+    "chapter_epilogue_sub": "PALMA, 09:30",
+    "main_subtitle": "LA AVENTURA GRÁFICA",
+    "menu_help": "AYUDA",
+    "menu_close": "CERRAR",
+    "endings_counter": "FINALES: %d/2",
+    "help_title": "AYUDA Y ATAJOS",
+    "help_body": "Clic izq.: Caminar / Usar verbo\nClic der.: Mirar rápido / Cancelar objeto\nTAB (Acto 2+): Cambiar entre Adrià y Eliott\nESC: Pausa, Guardar/Cargar y Ajustes\nF5 / F9: Guardado/Carga rápida  |  F1: Ayuda\n\nConsejos: ¡Sin bloqueos ni muertes!\nHABLA con el otro para pistas y prueba ABRIR objetos.\n¡Hay 2 finales distintos por descubrir!",
+    "room_kitchen": "Cocina",
+    "room_hallway": "Pasillo",
+    "room_terrace": "Terraza",
+    "room_bedroom": "Habitación",
+    "room_living": "Salón",
+    "room_bathroom": "Baño",
+    "manual_caption": "??? (POLLO EN PÁNICO) !!!  ->  MÁX 200 C",
+    "wallapop_chat_title": "CHAT WALLAPOP — AIRFRYER 15 €",
+    "wallapop_chat_body": "Vendedor: ¡Como nueva! ¡Solo 15 €!\nVendedor: Casi sin maldecir... ¡digo, sin usar!\nAdrià: ¿Ahorra luz? ¡Me la quedo ya!\nVendedor: ¡Claro! ¡Sin devoluciones ni exorcismos!\n\n[Estado: Entregada en Palma — Pendiente valorar]",
+    "postcredits_hint_a": "¡Final 1/2 desbloqueado! (Psst... ¿y el desayuno?)",
+    "postcredits_hint_b": "¡Final 1/2 desbloqueado! (Psst... ¿dejaste tu reseña en Wallapop?)",
+    "postcredits_both": "¡2/2 finales desbloqueados! ¡Gracias por jugar a AIRFRYER!"
   },
   "items": {
     "manual": "Manual amarillento",
@@ -418,6 +436,11 @@
     "gag_comics_eliott_5": "Dentro de este cómic hay una felicitación de Navidad del tío Jesús.",
     "act3_eliott_handoff_cloth": "¡Coge el trapo de mi bolsillo, papá! ¡Mójalo con agua fría en el fregadero!",
     "act3_eliott_handoff_pot": "¡Toma, papá, todavía llevaba la olla metálica! ¡Llénala de agua fría en el fregadero!",
-    "act3_pot_on_eliott": "Los fogones están vacíos... ¡Eliott todavía tiene la olla metálica! Mejor hablo con él o se la cojo."
+    "act3_pot_on_eliott": "Los fogones están vacíos... ¡Eliott todavía tiene la olla metálica! Mejor hablo con él o se la cojo.",
+    "tv_turn_on": "¡Clic! Solo nieve de antena vieja... espera, ¿me ha parecido ver un ojo rojo entre la nieve?!",
+    "tv_turn_off": "¡Clic! Mejor apagada. Ya tenemos bastantes electrodomésticos malditos en este piso.",
+    "frame_straighten_ok": "¡Clavo apretado y cuadro recto! Uy, se cayó el recibo de 15 € de Wallapop: 'Sin devoluciones ni exorcismos.'",
+    "frame_already_straight": "Recto a nivel. Al menos una cosa en este piso obedece las leyes de la física.",
+    "mic_airfryer_gag": "¡Ni hablar! ¡Mic no se acerca a ese monstruo! ¡Hasta Mic dice que es malvada!"
   }
 }

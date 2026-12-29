@@ -59,7 +59,25 @@
     "chapter_act3_heading": "ACTE III",
     "chapter_act3_sub": "LE PIÈGE",
     "chapter_epilogue_heading": "ÉPILOGUE",
-    "chapter_epilogue_sub": "PALMA, 09:30"
+    "chapter_epilogue_sub": "PALMA, 09:30",
+    "main_subtitle": "L'AVENTURE POINT & CLICK",
+    "menu_help": "AIDE",
+    "menu_close": "FERMER",
+    "endings_counter": "FINS : %d/2",
+    "help_title": "AIDE ET RACCOURCIS",
+    "help_body": "Clic gauche : Marcher / Utiliser le verbe\nClic droit : Regarder / Annuler l'objet\nTAB (Acte 2+) : Changer Adrià & Eliott\nESC : Pause, Sauver/Charger & Paramètres\nF5 / F9 : Sauvegarde/Charge rapide | F1 : Aide\n\nAstuces : Aucun blocage ni mort !\nPARLEZ-vous pour des indices et OUVREZ vos objets.\nIl y a 2 fins différentes à découvrir !",
+    "room_kitchen": "Cuisine",
+    "room_hallway": "Couloir",
+    "room_terrace": "Terrasse",
+    "room_bedroom": "Chambre",
+    "room_living": "Salon",
+    "room_bathroom": "Salle de bain",
+    "manual_caption": "??? (POULET PANIQUÉ) !!!  ->  MAX 200 C",
+    "wallapop_chat_title": "CHAT WALLAPOP — AIRFRYER 15 €",
+    "wallapop_chat_body": "Vendeur : Comme neuve ! Seulement 15 € !\nVendeur : À peine hantée—enfin, à peine utilisée !\nAdrià : Elle économise l'électricité ? Je prends !\nVendeur : Bien sûr ! Ni reprise, ni exorcisme !\n\n[Statut : Livrée à Palma — Avis en attente]",
+    "postcredits_hint_a": "Fin 1/2 débloquée ! (Psst... et le petit-déj ?)",
+    "postcredits_hint_b": "Fin 1/2 débloquée ! (Psst... avez-vous laissé l'avis Wallapop ?)",
+    "postcredits_both": "2/2 fins débloquées ! Merci d'avoir joué à AIRFRYER !"
   },
   "items": {
     "manual": "Manuel jauni",
@@ -418,6 +436,11 @@
     "gag_comics_eliott_5": "Dans cette BD, il y a une carte de Noël de tonton Jesús.",
     "act3_eliott_handoff_cloth": "Prends le linge dans ma poche, papa ! Trempe-le dans l'eau froide à l'évier !",
     "act3_eliott_handoff_pot": "Tiens, papa, j'avais encore la marmite en métal ! Remplis-la d'eau froide à l'évier !",
-    "act3_pot_on_eliott": "Les plaques sont vides... Eliott a encore la marmite en métal ! Je ferais mieux de lui parler ou de la lui prendre."
+    "act3_pot_on_eliott": "Les plaques sont vides... Eliott a encore la marmite en métal ! Je ferais mieux de lui parler ou de la lui prendre.",
+    "tv_turn_on": "Clic ! Juste de la neige cathodique... attends, j'ai cru voir un œil rouge dans la neige ?!",
+    "tv_turn_off": "Clic ! Mieux vaut l'éteindre. On a déjà assez d'appareils hantés dans cet appart.",
+    "frame_straighten_ok": "Clou resserré et cadre droit ! Tiens, le reçu Wallapop de 15 € est tombé : 'Sans retour ni exorcisme.'",
+    "frame_already_straight": "Parfaitement droit maintenant. Au moins un truc dans cet appart obéit aux lois de la physique.",
+    "mic_airfryer_gag": "Pas question ! Mic n'approche pas ce monstre ! Même Mic dit qu'elle est maléfique !"
   }
 }

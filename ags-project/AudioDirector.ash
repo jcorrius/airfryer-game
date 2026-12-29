@@ -2,6 +2,7 @@
 import void PlayMusicTier(int tier);
 import void PlayCreditsMusic();
 import void StopMusic();
+import void UpdateMusicFade();
 import void PlayClac();
 import void PlayPffft();
 import void PlayPing();

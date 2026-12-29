@@ -1,12 +1,20 @@
-// Pause menu, 6-slot Save/Load, and Wallapop smartphone overlay
+// Pause menu, Main menu, 6-slot Save/Load, Settings, Help, Manual & Wallapop overlays
+import bool gSubMenuFromMain;
+import void OpenMainMenu();
+import void ShowLanguageSelect();
 import void OpenPauseMenu();
 import void ClosePauseMenu();
 import void OpenSaveLoadMenu(bool isSaveMode);
 import void CloseSaveLoadMenu();
 import void OpenSettingsMenu();
 import void CloseSettingsMenu();
+import void OpenManualPopup();
+import void CloseManualPopup();
+import void OpenHelpOverlay();
+import void OpenWallapopChatOverlay();
+import void CloseInfoOverlay();
 import void OpenWallapopOverlay(bool postCreditsMode);
 import void CloseWallapopOverlay();
+import String GetRoomSaveName(int roomNum);
 import void HandleMenuButtonClick(GUIControl* control);
 import void HandleLanguageScreenEscape();
-import void RefreshLangQuitLabel();
