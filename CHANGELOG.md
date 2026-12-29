@@ -19,6 +19,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **5-bug Round 5 UX/runtime audit fixes (arrow pointer, modal freeze, Final A stars, chapter card skip & QUIT contrast):**
+  - Switched `mouse.Mode` to `eModePointer` (`SPR_CURSOR_POINTER`) whenever a modal is open or hovering the verb/inventory console (`mouse.y >= 188`), returning to `eModeWalkto` in the playfield (`GlobalScript.asc`).
+  - Called `player.StopMoving()` when opening gameplay modals (`Menus.asc`) and paused cockroach movement, convection vortex, and screen-shake in `room3.asc:room_RepExec()` while `IsAnyModalOpen()`.
+  - Locked `gSelectedStars` to `1` in Final A Wallapop mode so stars 2–5 cannot highlight against the fixed `SEND 1★` complaint (`Menus.asc`).
+  - Added a 12-tick grace window (`t >= 12`) before accepting skip inputs on Chapter Title Cards (`room10.asc`).
+  - Raised `QUIT` / `SORTIR` button text contrast on `gMainMenu` and `gPauseMenu` from legacy EGA color `12` to high-contrast coral-red `64364` (`#FF6E64`) (`tools/AgsProjectSync.cs`).
 - **6-bug Round 4 corner-case audit fixes (Main Menu BGM, scorch depth, doorway cutscenes, crossfades & ending counter):**
   - Kept Main Menu music playing when returning to Room 1 after Credits by playing `PlayMusicTier(1)` inside `UpdateMusicForState()` whenever `player.Room == 1 && gMainMenu.Visible` (`GameState.asc`).
   - Set `oScorchMarks.Baseline = 1` in `RefreshKitchenVisuals()` so Act 3 floor drag marks stay beneath characters' feet (`room3.asc`).

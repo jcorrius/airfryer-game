@@ -1989,7 +1989,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>QUIT</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>12</TextColor>
+                <TextColor>64364</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>154</Top>
                 <Translated>True</Translated>
@@ -3313,7 +3313,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>QUIT</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>12</TextColor>
+                <TextColor>64364</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>194</Top>
                 <Translated>True</Translated>

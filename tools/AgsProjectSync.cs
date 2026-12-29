@@ -564,7 +564,7 @@ class AgsProjectSync {
         pm.Append(BuildGuiButton(3, "btnSaveMenu",    20, 82,  180, 20, 0, 65535, "SAVE",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(4, "btnLoadMenu",    20, 106, 180, 20, 0, 65535, "LOAD",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiButton(5, "btnSettings",    20, 130, 180, 20, 0, 65535, "SETTINGS", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        pm.Append(BuildGuiButton(6, "btnQuit",        20, 154, 180, 20, 0, 12,    "QUIT",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        pm.Append(BuildGuiButton(6, "btnQuit",        20, 154, 180, 20, 0, 64364, "QUIT",     menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         pm.Append(BuildGuiLabel(7, "lblPauseVersion", 10, 176, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
         guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 38, 220, 194, 0, 0, pauseMenuBg, false, pm.ToString()));
 
@@ -607,7 +607,7 @@ class AgsProjectSync {
         mm.Append(BuildGuiButton(2, "btnMainLoad",     150, 116, 180, 20, 0, 65535, "LOAD GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         mm.Append(BuildGuiButton(3, "btnMainSettings", 150, 142, 180, 20, 0, 65535, "SETTINGS",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         mm.Append(BuildGuiButton(4, "btnMainHelp",     150, 168, 180, 20, 0, 65535, "HELP",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        mm.Append(BuildGuiButton(5, "btnMainQuit",     150, 194, 180, 20, 0, 12,    "QUIT",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(5, "btnMainQuit",     150, 194, 180, 20, 0, 64364, "QUIT",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         mm.Append(BuildGuiLabel(6, "lblMainVersion",   350, 246, 116, 14, 0, 48631, verDisplay, "TopRight"));
         mm.Append(BuildGuiLabel(7, "lblMainEndings",   14,  246, 220, 14, 0, 22420, "", "TopLeft"));
         guisSb.Append(BuildNormalGui(8, "gMainMenu", 0, 0, 480, 270, 0, 0, false, mm.ToString()));
