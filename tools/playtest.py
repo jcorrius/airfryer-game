@@ -210,6 +210,12 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p22",
+    "# Verify Eliott refuses to carry the heavy/hot Airfryer (no silent switch to Adria or jump to Terrace)",
+    "GUI 0 7",  # USE
+    "INV 12",   # iBathroomTowel (Eliott holds it)
+    "CLICK 180 46",  # oAirfryer
+    "WAIT 3",
+    "ASSERT_ROOM 3",
     "# Puzzle 2.3: Switch to Adria (TAB — currently in Hallway), enter Kitchen, pick up kitchen cloth, use on Airfryer -> Terrace",
     "TAB",
     "WAIT 4",

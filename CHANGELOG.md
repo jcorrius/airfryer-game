@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **Prevented Eliott from lifting/carrying the hot Airfryer in Puzzle 2.3 (no jump to Adrià):** Replaced the silent Eliott → Adrià cloth transfer and `SwitchActiveCharacter(eCharAdria)` jump in `room3.asc` with a new localized refusal (`eliott_airfryer_too_heavy`; `446` → `447` keys per language) when Eliott tries to pick up or wrap the Airfryer with a cloth/towel, plus a regression check in `tools/playtest.py` (`room3.asc`, `locales/*.json`, `tools/playtest.py`).
 - **5-bug Round 5 UX/runtime audit fixes (arrow pointer, modal freeze, Final A stars, chapter card skip & QUIT contrast):**
   - Switched `mouse.Mode` to `eModePointer` (`SPR_CURSOR_POINTER`) whenever a modal is open or hovering the verb/inventory console (`mouse.y >= 188`), returning to `eModeWalkto` in the playfield (`GlobalScript.asc`).
   - Called `player.StopMoving()` when opening gameplay modals (`Menus.asc`) and paused cockroach movement, convection vortex, and screen-shake in `room3.asc:room_RepExec()` while `IsAnyModalOpen()`.

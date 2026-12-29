@@ -446,12 +446,13 @@ enum LocaleKey {
   eStr_dlg_frame_already_straight = 436,
   eStr_dlg_mic_airfryer_gag = 437,
   eStr_dlg_eliott_pot_too_heavy = 438,
-  eStr_dlg_act3_cloth_on_eliott = 439,
-  eStr_dlg_look_item_mic = 440,
-  eStr_dlg_mic_talk_eliott = 441,
-  eStr_dlg_mic_talk_adria = 442,
-  eStr_dlg_mic_give_adria = 443,
-  eStr_dlg_mic_tv_gag = 444,
-  eStr_dlg_mic_cockroach_gag = 445,
-  eStr_Count = 446
+  eStr_dlg_eliott_airfryer_too_heavy = 439,
+  eStr_dlg_act3_cloth_on_eliott = 440,
+  eStr_dlg_look_item_mic = 441,
+  eStr_dlg_mic_talk_eliott = 442,
+  eStr_dlg_mic_talk_adria = 443,
+  eStr_dlg_mic_give_adria = 444,
+  eStr_dlg_mic_tv_gag = 445,
+  eStr_dlg_mic_cockroach_gag = 446,
+  eStr_Count = 447
 };
