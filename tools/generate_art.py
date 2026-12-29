@@ -1723,22 +1723,21 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     # Alpha-masked strictly to the tool footprint below the red toolbox outline.
     liv_arr = load_bg_arr("living_room_day.png")
     rng_l = np.random.default_rng(707)
-    liv_patch = np.zeros((12, 28, 4), dtype=np.uint8)
-    l_col = liv_arr[142:147, 215:220, :3].mean(axis=(0, 1))
-    r_col = liv_arr[144:147, 248:256, :3].mean(axis=(0, 1))
-    for y in range(12):
-        for x in range(28):
-            t = x / 27.0
-            bot_ref = liv_arr[146:148, 220 + x, :3].mean(axis=0)
-            col = (l_col * (1.0 - t) + r_col * t) * 0.65 + bot_ref * 0.35
-            grain = float(rng_l.integers(-2, 3))
-            liv_patch[y, x, :3] = np.clip(col + grain, 0, 255).astype(np.uint8)
     tool_mask = Image.new("L", (28, 12), 0)
     ImageDraw.Draw(tool_mask).polygon(
-        [(1, 3), (2, 2), (8, 2), (12, 3), (17, 4), (22, 5), (25, 6), (25, 10), (18, 11), (11, 8), (6, 7), (1, 6)],
+        [(1, 2), (8, 2), (13, 3), (16, 4), (24, 5), (25, 6), (26, 8), (25, 10), (24, 11), (17, 11), (12, 9), (6, 8), (1, 6), (0, 4)],
         fill=255,
     )
-    liv_patch[:, :, 3] = np.array(tool_mask)
+    mask_arr = np.array(tool_mask)
+    mask_bool = mask_arr > 0
+    buf = liv_arr[134:148, 219:249, :3].astype(np.float32).copy()
+    for _ in range(120):
+        avg = 0.25 * (buf[:-2, 1:-1] + buf[2:, 1:-1] + buf[1:-1, :-2] + buf[1:-1, 2:])
+        buf[1:-1, 1:-1][mask_bool] = avg[mask_bool]
+    grain = rng_l.integers(-2, 3, size=(12, 28, 1)).astype(np.float32)
+    liv_patch = np.zeros((12, 28, 4), dtype=np.uint8)
+    liv_patch[:, :, :3] = np.clip(buf[1:-1, 1:-1] + grain, 0, 255).astype(np.uint8)
+    liv_patch[:, :, 3] = mask_arr
     props["patchNoTool"] = add_spr("patch_living_no_tool.png", Image.fromarray(liv_patch, "RGBA"), alpha=True, is_patch=True)
 
     # --- Pixel-matched, lighting-matched Door Overlays (20 sprites) ---
