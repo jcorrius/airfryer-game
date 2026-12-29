@@ -1683,9 +1683,138 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     croq_prop = draw_item_icon("croquettes").resize((20, 14), Image.Resampling.NEAREST)
     props["croquettesProp"] = add_spr("prop_croquettes.png", croq_prop)
 
-    # Flying manual vortex prop (Act 3)
-    fly_man = draw_item_icon("manual").resize((16, 12), Image.Resampling.NEAREST).rotate(22, expand=True)
-    props["flyingManual"] = add_spr("prop_flying_manual.png", fly_man)
+    # --- Act 3 Convection Vortex Climax FX (3 animated pixel-art views) ---
+    # 1. Tumbling, flapping scorched manual ("com un ocell en flames"): 8 frames, 20x18
+    fm_frames = []
+    for f in range(8):
+        im = Image.new("RGBA", (20, 18), (0, 0, 0, 0))
+        fd = ImageDraw.Draw(im)
+        theta = (2.0 * math.pi * f) / 8.0
+        flap = math.sin(theta * 2.0)  # open V-pages flapping like wings
+        cx, cy = 10.0, 9.0
+        ca, sa = math.cos(theta), math.sin(theta)
+        def rot_pt(px, py):
+            return (round(cx + px * ca - py * sa), round(cy + px * sa + py * ca))
+        # Foreshorten height slightly at edge-on phases (f=2,6)
+        wing_y = 2.6 + flap * 2.0
+        span_x = 6.2 - abs(math.sin(theta)) * 1.4
+        spine_h = 3.2 - abs(math.cos(theta + 0.6)) * 0.9
+        # Left & right open pages
+        left_poly = [
+            rot_pt(0.0, -spine_h * 0.5),
+            rot_pt(-span_x, -wing_y),
+            rot_pt(-span_x * 0.9, spine_h * 0.8 - wing_y * 0.2),
+            rot_pt(0.0, spine_h),
+        ]
+        right_poly = [
+            rot_pt(0.0, -spine_h * 0.5),
+            rot_pt(span_x, -wing_y),
+            rot_pt(span_x * 0.9, spine_h * 0.8 - wing_y * 0.2),
+            rot_pt(0.0, spine_h),
+        ]
+        parch = (244, 224, 158, 255)
+        parch_sh = (212, 178, 108, 255)
+        ink_ol = (46, 26, 18, 255)
+        fd.polygon(left_poly, fill=parch, outline=ink_ol)
+        fd.polygon(right_poly, fill=parch_sh, outline=ink_ol)
+        # Spine crease & faint printed text lines
+        fd.line([rot_pt(0.0, -spine_h * 0.5), rot_pt(0.0, spine_h)], fill=(128, 92, 48, 255))
+        fd.point([rot_pt(-span_x * 0.45, -wing_y * 0.35), rot_pt(-span_x * 0.35, 0.4), rot_pt(span_x * 0.42, -wing_y * 0.3)], fill=(96, 72, 44, 255))
+        # Glowing scorched orange-red outer wingtips & trailing ember sparks
+        for tip_pt in [left_poly[1], right_poly[1], left_poly[2]]:
+            tx, ty = max(0, min(19, tip_pt[0])), max(0, min(17, tip_pt[1]))
+            fd.point([(tx, ty)], fill=(255, 118, 34, 255))
+        spark1 = (max(0, min(19, left_poly[1][0] + (f % 3) - 1)), max(0, min(17, left_poly[1][1] - 2)))
+        spark2 = (max(0, min(19, right_poly[2][0] + 1)), max(0, min(17, right_poly[2][1] - 1 + (f % 2))))
+        spark3 = (max(0, min(19, int(cx - ca * 7.5))), max(0, min(17, int(cy - sa * 6.0))))
+        fd.point([spark1], fill=(255, 226, 112, 255))
+        fd.point([spark2], fill=(255, 92, 32, 235))
+        fd.point([spark3], fill=(255, 168, 52, 220))
+        fm_frames.append(add_spr(f"flying_manual_{f}.png", im, is_prop=True))
+    props["flyingManual"] = fm_frames[0]
+    manifest["views"].append({"name": "vFlyingManual", "loops": [fm_frames]})
+
+    # 2. Tumbling loose torn yellowed pages: 6 frames, 14x12
+    vp_shapes = [
+        [(2, 4), (7, 2), (11, 5), (6, 8)],   # wide fluttering tilt
+        [(4, 2), (9, 3), (10, 8), (5, 7)],   # upright curl
+        [(2, 6), (7, 5), (12, 6), (7, 7)],   # thin edge-on flip
+        [(3, 7), (6, 3), (11, 3), (8, 8)],   # diagonal tumble
+        [(5, 2), (8, 5), (7, 10), (4, 6)],   # vertical flip
+        [(2, 3), (8, 4), (11, 8), (5, 7)],   # S-fold glide
+    ]
+    vp_frames = []
+    for f, poly in enumerate(vp_shapes):
+        im = Image.new("RGBA", (14, 12), (0, 0, 0, 0))
+        vd = ImageDraw.Draw(im)
+        vd.polygon(poly, fill=(242, 220, 152, 255), outline=(62, 36, 20, 255))
+        # Tiny faint text mark & singed corner spark
+        cx_p = sum(p[0] for p in poly) // 4
+        cy_p = sum(p[1] for p in poly) // 4
+        vd.point([(cx_p, cy_p), (min(13, cx_p + 1), cy_p)], fill=(120, 88, 52, 255))
+        vd.point([poly[2]], fill=(255, 118, 34, 255))
+        sp = (max(0, min(13, poly[0][0] - (f % 2))), max(0, min(11, poly[0][1] - 1)))
+        vd.point([sp], fill=(255, 214, 96, 235))
+        vp_frames.append(add_spr(f"vortex_page_{f}.png", im, is_prop=True))
+    props["vortexPage0"] = vp_frames[0]
+    manifest["views"].append({"name": "vVortexPage", "loops": [vp_frames]})
+
+    # 3. Translucent swirling convection heat-wind ribbons & rising embers: 6 frames, 192x104
+    cv_frames = []
+    rng_cv = np.random.default_rng(314)
+    ember_defs = [
+        (float(rng_cv.uniform(0, 2 * math.pi)), float(rng_cv.uniform(36, 88)), float(rng_cv.uniform(16, 40)),
+         int(rng_cv.choice([1, 2])), int(rng_cv.integers(0, 3)))
+        for _ in range(18)
+    ]
+    ember_cols = [(255, 250, 200), (255, 224, 108), (255, 128, 44)]
+    ribbon_specs = [
+        # (rx, ry, cy_off, tilt_rad, num_arcs, arc_len, speed_dir, width, rgb_head, rgb_tail)
+        (84.0, 36.0, 2.0, -0.08, 3, 1.25, 1, 3, (255, 246, 192), (255, 132, 48)),
+        (62.0, 26.0, -1.0, 0.06, 2, 1.45, 1, 2, (255, 252, 218), (255, 178, 68)),
+        (42.0, 17.0, -3.0, -0.05, 2, 1.35, 1, 2, (255, 255, 230), (255, 196, 86)),
+    ]
+    for f in range(6):
+        im = Image.new("RGBA", (192, 104), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(im)
+        phase = (2.0 * math.pi * f) / 6.0
+        for rx, ry, cy_off, tilt, num_arcs, arc_len, sdir, w, c_head, c_tail in ribbon_specs:
+            ct, st = math.cos(tilt), math.sin(tilt)
+            for ai in range(num_arcs):
+                a_base = phase * sdir + (2.0 * math.pi * ai) / num_arcs
+                steps = 28
+                for si in range(steps):
+                    t = si / float(steps - 1)  # 0=tail -> 1=leading head
+                    a0 = a_base + t * arc_len
+                    a1 = a0 + arc_len / float(steps) + 0.02
+                    # Taper alpha smoothly at both ends so arcs look like wind streaks
+                    fade = math.sin(t * math.pi)
+                    alpha = int(235 * (fade ** 0.65) * (0.65 + 0.35 * t))
+                    if alpha < 16:
+                        continue
+                    x0 = 96.0 + rx * math.cos(a0) * ct - ry * math.sin(a0) * st
+                    y0 = 52.0 + cy_off + rx * math.cos(a0) * st + ry * math.sin(a0) * ct
+                    x1 = 96.0 + rx * math.cos(a1) * ct - ry * math.sin(a1) * st
+                    y1 = 52.0 + cy_off + rx * math.cos(a1) * st + ry * math.sin(a1) * ct
+                    r = int(c_tail[0] * (1.0 - t) + c_head[0] * t)
+                    g = int(c_tail[1] * (1.0 - t) + c_head[1] * t)
+                    b = int(c_tail[2] * (1.0 - t) + c_head[2] * t)
+                    cd.line([(round(x0), round(y0)), (round(x1), round(y1))], fill=(r, g, b, alpha), width=w)
+        # Rising spiraling ember sparks
+        for a_init, erx, ery, sz, cidx in ember_defs:
+            ang = a_init + phase
+            ex = round(96.0 + math.cos(ang) * erx)
+            ey = round(58.0 + math.sin(ang) * ery - ((f * 4 + int(a_init * 10)) % 22))
+            if 1 <= ex < 190 and 1 <= ey < 102:
+                cr, cg, cb = ember_cols[cidx]
+                ea = 235 if sz == 1 else 210
+                if sz == 1:
+                    cd.point([(ex, ey)], fill=(cr, cg, cb, ea))
+                else:
+                    cd.rectangle([ex, ey, ex + 1, ey + 1], fill=(cr, cg, cb, ea))
+        cv_frames.append(add_spr(f"convection_vortex_{f}.png", im, is_prop=True))
+    props["convectionVortex0"] = cv_frames[0]
+    manifest["views"].append({"name": "vConvectionVortex", "loops": [cv_frames]})
 
     # --- Clean-patch sprites so every pickup item visibly vanishes from backgrounds ---
     def load_bg_arr(name):
@@ -2390,6 +2519,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oFreezerPeas", "x": 269, "y": 16, "sprite": props["freezerPeas"], "visible": False, "clickable": True},
                 {"name": "oFreezerCroquettes", "x": 252, "y": 31, "sprite": props["freezerCroquettes"], "visible": False, "clickable": True},
                 {"name": "oFaucetWater", "x": 428, "y": 148, "sprite": props["faucetWater0"], "visible": False, "clickable": False},
+                {"name": "oConvectionVortex", "x": 84, "y": 104, "sprite": props["convectionVortex0"], "visible": False, "clickable": False},
+                {"name": "oVortexPage1", "x": 200, "y": 76, "sprite": props["vortexPage0"], "visible": False, "clickable": False},
+                {"name": "oVortexPage2", "x": 160, "y": 64, "sprite": props["vortexPage0"], "visible": False, "clickable": False},
             ],
         },
         {

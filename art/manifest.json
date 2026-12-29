@@ -1022,271 +1022,366 @@
     },
     {
       "id": 205,
-      "file": "art/sprites/prop_flying_manual.png",
+      "file": "art/sprites/flying_manual_0.png",
       "alpha": true
     },
     {
       "id": 206,
-      "file": "art/sprites/patch_bath_no_towel.png",
-      "alpha": false
+      "file": "art/sprites/flying_manual_1.png",
+      "alpha": true
     },
     {
       "id": 207,
-      "file": "art/sprites/prop_slipper.png",
+      "file": "art/sprites/flying_manual_2.png",
       "alpha": true
     },
     {
       "id": 208,
-      "file": "art/sprites/patch_kitchen_no_cloth_0.png",
+      "file": "art/sprites/flying_manual_3.png",
       "alpha": true
     },
     {
       "id": 209,
-      "file": "art/sprites/patch_kitchen_no_cloth_1.png",
+      "file": "art/sprites/flying_manual_4.png",
       "alpha": true
     },
     {
       "id": 210,
-      "file": "art/sprites/patch_kitchen_no_cloth_2.png",
+      "file": "art/sprites/flying_manual_5.png",
       "alpha": true
     },
     {
       "id": 211,
-      "file": "art/sprites/patch_kitchen_no_cloth_3.png",
+      "file": "art/sprites/flying_manual_6.png",
       "alpha": true
     },
     {
       "id": 212,
-      "file": "art/sprites/patch_kitchen_no_cloth_4.png",
+      "file": "art/sprites/flying_manual_7.png",
       "alpha": true
     },
     {
       "id": 213,
-      "file": "art/sprites/patch_kitchen_no_pot_0.png",
+      "file": "art/sprites/vortex_page_0.png",
       "alpha": true
     },
     {
       "id": 214,
-      "file": "art/sprites/patch_kitchen_no_pot_1.png",
+      "file": "art/sprites/vortex_page_1.png",
       "alpha": true
     },
     {
       "id": 215,
-      "file": "art/sprites/patch_kitchen_no_pot_2.png",
+      "file": "art/sprites/vortex_page_2.png",
       "alpha": true
     },
     {
       "id": 216,
-      "file": "art/sprites/patch_kitchen_no_pot_3.png",
+      "file": "art/sprites/vortex_page_3.png",
       "alpha": true
     },
     {
       "id": 217,
-      "file": "art/sprites/patch_kitchen_no_pot_4.png",
+      "file": "art/sprites/vortex_page_4.png",
       "alpha": true
     },
     {
       "id": 218,
-      "file": "art/sprites/patch_bedroom_no_toys.png",
-      "alpha": false
+      "file": "art/sprites/vortex_page_5.png",
+      "alpha": true
     },
     {
       "id": 219,
-      "file": "art/sprites/patch_living_no_tool.png",
+      "file": "art/sprites/convection_vortex_0.png",
       "alpha": true
     },
     {
       "id": 220,
-      "file": "art/sprites/door_hall_bath_closed_0.png",
+      "file": "art/sprites/convection_vortex_1.png",
       "alpha": true
     },
     {
       "id": 221,
-      "file": "art/sprites/door_hall_bath_closed_1.png",
+      "file": "art/sprites/convection_vortex_2.png",
       "alpha": true
     },
     {
       "id": 222,
-      "file": "art/sprites/door_hall_kitchen_closed_0.png",
-      "alpha": false
+      "file": "art/sprites/convection_vortex_3.png",
+      "alpha": true
     },
     {
       "id": 223,
-      "file": "art/sprites/door_hall_kitchen_closed_1.png",
-      "alpha": false
+      "file": "art/sprites/convection_vortex_4.png",
+      "alpha": true
     },
     {
       "id": 224,
-      "file": "art/sprites/door_hall_eliott_open_0.png",
-      "alpha": false
+      "file": "art/sprites/convection_vortex_5.png",
+      "alpha": true
     },
     {
       "id": 225,
-      "file": "art/sprites/door_hall_eliott_open_1.png",
+      "file": "art/sprites/patch_bath_no_towel.png",
       "alpha": false
     },
     {
       "id": 226,
-      "file": "art/sprites/door_bedroom_hall_open.png",
+      "file": "art/sprites/prop_slipper.png",
       "alpha": true
     },
     {
       "id": 227,
-      "file": "art/sprites/door_bath_hall_open.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_0.png",
       "alpha": true
     },
     {
       "id": 228,
-      "file": "art/sprites/door_kitchen_terrace_open_0.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_1.png",
       "alpha": true
     },
     {
       "id": 229,
-      "file": "art/sprites/door_kitchen_terrace_open_1.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_2.png",
       "alpha": true
     },
     {
       "id": 230,
-      "file": "art/sprites/door_kitchen_terrace_open_2.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_3.png",
       "alpha": true
     },
     {
       "id": 231,
-      "file": "art/sprites/door_kitchen_terrace_open_3.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_4.png",
       "alpha": true
     },
     {
       "id": 232,
-      "file": "art/sprites/door_kitchen_terrace_open_4.png",
+      "file": "art/sprites/patch_kitchen_no_pot_0.png",
       "alpha": true
     },
     {
       "id": 233,
-      "file": "art/sprites/door_kitchen_hall_closed_0.png",
+      "file": "art/sprites/patch_kitchen_no_pot_1.png",
       "alpha": true
     },
     {
       "id": 234,
-      "file": "art/sprites/door_kitchen_hall_closed_1.png",
+      "file": "art/sprites/patch_kitchen_no_pot_2.png",
       "alpha": true
     },
     {
       "id": 235,
-      "file": "art/sprites/door_kitchen_hall_closed_2.png",
+      "file": "art/sprites/patch_kitchen_no_pot_3.png",
       "alpha": true
     },
     {
       "id": 236,
-      "file": "art/sprites/door_kitchen_hall_closed_3.png",
+      "file": "art/sprites/patch_kitchen_no_pot_4.png",
       "alpha": true
     },
     {
       "id": 237,
-      "file": "art/sprites/door_kitchen_hall_closed_4.png",
-      "alpha": true
+      "file": "art/sprites/patch_bedroom_no_toys.png",
+      "alpha": false
     },
     {
       "id": 238,
-      "file": "art/sprites/door_terrace_sliding_closed_0.png",
+      "file": "art/sprites/patch_living_no_tool.png",
       "alpha": true
     },
     {
       "id": 239,
-      "file": "art/sprites/door_terrace_sliding_closed_1.png",
+      "file": "art/sprites/door_hall_bath_closed_0.png",
       "alpha": true
     },
     {
       "id": 240,
-      "file": "art/sprites/faucet_water_0.png",
+      "file": "art/sprites/door_hall_bath_closed_1.png",
       "alpha": true
     },
     {
       "id": 241,
-      "file": "art/sprites/faucet_water_1.png",
-      "alpha": true
+      "file": "art/sprites/door_hall_kitchen_closed_0.png",
+      "alpha": false
     },
     {
       "id": 242,
-      "file": "art/sprites/faucet_water_2.png",
-      "alpha": true
+      "file": "art/sprites/door_hall_kitchen_closed_1.png",
+      "alpha": false
     },
     {
       "id": 243,
-      "file": "art/sprites/faucet_water_3.png",
-      "alpha": true
+      "file": "art/sprites/door_hall_eliott_open_0.png",
+      "alpha": false
     },
     {
       "id": 244,
-      "file": "art/sprites/hallway_clock_0.png",
-      "alpha": true
+      "file": "art/sprites/door_hall_eliott_open_1.png",
+      "alpha": false
     },
     {
       "id": 245,
-      "file": "art/sprites/hallway_clock_1.png",
+      "file": "art/sprites/door_bedroom_hall_open.png",
       "alpha": true
     },
     {
       "id": 246,
-      "file": "art/sprites/hallway_clock_act1_0.png",
+      "file": "art/sprites/door_bath_hall_open.png",
       "alpha": true
     },
     {
       "id": 247,
-      "file": "art/sprites/hallway_clock_act1_1.png",
+      "file": "art/sprites/door_kitchen_terrace_open_0.png",
       "alpha": true
     },
     {
       "id": 248,
-      "file": "art/sprites/hallway_clock_act2_0.png",
+      "file": "art/sprites/door_kitchen_terrace_open_1.png",
       "alpha": true
     },
     {
       "id": 249,
-      "file": "art/sprites/hallway_clock_act2_1.png",
+      "file": "art/sprites/door_kitchen_terrace_open_2.png",
       "alpha": true
     },
     {
       "id": 250,
-      "file": "art/sprites/hallway_clock_act2n_0.png",
+      "file": "art/sprites/door_kitchen_terrace_open_3.png",
       "alpha": true
     },
     {
       "id": 251,
-      "file": "art/sprites/hallway_clock_act2n_1.png",
+      "file": "art/sprites/door_kitchen_terrace_open_4.png",
       "alpha": true
     },
     {
       "id": 252,
-      "file": "art/sprites/hallway_clock_act4_0.png",
+      "file": "art/sprites/door_kitchen_hall_closed_0.png",
       "alpha": true
     },
     {
       "id": 253,
-      "file": "art/sprites/hallway_clock_act4_1.png",
+      "file": "art/sprites/door_kitchen_hall_closed_1.png",
       "alpha": true
     },
     {
       "id": 254,
-      "file": "art/sprites/tv_static_0.png",
+      "file": "art/sprites/door_kitchen_hall_closed_2.png",
       "alpha": true
     },
     {
       "id": 255,
-      "file": "art/sprites/tv_static_1.png",
+      "file": "art/sprites/door_kitchen_hall_closed_3.png",
       "alpha": true
     },
     {
       "id": 256,
-      "file": "art/sprites/tv_static_2.png",
+      "file": "art/sprites/door_kitchen_hall_closed_4.png",
       "alpha": true
     },
     {
       "id": 257,
-      "file": "art/sprites/tv_static_3.png",
+      "file": "art/sprites/door_terrace_sliding_closed_0.png",
       "alpha": true
     },
     {
       "id": 258,
+      "file": "art/sprites/door_terrace_sliding_closed_1.png",
+      "alpha": true
+    },
+    {
+      "id": 259,
+      "file": "art/sprites/faucet_water_0.png",
+      "alpha": true
+    },
+    {
+      "id": 260,
+      "file": "art/sprites/faucet_water_1.png",
+      "alpha": true
+    },
+    {
+      "id": 261,
+      "file": "art/sprites/faucet_water_2.png",
+      "alpha": true
+    },
+    {
+      "id": 262,
+      "file": "art/sprites/faucet_water_3.png",
+      "alpha": true
+    },
+    {
+      "id": 263,
+      "file": "art/sprites/hallway_clock_0.png",
+      "alpha": true
+    },
+    {
+      "id": 264,
+      "file": "art/sprites/hallway_clock_1.png",
+      "alpha": true
+    },
+    {
+      "id": 265,
+      "file": "art/sprites/hallway_clock_act1_0.png",
+      "alpha": true
+    },
+    {
+      "id": 266,
+      "file": "art/sprites/hallway_clock_act1_1.png",
+      "alpha": true
+    },
+    {
+      "id": 267,
+      "file": "art/sprites/hallway_clock_act2_0.png",
+      "alpha": true
+    },
+    {
+      "id": 268,
+      "file": "art/sprites/hallway_clock_act2_1.png",
+      "alpha": true
+    },
+    {
+      "id": 269,
+      "file": "art/sprites/hallway_clock_act2n_0.png",
+      "alpha": true
+    },
+    {
+      "id": 270,
+      "file": "art/sprites/hallway_clock_act2n_1.png",
+      "alpha": true
+    },
+    {
+      "id": 271,
+      "file": "art/sprites/hallway_clock_act4_0.png",
+      "alpha": true
+    },
+    {
+      "id": 272,
+      "file": "art/sprites/hallway_clock_act4_1.png",
+      "alpha": true
+    },
+    {
+      "id": 273,
+      "file": "art/sprites/tv_static_0.png",
+      "alpha": true
+    },
+    {
+      "id": 274,
+      "file": "art/sprites/tv_static_1.png",
+      "alpha": true
+    },
+    {
+      "id": 275,
+      "file": "art/sprites/tv_static_2.png",
+      "alpha": true
+    },
+    {
+      "id": 276,
+      "file": "art/sprites/tv_static_3.png",
+      "alpha": true
+    },
+    {
+      "id": 277,
       "file": "art/sprites/patch_living_frame_straight.png",
       "alpha": true
     }
@@ -1574,13 +1669,54 @@
       ]
     },
     {
+      "name": "vFlyingManual",
+      "loops": [
+        [
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212
+        ]
+      ]
+    },
+    {
+      "name": "vVortexPage",
+      "loops": [
+        [
+          213,
+          214,
+          215,
+          216,
+          217,
+          218
+        ]
+      ]
+    },
+    {
+      "name": "vConvectionVortex",
+      "loops": [
+        [
+          219,
+          220,
+          221,
+          222,
+          223,
+          224
+        ]
+      ]
+    },
+    {
       "name": "vFaucetWater",
       "loops": [
         [
-          240,
-          241,
-          242,
-          243
+          259,
+          260,
+          261,
+          262
         ]
       ]
     },
@@ -1588,24 +1724,24 @@
       "name": "vHallwayClock",
       "loops": [
         [
-          244,
-          245
+          263,
+          264
         ],
         [
-          246,
-          247
+          265,
+          266
         ],
         [
-          248,
-          249
+          267,
+          268
         ],
         [
-          250,
-          251
+          269,
+          270
         ],
         [
-          252,
-          253
+          271,
+          272
         ]
       ]
     },
@@ -1613,10 +1749,10 @@
       "name": "vTvStatic",
       "loops": [
         [
-          254,
-          255,
-          256,
-          257
+          273,
+          274,
+          275,
+          276
         ]
       ]
     }
@@ -1773,44 +1909,46 @@
     "sobrassadaProp": 203,
     "croquettesProp": 204,
     "flyingManual": 205,
-    "patchNoTowel": 206,
-    "slipperProp": 207,
-    "patchNoCloth0": 208,
-    "patchNoCloth1": 209,
-    "patchNoCloth2": 210,
-    "patchNoCloth3": 211,
-    "patchNoCloth4": 212,
-    "patchNoPot0": 213,
-    "patchNoPot1": 214,
-    "patchNoPot2": 215,
-    "patchNoPot3": 216,
-    "patchNoPot4": 217,
-    "patchNoToys": 218,
-    "patchNoTool": 219,
-    "doorHallBathClosed0": 220,
-    "doorHallBathClosed1": 221,
-    "doorHallKitchenClosed0": 222,
-    "doorHallKitchenClosed1": 223,
-    "doorHallEliottOpen0": 224,
-    "doorHallEliottOpen1": 225,
-    "doorBedroomHallOpen": 226,
-    "doorBathHallOpen": 227,
-    "doorKitchenTerraceOpen0": 228,
-    "doorKitchenTerraceOpen1": 229,
-    "doorKitchenTerraceOpen2": 230,
-    "doorKitchenTerraceOpen3": 231,
-    "doorKitchenTerraceOpen4": 232,
-    "doorKitchenHallClosed0": 233,
-    "doorKitchenHallClosed1": 234,
-    "doorKitchenHallClosed2": 235,
-    "doorKitchenHallClosed3": 236,
-    "doorKitchenHallClosed4": 237,
-    "doorTerraceSlidingClosed0": 238,
-    "doorTerraceSlidingClosed1": 239,
-    "faucetWater0": 240,
-    "hallwayClock0": 244,
-    "tvStatic0": 254,
-    "frameStraight": 258
+    "vortexPage0": 213,
+    "convectionVortex0": 219,
+    "patchNoTowel": 225,
+    "slipperProp": 226,
+    "patchNoCloth0": 227,
+    "patchNoCloth1": 228,
+    "patchNoCloth2": 229,
+    "patchNoCloth3": 230,
+    "patchNoCloth4": 231,
+    "patchNoPot0": 232,
+    "patchNoPot1": 233,
+    "patchNoPot2": 234,
+    "patchNoPot3": 235,
+    "patchNoPot4": 236,
+    "patchNoToys": 237,
+    "patchNoTool": 238,
+    "doorHallBathClosed0": 239,
+    "doorHallBathClosed1": 240,
+    "doorHallKitchenClosed0": 241,
+    "doorHallKitchenClosed1": 242,
+    "doorHallEliottOpen0": 243,
+    "doorHallEliottOpen1": 244,
+    "doorBedroomHallOpen": 245,
+    "doorBathHallOpen": 246,
+    "doorKitchenTerraceOpen0": 247,
+    "doorKitchenTerraceOpen1": 248,
+    "doorKitchenTerraceOpen2": 249,
+    "doorKitchenTerraceOpen3": 250,
+    "doorKitchenTerraceOpen4": 251,
+    "doorKitchenHallClosed0": 252,
+    "doorKitchenHallClosed1": 253,
+    "doorKitchenHallClosed2": 254,
+    "doorKitchenHallClosed3": 255,
+    "doorKitchenHallClosed4": 256,
+    "doorTerraceSlidingClosed0": 257,
+    "doorTerraceSlidingClosed1": 258,
+    "faucetWater0": 259,
+    "hallwayClock0": 263,
+    "tvStatic0": 273,
+    "frameStraight": 277
   },
   "rooms": [
     {
@@ -2014,7 +2152,7 @@
           "name": "oPatchNoCloth",
           "x": 406,
           "y": 185,
-          "sprite": 208,
+          "sprite": 227,
           "visible": false,
           "clickable": false
         },
@@ -2022,7 +2160,7 @@
           "name": "oPatchNoPot",
           "x": 361,
           "y": 97,
-          "sprite": 213,
+          "sprite": 232,
           "visible": false,
           "clickable": false
         },
@@ -2030,7 +2168,7 @@
           "name": "oDoorTerraceOpen",
           "x": 14,
           "y": 162,
-          "sprite": 228,
+          "sprite": 247,
           "visible": false,
           "clickable": false
         },
@@ -2038,7 +2176,7 @@
           "name": "oDoorHallwayClosed",
           "x": 394,
           "y": 118,
-          "sprite": 233,
+          "sprite": 252,
           "visible": false,
           "clickable": false
         },
@@ -2086,7 +2224,31 @@
           "name": "oFaucetWater",
           "x": 428,
           "y": 148,
-          "sprite": 240,
+          "sprite": 259,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oConvectionVortex",
+          "x": 84,
+          "y": 104,
+          "sprite": 219,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oVortexPage1",
+          "x": 200,
+          "y": 76,
+          "sprite": 213,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oVortexPage2",
+          "x": 160,
+          "y": 64,
+          "sprite": 213,
           "visible": false,
           "clickable": false
         }
@@ -2178,7 +2340,7 @@
           "name": "oDoorBathClosed",
           "x": 29,
           "y": 187,
-          "sprite": 220,
+          "sprite": 239,
           "visible": true,
           "clickable": false
         },
@@ -2186,7 +2348,7 @@
           "name": "oDoorKitchenClosed",
           "x": 164,
           "y": 163,
-          "sprite": 222,
+          "sprite": 241,
           "visible": false,
           "clickable": false
         },
@@ -2194,7 +2356,7 @@
           "name": "oDoorEliottOpen",
           "x": 272,
           "y": 163,
-          "sprite": 224,
+          "sprite": 243,
           "visible": false,
           "clickable": false
         },
@@ -2202,7 +2364,7 @@
           "name": "oHallwayClock",
           "x": 284,
           "y": 15,
-          "sprite": 244,
+          "sprite": 263,
           "visible": true,
           "clickable": false
         }
@@ -2291,7 +2453,7 @@
           "name": "oDoorSlidingClosed",
           "x": 432,
           "y": 187,
-          "sprite": 238,
+          "sprite": 257,
           "visible": true,
           "clickable": false
         }
@@ -2366,7 +2528,7 @@
           "name": "oPatchNoToys",
           "x": 230,
           "y": 138,
-          "sprite": 218,
+          "sprite": 237,
           "visible": false,
           "clickable": false
         },
@@ -2374,7 +2536,7 @@
           "name": "oDoorHallwayOpen",
           "x": 32,
           "y": 187,
-          "sprite": 226,
+          "sprite": 245,
           "visible": false,
           "clickable": false
         }
@@ -2449,7 +2611,7 @@
           "name": "oPatchNoTool",
           "x": 220,
           "y": 146,
-          "sprite": 219,
+          "sprite": 238,
           "visible": false,
           "clickable": false
         },
@@ -2457,7 +2619,7 @@
           "name": "oTvStatic",
           "x": 380,
           "y": 92,
-          "sprite": 254,
+          "sprite": 273,
           "visible": false,
           "clickable": false
         },
@@ -2465,7 +2627,7 @@
           "name": "oFrameStraight",
           "x": 272,
           "y": 70,
-          "sprite": 258,
+          "sprite": 277,
           "visible": false,
           "clickable": false
         }
@@ -2540,7 +2702,7 @@
           "name": "oPatchNoTowel",
           "x": 196,
           "y": 128,
-          "sprite": 206,
+          "sprite": 225,
           "visible": false,
           "clickable": false
         },
@@ -2548,7 +2710,7 @@
           "name": "oSlipper",
           "x": 132,
           "y": 160,
-          "sprite": 207,
+          "sprite": 226,
           "visible": true,
           "clickable": true
         },
@@ -2556,7 +2718,7 @@
           "name": "oDoorHallwayOpen",
           "x": 414,
           "y": 187,
-          "sprite": 227,
+          "sprite": 246,
           "visible": false,
           "clickable": false
         }
