@@ -309,6 +309,15 @@ SCRIPT_FULL_ENDING_A = [
     "# Save slot 2 for Ending B check!",
     "SAVE 2",
     "WAIT 2",
+    "# Regression check: TAB clears armed item/verb in the same room (GIVE iSmartphone -> TAB -> click table -> TAB back)",
+    "GUI 0 8",  # GIVE
+    "INV 13",   # iSmartphone (arms without triggering direct self-use)
+    "TAB",      # switch to Eliott (must clear pending item & verb)
+    "CLICK 290 110",  # hOutdoorTable (pure GO TO walk, no Wallapop/fallback)
+    "WAIT 2",
+    "TAB",      # switch back to Adria
+    "WAIT 2",
+    "ASSERT_ROOM 5",
     "# Check Pause Menu layout & version label",
     "ESC",
     "WAIT 3",
