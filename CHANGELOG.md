@@ -19,6 +19,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **6-bug Round 4 corner-case audit fixes (Main Menu BGM, scorch depth, doorway cutscenes, crossfades & ending counter):**
+  - Kept Main Menu music playing when returning to Room 1 after Credits by playing `PlayMusicTier(1)` inside `UpdateMusicForState()` whenever `player.Room == 1 && gMainMenu.Visible` (`GameState.asc`).
+  - Set `oScorchMarks.Baseline = 1` in `RefreshKitchenVisuals()` so Act 3 floor drag marks stay beneath characters' feet (`room3.asc`).
+  - Checked `!gFlags.wallapopPhotoTaken` before Act 3 premature pot/cloth prompts on the Airfryer so pre-photo attempts always ask for Wallapop evidence first (`room3.asc`).
+  - Auto-opened the closed Kitchen hallway door with `PlayDoorOpen()` when Adrià (Act 2.1/2.2) or Eliott (Act 3.1) bursts into the Kitchen (`room3.asc`).
+  - Moved `RecordEndingUnlocked(1)` from `btnWallaSend` (`Menus.asc`) to `hTrashBin_AnyClick` (`room5.asc`) so Ending A only unlocks once actually witnessed.
+  - Captured `gFadeOutStartVol` on interrupted BGM crossfades to eliminate volume spikes (`AudioDirector.asc`), and called `HideAllGameplayUI()` instead of `ClosePauseMenu()` on Pause → **New Game** to avoid a verb-bar flash during fade-out (`Menus.asc`).
 - **9-bug Round 3 forensic audit fixes (Act 3 hard soft-lock, crossfades, GUI input, credits layout & dialect consistency):**
   - Prevented a permanent Act 3 climax soft-lock by blocking `iMetalPot` refills at Kitchen/Bathroom faucets after `gFlags.waterShockDone` (`room3.asc`, `room8.asc`) and defensively allowing the final smash with either `iMetalPot` or `iPotWithWater` (`room3.asc`).
   - Enabled true 2-channel BGM crossfades by setting `Music` (`TypeID=2`) `MaxChannels=2` in `Game.agf` (`tools/AgsProjectSync.cs`).
