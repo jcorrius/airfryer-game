@@ -443,5 +443,7 @@ enum LocaleKey {
   eStr_dlg_frame_straighten_ok = 433,
   eStr_dlg_frame_already_straight = 434,
   eStr_dlg_mic_airfryer_gag = 435,
-  eStr_Count = 436
+  eStr_dlg_eliott_pot_too_heavy = 436,
+  eStr_dlg_act3_cloth_on_eliott = 437,
+  eStr_Count = 438
 };

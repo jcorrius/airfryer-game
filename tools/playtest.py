@@ -187,6 +187,10 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 190 100",
     "WAIT 4",
     "ASSERT_ROOM 3",
+    "# Verify Eliott refuses to pick up the heavy metal pot (prevents Act 3 lock)",
+    "GUI 0 4",  # PICK UP
+    "CLICK 380 86",  # hStove -> too heavy for Eliott, pot stays on stove for Adria
+    "WAIT 3",
     "# Puzzle 2.1: Use toy (iToyGoku=5) on Airfryer -> Act II Night Chapter Card -> Hallway (Room 4)",
     "GUI 0 7",  # USE
     "INV 5",
