@@ -1,5 +1,6 @@
 // Pause menu, Main menu, 6-slot Save/Load, Settings, Help, Manual & Wallapop overlays
 import bool gSubMenuFromMain;
+import bool IsAnyModalOpen();
 import void OpenMainMenu();
 import void ShowLanguageSelect();
 import void OpenPauseMenu();
