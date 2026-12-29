@@ -40,7 +40,7 @@
       <EnforceObjectBasedScript>True</EnforceObjectBasedScript>
       <GUIAlphaStyle>MultiplyTranslucenceSrcBlend</GUIAlphaStyle>
       <GUIDAsString>{8e93a1f9-56d9-4014-b72e-6ae4c896c474}</GUIDAsString>
-      <GUIHandleOnlyLeftMouseButton>False</GUIHandleOnlyLeftMouseButton>
+      <GUIHandleOnlyLeftMouseButton>True</GUIHandleOnlyLeftMouseButton>
       <GameFPS>60</GameFPS>
       <GameFileName>AIRFRYER</GameFileName>
       <GameName>AIRFRYER</GameName>
@@ -1412,7 +1412,7 @@
               <BackgroundColor>0</BackgroundColor>
               <BackgroundImage>18</BackgroundImage>
               <BorderColor>0</BorderColor>
-              <Clickable>True</Clickable>
+              <Clickable>False</Clickable>
               <Height>18</Height>
               <ID>2</ID>
               <Left>390</Left>
@@ -11547,7 +11547,7 @@
       <AudioClipType>
         <BackwardsCompatibilityType>True</BackwardsCompatibilityType>
         <CrossfadeClips>No</CrossfadeClips>
-        <MaxChannels>1</MaxChannels>
+        <MaxChannels>2</MaxChannels>
         <Name>Music</Name>
         <TypeID>2</TypeID>
         <VolumeReductionWhileSpeechPlaying>30</VolumeReductionWhileSpeechPlaying>

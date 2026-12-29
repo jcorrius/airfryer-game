@@ -93,12 +93,15 @@ def load_and_validate():
         missing = sorted(ref_set - s)
         extra = sorted(s - ref_set)
         empty = sorted([k for k, v in tables[code].items() if not v.strip()])
+        brackets = sorted([k for k, v in tables[code].items() if "[" in v])
         if missing:
             errors.append(f"[{code}] missing keys: {missing}")
         if extra:
             errors.append(f"[{code}] extra keys: {extra}")
         if empty:
             errors.append(f"[{code}] empty values: {empty}")
+        if brackets:
+            errors.append(f"[{code}] disallowed '[' (AGS line-break escape) in keys: {brackets}")
 
     ttf_path = os.path.join(AGS_DIR, "AGSFNT0.TTF")
     if os.path.exists(ttf_path):
@@ -198,7 +201,9 @@ def generate_credits_module():
     for idx, entry in enumerate(entries):
         for lc in lang_codes:
             assert lc in entry["role"] and entry["role"][lc].strip(), f"Missing role[{lc}] in credits entry {idx}"
+            assert "[" not in entry["role"][lc], f"Disallowed '[' in credits entry {idx} role[{lc}]"
         assert entry["name"].strip(), f"Missing name in credits entry {idx}"
+        assert "[" not in entry["name"], f"Disallowed '[' in credits entry {idx} name"
         if cps:
             for txt in list(entry["role"].values()) + [entry["name"]]:
                 for ch in txt:
@@ -206,16 +211,19 @@ def generate_credits_module():
     assert isinstance(beta_names, list), "beta_testers.names must be a JSON array of strings"
     for lc in lang_codes:
         assert lc in beta_heading and beta_heading[lc].strip(), f"Missing beta_testers.heading[{lc}]"
+        assert "[" not in beta_heading[lc], f"Disallowed '[' in beta_testers.heading[{lc}]"
         if cps:
             for ch in beta_heading[lc]:
                 assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in beta_testers.heading[{lc}]"
     for bidx, bname in enumerate(beta_names):
         assert isinstance(bname, str) and bname.strip(), f"Empty or non-string beta_testers.names[{bidx}]"
+        assert "[" not in bname, f"Disallowed '[' in beta_testers.names[{bidx}]"
         if cps:
             for ch in bname:
                 assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in beta_testers.names[{bidx}]"
     for lc in lang_codes:
         assert lc in disclaimer and disclaimer[lc].strip(), f"Missing credits disclaimer[{lc}]"
+        assert "[" not in disclaimer[lc], f"Disallowed '[' in credits disclaimer[{lc}]"
         if cps:
             for ch in disclaimer[lc]:
                 assert ord(ch) <= 31 or ord(ch) in cps, f"Unsupported glyph U+{ord(ch):04X} ({ch}) in credits disclaimer[{lc}]"

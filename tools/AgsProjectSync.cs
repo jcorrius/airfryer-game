@@ -160,13 +160,17 @@ class AgsProjectSync {
     }
 
     static string BuildNormalGui(int id, string name, int left, int top, int w, int h, int bgCol, int borderCol, int bgImage, bool visible, string controlsXml) {
+        return BuildNormalGui(id, name, left, top, w, h, bgCol, borderCol, bgImage, visible, controlsXml, true);
+    }
+
+    static string BuildNormalGui(int id, string name, int left, int top, int w, int h, int bgCol, int borderCol, int bgImage, bool visible, string controlsXml, bool clickable) {
         return string.Format(
             "<GUIMain><NormalGUI><BackgroundColor>{6}</BackgroundColor><BackgroundImage>{10}</BackgroundImage>" +
-            "<BorderColor>{7}</BorderColor><Clickable>True</Clickable><Height>{5}</Height><ID>{0}</ID>" +
+            "<BorderColor>{7}</BorderColor><Clickable>{11}</Clickable><Height>{5}</Height><ID>{0}</ID>" +
             "<Left>{2}</Left><Name>{1}</Name><OnClick /><PopupStyle>Normal</PopupStyle><PopupYPos>0</PopupYPos>" +
             "<Top>{3}</Top><Transparency>0</Transparency><Visible>{8}</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></NormalGUI>" +
             "<Controls>{9}</Controls></GUIMain>",
-            id, Esc(name), left, top, w, h, bgCol, borderCol, visible ? "True" : "False", controlsXml, bgImage
+            id, Esc(name), left, top, w, h, bgCol, borderCol, visible ? "True" : "False", controlsXml, bgImage, clickable ? "True" : "False"
         );
     }
 
@@ -330,6 +334,10 @@ class AgsProjectSync {
         if (sEnc != null) sEnc.InnerText = "utf-8";
         var sAA = doc.SelectSingleNode("//Settings/AntiAliasFonts");
         if (sAA != null) sAA.InnerText = "False";
+        var sGuiLeft = doc.SelectSingleNode("//Settings/GUIHandleOnlyLeftMouseButton");
+        if (sGuiLeft != null) sGuiLeft.InnerText = "True";
+        var sMusicMaxCh = doc.SelectSingleNode("//AudioClipTypes/AudioClipType[TypeID='2']/MaxChannels");
+        if (sMusicMaxCh != null) sMusicMaxCh.InnerText = "2";
 
         // Sync single-source VERSION file into Game.agf metadata & menu labels
         string verFile = Path.Combine(repoRoot, "VERSION");
@@ -534,9 +542,9 @@ class AgsProjectSync {
         cs.Append(BuildGuiButton(1, "btnCharEliott", 34, 0, 28, 28, 0, 65535, "", pEliottOff, ""));
         guisSb.Append(BuildNormalGui(1, "gCharSwitch", 4, 4, 68, 32, 0, 0, false, cs.ToString()));
 
-        // GUI 2: gHudTemp (390,4,86,18)
+        // GUI 2: gHudTemp (390,4,86,18) — non-clickable HUD badge so playfield clicks pass through
         guisSb.Append(BuildNormalGui(2, "gHudTemp", 390, 4, 86, 18, 0, 0, hudTempBg, false,
-            BuildGuiLabel(0, "lblTemp", 12, 1, 70, 16, 3, 64512, "TEMP 22 C", "MiddleCenter")));
+            BuildGuiLabel(0, "lblTemp", 12, 1, 70, 16, 3, 64512, "TEMP 22 C", "MiddleCenter"), false));
 
         // GUI 3: gLangSelect (0,0,480,270)
         var ls = new StringBuilder();

@@ -151,7 +151,7 @@
         "en": "SPECIAL THANKS",
         "fr": "REMERCIEMENTS SPÉCIAUX"
       },
-      "name": "Stanley Kubrick · John Carpenter · Joe Dante · Robert Crumb · Charles Burns · Ron Gilbert · Tim Schafer · Dave Grossman · [Wallapop Seller]"
+      "name": "Stanley Kubrick · John Carpenter · Joe Dante · Robert Crumb · Charles Burns · Ron Gilbert · Tim Schafer · Dave Grossman · (Wallapop Seller)"
     }
   ],
   "beta_testers": {
@@ -162,9 +162,9 @@
       "fr": "BÊTA-TESTEURS (AMIS QUI ONT MIS LA MAIN DANS LE PANIER)"
     },
     "names": [
-      "[Friend 1]",
-      "[Friend 2]",
-      "[Friend 3]"
+      "Friend 1",
+      "Friend 2",
+      "Friend 3"
     ]
   },
   "disclaimer": {

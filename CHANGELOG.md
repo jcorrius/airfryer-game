@@ -19,6 +19,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **9-bug Round 3 forensic audit fixes (Act 3 hard soft-lock, crossfades, GUI input, credits layout & dialect consistency):**
+  - Prevented a permanent Act 3 climax soft-lock by blocking `iMetalPot` refills at Kitchen/Bathroom faucets after `gFlags.waterShockDone` (`room3.asc`, `room8.asc`) and defensively allowing the final smash with either `iMetalPot` or `iPotWithWater` (`room3.asc`).
+  - Enabled true 2-channel BGM crossfades by setting `Music` (`TypeID=2`) `MaxChannels=2` in `Game.agf` (`tools/AgsProjectSync.cs`).
+  - Set `GUIHandleOnlyLeftMouseButton=True` in `Game.agf` so right-clicking GUI buttons never executes them, and set `gHudTemp` `Clickable=False` so top-right playfield clicks pass through (`tools/AgsProjectSync.cs`).
+  - Removed `[` line-break escape characters from `locales/credits.json` (`(Wallapop Seller)`, `Friend 1..3`), added dynamic `GetTextHeight()` 2-pass layout in `room9.asc` so wrapped credits entries and beta testers never collide, and added `[` rejection checks to `tools/compile_locales.py`.
+  - Gated Act 3 cloth/towel soaking to `gFlags.eliottTrapped` in both sinks (`room3.asc`, `room8.asc`) so pre-trap and post-rescue soaking no longer trigger rescue dialogue.
+  - Preserved `V_ELIOTT_TRAPPED` inside `UpdateCharacterViews()` (`GameState.asc`) so mid-Act 3 language switches never visually unlock a trapped Eliott.
+  - Guarded `LoadLanguageSetting()` against empty/null `settings.json` (`Localization.asc`).
+  - Fixed wrong-character/dialect dialogue: cockroach roast line only plays if Eliott is in Room 3, Act 2 Airfryer Mallorcan prompts only play for Eliott (`room3.asc`), and sobrassada toast pickup no longer says "share it with Eliott" when Eliott picks it up (`room5.asc`).
 - **11-bug deep audit fixes (input isolation, room transitions, audio, Act 3/4 logic & polish):**
   - Cleared pending verb/item on `TAB` character switching (`GlobalScript.asc`, `PlaytestBot.asc`) to prevent cross-character ghost item exploits, and only cleared pending verb on portrait clicks when the character actually switches (`VerbUI.asc`).
   - Aligned `cAdria` to `player.Room` before `cAdria.SetAsPlayer()` and reset `gChapterSwitchPending = false` inside `ResetGameState()` (`GameState.asc`) to eliminate duplicate `NewRoom` transition collisions on **New Game** / **Post-Credits → Main Menu**.

@@ -289,6 +289,11 @@ SCRIPT_FULL_ENDING_A = [
     "INV 15",
     "CLICK 180 46",  # Airfryer -> CRAC-XSSS!
     "WAIT 6",
+    "# Regression check: attempting to refill iMetalPot after waterShockDone must NOT soft-lock the final smash",
+    "GUI 0 7",  # USE
+    "INV 14",
+    "CLICK 450 108",  # hFaucet -> refused (panel already cracked!)
+    "WAIT 2",
     "GUI 0 7",  # USE
     "INV 14",
     "CLICK 180 46",  # Airfryer -> CLANG! CLANG! CLANG! -> Epilogue Card -> Terrace!
