@@ -36,8 +36,9 @@ def main():
     run(["python3", "tools/compile_locales.py"])
     run(["python3", "tools/compile_locales.py", "--check"])
 
-    # 2. Verify art assets & manifest
+    # 2. Verify art assets, manifest & ending videos
     run(["python3", "tools/generate_art.py", "--verify"])
+    run(["python3", "tools/generate_videos.py", "--verify"])
 
     # 3. Compile AgsProjectSync.cs (x86 .NET 4.0)
     sync_exe = os.path.join(ROOT, "tools", "bin", "AgsProjectSync.exe")
@@ -53,7 +54,7 @@ def main():
         to_win_path(sync_cs),
     ], env=env)
 
-    # 4. Run AgsProjectSync.exe to sync sprites, views, items, audio, GUIs, scripts & 9 rooms
+    # 4. Run AgsProjectSync.exe to sync sprites, views, items, audio, GUIs, scripts & 10 rooms
     proj_dir = os.path.join(ROOT, "ags-project")
     manifest = os.path.join(ROOT, "art", "manifest.json")
     run(["wine", to_win_path(sync_exe), to_win_path(proj_dir), to_win_path(manifest)], env=env)
@@ -78,7 +79,7 @@ def main():
         print("BUILD FAILED!")
         sys.exit(1)
 
-    # 6. Package Windows standalone ZIP
+    # 7. Package Windows & Linux release ZIPs
     run(["python3", "tools/package_windows.py"])
     print("\n=== FULL AIRFRYER BUILD SUCCEEDED ===")
 

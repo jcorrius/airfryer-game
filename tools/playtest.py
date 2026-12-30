@@ -281,11 +281,19 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 430 68",
     "WAIT 3",
     "ASSERT_ROOM 3",
-    "# Puzzle 3.2: Wet kitchen cloth (3) at faucet (450,108) -> use iWetCloth (4) on Eliott",
+    "# Puzzle 3.2: Hand off bath towel (12) from Eliott -> wet at faucet (450,108) -> verify Pause preserves towel name -> rescue Eliott",
+    "GUI 0 4",  # PICK UP
+    "CLICK 154 134",  # trapped Eliott hands over iBathroomTowel (12)
+    "WAIT 4",
     "GUI 0 7",  # USE
-    "INV 3",
-    "CLICK 450 108",  # hFaucet -> iWetCloth
+    "INV 12",
+    "CLICK 450 108",  # hFaucet -> iWetCloth (4, bath-towel variant)
     "WAIT 3",
+    "ESC",  # open Pause Menu (calls RefreshLocalizedUI)
+    "WAIT 2",
+    "ESC",  # close Pause Menu
+    "WAIT 2",
+    "ASSERT_ITEM_NAME 4 Tovallola",
     "GUI 0 7",  # USE
     "INV 4",
     "CLICK 154 134",  # Eliott trapped near table

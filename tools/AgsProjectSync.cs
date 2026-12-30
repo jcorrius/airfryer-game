@@ -378,7 +378,7 @@ class AgsProjectSync {
         SetSectionInnerXml(doc, "//Game/Sprites",
             "<SpriteFolder Name=\"Main\"><SubFolders /><Sprites>" + sprXmlSb.ToString() + "</Sprites></SpriteFolder>");
 
-        // Views XML (1..12)
+        // Views XML
         var viewsSb = new StringBuilder();
         int viewId = 1;
         foreach (Dictionary<string, object> vdef in viewsList) {
@@ -428,7 +428,7 @@ class AgsProjectSync {
             BuildChar(1, "cEliott", "ELIOTT", 5, 6, 14, 3, 128, 158, "cEliott_AnyClick") +
             "</Characters></CharacterFolder>");
 
-        // Inventory Items (1..16)
+        // Inventory Items
         var invSb = new StringBuilder();
         int itemId = 1;
         foreach (Dictionary<string, object> idef in itemsList) {
@@ -447,7 +447,7 @@ class AgsProjectSync {
         SetSectionInnerXml(doc, "//Game/InventoryItems",
             "<InventoryItemFolder Name=\"Main\"><SubFolders /><InventoryItems>" + invSb.ToString() + "</InventoryItems></InventoryItemFolder>");
 
-        // Audio Clips (5 Music + 14 SFX)
+        // Audio Clips (5 Music + 18 SFX)
         var musicDefs = new[] {
             new { name = "aBgmCalm", file = "bgm_palma_calm.ogg" },
             new { name = "aBgmSuspense", file = "bgm_suspense_low.ogg" },
@@ -492,7 +492,7 @@ class AgsProjectSync {
         var sIdx = doc.SelectSingleNode("//Settings/AudioIndexer");
         if (sIdx != null) sIdx.InnerText = audioId.ToString();
 
-        // 7 GUIs (90s Brushed-Steel Appliance Console styling)
+        // 11 GUIs (90s Brushed-Steel Appliance Console styling)
         int pAdriaOn = Convert.ToInt32(uiDict["portraitAdriaOn"]);
         int pEliottOff = Convert.ToInt32(uiDict["portraitEliottOff"]);
         int verbBarBg = Convert.ToInt32(uiDict["verbBarBg"]);
@@ -642,7 +642,7 @@ class AgsProjectSync {
         SetSectionInnerXml(doc, "//Game/Scripts",
             "<ScriptFolder Name=\"Main\"><SubFolders /><ScriptAndHeaders>" + scSb.ToString() + "</ScriptAndHeaders></ScriptFolder>");
 
-        // 3. Build all 9 Rooms (room1.crm .. room9.crm) with backgrounds, masks, hotspots, objects & interactions
+        // 3. Build all 10 Rooms (room1.crm .. room10.crm) with backgrounds, masks, hotspots, objects & interactions
         var roomsXmlSb = new StringBuilder();
         foreach (Dictionary<string, object> rdef in roomsList) {
             int rnum = Convert.ToInt32(rdef["number"]);
@@ -793,6 +793,6 @@ class AgsProjectSync {
 
         doc.Save(agfPath);
         native.Shutdown();
-        Console.WriteLine("AgsProjectSync complete! Synced Game.agf, acsprset.spr, and all 9 rooms.");
+        Console.WriteLine("AgsProjectSync complete! Synced Game.agf, acsprset.spr, and all 10 rooms.");
     }
 }
