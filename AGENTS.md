@@ -19,6 +19,7 @@ This file contains all project context, architecture invariants, build commands,
 - **Character Visual Canon:**
   - **Adrià** (45, Barcelona dad): **bald** with a smooth rounded scalp and prominent eyebrows (right eyebrow becomes a **charred singed stub** from Act 1 after the croquette blast!).
   - **Eliott** (6, Palma boy): **blond** hair with a messy tuft; orange tee, blue shorts. Plays **central defender** in soccer (referenced in father–son `LOOK AT` / `TALK TO` banter). Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
+  - **Mic** (bedroom plush toy): **TV3 (Catalan TV) kids' puppet plushie** — round orange yarn hair/tufts, playful stitched puppet face, striped tee (do **not** draw it as a yellow duck).
 - **Design Rules:**
   - **Zero soft-locks** (LucasArts golden rule): player cannot die or get stuck. Alternate solutions work (`iKitchenCloth` OR `iBathroomTowel` for heat handling; `iGoldenSculpture` OR croquette crumbs for cockroach bait).
   - **Character item ownership:** Enforce ownership symmetrically on both pickup and `GIVE` — Adrià cannot pick up Eliott's bedroom items (`iToyGoku`, `iToyBatman`, `iToyRedCar`, `iMicPlush`), and Eliott cannot pick up or receive the heavy kitchen pot (`iMetalPot`, `iPotWithWater`) so Adrià always has access to it in Act 3.
@@ -46,15 +47,15 @@ airfryer-game/
 │   ├── Locale{CA,ES,EN,FR}.ash/.asc  # Auto-generated string switch tables
 │   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence
 │   ├── AudioDirector.ash/.asc  # Dynamic 80s synth BGM tiers & Foley SFX helpers
-│   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, AirfryerState, GameFlags
+│   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, AirfryerState, GameFlags, StartChapterTransition, CleanupTransientSprites/SafeQuitGame
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
 │   ├── AirfryerLogic.ash/.asc  # Airfryer FSM visuals/audio & item examine logic
-│   ├── Menus.ash/.asc          # ESC pause menu, 6-slot Save/Load, Settings menu (gSettings), Wallapop overlay
+│   ├── Menus.ash/.asc          # Two-screen startup (gLangSelect -> gMainMenu), ESC pause menu, room-named 6-slot Save/Load, Settings (gSettings), F1 Help & Wallapop chat (gInfoOverlay), manual popup (gManualPopup), Wallapop review overlay
 │   ├── PlaytestBot.ash/.asc    # Automated end-to-end playtest bridge (both endings + screenshots)
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
 │   ├── room1..room10.crm/.asc  # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits, ChapterCard
-│   └── Audio/                  # 22 OGG music & Foley SFX files (5 BGM + 17 SFX, bundled InGameEXE)
+│   └── Audio/                  # 23 OGG music & Foley SFX files (5 BGM + 18 SFX incl. sfx_faucet_water.ogg, bundled InGameEXE)
 ├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
 │   ├── README.md               # Artist guide + hotspot mask color-index legend
 │   ├── raw/                    # Source 16:9 room illustrations (bg_*.png) & ending close-ups (ending_{a,b}_closeup.png)
@@ -62,22 +63,22 @@ airfryer-game/
 │   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
 │   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
 │   ├── items/                  # 18 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png & item_wrapped_airfryer.png)
-│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, hud_temp_bg)
+│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, hud_temp_bg)
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
 ├── video/                      # ending_a.ogv, ending_b.ogv, README.md — 480x272 Ogg Theora shock-ending stings
 ├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 399 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 448 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
 │   ├── compile_locales.py      # Validates key parity & TTF glyphs; generates Locale* & CreditsData
 │   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --chapters-only / --masks-only / --ui-only / --patches-only / --doors-only / --props-only / --force / --verify
-│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 17 Foley SFX (.ogg via ffmpeg)
+│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 18 Foley SFX (.ogg via ffmpeg)
 │   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
-│   ├── playtest.py             # Automated headless playtest runner for Final A & Final B
+│   ├── playtest.py             # Automated headless playtest runner for Final A & Final B (fails on non-empty warnings.log)
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
 │   └── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
 ├── .gitattributes              # Cross-platform LF/CRLF rules, binary media/OGV/AGS flags, linguist-generated hints
@@ -129,9 +130,12 @@ airfryer-game/
 5. **AGS event suffix names have NO leading underscore:** Use `Load`, `RepExec`, `AfterFadeIn`, `Leave`, `Look`, `Interact`, `Talk`, `AnyClick`, `PickUp`, `UseInv` (never `_Load`).
 6. **No initializers on global object pointers:** Write `AudioChannel* gBgmChannel;` (NOT `= null;`).
 7. **No method chaining off static calls:** Store `Character* ch = Character.GetAtScreenXY(...)` before calling `ch.RunInteraction(...)`.
-8. **`AudioClip` indexing:** `ID` is 0-indexed (`0..21`), `Index` is 1-indexed (`1..22` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 22 OGG clips use `BundlingType = InGameEXE`.
+8. **`AudioClip` indexing & BGM crossfades:** `ID` is 0-indexed (`0..22`), `Index` is 1-indexed (`1..23` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 23 OGG clips use `BundlingType = InGameEXE`. `Music` (`TypeID=2`) sets `MaxChannels=2` in `Game.agf` to support smooth 24-tick BGM crossfades.
 9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. `tools/package_windows.py` also copies `video/*.ogv` alongside both `AIRFRYER.exe` and `AIRFRYER.ags`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
 10. **Ogg Theora Video Encoding (`TheoraPlayer` compatibility):** Ending videos must be `.ogv` with `libtheora`, pixel format **`yuv420p`**, dimensions divisible by **16** (`480x272`), and 44.1 kHz stereo `libvorbis` audio. Always play via `PlayEndingVideo()` (which checks `$INSTALLDIR$` and falls back cleanly to a `PING!` sting if missing).
+11. **`RunInteraction()` is deferred, not synchronous:** `Character`/`Object`/`Hotspot.RunInteraction()` queues execution until *after* `on_mouse_click()` returns. Never mutate and synchronously restore `gCurrentVerb` or `gRightClickLook` in the same click handler; defer restoration to `GlobalScript.asc:repeatedly_execute()` via `FinishRightClickLook()` / `gClearPendingNextTick`.
+12. **Transient `DynamicSprite` / `Overlay` lifecycle:** Allocate room-transient sprites (`room9.asc` credits, `room10.asc` chapter cards) via `AllocTransientSprite()` / `ShowTransientOverlay()` and exit the game exclusively through `SafeQuitGame()` (never raw `QuitGame(0)`). Otherwise AGS writes `Dynamic sprite N was never deleted` into `warnings.log`, which fails `tools/playtest.py`.
+13. **GUI input & `[` line-break safety:** Keep `GUIHandleOnlyLeftMouseButton=True` in `Game.agf` (prevents right-clicking GUI buttons from triggering them) and `Clickable=False` on `gHudTemp` (so top-right playfield clicks pass through). Never place literal `[` characters in localized UI/credits strings — AGS interprets `[` as a forced line break (enforced by `tools/compile_locales.py --check`).
 
 ---
 
@@ -143,6 +147,10 @@ airfryer-game/
 - **Versioning & Changelog Policy (Strict):**
   - **Always update `CHANGELOG.md` under `## [Unreleased]`** for every code, content, art, audio, or tooling change.
   - **Do NOT bump `VERSION`, create git tags, or publish a GitHub Release unless the user explicitly asks for a new version.** When requested, promote `[Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD`, bump `VERSION`, rebuild, commit, tag, and publish.
+- **Documentation & Regression-Prevention Policy (Strict):**
+  - **Keep `AGENTS.md` current:** Whenever fixing a non-trivial bug, record any newly discovered AGS 3.6.3 pitfall or invariant in Section 4. Whenever adding features, scripts, rooms, assets, audio clips, or locale keys, update the Repository Map counts, Visual Canon, and Design Rules.
+  - **Keep player/artist docs current:** Whenever changing player-facing features, controls, assets, or replacement workflows, update `README.md`, `art/README.md`, `video/README.md`, and the `WIN_README` / `LINUX_README` templates in `tools/package_windows.py` in the same change.
+  - **Lock in bug fixes with regression checks:** Whenever fixing a gameplay, input, inventory, or state-machine bug, add or update an assertion in `tools/playtest.py` (or the relevant `tools/*.py --verify/--check` validator) so the bug cannot silently return.
 - **Update game version (only when requested):** Edit the single line in `VERSION` (e.g. `0.2.0`) and run `python3 tools/build.py` — updates the startup/language menu, `ESC` pause menu, `Game.agf` metadata, and packaged `README.txt` automatically.
 - **Edit or add localized dialogue:** Update all 4 files (`locales/ca.json`, `locales/es.json`, `locales/en.json`, `locales/fr.json`), run `python3 tools/compile_locales.py --check` to confirm 100% key parity & TTF glyph coverage, then run `python3 tools/build.py`.
 - **Publish a new GitHub Release:** Tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`) or run `gh release create` with `dist/AIRFRYER-Windows.zip` and `dist/AIRFRYER-Linux-Data.zip`.

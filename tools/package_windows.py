@@ -30,6 +30,7 @@ CONTROLS
 - Right-click: Smart Look At / cancel selected item
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
 - ESC: Pause menu (Save / Load / Settings / Quit)
+- F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 
 Credits & Original Story: Jesús Corrius i Llavina
@@ -51,6 +52,7 @@ CONTROLS
 - Right-click: Smart Look At / cancel selected item
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
 - ESC: Pause menu (Save / Load / Settings / Quit)
+- F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 
 Credits & Original Story: Jesús Corrius i Llavina
