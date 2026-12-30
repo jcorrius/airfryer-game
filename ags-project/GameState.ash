@@ -100,8 +100,10 @@ import int gWrappedClothType;
 import int gWetClothType;
 import bool gFaucetRunning;
 import bool gTvOn;
+import int gTvChannel;
 import bool gFrameStraightened;
 import bool gOpenMainMenuOnRoom1;
+import bool gAutoSavePending;
 
 import ChapterId gPendingChapter;
 import int gPendingTargetRoom;
@@ -133,6 +135,9 @@ import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay,
 import void PlayEndingVideo(String filename);
 import void TriggerFinalB();
 import void CleanupTransientSprites();
+import void ClearHotspotHighlights();
+import void ShowHotspotHighlights();
+import void UpdateHotspotHighlights();
 import DynamicSprite* AllocTransientSprite(int width, int height);
 import void ShowTransientOverlay(int x, int y);
 import void MoveTransientOverlayY(int y);

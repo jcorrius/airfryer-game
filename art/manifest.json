@@ -1382,16 +1382,96 @@
     },
     {
       "id": 277,
-      "file": "art/sprites/patch_living_frame_straight.png",
+      "file": "art/sprites/tv_plats_0.png",
       "alpha": true
     },
     {
       "id": 278,
-      "file": "art/items/item_wrapped_airfryer_towel.png",
+      "file": "art/sprites/tv_plats_1.png",
       "alpha": true
     },
     {
       "id": 279,
+      "file": "art/sprites/tv_plats_2.png",
+      "alpha": true
+    },
+    {
+      "id": 280,
+      "file": "art/sprites/tv_plats_3.png",
+      "alpha": true
+    },
+    {
+      "id": 281,
+      "file": "art/sprites/tv_pixies_0.png",
+      "alpha": true
+    },
+    {
+      "id": 282,
+      "file": "art/sprites/tv_pixies_1.png",
+      "alpha": true
+    },
+    {
+      "id": 283,
+      "file": "art/sprites/tv_pixies_2.png",
+      "alpha": true
+    },
+    {
+      "id": 284,
+      "file": "art/sprites/tv_pixies_3.png",
+      "alpha": true
+    },
+    {
+      "id": 285,
+      "file": "art/sprites/tv_vegeta_0.png",
+      "alpha": true
+    },
+    {
+      "id": 286,
+      "file": "art/sprites/tv_vegeta_1.png",
+      "alpha": true
+    },
+    {
+      "id": 287,
+      "file": "art/sprites/tv_vegeta_2.png",
+      "alpha": true
+    },
+    {
+      "id": 288,
+      "file": "art/sprites/tv_vegeta_3.png",
+      "alpha": true
+    },
+    {
+      "id": 289,
+      "file": "art/sprites/tv_hal_0.png",
+      "alpha": true
+    },
+    {
+      "id": 290,
+      "file": "art/sprites/tv_hal_1.png",
+      "alpha": true
+    },
+    {
+      "id": 291,
+      "file": "art/sprites/tv_hal_2.png",
+      "alpha": true
+    },
+    {
+      "id": 292,
+      "file": "art/sprites/tv_hal_3.png",
+      "alpha": true
+    },
+    {
+      "id": 293,
+      "file": "art/sprites/patch_living_frame_straight.png",
+      "alpha": true
+    },
+    {
+      "id": 294,
+      "file": "art/items/item_wrapped_airfryer_towel.png",
+      "alpha": true
+    },
+    {
+      "id": 295,
       "file": "art/items/item_wet_towel.png",
       "alpha": true
     }
@@ -1763,6 +1843,30 @@
           274,
           275,
           276
+        ],
+        [
+          277,
+          278,
+          279,
+          280
+        ],
+        [
+          281,
+          282,
+          283,
+          284
+        ],
+        [
+          285,
+          286,
+          287,
+          288
+        ],
+        [
+          289,
+          290,
+          291,
+          292
         ]
       ]
     }
@@ -1958,11 +2062,11 @@
     "faucetWater0": 259,
     "hallwayClock0": 263,
     "tvStatic0": 273,
-    "frameStraight": 277,
+    "frameStraight": 293,
     "itemWrappedAirfryerCloth": 45,
-    "itemWrappedAirfryerTowel": 278,
+    "itemWrappedAirfryerTowel": 294,
     "itemWetCloth": 31,
-    "itemWetTowel": 279
+    "itemWetTowel": 295
   },
   "rooms": [
     {
@@ -2641,7 +2745,7 @@
           "name": "oFrameStraight",
           "x": 272,
           "y": 70,
-          "sprite": 277,
+          "sprite": 293,
           "visible": false,
           "clickable": false
         }

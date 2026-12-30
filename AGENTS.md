@@ -45,12 +45,12 @@ airfryer-game/
 │   ├── LocaleIds.ash/.asc      # Auto-generated LocaleKey enum from locales/*.json
 │   ├── CreditsData.ash/.asc    # Auto-generated LucasArts credits from locales/credits.json
 │   ├── Locale{CA,ES,EN,FR}.ash/.asc  # Auto-generated string switch tables
-│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence
+│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence (incl. gWindowedMode)
 │   ├── AudioDirector.ash/.asc  # Dynamic 80s synth BGM tiers & Foley SFX helpers
-│   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, AirfryerState, GameFlags, StartChapterTransition, CleanupTransientSprites/SafeQuitGame
+│   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, gTvChannel, AirfryerState, GameFlags, StartChapterTransition, ShowHotspotHighlights, CleanupTransientSprites/SafeQuitGame
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
 │   ├── AirfryerLogic.ash/.asc  # Airfryer FSM visuals/audio & item examine logic
-│   ├── Menus.ash/.asc          # Two-screen startup (gLangSelect -> gMainMenu), ESC pause menu, room-named 6-slot Save/Load, Settings (gSettings), F1 Help & Wallapop chat (gInfoOverlay), manual popup (gManualPopup), Wallapop review overlay
+│   ├── Menus.ash/.asc          # Two-screen startup (gLangSelect -> gMainMenu), ESC pause menu, room-named 6-slot Save/Load + Auto-Save slot 7 (btnSlotAuto), Settings (gSettings), F1 Help & Wallapop chat (gInfoOverlay), manual popup (gManualPopup), Wallapop review overlay
 │   ├── PlaytestBot.ash/.asc    # Automated end-to-end playtest bridge (both endings + screenshots)
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
@@ -70,7 +70,7 @@ airfryer-game/
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 445 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 465 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package

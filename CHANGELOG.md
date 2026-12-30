@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- **v0.3.0 Pillar 1 — Classic SCUMM QoL & deeper interactivity:**
+  - **Hotspot highlighter (`Space` / `H`):** Renders crisp dark-outlined diamond pips (mint green for targets/partner, warm amber for exits) over active clickable hotspots and objects in Rooms `3`–`8`, fading smoothly after ~2.5 s and toggling off cleanly via centralized cleanup (`GameState.ash/.asc`, `GlobalScript.asc`, `Menus.asc`).
+  - **Verb hotkeys (`1–9`) & double-click instant open-door exits:** Number keys `1–9` select verbs in 3×3 grid order; double-clicking an already-open, unlocked door transitions immediately without walking across the room (`VerbUI.ash/.asc`, `GlobalScript.asc`, `room3.asc`–`room8.asc`).
+  - **Act Auto-Save checkpoint (`Slot 7`) & persistent display mode:** Automatically saves to a dedicated read-only **Auto-Save** row (`btnSlotAuto`, top of `gSaveLoad` resized to `300×226`) on entering Act 2, Act 3, and Act 4 Epilogue, and persists Windowed/Fullscreen mode (`gWindowedMode`) inside `$SAVEGAMEDIR$/settings.json` (`tools/generate_art.py`, `tools/AgsProjectSync.cs`, `Localization.ash/.asc`, `Menus.asc`, `GameState.ash/.asc`, `GlobalScript.asc`).
+  - **Screenplay & GDD interactions + 5-channel CRT TV / Pixies VHS:** Added `TALK TO` Hallway *2001* poster (HAL-9000 imitation), act-aware `TALK TO` Airfryer (incl. Act 3 *"Mode eco! Mode descongelar!"* panic), and expanded `vTvStatic` into 5 animated 4-frame CRT channels (**Antenna static**, ***Plats Bruts***, ***Pixies Live Concert*** VHS replacing the obscure Bar Mavi '96 joke, ***Dragon Ball Z*** Vegeta beam, and pulsing **HAL-9000 eye**) cycled via `USE` on `hTvCrt` / `hVhsPlayer` (`tools/generate_art.py`, `CulturalGags.ash/.asc`, `room3.asc`–`room5.asc`, `room7.asc`, `locales/*.json` → `465` keys per language, `295` sprites).
+  - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

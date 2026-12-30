@@ -59,7 +59,7 @@
     "menu_close": "FERMER",
     "endings_counter": "FINS : %d/2",
     "help_title": "AIDE ET RACCOURCIS",
-    "help_body": "Clic gauche : Marcher / Utiliser le verbe\nClic droit : Regarder / Annuler l'objet\nTAB (Acte 2+) : Changer Adrià & Eliott\nESC : Pause, Sauver/Charger & Paramètres\nF5 / F9 : Sauvegarde/Charge rapide | F1 : Aide\n\nAstuces : Aucun blocage ni mort !\nPARLEZ-vous pour des indices et OUVREZ vos objets.\nIl y a 2 fins différentes à découvrir !",
+    "help_body": "Clic g. : Marcher / Verbe (double-clic porte = sortie rapide)\nClic d. : Regarder / Annuler l'objet\n1-9 : Verbes  |  ESPACE/H : Indices  |  TAB : Changer\nESC : Pause & Options  |  F5/F9 : Sauv./Charge  |  F1 : Aide\n\nAstuces : Aucun blocage ni mort !\nPARLEZ-vous pour des indices et OUVREZ vos objets.\nIl y a 2 fins différentes à découvrir !",
     "room_kitchen": "Cuisine",
     "room_hallway": "Couloir",
     "room_terrace": "Terrasse",
@@ -72,7 +72,8 @@
     "postcredits_hint_a": "Fin 1/2 débloquée ! (Psst... et le petit-déj ?)",
     "postcredits_hint_b": "Fin 1/2 débloquée ! (Psst... avez-vous laissé l'avis Wallapop ?)",
     "postcredits_both": "2/2 fins débloquées ! Merci d'avoir joué à AIRFRYER !",
-    "quicksave_label": "Sauv. rapide"
+    "quicksave_label": "Sauv. rapide",
+    "autosave_label": "AUTO"
   },
   "items": {
     "manual": "Manuel jauni",
@@ -249,7 +250,7 @@
     "gag_comics_crumb": "Robert Crumb et 'Black Hole' de Charles Burns. Du grand art.",
     "gag_clock_normal": "Horloge du couloir. Tout va bien.",
     "gag_clock_314": "03:14. La pire heure pour posséder un appareil hanté.",
-    "gag_vhs": "'Concert Bar Mavi '96' et Vegeta dans Dragon Ball. Un trésor.",
+    "gag_vhs": "'Pixies : Live Concert' enregistré sur un combat de Vegeta dans Dragon Ball. Un trésor.",
     "gag_tv_crt": "Un téléviseur cathodique indestructible.",
     "gag_dbz_normal": "Son Goku ! Mon préféré !",
     "gag_dbz_burned": "Son Goku en plein Kaméhaméha ! Avec toute cette aura de feu, heureusement qu'un seul sourcil a grillé !",
@@ -450,6 +451,25 @@
     "mic_talk_adria": "Salut, Mic. Garde un œil sur le petit, je le trouve un peu trop curieux envers cette friteuse...",
     "mic_give_adria": "Merci, champion, mais garde Mic avec toi ! Qui d'autre va chanter « mac, mec, mic, toca't el melic » avant de dormir ?",
     "mic_tv_gag": "Regarde, Mic, la télé ! Juste de la neige pour l'instant... peut-être que ton émission passe sur TV3 plus tard !",
-    "mic_cockroach_gag": "Oh non ! Mic est ami avec un escargot et une mouche à la télé, d'accord... mais ce cafard majorquin fait bien trop peur même pour lui !"
+    "mic_cockroach_gag": "Oh non ! Mic est ami avec un escargot et une mouche à la télé, d'accord... mais ce cafard majorquin fait bien trop peur même pour lui !",
+    "talk_poster_2001_adria": "Je suis désolé, Adrià, je crains de ne pouvoir vous laisser faire des croquettes.",
+    "talk_poster_2001_eliott": "Hé, l'œil rouge ! Si tu veux des croquettes, parle à mon papa.",
+    "talk_airfryer_act1_adria": "Allez, ma belle, quinze euros... tu vas diviser ma facture d'électricité par deux !",
+    "talk_airfryer_act1_eliott": "Chut... ne fais pas l'innocente. Je sais que tu es chaude et débranchée.",
+    "talk_airfryer_act2_adria": "Il ne manquerait plus que je tape la discute avec une friteuse Wallapop.",
+    "talk_airfryer_act2_eliott": "T'as faim, hein ? Papa te donne rien parce qu'il dit que t'es bon marché.",
+    "talk_airfryer_act2_night_adria": "N'ose pas te rallumer toute seule, sinon j'ouvre un litige Wallapop demain !",
+    "talk_airfryer_act2_night_eliott": "Elle a encore faim, papa. Elle veut pas de jouets... elle veut du vrai.",
+    "talk_airfryer_act3_adria": "Arrête maintenant ! Mode éco ! Mode décongélation ! À Barcelone ces trucs ont un disjoncteur !",
+    "talk_airfryer_destroyed": "Et maintenant... silence. Quinze euros bien mal dépensés.",
+    "tv_ch_plats_adria": "Oh, 'Plats Bruts' sur TV3 ! Lopes et David se disputent encore pour l'appart.",
+    "tv_ch_plats_eliott": "OUI ! 'Plats Bruts' sur TV3 ! J'adore quand David fait des bêtises !",
+    "tv_ch_vegeta_adria": "Ah, Dragon Ball Z... Je comprends d'où Eliott sort ses blagues sur mon sourcil.",
+    "tv_ch_vegeta_eliott": "DRAGON BALL Z ! Vegeta charge un rayon géant ! Trop fort !",
+    "tv_ch_hal_adria": "Et maintenant quoi ?! Un œil rouge géant à la télé ?! Sûrement des interférences...",
+    "tv_ch_hal_eliott": "Papa... c'est le même œil rouge que la machine ! Elle nous espionne par la télé !",
+    "vhs_tapes_use": "La cassette du concert des Pixies est déjà dedans, il suffit d'utiliser le VHS !",
+    "tv_ch_pixies_adria": "Oh ! Les Pixies en concert ! 'Where Is My Mind?' à fond—ça c'était du vrai rock alternatif !",
+    "tv_ch_pixies_eliott": "Pouah, papa, ces Pixies font trop de bruit ! Pourquoi le chanteur crie comme ça ?!"
   }
 }

@@ -59,7 +59,7 @@
     "menu_close": "CERRAR",
     "endings_counter": "FINALES: %d/2",
     "help_title": "AYUDA Y ATAJOS",
-    "help_body": "Clic izq.: Caminar / Usar verbo\nClic der.: Mirar rápido / Cancelar objeto\nTAB (Acto 2+): Cambiar entre Adrià y Eliott\nESC: Pausa, Guardar/Cargar y Ajustes\nF5 / F9: Guardado/Carga rápida  |  F1: Ayuda\n\nConsejos: ¡Sin bloqueos ni muertes!\nHABLA con el otro para pistas y prueba ABRIR objetos.\n¡Hay 2 finales distintos por descubrir!",
+    "help_body": "Clic izq.: Caminar / Usar verbo (doble clic en puerta = salir)\nClic der.: Mirar rápido / Cancelar objeto\n1-9: Verbos  |  ESPACIO/H: Resaltar  |  TAB: Cambiar\nESC: Pausa y Ajustes  |  F5/F9: Guardado/Carga  |  F1: Ayuda\n\nConsejos: ¡Sin bloqueos ni muertes!\nHABLA con el otro para pistas y prueba ABRIR objetos.\n¡Hay 2 finales distintos por descubrir!",
     "room_kitchen": "Cocina",
     "room_hallway": "Pasillo",
     "room_terrace": "Terraza",
@@ -72,7 +72,8 @@
     "postcredits_hint_a": "¡Final 1/2 desbloqueado! (Psst... ¿y el desayuno?)",
     "postcredits_hint_b": "¡Final 1/2 desbloqueado! (Psst... ¿dejaste tu reseña en Wallapop?)",
     "postcredits_both": "¡2/2 finales desbloqueados! ¡Gracias por jugar a AIRFRYER!",
-    "quicksave_label": "Guardado rápido"
+    "quicksave_label": "Guardado rápido",
+    "autosave_label": "AUTO"
   },
   "items": {
     "manual": "Manual amarillento",
@@ -249,7 +250,7 @@
     "gag_comics_crumb": "Robert Crumb y 'Black Hole' de Charles Burns. Cultura de calidad.",
     "gag_clock_normal": "Reloj digital del pasillo. Todo normal.",
     "gag_clock_314": "03:14. La peor hora para tener un electrodoméstico poseído.",
-    "gag_vhs": "'Concierto Bar Mavi '96' y el combate de Vegeta. Patrimonio histórico.",
+    "gag_vhs": "'Pixies: Live Concert' grabado encima del combate de Vegeta. Patrimonio histórico.",
     "gag_tv_crt": "Un televisor de tubo CRT indestructible.",
     "gag_dbz_normal": "¡Son Goku! ¡Mi favorito!",
     "gag_dbz_burned": "¡Son Goku cargando un Kamehameha! Con esa aura de fuego, ¡suerte que solo se ha chamuscado una ceja!",
@@ -450,6 +451,25 @@
     "mic_talk_adria": "Hola, Mic. Vigílame al niño que hoy lo veo demasiado interesado en la freidora...",
     "mic_give_adria": "¡Gracias, campeón, pero quédate tú al Mic! Si no, ¿quién cantará lo de «mac, mec, mic, toca't el melic» antes de dormir?",
     "mic_tv_gag": "¡Mira, Mic, la tele! Ahora solo hay nieve... ¡a ver si esta tarde echan tu programa en TV3!",
-    "mic_cockroach_gag": "¡Uy no! El Mic tiene amigos como el Caracol y la Mosca, ¡pero esta cucaracha mallorquina da demasiado miedo hasta para él!"
+    "mic_cockroach_gag": "¡Uy no! El Mic tiene amigos como el Caracol y la Mosca, ¡pero esta cucaracha mallorquina da demasiado miedo hasta para él!",
+    "talk_poster_2001_adria": "Lo siento, Adrià, me temo que no puedo dejarte hacer croquetas.",
+    "talk_poster_2001_eliott": "¡Eh, ojo rojo! Si quieres croquetas, habla con mi papá.",
+    "talk_airfryer_act1_adria": "¡Vamos, guapa, quince euros... me vas a bajar la factura de la luz a la mitad!",
+    "talk_airfryer_act1_eliott": "Sssss... no te hagas la tonta. Ya sé que estás caliente y sin enchufe.",
+    "talk_airfryer_act2_adria": "Ahora solo faltaría que me pusiera a charlar con una freidora de Wallapop.",
+    "talk_airfryer_act2_eliott": "Tienes hambre, ¿eh? Papá no te da nada porque dice que eres barata.",
+    "talk_airfryer_act2_night_adria": "¡Ni se te ocurra encenderte sola, que mañana te abro una disputa en Wallapop!",
+    "talk_airfryer_act2_night_eliott": "Todavía tiene hambre, papá. No quiere juguetes... quiere algo de carne.",
+    "talk_airfryer_act3_adria": "¡Para ya, cojones! ¡Modo eco! ¡Modo descongelar! ¡En Barcelona estas cosas tienen un interruptor general!",
+    "talk_airfryer_destroyed": "Y ahora sí... silencio. Quince euros muy mal invertidos.",
+    "tv_ch_plats_adria": "¡Ostras, 'Plats Bruts' en TV3! Lopes y David aún discuten por el piso como siempre.",
+    "tv_ch_plats_eliott": "¡SÍ! ¡'Plats Bruts' en TV3! ¡Me encanta cuando David hace tonterías!",
+    "tv_ch_vegeta_adria": "Ah, Bola de Dragón Z... Ahora entiendo de dónde saca Eliott lo de mi ceja.",
+    "tv_ch_vegeta_eliott": "¡BOLA DE DRAGÓN Z! ¡Vegeta está cargando un rayo gigante! ¡Brutal!",
+    "tv_ch_hal_adria": "¡¿Y ahora qué?! ¡¿Un ojo rojo gigante en la tele?! Será interferencia de la freidora...",
+    "tv_ch_hal_eliott": "Papá... ¡es el mismo ojo rojo que la máquina! ¡Nos vigila desde la tele!",
+    "vhs_tapes_use": "La cinta del concierto de los Pixies ya está dentro, ¡solo hay que darle al VHS!",
+    "tv_ch_pixies_adria": "¡Uy! ¡Los Pixies en directo! 'Where Is My Mind?' a todo volumen... ¡eso sí que era rock alternativo!",
+    "tv_ch_pixies_eliott": "¡Uf, papá, estos Pixies hacen muchísimo ruido! ¡¿Por qué grita así el cantante?!"
   }
 }

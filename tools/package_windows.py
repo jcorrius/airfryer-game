@@ -26,8 +26,10 @@ HOW TO PLAY
 
 CONTROLS
 --------
-- Left-click: Walk / execute selected verb / use item
+- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit)
 - Right-click: Smart Look At / cancel selected item
+- 1-9: Select the 9 verbs directly
+- Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
 - ESC: Pause menu (Save / Load / Settings / Quit)
 - F1: Help & Shortcuts
@@ -48,8 +50,10 @@ HOW TO PLAY
 
 CONTROLS
 --------
-- Left-click: Walk / execute selected verb / use item
+- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit)
 - Right-click: Smart Look At / cancel selected item
+- 1-9: Select the 9 verbs directly
+- Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
 - ESC: Pause menu (Save / Load / Settings / Quit)
 - F1: Help & Shortcuts

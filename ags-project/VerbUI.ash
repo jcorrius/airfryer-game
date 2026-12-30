@@ -16,11 +16,13 @@ import InventoryItem* gPendingItem;
 import bool gVerbBarEnabled;
 import bool gClearPendingNextTick;
 import bool gRightClickLook;
+import bool gFastDoorExit;
 
 import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);
 import void ClearPendingVerb();
 import void FinishRightClickLook();
+import void UpdateDoubleClickTimer();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);

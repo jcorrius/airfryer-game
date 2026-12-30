@@ -75,12 +75,14 @@ Pre-built releases are published on GitHub Releases:
 
 ## Controls
 
-- **Left-click:** Walk / execute selected verb / use item *(hold in credits to fast-forward)*
+- **Left-click:** Walk / execute selected verb / use item *(double-click an open door for instant exit; hold in credits to fast-forward)*
 - **Right-click:** Smart *Look At* / cancel selected item *(in credits: skip to post-credits gag)*
+- **1–9:** Select the 9 SCUMM verbs directly
+- **Space / H:** Toggle hotspot & exit highlights
 - **TAB** *(Act 2+)*: Switch between Adrià and Eliott (or click top-left portraits)
 - **ESC:** Pause menu (Resume / New Game / Save / Load / Settings / Quit); returns from Main Menu to Language Select, and exits the game from Language Select
 - **F1:** Help & Shortcuts overlay
-- **F5 / F9:** Quick Save / Quick Load
+- **F5 / F9:** Quick Save / Quick Load *(Act transitions also auto-save to the dedicated Auto-Save slot in Load Game)*
 
 ## Credits
 

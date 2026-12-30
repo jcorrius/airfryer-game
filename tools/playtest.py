@@ -38,6 +38,16 @@ SCRIPT_FULL_ENDING_A = [
     "ASSERT_ACT 1",
     "SNAP 03_act1_kitchen",
     "SPEECH_SNAP 03b_speech_legibility",
+    "# Verify Hotspot Highlighter (Space/H) toggles on/off cleanly and Verb Hotkey 6 (TALK TO) works on Airfryer",
+    "HIGHLIGHT",
+    "WAIT 2",
+    "SNAP 03g_hotspot_highlights",
+    "HIGHLIGHT",
+    "WAIT 1",
+    "VERB_KEY 6",  # TALK TO
+    "CLICK 180 46",  # oAirfryer
+    "WAIT 2",
+    "VERB_KEY 1",  # GO TO
     "# Verify Pure SCUMM default GO TO on non-door hotspot walks without opening freezer",
     "CLICK 266 20",
     "WAIT 4",
@@ -121,14 +131,21 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 200 80",
     "WAIT 10",
     "SNAP 05b_living_walkbehind",
-    "# Act 2 starts in Room 7 (Living Room): pick up screwdriver from hToolbox",
+    "# Act 2 starts in Room 7 (Living Room): verify Auto-Save slot 7 populated, then pick up screwdriver from hToolbox",
+    "ASSERT_SLOT_SET 7",
     "GUI 0 4",  # PICK UP
     "CLICK 258 126",  # hToolbox -> iScrewdriver
     "WAIT 3",
     "SNAP 05c_living_no_tool",
-    "# Toggle Living Room CRT TV static ON & straighten crooked frame with iScrewdriver (10)",
+    "# Toggle Living Room CRT TV ON (ch 0 static -> ch 1 Plats Bruts), play Pixies VHS (ch 2), & straighten frame with iScrewdriver (10)",
     "GUI 0 7",  # USE
-    "CLICK 396 76",  # hTvCrt -> static flickering ON
+    "CLICK 396 76",  # hTvCrt -> ch 0 static
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "CLICK 396 76",  # hTvCrt -> ch 1 Plats Bruts
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "CLICK 406 118",  # hVhsPlayer -> ch 2 Pixies Live Concert!
     "WAIT 4",
     "GUI 0 7",  # USE
     "INV 10",   # iScrewdriver
@@ -141,6 +158,11 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 4",
     "ASSERT_ROOM 4",
     "SNAP 06_hallway",
+    "# Verify TALK TO Hallway 2001 poster (HAL-9000 imitation from GDD §7)",
+    "VERB_KEY 6",  # TALK TO
+    "CLICK 126 75",  # hPoster2001
+    "WAIT 2",
+    "VERB_KEY 1",  # GO TO
     "# Eliott's Bedroom (door_eliott 268..328, 52..148) — verify closed-door refusal then OPEN!",
     "CLICK 298 100",
     "WAIT 4",
@@ -362,7 +384,10 @@ SCRIPT_FULL_ENDING_A = [
     "SNAP 15b_settings_menu",
     "ESC",  # back to Pause Menu
     "WAIT 2",
-    "ESC",  # close Pause Menu
+    "GUI 4 4",  # btnLoadMenu -> verify Auto-Save row in Load dialog
+    "WAIT 2",
+    "SNAP 15c_load_autosave",
+    "ESC",  # close Load menu (returns straight to gameplay)
     "WAIT 2",
     "# Final A: Open Wallapop overlay via Smartphone (13), send 1-star, inspect Trash Bin",
     "GUI 0 7",  # USE

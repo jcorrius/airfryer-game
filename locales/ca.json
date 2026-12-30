@@ -59,7 +59,7 @@
     "menu_close": "TANCAR",
     "endings_counter": "FINALS: %d/2",
     "help_title": "AJUDA I DRECERES",
-    "help_body": "Clic esquerre: Caminar / Usar verb\nClic dret: Mirar ràpid / Cancel·lar objecte\nTAB (Acte 2+): Canviar Adrià i Eliott\nESC: Pausa, Desar/Carregar i Configuració\nF5 / F9: Desat/Càrrega ràpida  |  F1: Ajuda\n\nConsells: Sense bloquejos ni morts!\nPARLA amb l'altre per pistes i prova OBRIR objectes.\nHi ha 2 finals diferents per descobrir!",
+    "help_body": "Clic esq.: Caminar / Usar verb (doble clic a porta = sortir)\nClic dret: Mirar ràpid / Cancel·lar objecte\n1-9: Verbs  |  ESPAI/H: Ressaltar  |  TAB: Canviar\nESC: Pausa i Configuració  |  F5/F9: Desat/Càrrega  |  F1: Ajuda\n\nConsells: Sense bloquejos ni morts!\nPARLA amb l'altre per pistes i prova OBRIR objectes.\nHi ha 2 finals diferents per descobrir!",
     "room_kitchen": "Cuina",
     "room_hallway": "Passadís",
     "room_terrace": "Terrassa",
@@ -72,7 +72,8 @@
     "postcredits_hint_a": "Final 1/2 desbloquejat! (Psst... i l'esmorzar?)",
     "postcredits_hint_b": "Final 1/2 desbloquejat! (Psst... vas valorar a Wallapop?)",
     "postcredits_both": "2/2 finals desbloquejats! Gràcies per jugar a AIRFRYER!",
-    "quicksave_label": "Desat ràpid"
+    "quicksave_label": "Desat ràpid",
+    "autosave_label": "AUTO"
   },
   "items": {
     "manual": "Manual groguenc",
@@ -249,7 +250,7 @@
     "gag_comics_crumb": "Robert Crumb i 'Black Hole' de Charles Burns. Cultura de qualitat.",
     "gag_clock_normal": "Rellotge digital del passadís. Tot normal.",
     "gag_clock_314": "03:14. La pitjor hora per descobrir que tens un electrodomèstic posseït.",
-    "gag_vhs": "'Concert Bar Mavi '96' i un combat d'en Vegeta a Bola de Drac. Patrimoni històric.",
+    "gag_vhs": "'Pixies: Live Concert' gravat damunt d'un combat d'en Vegeta a Bola de Drac. Patrimoni històric.",
     "gag_tv_crt": "Un televisor de tub CRT indestructible. Dels que encara duren.",
     "gag_dbz_normal": "En Son Goku! El meu preferit!",
     "gag_dbz_burned": "En Son Goku carregant un Kamehameha! Amb aquesta aura de foc, sort que només ha quedat torrada una cella!",
@@ -450,6 +451,25 @@
     "mic_talk_adria": "Hola, Mic. Vigila'm el nen que avui el veig massa interessat en la fregidora...",
     "mic_give_adria": "Gràcies, campió, però guarda't en Mic tu! Si no, qui cantarà allò de «mac, mec, mic, toca't el melic» abans d'anar a dormir?",
     "mic_tv_gag": "Mira, Mic, sa tele! Ara només fa neu... a veure si a sa tarda fan es teu programa a TV3!",
-    "mic_cockroach_gag": "Ui no! En Mic té amics com en Cargol i sa Mosca, però aquesta panerola mallorquina fa massa por fins i tot per ell!"
+    "mic_cockroach_gag": "Ui no! En Mic té amics com en Cargol i sa Mosca, però aquesta panerola mallorquina fa massa por fins i tot per ell!",
+    "talk_poster_2001_adria": "Ho sento, Adrià, em temo que no puc deixar-te fer croquetes.",
+    "talk_poster_2001_eliott": "Ei, ull vermell! Si vols croquetes, parla amb es meu papa.",
+    "talk_airfryer_act1_adria": "Vinga, guapa, quinze euros... em faràs baixar la factura de la llum a la meitat!",
+    "talk_airfryer_act1_eliott": "Sssss... no facis es ràpid. Ja sé que estàs calenta i no tens endoll.",
+    "talk_airfryer_act2_adria": "Ara només faltaria que em posés a xerrar amb una fregidora del Wallapop.",
+    "talk_airfryer_act2_eliott": "Tens gana, eh? Es papa no te dona res perquè diu que ets barata.",
+    "talk_airfryer_act2_night_adria": "Ni se t'acudeixi engegar-te sola, que demà t'obro una disputa al Wallapop!",
+    "talk_airfryer_act2_night_eliott": "Encara té gana, papa. No vol joguines... vol carn.",
+    "talk_airfryer_act3_adria": "Para ja, collons! Mode eco! Mode descongelar! A Barcelona aquestes coses tenen un interruptor general!",
+    "talk_airfryer_destroyed": "I ara sí... silenci. Quinze euros molt mal invertits.",
+    "tv_ch_plats_adria": "Ostres, 'Plats Bruts' a TV3! En Lopes i en David encara barallen pel pis com abans.",
+    "tv_ch_plats_eliott": "SÍ! 'Plats Bruts' a TV3! M'encanta quan en David fa bajanades!",
+    "tv_ch_vegeta_adria": "Ah, Bola de Drac Z... Ara entenc d'on treu l'Eliott la comparació de la meva cella.",
+    "tv_ch_vegeta_eliott": "BOLA DE DRAC Z! En Vegeta està carregant un raig gegant! Brutal!",
+    "tv_ch_hal_adria": "I ara què?! Un ull vermell gegant a la tele?! Deu ser interferència de la fregidora...",
+    "tv_ch_hal_eliott": "Papa... és es mateix ull vermell que sa màquina! Mos vigila des de sa tele!",
+    "vhs_tapes_use": "La cinta del concert en directe dels Pixies ja és dins el vídeo, només cal engegar el VHS!",
+    "tv_ch_pixies_adria": "Ui! Els Pixies en directe! 'Where Is My Mind?' a tot volum—això sí que era rock alternatiu!",
+    "tv_ch_pixies_eliott": "Uf, papa, aquests Pixies fan molt de renou! Per què crida així es cantant?!"
   }
 }

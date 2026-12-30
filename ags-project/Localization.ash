@@ -5,6 +5,7 @@ import int gTextSpeedMode; // 0=Slow, 1=Normal, 2=Fast, 3=Click
 import int gMusicVolume;   // 0, 25, 50, 75, 100
 import int gSfxVolume;     // 0, 25, 50, 75, 100
 import int gEndingsMask;   // bit 0 = Final A, bit 1 = Final B
+import int gWindowedMode;  // -1=unset, 0=fullscreen, 1=windowed
 
 import String L(LocaleKey key);
 import void SetLanguage(LanguageId lang);

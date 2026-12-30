@@ -1458,7 +1458,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     )
     spr_saveload_bg = add_spr(
         "saveload_bg.png",
-        make_panel_bg(300, 202, seed=143, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
+        make_panel_bg(300, 226, seed=143, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 198)),
         subdir="ui", alpha=False,
     )
     spr_settings_bg = add_spr(
@@ -2666,8 +2666,130 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             td.ellipse([12, 17, 18, 23], fill=(220, 32, 28, 210))
             td.ellipse([14, 19, 16, 21], fill=(255, 190, 160, 235))
         tv_frames.append(add_spr(f"tv_static_{tf}.png", tv_im, is_prop=True))
+
+    def apply_tv_mask_scanlines(rgb_arr):
+        out = np.zeros((42, 30, 4), dtype=np.uint8)
+        for y in range(42):
+            mult = 0.78 if (y % 2 == 1) else 1.0
+            for x in range(30):
+                if tv_mask[y, x] == 0:
+                    continue
+                out[y, x, 0] = int(np.clip(rgb_arr[y, x, 0] * mult, 0, 255))
+                out[y, x, 1] = int(np.clip(rgb_arr[y, x, 1] * mult, 0, 255))
+                out[y, x, 2] = int(np.clip(rgb_arr[y, x, 2] * mult, 0, 255))
+                out[y, x, 3] = 242
+        return Image.fromarray(out, "RGBA")
+
+    # Loop 1: Plats Bruts (TV3 sitcom — warm flat + two arguing silhouettes + TV3 tri-bar badge)
+    tv_plats = []
+    for tf in range(4):
+        im = Image.new("RGB", (30, 42), (186, 138, 74))
+        d = ImageDraw.Draw(im)
+        # Background warm living-room wall, doorway & kitchen counter
+        d.rectangle([0, 0, 29, 10], fill=(154, 108, 56))
+        d.rectangle([10, 6, 18, 26], fill=(116, 78, 42))
+        d.rectangle([0, 28, 29, 41], fill=(138, 92, 52))
+        d.line([(0, 28), (29, 28)], fill=(232, 194, 118))
+        # Tiny classic TV3 tri-bar logo (red/yellow/blue) in top-right
+        d.rectangle([22, 4, 23, 8], fill=(230, 46, 38))
+        d.rectangle([24, 4, 25, 8], fill=(250, 212, 44))
+        d.rectangle([26, 4, 27, 8], fill=(44, 128, 224))
+        # Two expressive sitcom silhouettes gesturing across the counter
+        arm_l = [(-1, -4), (2, -7), (0, -2), (3, -6)][tf]
+        arm_r = [(1, -5), (-2, -2), (-3, -7), (0, -3)][tf]
+        bob_l = 1 if tf in (1, 3) else 0
+        bob_r = 1 if tf in (0, 2) else 0
+        # Left character (Lopes)
+        d.ellipse([5, 13 + bob_l, 10, 18 + bob_l], fill=(38, 30, 28))
+        d.rectangle([4, 19 + bob_l, 11, 28], fill=(48, 58, 82))
+        d.line([(10, 21 + bob_l), (11 + arm_l[0], 21 + bob_l + arm_l[1])], fill=(232, 188, 148), width=2)
+        # Right character (David)
+        d.ellipse([18, 12 + bob_r, 23, 17 + bob_r], fill=(46, 34, 26))
+        d.rectangle([17, 18 + bob_r, 24, 28], fill=(148, 58, 44))
+        d.line([(17, 20 + bob_r), (16 + arm_r[0], 20 + bob_r + arm_r[1])], fill=(232, 188, 148), width=2)
+        tv_plats.append(add_spr(f"tv_plats_{tf}.png", apply_tv_mask_scanlines(np.array(im)), is_prop=True))
+
+    # Loop 2: Pixies Live Concert VHS (90s alt-rock club stage lights, bassist & shouting singer)
+    tv_pixies = []
+    beam_cols = [
+        ((232, 52, 168), (44, 214, 232)),
+        ((44, 214, 232), (246, 172, 42)),
+        ((246, 172, 42), (232, 52, 168)),
+        ((220, 48, 84), (72, 232, 162)),
+    ]
+    for tf in range(4):
+        im = Image.new("RGB", (30, 42), (18, 12, 28))
+        d = ImageDraw.Draw(im)
+        c1, c2 = beam_cols[tf]
+        # Sweeping spotlight cones
+        d.polygon([(6, 0), (14, 0), (12 + tf, 34), (0, 34)], fill=(c1[0] // 2, c1[1] // 2, c1[2] // 2))
+        d.polygon([(18, 0), (26, 0), (29, 34), (16 - tf, 34)], fill=(c2[0] // 2, c2[1] // 2, c2[2] // 2))
+        # Stage deck & glowing orange amp stack
+        d.rectangle([0, 31, 29, 41], fill=(28, 18, 36))
+        d.rectangle([2, 22, 8, 32], fill=(42, 32, 38))
+        d.point([(4, 24), (6, 24)], fill=(255, 164, 52))
+        # Guitarist & singer silhouettes bobbing
+        sy = tf % 2
+        d.ellipse([10, 14 + sy, 14, 18 + sy], fill=(12, 10, 16))
+        d.rectangle([9, 18 + sy, 15, 31], fill=(12, 10, 16))
+        d.line([(8, 22 + sy), (17, 19 - sy)], fill=c1, width=2)  # electric guitar neck flash
+        d.ellipse([19, 13 + (1 - sy), 23, 17 + (1 - sy)], fill=(12, 10, 16))
+        d.rectangle([18, 17 + (1 - sy), 24, 31], fill=(12, 10, 16))
+        d.line([(20, 15), (20, 31)], fill=(180, 190, 210))  # mic stand
+        # Subtle flashing crowd pixels
+        for cx in range(2, 28, 4):
+            cy = 35 + ((cx + tf) % 3)
+            d.ellipse([cx, cy, cx + 3, cy + 4], fill=(10, 8, 14))
+        tv_pixies.append(add_spr(f"tv_pixies_{tf}.png", apply_tv_mask_scanlines(np.array(im)), is_prop=True))
+
+    # Loop 3: Dragon Ball Z (Vegeta energy clash / glowing cyan-blue beam & golden aura)
+    tv_vegeta = []
+    for tf in range(4):
+        im = Image.new("RGB", (30, 42), (14, 20, 56))
+        d = ImageDraw.Draw(im)
+        # Dramatic speed-lines sky
+        for ly in range(2, 40, 4):
+            ox = (tf * 5 + ly) % 8
+            d.line([(ox, ly), (ox + 10, ly)], fill=(38, 62, 128))
+        # Golden spiky Super Saiyan aura (left)
+        ax = 7
+        ay = 22
+        glow = 8 + (tf % 2) * 2
+        d.polygon([
+            (ax, ay - glow - 5), (ax + 4, ay - 6), (ax + glow, ay - 2),
+            (ax + 5, ay + 6), (ax, ay + 12), (ax - 5, ay + 6), (ax - glow, ay - 1)
+        ], fill=(252, 216, 64))
+        # Spiky hair + dark silhouette
+        d.polygon([(ax - 4, 15), (ax - 1, 9), (ax + 1, 12), (ax + 4, 8), (ax + 5, 16)], fill=(255, 240, 120))
+        d.rectangle([ax - 2, 16, ax + 3, 29], fill=(28, 46, 118))
+        # Electric cyan-blue energy beam blasting right across CRT
+        bw = 4 + (tf % 2) * 2
+        d.rectangle([10, 20 - bw // 2 - 2, 29, 20 + bw // 2 + 2], fill=(42, 178, 255))
+        d.rectangle([11, 20 - bw // 2, 29, 20 + bw // 2], fill=(176, 244, 255))
+        d.line([(11, 20), (29, 20)], fill=(255, 255, 255))
+        # Crackling arcs
+        d.point([(14 + tf * 3, 14), (16 + tf * 2, 26), (22, 13 + (tf % 3)), (24, 27 - (tf % 3))], fill=(255, 255, 180))
+        tv_vegeta.append(add_spr(f"tv_vegeta_{tf}.png", apply_tv_mask_scanlines(np.array(im)), is_prop=True))
+
+    # Loop 4: Subliminal pulsing HAL-9000 crimson eye across CRT
+    tv_hal = []
+    for tf in range(4):
+        im = Image.new("RGB", (30, 42), (16, 2, 4))
+        d = ImageDraw.Draw(im)
+        r_outer = [9, 11, 13, 11][tf]
+        r_mid = [5, 7, 8, 6][tf]
+        r_core = [2, 3, 4, 3][tf]
+        d.ellipse([15 - r_outer, 20 - r_outer, 15 + r_outer, 20 + r_outer], fill=(92, 8, 12))
+        d.ellipse([15 - r_mid, 20 - r_mid, 15 + r_mid, 20 + r_mid], fill=(228, 28, 24))
+        d.ellipse([15 - r_core, 20 - r_core, 15 + r_core, 20 + r_core], fill=(255, 196, 124))
+        d.point([(15, 20), (16, 20), (15, 19)], fill=(255, 255, 255))
+        # Scanline glare
+        glare_y = (tf * 9 + 6) % 42
+        d.line([(0, glare_y), (29, glare_y)], fill=(255, 86, 68))
+        tv_hal.append(add_spr(f"tv_hal_{tf}.png", apply_tv_mask_scanlines(np.array(im)), is_prop=True))
+
     props["tvStatic0"] = tv_frames[0]
-    manifest["views"].append({"name": "vTvStatic", "loops": [tv_frames]})
+    manifest["views"].append({"name": "vTvStatic", "loops": [tv_frames, tv_plats, tv_pixies, tv_vegeta, tv_hal]})
 
     # 12. Living Room straightened picture frame patch (54x60 at x=272, y=70)
     liv_arr = np.array(Image.open(os.path.join(BG_DIR, "living_room_day.png")).convert("RGBA"), dtype=np.float32)

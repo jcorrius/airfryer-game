@@ -568,14 +568,15 @@ class AgsProjectSync {
         pm.Append(BuildGuiLabel(7, "lblPauseVersion", 10, 176, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
         guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 38, 220, 194, 0, 0, pauseMenuBg, false, pm.ToString()));
 
-        // GUI 5: gSaveLoad (90,34,300,202)
+        // GUI 5: gSaveLoad (90,22,300,226)
         var sl = new StringBuilder();
         sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 280, 20, 2, 22420, "SAVE / LOAD", "MiddleCenter"));
         for (int i = 1; i <= 6; i++) {
-            sl.Append(BuildGuiButton(i, "btnSlot" + i, 16, 12 + i * 24, 268, 20, 0, 65535, "SLOT " + i, slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+            sl.Append(BuildGuiButton(i, "btnSlot" + i, 16, 34 + i * 24, 268, 20, 0, 65535, "SLOT " + i, slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         }
-        sl.Append(BuildGuiButton(7, "btnSaveCancel", 90, 178, 120, 18, 0, 48631, "CANCEL", 0, ""));
-        guisSb.Append(BuildNormalGui(5, "gSaveLoad", 90, 34, 300, 202, 0, 0, saveLoadBg, false, sl.ToString()));
+        sl.Append(BuildGuiButton(7, "btnSaveCancel", 90, 202, 120, 18, 0, 48631, "CANCEL", 0, ""));
+        sl.Append(BuildGuiButton(8, "btnSlotAuto", 16, 34, 268, 20, 0, 22420, "AUTO", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        guisSb.Append(BuildNormalGui(5, "gSaveLoad", 90, 22, 300, 226, 0, 0, saveLoadBg, false, sl.ToString()));
 
         // GUI 6: gWallapop (110,36,260,186)
         var wp = new StringBuilder();

@@ -59,7 +59,7 @@
     "menu_close": "CLOSE",
     "endings_counter": "ENDINGS: %d/2",
     "help_title": "HELP & SHORTCUTS",
-    "help_body": "Left-click: Walk / Use selected verb\nRight-click: Smart Look At / Cancel item\nTAB (Act 2+): Switch Adrià & Eliott\nESC: Pause, Save/Load & Settings\nF5 / F9: Quick Save / Quick Load  |  F1: Help\n\nTips: Zero dead-ends—you can never get stuck!\nTALK TO each other for hints & try OPEN on items.\nThere are 2 different endings to discover!",
+    "help_body": "Left-click: Walk / Use verb (double-click door = quick exit)\nRight-click: Smart Look At / Cancel item\n1-9: Verbs  |  SPACE/H: Highlights  |  TAB: Switch\nESC: Pause & Settings  |  F5/F9: Quick Save/Load  |  F1: Help\n\nTips: Zero dead-ends—you can never get stuck!\nTALK TO each other for hints & try OPEN on items.\nThere are 2 different endings to discover!",
     "room_kitchen": "Kitchen",
     "room_hallway": "Hallway",
     "room_terrace": "Terrace",
@@ -72,7 +72,8 @@
     "postcredits_hint_a": "Ending 1/2 unlocked! (Psst... what about breakfast?)",
     "postcredits_hint_b": "Ending 1/2 unlocked! (Psst... did you leave that Wallapop review?)",
     "postcredits_both": "2/2 endings unlocked! Thanks for playing AIRFRYER!",
-    "quicksave_label": "QuickSave"
+    "quicksave_label": "QuickSave",
+    "autosave_label": "AUTO"
   },
   "items": {
     "manual": "Yellowed manual",
@@ -249,7 +250,7 @@
     "gag_comics_crumb": "Robert Crumb and Charles Burns' 'Black Hole'. Fine taste.",
     "gag_clock_normal": "Hallway digital clock. Everything looks fine.",
     "gag_clock_314": "03:14. The worst possible time to own a haunted appliance.",
-    "gag_vhs": "'Bar Mavi Concert '96' taped over a Dragon Ball Vegeta fight. Pure heritage.",
+    "gag_vhs": "'Pixies: Live Concert' taped over a Dragon Ball Vegeta fight. Pure heritage.",
     "gag_tv_crt": "An indestructible CRT television.",
     "gag_dbz_normal": "Son Goku! My favorite!",
     "gag_dbz_burned": "Son Goku charging a Kamehameha! With all that fiery aura, lucky only one eyebrow got toasted!",
@@ -450,6 +451,25 @@
     "mic_talk_adria": "Hey there, Mic. Keep an eye on the kid—he's way too curious about that airfryer today...",
     "mic_give_adria": "Thanks, champ, but you hang on to Mic! Who else is going to sing 'mac, mec, mic, toca't el melic' at bedtime?",
     "mic_tv_gag": "Look, Mic, the TV! Just static right now... maybe your show is on Catalan TV later!",
-    "mic_cockroach_gag": "No way! Mic's friends with a snail and a fly on TV, sure—but this giant Mallorcan cockroach is way too scary even for him!"
+    "mic_cockroach_gag": "No way! Mic's friends with a snail and a fly on TV, sure—but this giant Mallorcan cockroach is way too scary even for him!",
+    "talk_poster_2001_adria": "I'm sorry, Adrià, I'm afraid I can't let you fry croquettes.",
+    "talk_poster_2001_eliott": "Hey, red eye! If you want croquettes, talk to my dad.",
+    "talk_airfryer_act1_adria": "Come on, beauty, fifteen euros... you're going to cut my power bill in half!",
+    "talk_airfryer_act1_eliott": "Shhhh... don't play dumb. I know you're warm and unplugged.",
+    "talk_airfryer_act2_adria": "Next thing you know I'll be having heart-to-hearts with a Wallapop fryer.",
+    "talk_airfryer_act2_eliott": "Hungry, huh? Dad won't feed you 'cause he says you're cheap.",
+    "talk_airfryer_act2_night_adria": "Don't you dare turn on by yourself, or I'm opening a Wallapop dispute tomorrow!",
+    "talk_airfryer_act2_night_eliott": "It's still hungry, Dad. It doesn't want toys... it wants meat.",
+    "talk_airfryer_act3_adria": "Stop it already! Eco mode! Defrost mode! Back in Barcelona appliances have a master breaker!",
+    "talk_airfryer_destroyed": "At last... silence. Fifteen euros terribly spent.",
+    "tv_ch_plats_adria": "Oh nice, 'Plats Bruts' on TV3! Lopes and David are still bickering over their flat.",
+    "tv_ch_plats_eliott": "YES! 'Plats Bruts' on TV3! I love when David messes everything up!",
+    "tv_ch_vegeta_adria": "Ah, Dragon Ball Z... Now I see where Eliott gets the singed-eyebrow jokes.",
+    "tv_ch_vegeta_eliott": "DRAGON BALL Z! Vegeta's charging a giant energy beam! Awesome!",
+    "tv_ch_hal_adria": "Wait, what?! A giant red eye on TV?! Must be interference from the fryer...",
+    "tv_ch_hal_eliott": "Dad... that's the same red eye as the machine! It's watching us through the TV!",
+    "vhs_tapes_use": "The Pixies live concert tape is already inside—just use the VHS player!",
+    "tv_ch_pixies_adria": "Whoa! Pixies live in concert! 'Where Is My Mind?' at full blast—now THAT is alternative rock!",
+    "tv_ch_pixies_eliott": "Ugh, Dad, these Pixies guys are SO loud! Why is the singer screaming like that?!"
   }
 }
