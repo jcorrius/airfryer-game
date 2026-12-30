@@ -2092,25 +2092,40 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         "kitchen_soot_morning.png",
     ]
     for ki, kbname in enumerate(kitchen_bg_names):
-        karr = load_bg_arr(kbname)
+        karr = load_bg_arr(kbname).astype(np.float32)
         rng_k = np.random.default_rng(500 + ki)
-        cp = np.zeros((32, 56, 4), dtype=np.uint8)
-        for y in range(2, 32):
-            gy = 154 + y
-            l_ref = karr[gy, 396:404, :3].mean(axis=0)
-            r_ref = karr[gy, 464:472, :3].mean(axis=0)
-            for x in range(56):
-                t = x / 55.0
-                col = l_ref * (1.0 - t) + r_ref * t
-                # Subtle marble vein wave + deterministic grain
-                vein = 2.0 * np.sin((x + y * 1.4) * 0.22) + float(rng_k.integers(-2, 3))
+        pw, ph = 64, 32
+        gx0, gy0 = 404, 155
+
+        # Sample clean flat marble strictly clear of the sink rim, cabinet bevel, and cloth shadows:
+        #   - right_clean: cool shaded marble to the right of the cloth (gx=466..476, gy=158..172)
+        #   - left_clean: warmer marble just right of the diagonal counter lip (gx=408..415, gy=164..168)
+        right_clean = np.median(karr[158:172, 466:476, :3], axis=(0, 1))
+        left_clean = np.median(karr[157:160, 400:406, :3], axis=(0, 1))
+        left_tone = 0.65 * left_clean + 0.35 * right_clean
+
+        cp = np.zeros((ph, pw, 4), dtype=np.uint8)
+        for y in range(ph):
+            for x in range(pw):
+                # Distance right from the diagonal counter lip (gx = 398 + y * 0.67)
+                lip_x = (398.0 + (gy0 + y - 155.0) * 0.67) - gx0
+                t = np.clip((x - lip_x) / 36.0, 0.0, 1.0)
+                col = (1.0 - t) * left_tone + t * right_clean
+                # Subtle organic marble grain matching the surrounding 480x188 countertop
+                vein = 0.9 * np.sin((x * 0.16 + y * 0.31)) + float(rng_k.uniform(-1.5, 1.5))
                 cp[y, x, :3] = np.clip(col + vein, 0, 255).astype(np.uint8)
                 cp[y, x, 3] = 255
-        mask_im = Image.new("L", (56, 32), 0)
-        ImageDraw.Draw(mask_im).polygon([(0, 2), (46, 2), (55, 16), (55, 31), (10, 31), (0, 18)], fill=255)
-        mask_im = mask_im.filter(ImageFilter.GaussianBlur(radius=1.0))
+
+        # Tight diagonal polygon hugging the folded cloth + its right/bottom cast shadow
+        mask_im = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(mask_im).polygon(
+            [(4, 4), (56, 3), (62, 18), (62, 26), (57, 29), (14, 29), (6, 20), (3, 10)],
+            fill=255,
+        )
+        mask_im = mask_im.filter(ImageFilter.GaussianBlur(radius=1.5))
         mask_arr = np.array(mask_im)
-        mask_arr[:2, :] = 0
+        mask_arr[0, :] = 0
+        mask_arr[ph - 1, :] = 0
         cp[:, :, 3] = mask_arr
         props[f"patchNoCloth{ki}"] = add_spr(f"patch_kitchen_no_cloth_{ki}.png", Image.fromarray(cp, "RGBA"), alpha=True, is_patch=True)
 
@@ -2755,7 +2770,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oSteamCloud", "x": 134, "y": 98, "sprite": props["steamCloud"], "visible": False, "clickable": False},
                 {"name": "oCroquettesPlate", "x": 200, "y": 58, "sprite": props["croquettesProp"], "visible": False, "clickable": True},
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
-                {"name": "oPatchNoCloth", "x": 406, "y": 185, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
+                {"name": "oPatchNoCloth", "x": 404, "y": 186, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
                 {"name": "oPatchNoPot", "x": 361, "y": 97, "sprite": props["patchNoPot0"], "visible": False, "clickable": False},
                 {"name": "oDoorTerraceOpen", "x": 14, "y": 162, "sprite": props["doorKitchenTerraceOpen0"], "visible": False, "clickable": False},
                 {"name": "oDoorHallwayClosed", "x": 394, "y": 118, "sprite": props["doorKitchenHallClosed0"], "visible": False, "clickable": False},
