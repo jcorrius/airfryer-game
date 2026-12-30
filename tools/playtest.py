@@ -204,6 +204,10 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 6",
     "ASSERT_ROOM 3",
     "SNAP 10_act2_night_cockroach",
+    "# Regression check: bare USE on Airfryer in Act 2 Night must NOT bypass Puzzle 2.2 while iGoldenSculpture is held",
+    "GUI 0 7",  # USE
+    "CLICK 180 46",
+    "WAIT 2",
     "# Puzzle 2.2: Use golden sculpture (8) on Airfryer -> cockroach hunted",
     "GUI 0 7",  # USE
     "INV 8",
