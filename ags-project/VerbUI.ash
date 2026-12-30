@@ -20,6 +20,7 @@ import bool gRightClickLook;
 import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);
 import void ClearPendingVerb();
+import void FinishRightClickLook();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);

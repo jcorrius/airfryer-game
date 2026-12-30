@@ -42,6 +42,14 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 266 20",
     "WAIT 4",
     "ASSERT_ROOM 3",
+    "# Regression check: right-click smart LOOK AT must inspect open door & cloth instead of executing active GO TO / PICK UP verb",
+    "RCLICK 430 68",  # hHallwayDoor (open) under GO TO -> must stay in Room 3
+    "WAIT 3",
+    "ASSERT_ROOM 3",
+    "GUI 0 4",  # PICK UP
+    "RCLICK 434 170",  # hKitchenCloth under PICK UP -> must inspect without taking it
+    "WAIT 2",
+    "GUI 0 1",  # restore GO TO
     "# Verify warm father-son LOOK AT & TALK TO banter + puzzle hint in Act 1",
     "GUI 0 5",  # LOOK AT
     "CLICK 128 140",  # Eliott (central defender proud-dad line!)

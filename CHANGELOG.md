@@ -24,6 +24,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **4-bug Round 7 input, state & locale polish fixes:**
+  - Fixed right-click smart `LOOK AT` in the playfield by deferring `gCurrentVerb` / `gRightClickLook` restoration until the next tick (`FinishRightClickLook()` in `VerbUI.ash/.asc` + `GlobalScript.asc:repeatedly_execute()`) so AGS's queued `RunInteraction()` executes with `eVerbLookAt` instead of walking through open doors or running the previous verb; added `RCLICK` regression checks in `tools/playtest.py`.
+  - Added early-return `if (target == gActiveCharacter) return;` in `SwitchActiveCharacter()` (`GameState.asc`) so clicking the active portrait never desyncs `gPendingItem` vs. `player.ActiveInventory` or plays a stray UI click in Act 3.
+  - Updated already-looted `hToyBox`, `hToolbox`, `hTowelBar`, and `hSlipperSpot` handlers to only say `"I already have it!"` when the active character actually holds the item, otherwise speaking the empty-spot description (`room6.asc`, `room7.asc`, `room8.asc`).
+  - Added opening `¡` to 3 Spanish `¿...?!` lines (`final_b_scream`, `act3_hallway_adria`, `final_a_trash_glow` in `locales/es.json`) and shortened French `ui.verb_look` from `"REGARDER"` to `"VOIR"` (`locales/fr.json`) so it fits comfortably inside the 74 px verb button.
 - **7-bug Round 6 gameplay, audio, continuity & UX fixes:**
   - Stopped bare `USE` on the Kitchen Airfryer in Act 2 Night from auto-solving Puzzle 2.2 while bait (`iGoldenSculpture` / `iCroquettes`) is still held (`room3.asc`, regression check in `tools/playtest.py`).
   - Updated `hAirfryer` label and click/item handlers to delegate to the empty wood table when `!oAirfryer.Visible` so no phantom Airfryer remains after moving it to the Terrace or Trash Bin (`room3.asc`).
