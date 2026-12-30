@@ -100,6 +100,197 @@ def grade_variant(rgb_play, out_name, tint_rgb=(1.0, 1.0, 1.0), add_rgb=(0, 0, 0
     canvas.save(os.path.join(BG_DIR, out_name), "PNG")
 
 
+def make_terrace_night(rgb_play, out_name, colors=96):
+    """Grade the Palma terrace illustration into an atmospheric 23:40 night scene.
+    Keeps terrace_morning.png untouched by operating on a copy of the base playfield.
+    """
+    from collections import deque
+
+    src = np.asarray(rgb_play, dtype=np.float32)
+    lum = src.mean(axis=2)
+    r, g, b = src[..., 0], src[..., 1], src[..., 2]
+
+    # 1. Base cool moonlit night grade across the entire playfield
+    arr = (src - 128.0) * 1.07 + 128.0
+    arr *= 0.48
+    arr[..., 0] = arr[..., 0] * 0.49 + 3.0
+    arr[..., 1] = arr[..., 1] * 0.57 + 5.0
+    arr[..., 2] = arr[..., 2] * 0.89 + 16.0
+
+    # 2. Pixel-accurate BFS flood-fill for the sunset sky region (x < 332, y < 46)
+    # Stop at dark outlines/hills/cathedral, warm roof/building silhouettes, and hanging clothes.
+    sky_w, sky_h = 332, 46
+    sky = np.zeros((PLAY_H, W), dtype=bool)
+    visited = np.zeros((sky_h, sky_w), dtype=bool)
+
+    def is_laundry_interior(x, y):
+        # White towel (x=29..60, y=10..45): cool neutral/blueish cloth inside dark outline
+        if 29 <= x <= 60 and 10 <= y < sky_h and (r[y, x] - b[y, x] < 24.0):
+            return True
+        # Blue shorts (x=62..78, y=16..45): blue cloth
+        if 62 <= x <= 78 and 16 <= y < sky_h and (b[y, x] > r[y, x] + 8.0 or (r[y, x] - b[y, x] < 18.0 and lum[y, x] < 165.0)):
+            return True
+        # Tan towel (x=82..96, y=22..45): clipped strictly inside the cloth edges
+        if 82 <= x <= 96 and 22 <= y < sky_h:
+            return True
+        return False
+
+    def is_sky_candidate(x, y):
+        if x < 0 or x >= sky_w or y < 0 or y >= sky_h:
+            return False
+        if lum[y, x] < 92.0:
+            return False
+        if (r[y, x] - b[y, x] > 65.0) and lum[y, x] < 130.0:
+            return False
+        # Exclude lower cathedral/roof ochre mass below y=30
+        if y >= 32 and (r[y, x] - b[y, x] > 35.0) and lum[y, x] < 135.0:
+            return False
+        if is_laundry_interior(x, y):
+            return False
+        return True
+
+    q = deque()
+    for sx in range(0, 329):
+        if lum[0, sx] >= 95.0 and not is_laundry_interior(sx, 0):
+            visited[0, sx] = True
+            q.append((sx, 0))
+    # Verified sky pockets below clothesline rope and between hanging garments
+    for sx, sy in [(10, 18), (61, 20), (78, 22), (114, 24), (156, 26), (256, 20), (310, 18)]:
+        if is_sky_candidate(sx, sy) and not visited[sy, sx]:
+            visited[sy, sx] = True
+            q.append((sx, sy))
+
+    while q:
+        cx, cy = q.popleft()
+        sky[cy, cx] = True
+        for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+            if 0 <= nx < sky_w and 0 <= ny < sky_h and not visited[ny, nx]:
+                if is_sky_candidate(nx, ny):
+                    visited[ny, nx] = True
+                    q.append((nx, ny))
+
+    # 1px soft feather on sky mask border for clean blending around spires/hills/clothesline
+    sky_mask_im = Image.fromarray((sky.astype(np.uint8) * 255), "L").filter(ImageFilter.GaussianBlur(radius=0.85))
+    sky_mask = np.asarray(sky_mask_im, dtype=np.float32) / 255.0
+
+    # Deep Mediterranean night sky gradient + dim moonlit cloud wisps at y < 14
+    yy, xx = np.mgrid[0:PLAY_H, 0:W]
+    t_sky = np.clip(yy / 42.0, 0.0, 1.0)
+    night_sky = np.empty_like(arr)
+    night_sky[..., 0] = 10.0 + (20.0 - 10.0) * t_sky
+    night_sky[..., 1] = 15.0 + (26.0 - 15.0) * t_sky
+    night_sky[..., 2] = 36.0 + (54.0 - 36.0) * t_sky
+
+    # Subtle cloud wisps preserved from bright upper-sky clouds (y < 14, cool/bright)
+    cloud_w = np.clip((lum - 132.0) / 55.0, 0.0, 1.0) * np.clip(1.0 - yy / 15.0, 0.0, 1.0)
+    # Keep left sunset glow from registering as bright clouds
+    cloud_w *= np.clip((xx - 135.0) / 55.0, 0.0, 1.0)
+    night_sky[..., 0] = night_sky[..., 0] * (1.0 - cloud_w * 0.55) + 30.0 * (cloud_w * 0.55)
+    night_sky[..., 1] = night_sky[..., 1] * (1.0 - cloud_w * 0.55) + 38.0 * (cloud_w * 0.55)
+    night_sky[..., 2] = night_sky[..., 2] * (1.0 - cloud_w * 0.55) + 66.0 * (cloud_w * 0.55)
+
+    for c in range(3):
+        arr[..., c] = arr[..., c] * (1.0 - sky_mask) + night_sky[..., c] * sky_mask
+
+    # 3. Dimmer warm tungsten Kitchen interior & doorway light spill
+    # Clip strictly above the diagonal aluminum bottom rail: y = 141 + (x - 384) * 0.71
+    indoor = (src - 128.0) * 1.06 + 128.0
+    indoor *= 0.56
+    indoor[..., 0] *= 0.94
+    indoor[..., 1] *= 0.72
+    indoor[..., 2] *= 0.50
+    door_bottom_y = 141.0 + (xx - 384.0) * 0.71
+    indoor_mask = (xx >= 393) & (yy < door_bottom_y) & (lum >= 55.0)
+    for c in range(3):
+        arr[..., c] = np.where(indoor_mask, indoor[..., c], arr[..., c])
+
+    # Warm amber light spill on the right stucco wall edge & terracotta tiles outside the doorway
+    spill_floor = np.exp(-(((xx - 432.0) / 96.0) ** 2 + ((yy - 168.0) / 40.0) ** 2))
+    spill_floor *= np.clip((yy - 128.0) / 18.0, 0.0, 1.0) * (yy >= door_bottom_y - 2.0)
+    spill_wall = np.exp(-(((xx - 380.0) / 16.0) ** 2 + ((yy - 108.0) / 72.0) ** 2)) * (xx >= 364) * (xx <= 386)
+    spill = np.clip(spill_floor + spill_wall * 0.45, 0.0, 1.0)
+    arr[..., 0] += 42.0 * spill
+    arr[..., 1] += 24.0 * spill
+    arr[..., 2] += 8.0 * spill
+
+    # 4. Subtle night-time details
+    # 4a. Crescent moon in clear upper-right sky pocket (276, 16)
+    mx, my = 276.0, 16.0
+    mdist = np.sqrt((xx - mx) ** 2 + (yy - my) ** 2)
+    halo = np.exp(-(mdist ** 2) / (2.0 * 9.5 ** 2)) * sky_mask
+    arr[..., 0] += 10.0 * halo
+    arr[..., 1] += 14.0 * halo
+    arr[..., 2] += 24.0 * halo
+
+    moon_outer = mdist <= 4.8
+    moon_cut = np.sqrt((xx - (mx + 2.3)) ** 2 + (yy - (my - 1.0)) ** 2) <= 4.3
+    moon_px = moon_outer & (~moon_cut) & (sky_mask > 0.65)
+    arr[moon_px, 0] = 232.0
+    arr[moon_px, 1] = 236.0
+    arr[moon_px, 2] = 248.0
+
+    # 4b. Deterministic 1px pixel-art stars across clear dark sky pixels
+    rng_s = np.random.default_rng(2340)
+    candidates = []
+    for sy in range(2, 34):
+        for sx in range(6, 322):
+            if sky_mask[sy, sx] > 0.92 and math.hypot(sx - mx, sy - my) >= 10.5:
+                candidates.append((sx, sy))
+    rng_s.shuffle(candidates)
+    placed_stars = []
+    for sx, sy in candidates:
+        if len(placed_stars) >= 32:
+            break
+        # Keep stars comfortably spaced for a clean 480x270 pixel-art night sky
+        if all(math.hypot(sx - px, sy - py) >= 11.0 for px, py in placed_stars):
+            placed_stars.append((sx, sy))
+            bright = float(rng_s.uniform(0.72, 1.0))
+            if len(placed_stars) <= 2:
+                arr[sy, sx] = [225.0, 234.0, 248.0]
+                for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = sx + ox, sy + oy
+                    if 0 <= nx < W and 0 <= ny < PLAY_H and sky_mask[ny, nx] > 0.85:
+                        arr[ny, nx] = np.clip(arr[ny, nx] + np.array([34.0, 40.0, 56.0]), 0, 255)
+            else:
+                arr[sy, sx] = [165.0 * bright + 18.0, 182.0 * bright + 20.0, 224.0 * bright + 24.0]
+
+    # 4c. Palma skyline warm lit windows & subtle La Seu Cathedral floodlight uplight
+    city_band = (xx >= 4) & (xx <= 326) & (yy >= 40) & (yy <= 58)
+    existing_lit = city_band & (r > 205.0) & (g > 155.0) & (b > 75.0) & (sky_mask < 0.2)
+    arr[existing_lit, 0] = 225.0
+    arr[existing_lit, 1] = 182.0
+    arr[existing_lit, 2] = 98.0
+
+    # Extra crisp 1x2 / 2x1 warm apartment windows on genuinely dark rooftop facades
+    extra_windows = [
+        (16, 62, 2, 1), (42, 66, 1, 2), (146, 56, 1, 2), (312, 56, 2, 1),
+    ]
+    for wx, wy, ww, wh in extra_windows:
+        if (np.all(sky_mask[wy:wy + wh, wx:wx + ww] < 0.2)
+                and np.all(lum[wy:wy + wh, wx:wx + ww] < 80.0)
+                and np.all((r - b)[wy:wy + wh, wx:wx + ww] < 38.0)):
+            arr[wy:wy + wh, wx:wx + ww] = [220.0, 175.0, 92.0]
+
+    # Subtle warm architectural floodlight uplight on La Seu Cathedral
+    cath_mask = (xx >= 172) & (xx <= 224) & (yy >= 14) & (yy <= 46) & (sky_mask < 0.3)
+    cath_grad = np.clip((yy - 16.0) / 26.0, 0.0, 1.0) * np.exp(-(((xx - 198.0) / 24.0) ** 2))
+    cath_lift = np.where(cath_mask, cath_grad, 0.0)
+    arr[..., 0] += 24.0 * cath_lift
+    arr[..., 1] += 16.0 * cath_lift
+    arr[..., 2] += 6.0 * cath_lift
+
+    # 5. Quantize and save onto 480x270 canvas (keep crisp silver-white moon pixels un-shifted)
+    arr = np.clip(arr, 0, 255).astype(np.uint8)
+    img = Image.fromarray(arr, "RGB").quantize(colors=colors, method=Image.Quantize.MEDIANCUT,
+                                               dither=Image.Dither.FLOYDSTEINBERG).convert("RGB")
+    out_arr = np.array(img)
+    out_arr[moon_px] = [232, 236, 248]
+    canvas = Image.new("RGBA", (W, H), (16, 12, 18, 255))
+    canvas.paste(Image.fromarray(out_arr, "RGB"), (0, 0))
+    ImageDraw.Draw(canvas).line([(0, PLAY_H), (W - 1, PLAY_H)], fill=(65, 50, 60, 255))
+    canvas.save(os.path.join(BG_DIR, out_name), "PNG")
+
+
 def generate_backgrounds():
     print("Processing 6 room backgrounds + lighting variants...")
     kitchen_base = pixelize_bg("bg_kitchen.png", "kitchen_sunset.png", colors=96)
@@ -118,6 +309,7 @@ def generate_backgrounds():
     terrace_base = pixelize_bg("bg_terrace.png", "terrace_night.png", colors=96)
     grade_variant(terrace_base, "terrace_morning.png", tint_rgb=(1.12, 1.18, 1.24), add_rgb=(18, 22, 32),
                   brightness=1.32, contrast=0.98)
+    make_terrace_night(terrace_base, "terrace_night.png", colors=96)
 
     pixelize_bg("bg_eliott_bedroom.png", "bedroom_day.png", colors=96)
     pixelize_bg("bg_living_room.png", "living_room_day.png", colors=96)
@@ -2254,8 +2446,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     # 8. Terrace -> Kitchen closed sliding glass door (48x188 at x=432, y=187, 2 lighting frames)
     for ti, tname in enumerate(terrace_bg_names):
         sc = np.zeros((188, 48, 4), dtype=np.uint8)
-        tint = np.array([115, 145, 185], dtype=np.float32) if ti == 0 else np.array([196, 224, 242], dtype=np.float32)
-        alpha_glass = 115 if ti == 0 else 96
+        tint = np.array([58, 76, 118], dtype=np.float32) if ti == 0 else np.array([196, 224, 242], dtype=np.float32)
+        alpha_glass = 128 if ti == 0 else 96
         for lx in range(6, 48):
             gx = 432 + lx
             rail_y = min(187, int(round(174.0 + (gx - 435.0) * 0.684)))
@@ -2270,11 +2462,18 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         # Vertical metallic pull handle
         scd.rectangle([6, 80, 8, 104], fill=(182, 190, 202, 255), outline=(26, 28, 36, 255))
         # Crisp diagonal white glass specular streaks clipped cleanly to glass region
-        streaks = [
-            ([(12, 48), (40, 12)], (245, 250, 255, 130), 3),
-            ([(16, 62), (44, 26)], (245, 250, 255, 95), 2),
-            ([(14, 138), (38, 106)], (245, 250, 255, 85), 2),
-        ]
+        if ti == 0:
+            streaks = [
+                ([(12, 48), (40, 12)], (185, 205, 240, 95), 3),
+                ([(16, 62), (44, 26)], (185, 205, 240, 70), 2),
+                ([(14, 138), (38, 106)], (185, 205, 240, 65), 2),
+            ]
+        else:
+            streaks = [
+                ([(12, 48), (40, 12)], (245, 250, 255, 130), 3),
+                ([(16, 62), (44, 26)], (245, 250, 255, 95), 2),
+                ([(14, 138), (38, 106)], (245, 250, 255, 85), 2),
+            ]
         glass_fx = Image.new("RGBA", (48, 188), (0, 0, 0, 0))
         gfd = ImageDraw.Draw(glass_fx)
         for pts, col, w in streaks:

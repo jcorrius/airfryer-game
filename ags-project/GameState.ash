@@ -131,3 +131,8 @@ import void TransitionToRoom(int targetRoom, int x, int y, CharacterDirection di
 import void StartChapterTransition(ChapterId ch, int targetRoom, int ax, int ay, CharacterDirection adir, int ex, int ey, CharacterDirection edir, CharacterId activeChar);
 import void PlayEndingVideo(String filename);
 import void TriggerFinalB();
+import void CleanupTransientSprites();
+import DynamicSprite* AllocTransientSprite(int width, int height);
+import void ShowTransientOverlay(int x, int y);
+import void MoveTransientOverlayY(int y);
+import void SafeQuitGame();

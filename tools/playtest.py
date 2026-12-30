@@ -241,6 +241,10 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 4",
     "ASSERT_ROOM 3",
     "SNAP 11b_kitchen_terrace_open",
+    "# Verify trying to exit Kitchen to Hallway before closing terrace door hints to close it first",
+    "CLICK 430 68",  # hHallwayDoor
+    "WAIT 3",
+    "ASSERT_ROOM 3",
     "GUI 0 3",  # CLOSE
     "CLICK 56 85",  # hTerraceDoor -> visually close & lock door -> Act III 03:14 Chapter Card -> Red-Lit Hallway (Room 4)!",
     "WAIT 10",
@@ -413,7 +417,7 @@ def run_scenario(name, lines, seed_save_from=None):
 
     print(f"\n=== Running playtest scenario: {name} ===")
     cmd = [
-        "timeout", "180",
+        "timeout", "240",
         "/usr/bin/ags",
         "--windowed",
         "--background",
@@ -445,7 +449,8 @@ def run_scenario(name, lines, seed_save_from=None):
         print(proc.stderr[-800:])
         return False
 
-    if os.path.exists(warn_path) and os.path.getsize(warn_path) > 0:
+    has_warnings = os.path.exists(warn_path) and os.path.getsize(warn_path) > 0
+    if has_warnings:
         print("  warnings.log:")
         with open(warn_path, "r", encoding="utf-8", errors="replace") as f:
             for ln in f.read().splitlines()[:20]:
@@ -453,7 +458,7 @@ def run_scenario(name, lines, seed_save_from=None):
 
     snaps = sorted([f for f in os.listdir(run_dir) if f.endswith((".png", ".bmp"))])
     print(f"  Screenshots captured ({len(snaps)}): {', '.join(snaps)}")
-    ok = done and not fails
+    ok = done and not fails and not has_warnings
     print(f"  Scenario {name}: {'PASS' if ok else 'FAIL'}")
     return ok
 
