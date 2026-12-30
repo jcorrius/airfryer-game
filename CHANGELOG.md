@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- **v0.3.0 Pillar 2 — Screenplay cutscene beats & visual polish:**
+  - **Character idle blinking, Act 3 sweating & El Mic walk view:** Added 4-loop directional idle views (`vAdriaIdle`, `vAdriaSingedIdle`, `vAdriaSweatIdle` with glistening sweat drops & fanning hand at `>= 58 °C`, `vEliottIdle`) and `vEliottMicWalk` showing Eliott clutching **El Mic** under his arm once picked up (`tools/generate_art.py`, `GameState.asc`, `room6.asc`).
+  - **Upgraded Kitchen screenplay beats:** Adrià walks to the dark oven glass to check his singed eyebrow reflection in Act 1; the Airfryer gives Eliott a slow conspiratorial red-eye wink (`vAirfryer` Loop 6) at the end of Act 2.1; the cockroach climbs the table leg and dives into the open basket in Act 2.2; and blue electric short-circuit sparks (`vElectricSparks` / `oElectricSparks`) + an erratic red-eye shutdown flicker fire during the Act 3.3 pot smashes (`tools/generate_art.py`, `room3.asc`).
+  - **Act 3 heat vignette & living Palma Terrace sky:** Added a temperature-reactive pulsing crimson-orange perimeter glow (`fx_heat_vignette.png` / `oHeatVignette`) during Act 3 plus twinkling night stars (`vTerraceStars` / `oTerraceStars`) and drifting morning Palma swifts (`vTerraceBirds` / `oTerraceBirds`) on the Terrace (`tools/generate_art.py`, `room3.asc`, `room5.asc`; `392` sprites, `26` views).
 - **v0.3.0 Pillar 1 — Classic SCUMM QoL & deeper interactivity:**
   - **Hotspot highlighter (`Space` / `H`):** Renders crisp dark-outlined diamond pips (mint green for targets/partner, warm amber for exits) over active clickable hotspots and objects in Rooms `3`–`8`, fading smoothly after ~2.5 s and toggling off cleanly via centralized cleanup (`GameState.ash/.asc`, `GlobalScript.asc`, `Menus.asc`).
   - **Verb hotkeys (`1–9`) & double-click instant open-door exits:** Number keys `1–9` select verbs in 3×3 grid order; double-clicking an already-open, unlocked door transitions immediately without walking across the room (`VerbUI.ash/.asc`, `GlobalScript.asc`, `room3.asc`–`room8.asc`).

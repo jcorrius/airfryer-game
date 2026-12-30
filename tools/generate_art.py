@@ -674,7 +674,7 @@ def save_spr(img, path, overwrite=False):
     return os.path.relpath(path, ROOT)
 
 
-def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False):
+def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink=False, sweat=0):
     """Draw Adria (45yo bald Barcelona dad, 28x56 px)."""
     img = Image.new("RGBA", (28, 56), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -737,8 +737,15 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False):
         d.rectangle([10, 5 + bob, 13, 6 + bob], fill=skin_hi)
         d.rectangle([8, 15 + bob, 19, 17 + bob], fill=skin_sh)
     elif facing == "down":
-        # Eyes
-        d.point([(10, 11 + bob), (17, 11 + bob)], fill=outline)
+        # Eyes (blink draws closed eyelids)
+        if blink:
+            d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
+            d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
+        else:
+            d.point([(10, 11 + bob), (17, 11 + bob)], fill=outline)
+        # Flushed cheeks during Act 3 sauna sweating
+        if sweat > 0:
+            d.point([(8, 13 + bob), (9, 13 + bob), (18, 13 + bob), (19, 13 + bob)], fill=(236, 152, 134, 255))
         # Prominent eyebrows (right eyebrow singed stub in Act 1+)
         d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
         if singed:
@@ -758,23 +765,47 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False):
             d.line([(12, 15 + bob), (15, 15 + bob)], fill=skin_sh)
     elif facing == "right":
         d.rectangle([8, 10 + bob, 9, 13 + bob], fill=skin_sh)  # ear hint
-        d.point([(17, 11 + bob)], fill=outline)
+        if blink:
+            d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
+        else:
+            d.point([(17, 11 + bob)], fill=outline)
         if singed:
             d.point([(16, 9 + bob)], fill=(30, 22, 18, 255))
         else:
             d.line([(15, 9 + bob), (18, 9 + bob)], fill=brow_col)
+        if sweat > 0:
+            d.point([(16, 13 + bob), (17, 13 + bob)], fill=(236, 152, 134, 255))
         if talk > 0:
             d.rectangle([17, 14 + bob, 19, 15 + bob], fill=(120, 48, 48, 255))
     elif facing == "left":
         d.rectangle([18, 10 + bob, 19, 13 + bob], fill=skin_sh)  # ear hint
-        d.point([(10, 11 + bob)], fill=outline)
+        if blink:
+            d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
+        else:
+            d.point([(10, 11 + bob)], fill=outline)
         d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
+        if sweat > 0:
+            d.point([(10, 13 + bob), (11, 13 + bob)], fill=(236, 152, 134, 255))
         if talk > 0:
             d.rectangle([8, 14 + bob, 10, 15 + bob], fill=(120, 48, 48, 255))
+    if sweat > 0:
+        # Animated glistening forehead sweat droplets + hand-fanning wave
+        drop_col = (158, 224, 255, 235)
+        dy = (sweat - 1) * 2
+        if facing != "up":
+            d.rectangle([18, 6 + bob + dy, 19, 7 + bob + dy], fill=drop_col)
+            if sweat >= 2:
+                d.point([(9, 8 + bob + (sweat % 2))], fill=drop_col)
+        else:
+            d.point([(18, 7 + bob + dy), (9, 8 + bob)], fill=drop_col)
+        if sweat % 2 == 1 and facing != "left":
+            # Raised fanning hand near temple
+            d.rectangle([22, 12 + bob, 25, 19 + bob], fill=skin, outline=outline)
+            d.line([(23, 10 + bob), (26, 11 + bob)], fill=(232, 238, 248, 180))
     return img
 
 
-def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trapped=False):
+def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trapped=False, blink=False, holding_mic=False):
     """Draw Eliott (6yo blond Palma boy, 20x40 px)."""
     img = Image.new("RGBA", (20, 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -836,6 +867,9 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
             d.rectangle([6, 8 + bob, 8, 10 + bob], fill=(255, 30, 20, 255))
             d.rectangle([11, 8 + bob, 13, 10 + bob], fill=(255, 30, 20, 255))
             d.point([(7, 9 + bob), (12, 9 + bob)], fill=(255, 220, 180, 255))
+        elif blink:
+            d.line([(6, 9 + bob), (8, 9 + bob)], fill=(180, 132, 104, 255))
+            d.line([(11, 9 + bob), (13, 9 + bob)], fill=(180, 132, 104, 255))
         else:
             d.point([(7, 9 + bob), (12, 9 + bob)], fill=outline)
         if talk == 1:
@@ -849,11 +883,31 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
     elif facing == "right":
         d.rectangle([4, 4 + bob, 9, 10 + bob], fill=hair)
         d.line([(5, 9 + bob), (8, 9 + bob)], fill=hair_sh)
-        d.point([(13, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
+        if blink and not cyborg:
+            d.line([(12, 9 + bob), (14, 9 + bob)], fill=(180, 132, 104, 255))
+        else:
+            d.point([(13, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
     elif facing == "left":
         d.rectangle([10, 4 + bob, 15, 10 + bob], fill=hair)
         d.line([(11, 9 + bob), (14, 9 + bob)], fill=hair_sh)
-        d.point([(6, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
+        if blink and not cyborg:
+            d.line([(5, 9 + bob), (7, 9 + bob)], fill=(180, 132, 104, 255))
+        else:
+            d.point([(6, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
+    if holding_mic and not cyborg and not trapped:
+        # Miniature TV3 El Mic plush tucked under Eliott's arm (orange yarn, green ears, pale face patch, pink nose)
+        mx = 0 if facing in ("down", "left") else 13
+        if facing == "up":
+            mx = 1
+        my = 17 + bob
+        d.rectangle([mx, my + 2, mx + 5, my + 8], fill=(236, 126, 40, 255), outline=outline)
+        d.point([(mx, my + 1), (mx + 5, my + 1)], fill=(72, 168, 68, 255))  # floppy green ears
+        if facing != "up":
+            d.rectangle([mx + 1, my + 3, mx + 4, my + 5], fill=(246, 236, 214, 255))  # stitched eye patch
+            d.point([(mx + 2, my + 4), (mx + 3, my + 4)], fill=outline)
+            d.point([(mx + 2, my + 5)], fill=(236, 118, 132, 255))  # rosy pom-pom nose
+        else:
+            d.line([(mx + 1, my + 6), (mx + 4, my + 6)], fill=(72, 168, 68, 255))  # striped back hint
     return img
 
 
@@ -913,11 +967,31 @@ def draw_airfryer(mode="off", frame=0):
     elif mode == "destroyed":
         eye_outer = (32, 26, 26, 255)
         eye_core = (20, 18, 18, 255)
+    elif mode == "wink":
+        eye_outer = (108, 20, 20, 255)
+        eye_core = (255, 38, 24, 255)
 
     d.ellipse([11 + dx, 4, 20 + dx, 13], fill=eye_outer, outline=(18, 18, 22, 255))
-    d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
-    if mode in ("red_eye", "cooking", "open_trap", "overdrive"):
-        d.point([(14 + dx, 7)], fill=(255, 230, 210, 255))
+    if mode == "wink":
+        if frame == 0:
+            d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
+            d.point([(14 + dx, 7)], fill=(255, 232, 212, 255))
+        elif frame == 1:
+            d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
+            d.rectangle([12 + dx, 5, 19 + dx, 7], fill=(56, 60, 68, 255))
+            d.rectangle([12 + dx, 10, 19 + dx, 12], fill=(56, 60, 68, 255))
+        elif frame == 2:
+            # Conspiratorial horizontal crimson wink slit
+            d.rectangle([12 + dx, 5, 19 + dx, 12], fill=(56, 60, 68, 255))
+            d.rectangle([12 + dx, 8, 19 + dx, 9], fill=(255, 58, 32, 255))
+            d.line([(14 + dx, 8), (17 + dx, 8)], fill=(255, 210, 160, 255))
+        else:
+            d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
+            d.point([(14 + dx, 7), (15 + dx, 7)], fill=(255, 238, 210, 255))
+    else:
+        d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
+        if mode in ("red_eye", "cooking", "open_trap", "overdrive"):
+            d.point([(14 + dx, 7)], fill=(255, 230, 210, 255))
     if mode == "destroyed":
         # Cracks & smoke
         d.line([(8, 5), (16, 11), (22, 8)], fill=(200, 220, 255, 180) if frame == 0 else (90, 90, 95, 220))
@@ -1648,6 +1722,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         ("open_trap", 2),
         ("overdrive", 2),
         ("destroyed", 2),
+        ("wink", 4),
     ]
     af_loops = []
     for mode, count in af_modes:
@@ -2836,6 +2911,96 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         is_prop=True,
     )
 
+    # --- Pillar 2 Views (appended AFTER vTvStatic so View IDs 1..18 remain unchanged!) ---
+    def build_idle_view(name, draw_fn):
+        loops = []
+        for facing in ("down", "left", "right", "up"):
+            frames = []
+            for fi in range(4):
+                frames.append(add_spr(f"{name}_{facing}_{fi}.png", draw_fn(facing, fi), is_char=True))
+            loops.append(frames)
+        manifest["views"].append({"name": name, "loops": loops})
+
+    build_idle_view("vAdriaIdle", lambda f, i: draw_adria(f, 0, 0, False, False, blink=(i == 1), sweat=0))
+    build_idle_view("vAdriaSingedIdle", lambda f, i: draw_adria(f, 0, 0, True, False, blink=(i == 1), sweat=0))
+    build_idle_view("vAdriaSweatIdle", lambda f, i: draw_adria(f, 0, 0, True, False, blink=(i == 2), sweat=(i % 3) + 1))
+    build_idle_view("vEliottIdle", lambda f, i: draw_eliott(f, 0, 0, False, False, False, blink=(i == 1), holding_mic=False))
+    build_char_view("vEliottMicWalk", lambda f, s, t: draw_eliott(f, s, t, False, False, False, blink=False, holding_mic=True))
+
+    # Electric blue short-circuit sparks (Act 3.3 pot smash, 4 frames 64x56)
+    spark_frames = []
+    rng_sp = np.random.default_rng(3140)
+    for sf in range(4):
+        sim = Image.new("RGBA", (64, 56), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sim)
+        for _ in range(5):
+            ang = rng_sp.uniform(0, 6.28)
+            r0 = rng_sp.uniform(4, 12)
+            r1 = rng_sp.uniform(18, 29)
+            x0, y0 = int(32 + np.cos(ang) * r0), int(28 + np.sin(ang) * r0)
+            xm, ym = int(32 + np.cos(ang + rng_sp.uniform(-0.4, 0.4)) * ((r0 + r1) * 0.5)), int(28 + np.sin(ang + rng_sp.uniform(-0.4, 0.4)) * ((r0 + r1) * 0.5))
+            x1, y1 = int(32 + np.cos(ang) * r1), int(28 + np.sin(ang) * r1)
+            sd.line([(x0, y0), (xm, ym), (x1, y1)], fill=(70, 190, 255, 220), width=3)
+            sd.line([(x0, y0), (xm, ym), (x1, y1)], fill=(235, 252, 255, 255), width=1)
+        for _ in range(8):
+            px, py = int(rng_sp.integers(8, 56)), int(rng_sp.integers(6, 50))
+            col = (255, 240, 160, 245) if rng_sp.random() < 0.3 else (120, 224, 255, 240)
+            sd.rectangle([px, py, px + 1, py + 1], fill=col)
+        spark_frames.append(add_spr(f"fx_electric_sparks_{sf}.png", sim, is_prop=True))
+    props["electricSparks0"] = spark_frames[0]
+    manifest["views"].append({"name": "vElectricSparks", "loops": [spark_frames]})
+
+    # Terrace twinkling night stars (4 frames 480x72, left/center sky avoiding kitchen doorway)
+    star_coords = [
+        (24, 12), (56, 28), (82, 9), (112, 22), (138, 14), (164, 34),
+        (192, 10), (218, 26), (242, 15), (274, 8), (298, 29), (326, 13),
+        (352, 24), (44, 42), (96, 38), (150, 46), (206, 40), (260, 44),
+        (314, 39), (344, 48), (68, 18), (176, 19), (284, 20), (366, 11),
+    ]
+    star_frames = []
+    for stf in range(4):
+        stm = Image.new("RGBA", (480, 72), (0, 0, 0, 0))
+        std = ImageDraw.Draw(stm)
+        for idx, (sx, sy) in enumerate(star_coords):
+            phase = (idx + stf) % 4
+            if phase == 0:
+                std.point([(sx, sy)], fill=(255, 252, 236, 240))
+                std.point([(sx - 1, sy), (sx + 1, sy), (sx, sy - 1), (sx, sy + 1)], fill=(180, 206, 255, 165))
+            elif phase == 1:
+                std.point([(sx, sy)], fill=(228, 236, 255, 190))
+            elif phase == 2:
+                std.point([(sx, sy)], fill=(176, 196, 232, 110))
+        star_frames.append(add_spr(f"fx_terrace_stars_{stf}.png", stm, is_prop=True))
+    props["terraceStars0"] = star_frames[0]
+    manifest["views"].append({"name": "vTerraceStars", "loops": [star_frames]})
+
+    # Distant Palma morning swifts gliding across the Terrace sky (4 frames 64x24)
+    bird_frames = []
+    wing_dy = [-2, 0, 2, 0]
+    bird_offsets = [(8, 8), (28, 13), (48, 6)]
+    for bf in range(4):
+        bim = Image.new("RGBA", (64, 24), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(bim)
+        for bidx, (bx, by) in enumerate(bird_offsets):
+            wy = wing_dy[(bf + bidx) % 4]
+            bd.line([(bx - 4, by + wy), (bx, by), (bx + 4, by + wy)], fill=(52, 62, 82, 225), width=1)
+            bd.point([(bx, by + 1)], fill=(38, 46, 64, 235))
+        bird_frames.append(add_spr(f"fx_terrace_birds_{bf}.png", bim, is_prop=True))
+    props["terraceBirds0"] = bird_frames[0]
+    manifest["views"].append({"name": "vTerraceBirds", "loops": [bird_frames]})
+
+    # Act 3 thermal red-orange perimeter heat vignette (480x188 RGBA, transparent center)
+    yy, xx = np.mgrid[0:188, 0:480]
+    dist_x = np.minimum(xx, 479 - xx) / 36.0
+    dist_y = np.minimum(yy, 187 - yy) / 28.0
+    edge = 1.0 - np.clip(np.minimum(dist_x, dist_y), 0.0, 1.0)
+    vign = np.zeros((188, 480, 4), dtype=np.uint8)
+    vign[:, :, 0] = 235
+    vign[:, :, 1] = np.clip(42 + (1.0 - edge) * 32, 0, 255).astype(np.uint8)
+    vign[:, :, 2] = 18
+    vign[:, :, 3] = np.clip((edge ** 1.7) * 165.0, 0, 165).astype(np.uint8)
+    props["heatVignette"] = add_spr("fx_heat_vignette.png", Image.fromarray(vign, "RGBA"), is_prop=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -2905,6 +3070,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oConvectionVortex", "x": 84, "y": 104, "sprite": props["convectionVortex0"], "visible": False, "clickable": False},
                 {"name": "oVortexPage1", "x": 200, "y": 76, "sprite": props["vortexPage0"], "visible": False, "clickable": False},
                 {"name": "oVortexPage2", "x": 160, "y": 64, "sprite": props["vortexPage0"], "visible": False, "clickable": False},
+                {"name": "oElectricSparks", "x": 150, "y": 74, "sprite": props["electricSparks0"], "visible": False, "clickable": False},
+                {"name": "oHeatVignette", "x": 0, "y": 187, "sprite": props["heatVignette"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -2958,6 +3125,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oTrashLed", "x": 38, "y": 134, "sprite": props["trashLed"], "visible": False, "clickable": False},
                 {"name": "oSobrassadaPlate", "x": 276, "y": 96, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
                 {"name": "oDoorSlidingClosed", "x": 432, "y": 187, "sprite": props["doorTerraceSlidingClosed0"], "visible": True, "clickable": False},
+                {"name": "oTerraceStars", "x": 0, "y": 71, "sprite": props["terraceStars0"], "visible": False, "clickable": False},
+                {"name": "oTerraceBirds", "x": 80, "y": 46, "sprite": props["terraceBirds0"], "visible": False, "clickable": False},
             ],
         },
         {

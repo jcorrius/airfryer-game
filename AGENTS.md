@@ -137,6 +137,7 @@ airfryer-game/
 12. **Transient `DynamicSprite` / `Overlay` lifecycle:** Allocate room-transient sprites (`room9.asc` credits, `room10.asc` chapter cards) via `AllocTransientSprite()` / `ShowTransientOverlay()` and exit the game exclusively through `SafeQuitGame()` (never raw `QuitGame(0)`). Otherwise AGS writes `Dynamic sprite N was never deleted` into `warnings.log`, which fails `tools/playtest.py`.
 13. **GUI input & `[` line-break safety:** Keep `GUIHandleOnlyLeftMouseButton=True` in `Game.agf` (prevents right-clicking GUI buttons from triggering them) and `Clickable=False` on `gHudTemp` (so top-right playfield clicks pass through). Never place literal `[` characters in localized UI/credits strings — AGS interprets `[` as a forced line break (enforced by `tools/compile_locales.py --check`).
 14. **`ShakeScreenBackground(delay, amount, length)` requires `delay >= 2`:** Passing `delay < 2` throws a fatal AGS 3.6.3 runtime error (`invalid delay parameter`). Never hide engine API calls behind `!Playtest_IsActive()` so `tools/playtest.py` exercises every live code path.
+15. **Never call `Character.SetIdleView()` while `LockView()` is active:** AGS 3.6.3 emits `[WARN] SetCharacterIdle called while character view locked with SetCharacterView; idle ignored` into `warnings.log`, which fails `tools/playtest.py`. Skip `SetIdleView()` on locked branches (`gFlags.eliottTrapped`, `eEndingCyborgB`) inside `UpdateCharacterViews()`.
 
 ---
 
