@@ -94,7 +94,7 @@
       <UseOldCustomDialogOptionsAPI>False</UseOldCustomDialogOptionsAPI>
       <UseOldKeyboardHandling>False</UseOldKeyboardHandling>
       <UseOldVoiceClipNaming>False</UseOldVoiceClipNaming>
-      <Version>0.1.1.0</Version>
+      <Version>0.2.0.0</Version>
       <WalkInLookMode>False</WalkInLookMode>
       <WhenInterfaceDisabled>GreyOut</WhenInterfaceDisabled>
     </Settings>
@@ -1687,7 +1687,7 @@
                 <PaddingY>0</PaddingY>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text>v0.1.1</Text>
+                <Text>v0.2.0</Text>
                 <TextAlignment>TopRight</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
@@ -2014,7 +2014,7 @@
                 <PaddingY>0</PaddingY>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text>v0.1.1</Text>
+                <Text>v0.2.0</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
@@ -3338,7 +3338,7 @@
                 <PaddingY>0</PaddingY>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text>v0.1.1</Text>
+                <Text>v0.2.0</Text>
                 <TextAlignment>TopRight</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>

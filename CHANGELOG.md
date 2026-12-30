@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 - **Act 3 camera flash effect for Wallapop evidence photo:** Added `FlashCameraPlayfield()` using the centralized transient `DynamicSprite`/`Overlay` helpers to flash pure white across the `480×188` playfield with a smooth transparency fade-out, paired with Adrià facing the Airfryer and a shutter `CLAC!` before the Wallapop ding (`GameState.ash/.asc`, `room3.asc`).
 - **Kitchen exit hint before closing the terrace door (end of Act 2 / pre-Act 3):** Added localized `dlg.act2_need_close_terrace` across all 4 languages (`447` → `448` keys per language) so trying to exit into the Hallway while the Airfryer sits on the Terrace with the sliding door still open hints not to leave it open all night, plus a regression check in `tools/playtest.py` (`room3.asc`, `locales/*.json`, `tools/playtest.py`).
@@ -176,6 +178,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Topical LucasArts-style scrolling credits (`locales/credits.json`, `room9.asc`):** 17 story-flavored roles in all 4 languages with centralized placeholder names, hold-to-fast-forward/skip controls, and interactive Wallapop 1–5 star post-credits `PING!` gag.
 - **Cross-platform build & release pipeline:** `tools/AgsProjectSync.cs`, `tools/compile_locales.py`, `tools/build.py`, `tools/package_windows.py` (`AttachDataToExe=True` producing `AIRFRYER-Windows.zip` and `AIRFRYER-Linux-Data.zip`), `.github/workflows/release.yml`, `AGENTS.md`, and `README.md`.
 
-[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jcorrius/airfryer-game/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/jcorrius/airfryer-game/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jcorrius/airfryer-game/releases/tag/v0.1.0
