@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Subtler cockroach-bait hints (Act 2 Night / Puzzle 2.2):** Softened `act2_roach_hint` and `act2_roach_af_hint` across all 4 languages so they nudge players toward luring the cockroach into the open basket without naming the toy croquette or spelling out the `USE ... WITH ...` verb syntax (`locales/*.json`).
 
 ### Fixed
+- **Fatal Act 3 convection vortex crash (`ShakeScreenBackground: invalid delay parameter`):** Changed `ShakeScreenBackground(1, 2, 5)` to `ShakeScreenBackground(2, 2, 6)` in `room3.asc` (AGS 3.6.3 requires `delay >= 2`) and removed the `!Playtest_IsActive()` guard so `tools/playtest.py` actively exercises the micro-rumble during the climax; recorded invariant #14 in `AGENTS.md` (`room3.asc`, `AGENTS.md`).
 - **4-bug Round 7 input, state & locale polish fixes:**
   - Fixed right-click smart `LOOK AT` in the playfield by deferring `gCurrentVerb` / `gRightClickLook` restoration until the next tick (`FinishRightClickLook()` in `VerbUI.ash/.asc` + `GlobalScript.asc:repeatedly_execute()`) so AGS's queued `RunInteraction()` executes with `eVerbLookAt` instead of walking through open doors or running the previous verb; added `RCLICK` regression checks in `tools/playtest.py`.
   - Added early-return `if (target == gActiveCharacter) return;` in `SwitchActiveCharacter()` (`GameState.asc`) so clicking the active portrait never desyncs `gPendingItem` vs. `player.ActiveInventory` or plays a stray UI click in Act 3.

@@ -136,6 +136,7 @@ airfryer-game/
 11. **`RunInteraction()` is deferred, not synchronous:** `Character`/`Object`/`Hotspot.RunInteraction()` queues execution until *after* `on_mouse_click()` returns. Never mutate and synchronously restore `gCurrentVerb` or `gRightClickLook` in the same click handler; defer restoration to `GlobalScript.asc:repeatedly_execute()` via `FinishRightClickLook()` / `gClearPendingNextTick`.
 12. **Transient `DynamicSprite` / `Overlay` lifecycle:** Allocate room-transient sprites (`room9.asc` credits, `room10.asc` chapter cards) via `AllocTransientSprite()` / `ShowTransientOverlay()` and exit the game exclusively through `SafeQuitGame()` (never raw `QuitGame(0)`). Otherwise AGS writes `Dynamic sprite N was never deleted` into `warnings.log`, which fails `tools/playtest.py`.
 13. **GUI input & `[` line-break safety:** Keep `GUIHandleOnlyLeftMouseButton=True` in `Game.agf` (prevents right-clicking GUI buttons from triggering them) and `Clickable=False` on `gHudTemp` (so top-right playfield clicks pass through). Never place literal `[` characters in localized UI/credits strings — AGS interprets `[` as a forced line break (enforced by `tools/compile_locales.py --check`).
+14. **`ShakeScreenBackground(delay, amount, length)` requires `delay >= 2`:** Passing `delay < 2` throws a fatal AGS 3.6.3 runtime error (`invalid delay parameter`). Never hide engine API calls behind `!Playtest_IsActive()` so `tools/playtest.py` exercises every live code path.
 
 ---
 
