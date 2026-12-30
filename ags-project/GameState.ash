@@ -136,4 +136,5 @@ import void CleanupTransientSprites();
 import DynamicSprite* AllocTransientSprite(int width, int height);
 import void ShowTransientOverlay(int x, int y);
 import void MoveTransientOverlayY(int y);
+import void FlashCameraPlayfield();
 import void SafeQuitGame();
