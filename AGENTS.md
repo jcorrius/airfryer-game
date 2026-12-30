@@ -62,7 +62,7 @@ airfryer-game/
 │   ├── backgrounds/            # 480x270 canvases (top 480x188 playfield) + lighting variants
 │   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
 │   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
-│   ├── items/                  # 18 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png & item_wrapped_airfryer.png)
+│   ├── items/                  # 18 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png, item_wrapped_airfryer.png & alt item_wrapped_airfryer_towel.png, item_wet_towel.png)
 │   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, hud_temp_bg)
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
 ├── video/                      # ending_a.ogv, ending_b.ogv, README.md — 480x272 Ogg Theora shock-ending stings
@@ -70,7 +70,7 @@ airfryer-game/
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 448 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 452 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package

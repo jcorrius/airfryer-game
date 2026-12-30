@@ -84,6 +84,7 @@
     "croquettes": "Frozen croquettes",
     "kitchen_cloth": "Kitchen cloth",
     "wet_cloth": "Wet kitchen cloth",
+    "wet_towel": "Wet bath towel",
     "toy_goku": "Son Goku figure",
     "toy_batman": "Batman figure",
     "toy_red_car": "Red toy car",
@@ -97,7 +98,8 @@
     "pot_with_water": "Pot with cold water",
     "sobrassada_toast": "Bread with sobrassada",
     "rubber_chicken": "Rubber chicken with a pulley",
-    "wrapped_airfryer": "Airfryer dressed in a kitchen cloth"
+    "wrapped_airfryer": "Airfryer dressed in a kitchen cloth",
+    "wrapped_airfryer_towel": "Airfryer dressed in a bath towel"
   },
   "hotspots": {
     "kitchen_hallway_door": "Hallway door",
@@ -226,6 +228,7 @@
     "act3_latch_hot": "Glowing red-hot! It won't budge until I shut this monster down!",
     "act3_pull_bare_fail": "Too hot to touch bare-handed or dry! I need something soaked in cold water first!",
     "act3_wet_cloth_ok": "Soaked in ice-cold water! Now I can pull Eliott free!",
+    "act3_wet_towel_ok": "Soaked in ice-cold water! Now I can pull Eliott free!",
     "act3_rescue_ok": "Hold on, Eliott! ...Gotcha!! You okay?!",
     "act3_climax_eliott": "Dad, dad... it's frying me...",
     "act3_button_mash": "Stop it, damn it! Eco mode! Defrost mode! Where's the emergency switch?!",
@@ -423,6 +426,7 @@
     "act2_roach_af_hint": "The basket's hanging wide open like a mousetrap... Just missing something tempting inside to lure that bug in.",
     "act3_hallway_focus_kitchen": "No time for that! That red glow and heat are coming straight from the kitchen!",
     "look_wrapped_airfryer": "The cursed airfryer dressed in a kitchen cloth like a radioactive baby. Let's set it down on the terrace table before it burns through!",
+    "look_wrapped_airfryer_towel": "The cursed airfryer dressed in a thick bath towel like a radioactive baby. Let's set it down on the terrace table before it burns through!",
     "look_screwdriver": "A classic red-handled flathead screwdriver. Essential for DIY—and for prying open shady appliances.",
     "gag_comics_vibora": "Original 'El Víbora' issues! Max's 'Peter Pank', Nazario's 'Anarcoma', and Gallardo's 'Makoki'. Pure Barcelona underground gold.",
     "gag_comics_ibanez": "Francisco Ibáñez classics—'Mortadelo y Filemón' and '13, Rue del Percebe'! At least Professor Bacterio's inventions never haunted our kitchen.",

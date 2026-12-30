@@ -994,6 +994,13 @@ def draw_item_icon(name):
         d.line([(10, 6), (10, 18)], fill=(130, 72, 92, 255), width=2)
         d.line([(20, 6), (20, 18)], fill=(130, 72, 92, 255), width=2)
         d.point([(13, 21), (19, 22), (25, 20)], fill=(96, 178, 255, 255))
+    elif name == "wet_towel":
+        # Waterlogged folded coral-indigo bath towel matching item_bathroom_towel.png
+        d.rounded_rectangle([6, 5, 25, 19], radius=3, fill=(156, 108, 126, 255), outline=ol)
+        d.line([(8, 10), (23, 10)], fill=(114, 72, 92, 255), width=2)
+        d.line([(8, 15), (23, 15)], fill=(114, 72, 92, 255), width=2)
+        d.line([(9, 6), (22, 6)], fill=(182, 214, 240, 255), width=1)
+        d.point([(11, 21), (17, 22), (23, 20)], fill=(96, 178, 255, 255))
     elif name == "toy_goku":
         d.rectangle([12, 8, 19, 18], fill=(236, 118, 32, 255), outline=ol)
         d.rectangle([12, 4, 19, 9], fill=(240, 198, 160, 255), outline=ol)
@@ -1154,6 +1161,30 @@ def draw_item_icon(name):
         # Subtle dark hem shadow along bottom fold
         d.line([(5, 19), (26, 19)], fill=(186, 176, 162, 255), width=1)
         d.line([(7, 10), (24, 10)], fill=(250, 246, 238, 255), width=1)
+    elif name == "wrapped_airfryer_towel":
+        # Matte-black Airfryer dressed in the coral-terracotta horizontal-striped bath towel
+        body_col = (34, 36, 42, 255)
+        body_hi = (68, 74, 84, 255)
+        towel_bg = (214, 112, 84, 255)
+        band = (172, 78, 56, 255)
+        towel_hi = (236, 146, 118, 255)
+        towel_sh = (146, 62, 44, 255)
+        # Main rounded airfryer silhouette
+        d.rounded_rectangle([9, 2, 22, 21], radius=3, fill=body_col, outline=ol)
+        d.line([(11, 3), (20, 3)], fill=body_hi, width=1)
+        d.line([(10, 4), (10, 9)], fill=body_hi, width=1)
+        # Glowing crimson HAL-9000 eye peeking above the towel wrap
+        d.rectangle([14, 5, 17, 7], fill=(255, 52, 36, 255))
+        d.point([(15, 5)], fill=(255, 190, 170, 255))
+        # Folded thick towel corners tucked on left & right
+        d.rounded_rectangle([4, 11, 7, 15], radius=1, fill=towel_bg, outline=ol)
+        d.rounded_rectangle([24, 11, 27, 15], radius=1, fill=towel_bg, outline=ol)
+        # Thick coral bath towel draped snugly around lower/mid body with horizontal bands
+        d.polygon([(6, 9), (25, 9), (27, 20), (4, 20)], fill=towel_bg, outline=ol)
+        d.line([(6, 13), (25, 13)], fill=band, width=2)
+        d.line([(5, 17), (26, 17)], fill=band, width=2)
+        d.line([(7, 10), (24, 10)], fill=towel_hi, width=1)
+        d.line([(5, 19), (26, 19)], fill=towel_sh, width=1)
     return img
 
 
@@ -2652,6 +2683,22 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     pa[:, :, 3] = np.array(fmask)
     props["frameStraight"] = add_spr("patch_living_frame_straight.png", Image.fromarray(pa, "RGBA"), alpha=True, is_patch=True)
 
+    item_sids = {it["scriptName"]: it["spriteId"] for it in manifest["items"]}
+    props["itemWrappedAirfryerCloth"] = item_sids["iWrappedAirfryer"]
+    props["itemWrappedAirfryerTowel"] = add_spr(
+        "item_wrapped_airfryer_towel.png",
+        draw_item_icon("wrapped_airfryer_towel"),
+        subdir="items",
+        is_prop=True,
+    )
+    props["itemWetCloth"] = item_sids["iWetCloth"]
+    props["itemWetTowel"] = add_spr(
+        "item_wet_towel.png",
+        draw_item_icon("wet_towel"),
+        subdir="items",
+        is_prop=True,
+    )
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -2924,6 +2971,10 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_FREEZER_OPEN_2 {manifest['props']['freezerOpen2']}",
         f"#define SPR_FREEZER_OPEN_3 {manifest['props']['freezerOpen3']}",
         f"#define SPR_FREEZER_OPEN_4 {manifest['props']['freezerOpen4']}",
+        f"#define SPR_ITEM_WRAPPED_AIRFRYER_CLOTH {manifest['props']['itemWrappedAirfryerCloth']}",
+        f"#define SPR_ITEM_WRAPPED_AIRFRYER_TOWEL {manifest['props']['itemWrappedAirfryerTowel']}",
+        f"#define SPR_ITEM_WET_CLOTH {manifest['props']['itemWetCloth']}",
+        f"#define SPR_ITEM_WET_TOWEL {manifest['props']['itemWetTowel']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):

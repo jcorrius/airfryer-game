@@ -84,6 +84,7 @@
     "croquettes": "Croquetes congelades",
     "kitchen_cloth": "Drap de cuina",
     "wet_cloth": "Drap mullat",
+    "wet_towel": "Tovallola mullada",
     "toy_goku": "Figura de Son Goku",
     "toy_batman": "Figura de Batman",
     "toy_red_car": "Cotxe de joguina vermell",
@@ -97,7 +98,8 @@
     "pot_with_water": "Olla amb aigua freda",
     "sobrassada_toast": "Pa amb sobrassada",
     "rubber_chicken": "Pollastre de goma amb politja",
-    "wrapped_airfryer": "Airfryer vestida amb un drap de cuina"
+    "wrapped_airfryer": "Airfryer vestida amb un drap de cuina",
+    "wrapped_airfryer_towel": "Airfryer vestida amb una tovallola"
   },
   "hotspots": {
     "kitchen_hallway_door": "Porta del passadís",
@@ -226,6 +228,7 @@
     "act3_latch_hot": "Crema al roig viu! No s'obrirà fins que aturi aquesta bèstia!",
     "act3_pull_bare_fail": "Crema massa per tocar-ho a pèl o en sec! Necessito alguna cosa ben xopa d'aigua freda!",
     "act3_wet_cloth_ok": "Xop d'aigua freda! Ara podré treure el braç de l'Eliott!",
+    "act3_wet_towel_ok": "Xopa d'aigua freda! Ara podré treure el braç de l'Eliott!",
     "act3_rescue_ok": "Aguanta, Eliott! ...Fora!! Estàs bé?!",
     "act3_climax_eliott": "Papa, papa... m'està fregint...",
     "act3_button_mash": "Para ja, collons! Mode eco! Mode descongelar! A Barcelona això té un interruptor general!",
@@ -423,6 +426,7 @@
     "act2_roach_af_hint": "La cistella penja ben oberta com una ratera... Només hi falta alguna cosa temptadora a dins per atreure la panerola.",
     "act3_hallway_focus_kitchen": "No hi ha temps per això! Aquesta llum vermella i aquesta calor surten de la cuina!",
     "look_wrapped_airfryer": "L'airfryer maleïda vestida amb un drap de cuina com un nadó radioactiu. Deixem-la a la taula de la terrassa abans que em cremi!",
+    "look_wrapped_airfryer_towel": "L'airfryer maleïda vestida amb la tovallola gruixuda com un nadó radioactiu. Deixem-la a la taula de la terrassa abans que em cremi!",
     "look_screwdriver": "Un tornavís pla clàssic de mànec vermell. Imprescindible per al bricolatge... i per obrir electrodomèstics sospitosos.",
     "gag_comics_vibora": "Números originals de 'El Víbora'! 'Peter Pank' d'en Max, 'Anarcoma' d'en Nazario i 'Makoki' d'en Gallardo. Or pur de l'underground barceloní.",
     "gag_comics_ibanez": "Clàssics de Francisco Ibáñez: 'Mortadelo i Filemó' i '13, Rue del Percebe'! Almenys els invents del professor Bacteri no empaitaven ningú per la cuina.",

@@ -97,6 +97,7 @@ import bool gCroquettesTaken;
 import bool gAirfryerPlugged;
 import bool gChickenTaken;
 import int gWrappedClothType;
+import int gWetClothType;
 import bool gFaucetRunning;
 import bool gTvOn;
 import bool gFrameStraightened;

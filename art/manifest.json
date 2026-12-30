@@ -1384,6 +1384,16 @@
       "id": 277,
       "file": "art/sprites/patch_living_frame_straight.png",
       "alpha": true
+    },
+    {
+      "id": 278,
+      "file": "art/items/item_wrapped_airfryer_towel.png",
+      "alpha": true
+    },
+    {
+      "id": 279,
+      "file": "art/items/item_wet_towel.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -1948,7 +1958,11 @@
     "faucetWater0": 259,
     "hallwayClock0": 263,
     "tvStatic0": 273,
-    "frameStraight": 277
+    "frameStraight": 277,
+    "itemWrappedAirfryerCloth": 45,
+    "itemWrappedAirfryerTowel": 278,
+    "itemWetCloth": 31,
+    "itemWetTowel": 279
   },
   "rooms": [
     {

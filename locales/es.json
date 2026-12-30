@@ -84,6 +84,7 @@
     "croquettes": "Croquetas congeladas",
     "kitchen_cloth": "Paño de cocina",
     "wet_cloth": "Paño mojado",
+    "wet_towel": "Toalla mojada",
     "toy_goku": "Figura de Son Goku",
     "toy_batman": "Figura de Batman",
     "toy_red_car": "Coche de juguete rojo",
@@ -97,7 +98,8 @@
     "pot_with_water": "Olla con agua fría",
     "sobrassada_toast": "Pan con sobrasada",
     "rubber_chicken": "Pollo de goma con polea",
-    "wrapped_airfryer": "Airfryer vestida con un paño de cocina"
+    "wrapped_airfryer": "Airfryer vestida con un paño de cocina",
+    "wrapped_airfryer_towel": "Airfryer vestida con una toalla"
   },
   "hotspots": {
     "kitchen_hallway_door": "Puerta del pasillo",
@@ -226,6 +228,7 @@
     "act3_latch_hot": "¡Arde al rojo vivo! No se abrirá hasta que pare a esta bestia.",
     "act3_pull_bare_fail": "¡Quema demasiado para tocarlo a pelo o en seco! ¡Necesito algo bien empapado en agua fría!",
     "act3_wet_cloth_ok": "¡Empapado de agua fría! ¡Ahora saco el brazo de Eliott!",
+    "act3_wet_towel_ok": "¡Empapada de agua fría! ¡Ahora saco el brazo de Eliott!",
     "act3_rescue_ok": "¡Aguanta, Eliott! ...¡Fuera! ¿Estás bien?",
     "act3_climax_eliott": "Papá, papá... me está friendo...",
     "act3_button_mash": "¡Para ya, joder! ¡Modo eco! ¡Modo descongelar! ¿No hay botón de emergencia?",
@@ -423,6 +426,7 @@
     "act2_roach_af_hint": "La cesta está abierta de par en par como una ratonera... Solo falta algo tentador dentro para atraer a la cucaracha.",
     "act3_hallway_focus_kitchen": "¡No hay tiempo para eso! ¡Esa luz roja y ese calor salen de la cocina!",
     "look_wrapped_airfryer": "La airfryer maldita vestida con un paño de cocina como un bebé radiactivo. ¡Dejémosla en la mesa de la terraza antes de que me queme!",
+    "look_wrapped_airfryer_towel": "La airfryer maldita vestida con la toalla gruesa como un bebé radiactivo. ¡Dejémosla en la mesa de la terraza antes de que me queme!",
     "look_screwdriver": "Un destornillador plano clásico de mango rojo. Imprescindible para el bricolaje... y para abrir electrodomésticos sospechosos.",
     "gag_comics_vibora": "¡Números originales de 'El Víbora'! 'Peter Pank' de Max, 'Anarcoma' de Nazario y 'Makoki' de Gallardo. Oro puro del underground barcelonés.",
     "gag_comics_ibanez": "¡Clásicos de Francisco Ibáñez: 'Mortadelo y Filemón' y '13, Rue del Percebe'! Al menos los inventos del profesor Bacterio no perseguían a nadie en la cocina.",
