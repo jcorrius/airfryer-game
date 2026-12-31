@@ -65,7 +65,11 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 128 140",  # Eliott (central defender proud-dad line!)
     "WAIT 2",
     "GUI 0 6",  # TALK TO
-    "CLICK 128 140",  # Eliott (hints yellow manual on table)
+    "CLICK 128 140",  # Eliott -> opens gTalkMenu!
+    "WAIT 2",
+    "GUI 12 0",  # 1. What should we do now? (hints yellow manual on table)
+    "WAIT 2",
+    "GUI 12 3",  # 4. Never mind (closes gTalkMenu)
     "WAIT 2",
     "# Puzzle 1.1: Pick up manual (oManual at 130,62 bottom-left) & test real screen-coord inventory clicks",
     "GUI 0 4",  # PICK UP
@@ -91,6 +95,19 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 128 140",  # Eliott
     "WAIT 4",
     "LOG_STATE after_p11",
+    "# Topic-based TALK TO father-son dialogue menu (GUI 12: gTalkMenu)",
+    "GUI 0 6",  # TALK TO
+    "CLICK 128 140",  # Eliott -> opens gTalkMenu!
+    "WAIT 2",
+    "SNAP 03h_talk_menu",
+    "GUI 12 0",  # 1. What should we do now? (hint)
+    "WAIT 2",
+    "GUI 12 1",  # 2. Family banter (football / central defender!)
+    "WAIT 2",
+    "GUI 12 2",  # 3. Airfryer theory (Act 1)
+    "WAIT 2",
+    "GUI 12 3",  # 4. Never mind (closes gTalkMenu)
+    "WAIT 2",
     "# Puzzle 1.2: Open freezer (246..290, 2..38), inspect broth/peas, take croquettes, close, PLUG IN cord & cook!",
     "GUI 0 2",  # OPEN
     "CLICK 266 20",  # hFreezer -> swings open!
@@ -121,8 +138,8 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 9",  # PULL
     "CLICK 237 47",
     "WAIT 4",
-    "CLICK 430 68",  # hHallwayDoor -> triggers PING! and Act 2!",
-    "WAIT 6",
+    "CLICK 430 68",  # hHallwayDoor -> Act 1 Hallway night beat (Room 4) -> Chapter 2 -> Living Room (Room 7)!
+    "WAIT 10",
     "LOG_STATE act2_start",
     "ASSERT_ACT 2",
     "ASSERT_ROOM 7",
@@ -147,6 +164,10 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 7",  # USE
     "CLICK 406 118",  # hVhsPlayer -> ch 2 Pixies Live Concert!
     "WAIT 4",
+    "GUI 0 7",  # USE
+    "INV 10",   # iScrewdriver
+    "CLICK 406 118",  # hVhsPlayer -> Pixies tape joke combo!
+    "WAIT 2",
     "GUI 0 7",  # USE
     "INV 10",   # iScrewdriver
     "CLICK 298 48",  # hCrookedFrame -> straightened!
@@ -193,6 +214,10 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 4",  # PICK UP
     "CLICK 114 112",  # pick Mic back up again
     "WAIT 3",
+    "GUI 0 7",  # USE
+    "INV 9",    # iMicPlush
+    "CLICK 220 44",  # hDbzPoster -> Super Saiyan orange yarn joke!
+    "WAIT 2",
     "GUI 0 1",  # GO TO
     "DBLCLICK 46 90",  # double-click open door back to Hallway (instant exit!)
     "WAIT 4",
@@ -226,6 +251,15 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 1",  # GO TO
     "CLICK 436 90",  # back to Hallway
     "WAIT 4",
+    "# Verify bespoke rubber chicken + slipper hallway poster combos",
+    "GUI 0 7",  # USE
+    "INV 17",   # iRubberChicken
+    "CLICK 126 75",  # hPoster2001
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "INV 11",   # iSlipper
+    "CLICK 126 75",  # hPoster2001
+    "WAIT 2",
     "# Return to Kitchen (door_kitchen 160..222, 56..148)",
     "CLICK 190 100",
     "WAIT 4",
@@ -377,7 +411,11 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 140 90",  # hPottedPlants
     "WAIT 2",
     "GUI 0 6",  # TALK TO
-    "CLICK 316 140",  # Eliott -> short horror movie Easter egg!
+    "CLICK 316 140",  # Eliott -> opens gTalkMenu!
+    "WAIT 2",
+    "GUI 12 0",  # 1. What should we do now? (short horror movie Easter egg!)
+    "WAIT 2",
+    "GUI 12 3",  # 4. Never mind (closes gTalkMenu)
     "WAIT 2",
     "# Save slot 2 for Ending B check!",
     "SAVE 2",

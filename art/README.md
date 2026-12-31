@@ -51,6 +51,8 @@ Keep **RGBA 32-bit PNG** with transparent background and run `python3 tools/buil
 - **Character Switch Portraits (`art/ui/`, 28×28 px):**
   - `portrait_adria_on.png`, `portrait_adria_off.png`
   - `portrait_eliott_on.png`, `portrait_eliott_off.png`
+- **Brushed-Steel Dialogue Topic Menu (`art/ui/`):**
+  - `talk_menu_bg.png` (480×82 px), `talk_btn_idle.png` (460×17 px), `talk_btn_hover.png` (460×17 px)
 
 ### 3. Replace Props, FX, Items & UI
 - **Airfryer & Props (`art/sprites/`):** `airfryer_{off,red_eye,cooking,open_trap,overdrive,destroyed,wink}_*.png`, `fx_menu_airfryer_{0..3}.png`, `fx_kitchen_curtain_{0..3}.png`, `fx_shelf_mugs_{0..3}.png`, `prop_cable_unplugged.png`, `prop_cable_plugged.png`, `prop_wall_outlet.png`, `prop_scorch_marks.png`, `prop_cockroach_{0,1}.png`, `prop_red_hot_latch.png`, `fx_steam_cloud.png`, `fx_electric_sparks_{0..3}.png`, `fx_heat_vignette.png`, `fx_terrace_stars_{0..3}.png`, `fx_terrace_birds_{0..3}.png`, `fx_trash_led.png`, `prop_manual.png`, `prop_mic_plush.png` *(TV3 Mic puppet plushie)*, `prop_slipper.png`, `prop_sobrassada.png`, `prop_croquettes.png`, `prop_flying_manual.png`, `flying_manual_{0..7}.png`, `convection_vortex_{0..5}.png`, `vortex_page_{0..5}.png`, `faucet_water_{0..3}.png`, `hallway_clock*_{0,1}.png`, `tv_{static,plats,pixies,vegeta,hal}_{0..3}.png`, `fx_tv_glow_{blue,red}.png`, `patch_living_frame_straight.png`, `title_melt_{00..11}.png` (320×90 px).

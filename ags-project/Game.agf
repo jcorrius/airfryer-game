@@ -4026,6 +4026,197 @@
             </NormalGUI>
             <Controls />
           </GUIMain>
+          <GUIMain>
+            <NormalGUI>
+              <BackgroundColor>0</BackgroundColor>
+              <BackgroundImage>467</BackgroundImage>
+              <BorderColor>0</BorderColor>
+              <Clickable>True</Clickable>
+              <Height>82</Height>
+              <ID>12</ID>
+              <Left>0</Left>
+              <Name>gTalkMenu</Name>
+              <OnClick />
+              <PopupStyle>Normal</PopupStyle>
+              <PopupYPos>0</PopupYPos>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Top>188</Top>
+              <Transparency>0</Transparency>
+              <Visible>False</Visible>
+              <Width>480</Width>
+              <ZOrder>12</ZOrder>
+            </NormalGUI>
+            <Controls>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>17</Height>
+                <ID>0</ID>
+                <Image>468</Image>
+                <Left>10</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>469</MouseoverImage>
+                <Name>btnTalkOpt1</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>469</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleLeft</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>5</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>460</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>0</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>17</Height>
+                <ID>1</ID>
+                <Image>468</Image>
+                <Left>10</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>469</MouseoverImage>
+                <Name>btnTalkOpt2</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>469</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleLeft</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>23</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>460</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>1</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>17</Height>
+                <ID>2</ID>
+                <Image>468</Image>
+                <Left>10</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>469</MouseoverImage>
+                <Name>btnTalkOpt3</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>469</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleLeft</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>41</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>460</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>2</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>17</Height>
+                <ID>3</ID>
+                <Image>468</Image>
+                <Left>10</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>469</MouseoverImage>
+                <Name>btnTalkOpt4</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>469</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleLeft</TextAlignment>
+                <TextColor>48631</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>59</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>460</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>3</ZOrder>
+              </GUIButton>
+            </Controls>
+          </GUIMain>
         </GUIs>
       </GUIFolder>
     </GUIs>
@@ -12605,6 +12796,54 @@
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
               <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="467" Width="480" Height="82" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\talk_menu_bg.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>82</ImportHeight>
+              <ImportWidth>480</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="468" Width="460" Height="17" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\talk_btn_idle.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>17</ImportHeight>
+              <ImportWidth>460</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="469" Width="460" Height="17" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\talk_btn_hover.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>17</ImportHeight>
+              <ImportWidth>460</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
         </Sprites>

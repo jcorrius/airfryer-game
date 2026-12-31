@@ -120,15 +120,15 @@ class AgsProjectSync {
         return BuildGuiButton(id, name, left, top, w, h, font, color, text, image, 0, 0, onClick);
     }
 
-    static string BuildGuiButton(int id, string name, int left, int top, int w, int h, int font, int color, string text, int image, int hoverImage, int pushedImage, string onClick) {
+    static string BuildGuiButton(int id, string name, int left, int top, int w, int h, int font, int color, string text, int image, int hoverImage, int pushedImage, string onClick, string align = "MiddleCenter") {
         return string.Format(
             "<GUIButton><ClickAction>RunScript</ClickAction><Clickable>True</Clickable><ClipImage>False</ClipImage>" +
             "<Enabled>True</Enabled><Font>{6}</Font><Height>{5}</Height><ID>{0}</ID><Image>{9}</Image>" +
             "<Left>{2}</Left><Locked>False</Locked><MouseoverImage>{11}</MouseoverImage><Name>{1}</Name>" +
             "<NewModeNumber>0</NewModeNumber><OnClick>{10}</OnClick><PushedImage>{12}</PushedImage>" +
-            "<Text xml:space=\"preserve\">{8}</Text><TextAlignment>MiddleCenter</TextAlignment>" +
+            "<Text xml:space=\"preserve\">{8}</Text><TextAlignment>{13}</TextAlignment>" +
             "<TextColor>{7}</TextColor><Top>{3}</Top><Visible>True</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></GUIButton>",
-            id, Esc(name), left, top, w, h, font, color, Esc(text), image, Esc(onClick), hoverImage, pushedImage
+            id, Esc(name), left, top, w, h, font, color, Esc(text), image, Esc(onClick), hoverImage, pushedImage, align
         );
     }
 
@@ -546,6 +546,9 @@ class AgsProjectSync {
         int wallaBtnCloseHover = Convert.ToInt32(uiDict["wallaBtnCloseHover"]);
         int thumbEmpty = Convert.ToInt32(uiDict["thumbEmpty"]);
         int crtScanlines = Convert.ToInt32(uiDict["crtScanlines"]);
+        int talkMenuBg = Convert.ToInt32(uiDict["talkMenuBg"]);
+        int talkBtnIdle = Convert.ToInt32(uiDict["talkBtnIdle"]);
+        int talkBtnHover = Convert.ToInt32(uiDict["talkBtnHover"]);
         var guisSb = new StringBuilder();
 
         // GUI 0: gVerbBar (0,188,480,82)
@@ -665,6 +668,14 @@ class AgsProjectSync {
 
         // GUI 11: gScanlines (0,0,480,270 — optional non-clickable CRT scanline overlay)
         guisSb.Append(BuildNormalGui(11, "gScanlines", 0, 0, 480, 270, 0, 0, crtScanlines, false, "", false));
+
+        // GUI 12: gTalkMenu (0,188,480,82 — classic LucasArts topic-based father-son dialogue selector)
+        var tm = new StringBuilder();
+        tm.Append(BuildGuiButton(0, "btnTalkOpt1", 10, 5,  460, 17, 0, 65535, "", talkBtnIdle, talkBtnHover, talkBtnHover, "", "MiddleLeft"));
+        tm.Append(BuildGuiButton(1, "btnTalkOpt2", 10, 23, 460, 17, 0, 65535, "", talkBtnIdle, talkBtnHover, talkBtnHover, "", "MiddleLeft"));
+        tm.Append(BuildGuiButton(2, "btnTalkOpt3", 10, 41, 460, 17, 0, 65535, "", talkBtnIdle, talkBtnHover, talkBtnHover, "", "MiddleLeft"));
+        tm.Append(BuildGuiButton(3, "btnTalkOpt4", 10, 59, 460, 17, 0, 48631, "", talkBtnIdle, talkBtnHover, talkBtnHover, "", "MiddleLeft"));
+        guisSb.Append(BuildNormalGui(12, "gTalkMenu", 0, 188, 480, 82, 0, 0, talkMenuBg, false, tm.ToString()));
 
         SetSectionInnerXml(doc, "//Game/GUIs",
             "<GUIFolder Name=\"Main\"><SubFolders /><GUIs>" + guisSb.ToString() + "</GUIs></GUIFolder>");

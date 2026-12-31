@@ -307,6 +307,14 @@ def check_gui_text_fit(errors):
                 errors.append(f"Settings overflow [{l}]: {f0.getlength(s):.1f}px > 260px ({s!r})")
         if f0.getlength(u["autosave_readonly"]) > 260:
             errors.append(f"Auto-Save readonly overflow [{l}]: {f0.getlength(u['autosave_readonly']):.1f}px > 260px ({u['autosave_readonly']!r})")
+        for tk in (
+            "talk_topic_hint", "talk_topic_family_0", "talk_topic_family_1",
+            "talk_topic_family_2", "talk_topic_family_3", "talk_topic_family_3_pre",
+            "talk_topic_airfryer", "talk_topic_exit",
+        ):
+            tv = u[tk]
+            if f0.getlength(tv) > 444:
+                errors.append(f"Talk menu topic overflow [{l}] ui.{tk}: {f0.getlength(tv):.1f}px > 444px ({tv!r})")
         rooms = [v for k, v in u.items() if k.startswith("room_")]
         for rname in rooms:
             qs = f"{u['menu_slot']} 1: {u['quicksave_label']} - {rname}"

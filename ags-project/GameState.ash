@@ -74,6 +74,8 @@ import bool gWallapopPostCreditsMode;
 import bool gAct2LivingPlayed;
 import bool gAct2NightHallwayPlayed;
 import bool gAct3HallwayPlayed;
+import bool gAct1HallwayBeatPending;
+import int gTalkBanterIdx;
 import bool gAct1IntroPlayed;
 import bool gAct2NightPlayed;
 import bool gAct3IntroPlayed;

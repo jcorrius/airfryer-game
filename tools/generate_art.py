@@ -3323,6 +3323,33 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     crt_arr[:, :, 3] = np.clip(crt_arr[:, :, 3].astype(np.float32) + vig_c * 42.0, 0, 76).astype(np.uint8)
     manifest["ui"]["crtScanlines"] = add_spr("fx_scanlines.png", Image.fromarray(crt_arr, "RGBA"), subdir="ui", alpha=True)
 
+    # 7. Classic LucasArts topic-based TALK TO menu panel & buttons (appended strictly at end to keep IDs 1..466 stable)
+    talk_bg = Image.new("RGBA", (480, 82), (24, 28, 36, 255))
+    tbd = ImageDraw.Draw(talk_bg)
+    for ty in range(82):
+        tone = 26 + ((ty * 11) // 82) % 3
+        tbd.line([(0, ty), (479, ty)], fill=(tone, tone + 4, tone + 12, 255))
+    draw_bevel(tbd, 0, 0, 479, 81, (84, 96, 118, 255), (10, 12, 16, 255))
+    tbd.rectangle([6, 3, 473, 78], fill=(16, 20, 28, 255), outline=(46, 54, 70, 255))
+    tbd.line([(7, 4), (472, 4)], fill=(8, 10, 15, 255))
+    # Tiny amber & mint appliance LED corner pips matching verb_bar_bg
+    tbd.rectangle([2, 3, 4, 5], fill=(224, 156, 52, 255))
+    tbd.rectangle([475, 3, 477, 5], fill=(82, 242, 168, 255))
+    tbd.rectangle([2, 76, 4, 78], fill=(82, 242, 168, 255))
+    tbd.rectangle([475, 76, 477, 78], fill=(224, 156, 52, 255))
+    manifest["ui"]["talkMenuBg"] = add_spr("talk_menu_bg.png", talk_bg, subdir="ui", alpha=False)
+
+    tbtn_idle = Image.new("RGBA", (460, 17), (20, 24, 34, 255))
+    tid = ImageDraw.Draw(tbtn_idle)
+    tid.line([(0, 16), (459, 16)], fill=(36, 44, 60, 255))
+    manifest["ui"]["talkBtnIdle"] = add_spr("talk_btn_idle.png", tbtn_idle, subdir="ui", alpha=False)
+
+    tbtn_hover = Image.new("RGBA", (460, 17), (31, 43, 61, 255))
+    thd = ImageDraw.Draw(tbtn_hover)
+    thd.rectangle([0, 0, 459, 16], outline=(216, 168, 72, 255))
+    thd.rectangle([0, 0, 3, 16], fill=(238, 184, 76, 255))
+    manifest["ui"]["talkBtnHover"] = add_spr("talk_btn_hover.png", tbtn_hover, subdir="ui", alpha=False)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs

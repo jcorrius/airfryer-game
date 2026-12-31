@@ -2329,6 +2329,21 @@
       "id": 466,
       "file": "art/ui/fx_scanlines.png",
       "alpha": true
+    },
+    {
+      "id": 467,
+      "file": "art/ui/talk_menu_bg.png",
+      "alpha": false
+    },
+    {
+      "id": 468,
+      "file": "art/ui/talk_btn_idle.png",
+      "alpha": false
+    },
+    {
+      "id": 469,
+      "file": "art/ui/talk_btn_hover.png",
+      "alpha": false
     }
   ],
   "views": [
@@ -3161,7 +3176,10 @@
     "wallaBtnCloseIdle": 435,
     "wallaBtnCloseHover": 436,
     "thumbEmpty": 465,
-    "crtScanlines": 466
+    "crtScanlines": 466,
+    "talkMenuBg": 467,
+    "talkBtnIdle": 468,
+    "talkBtnHover": 469
   },
   "props": {
     "eliottTrapped": 158,

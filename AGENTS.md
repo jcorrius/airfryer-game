@@ -50,7 +50,7 @@ airfryer-game/
 │   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, gTvChannel, AirfryerState, GameFlags, StartChapterTransition, ShowHotspotHighlights, CleanupTransientSprites/SafeQuitGame
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
 │   ├── AirfryerLogic.ash/.asc  # Airfryer FSM visuals/audio & item examine logic
-│   ├── Menus.ash/.asc          # Two-screen startup (gLangSelect -> gMainMenu), ESC pause menu, room-named 6-slot Save/Load + Auto-Save slot 7 (btnSlotAuto), Settings (gSettings), F1 Help & Wallapop chat (gInfoOverlay), manual popup (gManualPopup), Wallapop review overlay
+│   ├── Menus.ash/.asc          # Two-screen startup (gLangSelect -> gMainMenu), ESC pause menu, room-named 6-slot Save/Load + Auto-Save slot 7 (btnSlotAuto), Settings (gSettings), topic-based father-son Talk menu (gTalkMenu, GUI 12), F1 Help & Wallapop chat (gInfoOverlay), manual popup (gManualPopup), Wallapop review overlay
 │   ├── PlaytestBot.ash/.asc    # Automated end-to-end playtest bridge (both endings + screenshots)
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
@@ -63,14 +63,14 @@ airfryer-game/
 │   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
 │   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
 │   ├── items/                  # 18 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png, item_wrapped_airfryer.png & alt item_wrapped_airfryer_towel.png, item_wet_towel.png)
-│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, wallapop_bg, hud_temp_bg, thumb_empty, fx_scanlines)
+│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, wallapop_bg, talk_menu_bg, talk_btn_{idle,hover}, hud_temp_bg, thumb_empty, fx_scanlines)
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
 ├── video/                      # ending_a.ogv, ending_b.ogv, README.md — 480x272 Ogg Theora shock-ending stings
 ├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 477 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 523 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
