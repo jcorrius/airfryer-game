@@ -104,6 +104,10 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 128 140",  # Eliott -> opens gTalkMenu!
     "WAIT 2",
     "SNAP 03h_talk_menu",
+    "# Regression check: clicking open Hallway doorway while gTalkMenu is open must be blocked",
+    "CLICK 430 68",
+    "WAIT 2",
+    "ASSERT_ROOM 3",
     "GUI 12 0",  # 1. What should we do now? (hint)
     "WAIT 2",
     "GUI 12 1",  # 2. Family banter (football / central defender!)

@@ -48,6 +48,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
 
 ### Fixed
+- **5 second-pass `v0.4.0` audit fixes:**
+  - **Block playfield & inventory click-through while `gTalkMenu` is open:** Replaced the hardcoded 8-GUI modal check in `HandleInventoryScreenClick()` and `HandlePlayAreaClick()` with `IsAnyModalOpen()` so clicking doors or floors behind the open talk menu cannot walk away or change rooms mid-conversation (`ags-project/VerbUI.asc`, `tools/playtest.py`).
+  - **Add Airfryer item combos on the Terrace (`oTerraceAirfryer_UseInv()`):** Wired `iSlipper`, `iMicPlush` (with `PlayPlushSqueak()`), and `iRubberChicken` to match the Kitchen Airfryer combos (`ags-project/room5.asc`).
+  - **Fix Act 1 eyebrow flicker & facing reset during action animations:** Set `gFlags.eyebrowBurned = true` before `PlayAdriaAction(1, 3)` in Act 1.2 and preserved/restored `cAdria.Loop` / `cEliott.Loop` across `LockView()`/`UnlockView()` in `PlayAdriaAction()` and `PlayEliottAction()` (`ags-project/room3.asc`, `ags-project/GameState.asc`).
+  - **Defensive `gTalkMenu` cleanup across all modal openers:** Added `gTalkMenu.Visible = false` to `OpenWallapopChatOverlay()`, `OpenSettingsMenu()`, `OpenSaveLoadMenu()`, and `OpenWallapopOverlay()` (`ags-project/Menus.asc`).
+  - **Remove 2 orphaned locale keys (`525` → `523`):** Deleted unreferenced `dlg.act1_hallway_ping` and `dlg.mic_airfryer_gag` from all 4 locale JSONs (`locales/*.json`).
 - **9 `v0.4.0` audit fixes (Phases 1–3):**
   - **Guard `F1` when `gTalkMenu` is open:** Prevented opening Help over `gTalkMenu` and stranding `gVerbBar` hidden on close (`ags-project/GlobalScript.asc`).
   - **Fix `oShelfMugs` never triggering in continuous Act 3 gameplay:** Added `UpdateShelfMugs()` called from `RefreshKitchenVisuals()` and `room_RepExec()`, and moved `SetKitchenTemp(58)` before `RefreshKitchenVisuals()` during the Act 3.1 trap sequence (`ags-project/room3.asc`).
