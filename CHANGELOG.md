@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Added
 - **v0.3.0 audit fixes, micro-Foley & QoL polish:**
   - **4 new Foley SFX (`23` → `27` OGG clips):** Synthesized `sfx_tv_static.ogg` (CRT channel click + static burst), `sfx_pixies_riff.ogg` (fuzzy 80s alt-rock VHS sting), `sfx_plush_squeak.ogg` (Mic pickup/drop/talk), and `sfx_heat_tick.ogg` (low Act 3 thermal relay/heartbeat tick at `>= 70 °C`) (`tools/generate_audio.py`, `tools/AgsProjectSync.cs`, `AudioDirector.ash/.asc`, `room3.asc`, `room6.asc`, `room7.asc`).
@@ -229,7 +231,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Topical LucasArts-style scrolling credits (`locales/credits.json`, `room9.asc`):** 17 story-flavored roles in all 4 languages with centralized placeholder names, hold-to-fast-forward/skip controls, and interactive Wallapop 1–5 star post-credits `PING!` gag.
 - **Cross-platform build & release pipeline:** `tools/AgsProjectSync.cs`, `tools/compile_locales.py`, `tools/build.py`, `tools/package_windows.py` (`AttachDataToExe=True` producing `AIRFRYER-Windows.zip` and `AIRFRYER-Linux-Data.zip`), `.github/workflows/release.yml`, `AGENTS.md`, and `README.md`.
 
-[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/jcorrius/airfryer-game/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/jcorrius/airfryer-game/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jcorrius/airfryer-game/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/jcorrius/airfryer-game/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jcorrius/airfryer-game/releases/tag/v0.1.0
