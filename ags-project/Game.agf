@@ -12,7 +12,7 @@
       <AntiAliasFonts>False</AntiAliasFonts>
       <AntiGlideMode>True</AntiGlideMode>
       <AttachDataToExe>True</AttachDataToExe>
-      <AudioIndexer>27</AudioIndexer>
+      <AudioIndexer>36</AudioIndexer>
       <AutoMoveInWalkMode>True</AutoMoveInWalkMode>
       <BackwardsText>False</BackwardsText>
       <BuildTargets>Windows</BuildTargets>
@@ -15479,12 +15479,141 @@
                 <Type>3</Type>
                 <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
               </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>False</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>31</ID>
+                <Index>32</Index>
+                <ScriptName>aSfxFootstepTile</ScriptName>
+                <SourceFileName>Audio\sfx_footstep_tile.ogg</SourceFileName>
+                <Type>3</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>False</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>32</ID>
+                <Index>33</Index>
+                <ScriptName>aSfxFootstepWood</ScriptName>
+                <SourceFileName>Audio\sfx_footstep_wood.ogg</SourceFileName>
+                <Type>3</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>False</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>33</ID>
+                <Index>34</Index>
+                <ScriptName>aSfxFreezerPop</ScriptName>
+                <SourceFileName>Audio\sfx_freezer_pop.ogg</SourceFileName>
+                <Type>3</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>False</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>34</ID>
+                <Index>35</Index>
+                <ScriptName>aSfxPickup</ScriptName>
+                <SourceFileName>Audio\sfx_pickup.ogg</SourceFileName>
+                <Type>3</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>False</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>35</ID>
+                <Index>36</Index>
+                <ScriptName>aSfxPirateSting</ScriptName>
+                <SourceFileName>Audio\sfx_pirate_sting.ogg</SourceFileName>
+                <Type>3</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
             </AudioClips>
             <AudioClipFolder>
               <DefaultBundlingType>InGameEXE</DefaultBundlingType>
               <DefaultPriority>Inherit</DefaultPriority>
               <DefaultRepeat>False</DefaultRepeat>
               <DefaultType>3</DefaultType>
+              <DefaultVolume>100</DefaultVolume>
+            </AudioClipFolder>
+          </AudioClipFolder>
+          <AudioClipFolder Name="Ambient">
+            <SubFolders />
+            <AudioClips>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>True</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>27</ID>
+                <Index>28</Index>
+                <ScriptName>aAmbTerraceDay</ScriptName>
+                <SourceFileName>Audio\sfx_amb_terrace_day.ogg</SourceFileName>
+                <Type>1</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>True</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>28</ID>
+                <Index>29</Index>
+                <ScriptName>aAmbTerraceNight</ScriptName>
+                <SourceFileName>Audio\sfx_amb_terrace_night.ogg</SourceFileName>
+                <Type>1</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>True</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>29</ID>
+                <Index>30</Index>
+                <ScriptName>aAmbKitchenFridge</ScriptName>
+                <SourceFileName>Audio\sfx_amb_kitchen_fridge.ogg</SourceFileName>
+                <Type>1</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+              <AudioClip>
+                <BundlingType>InGameEXE</BundlingType>
+                <DefaultPriority>Inherit</DefaultPriority>
+                <DefaultRepeat>True</DefaultRepeat>
+                <DefaultVolume>-1</DefaultVolume>
+                <FileType>OGG</FileType>
+                <ID>30</ID>
+                <Index>31</Index>
+                <ScriptName>aAmbHallwayClock</ScriptName>
+                <SourceFileName>Audio\sfx_amb_hallway_clock.ogg</SourceFileName>
+                <Type>1</Type>
+                <FileLastModifiedDate>2026-12-26 19:00:00Z</FileLastModifiedDate>
+              </AudioClip>
+            </AudioClips>
+            <AudioClipFolder>
+              <DefaultBundlingType>InGameEXE</DefaultBundlingType>
+              <DefaultPriority>Inherit</DefaultPriority>
+              <DefaultRepeat>True</DefaultRepeat>
+              <DefaultType>1</DefaultType>
               <DefaultVolume>100</DefaultVolume>
             </AudioClipFolder>
           </AudioClipFolder>

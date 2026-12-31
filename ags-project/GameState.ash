@@ -126,6 +126,7 @@ import void SwitchActiveCharacter(CharacterId target);
 import Character* GetActivePlayer();
 import void UpdateTempHud();
 import void UpdateMusicForState();
+import void UpdateRoomAmbience();
 import void SayActive(LocaleKey key);
 import void SayAdria(LocaleKey key);
 import void SayEliott(LocaleKey key);

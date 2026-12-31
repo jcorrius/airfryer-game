@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- **v0.4.0 Phase 1 — Audio & Atmosphere Upgrade:**
+  - **Richer 80s FM/Carpenter BGM soundtrack:** Added warm detuned analog chord pads, bar-to-bar filter-sweep modulation, punchier gated-feel drums, octave bass warmth, and click-free `100 ms` crossfade looping across all 5 BGM tracks (`tools/generate_audio.py`).
+  - **9 new ambient beds & micro-Foley clips (`27` → `36` OGG clips):** Added 4 seamless room ambience loops (`sfx_amb_terrace_day.ogg`, `sfx_amb_terrace_night.ogg`, `sfx_amb_kitchen_fridge.ogg`, `sfx_amb_hallway_clock.ogg`, synced to SFX volume), 4 micro-Foley SFX (`sfx_footstep_tile.ogg`, `sfx_footstep_wood.ogg`, `sfx_freezer_pop.ogg`, `sfx_pickup.ogg`), and a ~3.2 s Caribbean steel-drum/marimba pirate-adventure homage sting (`sfx_pirate_sting.ogg`) played when picking up the Rubber Chicken with a Pulley (`iRubberChicken`), registered cleanly as IDs `27..35` without shifting existing IDs (`tools/generate_audio.py`, `tools/AgsProjectSync.cs`, `AudioDirector.ash/.asc`, `Localization.asc`, `GameState.ash/.asc`, `AirfryerLogic.asc`, `GlobalScript.asc`, `room3.asc`, `room5.asc`–`room8.asc`).
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

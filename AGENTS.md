@@ -55,7 +55,7 @@ airfryer-game/
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
 │   ├── room1..room10.crm/.asc  # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits, ChapterCard
-│   └── Audio/                  # 27 OGG music & Foley SFX files (5 BGM + 22 SFX incl. sfx_faucet_water, sfx_tv_static, sfx_pixies_riff, sfx_plush_squeak, sfx_heat_tick, bundled InGameEXE)
+│   └── Audio/                  # 36 OGG music, ambience & Foley SFX files (5 BGM + 4 Ambient + 27 SFX, bundled InGameEXE)
 ├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
 │   ├── README.md               # Artist guide + hotspot mask color-index legend
 │   ├── raw/                    # Source 16:9 room illustrations (bg_*.png) & ending close-ups (ending_{a,b}_closeup.png)
@@ -78,7 +78,7 @@ airfryer-game/
 │   ├── check_project.py        # Static checks: BOMs, globals, audio, masks, handlers, walk coords, ShakeScreen & 4-lang GUI fit
 │   ├── extract_release_notes.py # Extracts CHANGELOG.md section into full GitHub Release notes markdown
 │   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --chapters-only / --masks-only / --ui-only / --patches-only / --doors-only / --props-only / --force / --verify
-│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 22 Foley SFX (.ogg via ffmpeg)
+│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 4 Ambient beds + 27 Foley SFX (.ogg via ffmpeg)
 │   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
 │   ├── playtest.py             # Automated headless playtest runner for Final A & Final B (fails on non-empty warnings.log)
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll

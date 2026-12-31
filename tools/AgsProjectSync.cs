@@ -479,17 +479,35 @@ class AgsProjectSync {
             new { name = "aSfxPlushSqueak", file = "sfx_plush_squeak.ogg" },
             new { name = "aSfxHeatTick", file = "sfx_heat_tick.ogg" },
         };
+        var ambDefs = new[] {
+            new { name = "aAmbTerraceDay", file = "sfx_amb_terrace_day.ogg" },
+            new { name = "aAmbTerraceNight", file = "sfx_amb_terrace_night.ogg" },
+            new { name = "aAmbKitchenFridge", file = "sfx_amb_kitchen_fridge.ogg" },
+            new { name = "aAmbHallwayClock", file = "sfx_amb_hallway_clock.ogg" },
+        };
+        var sfxDefs2 = new[] {
+            new { name = "aSfxFootstepTile", file = "sfx_footstep_tile.ogg" },
+            new { name = "aSfxFootstepWood", file = "sfx_footstep_wood.ogg" },
+            new { name = "aSfxFreezerPop", file = "sfx_freezer_pop.ogg" },
+            new { name = "aSfxPickup", file = "sfx_pickup.ogg" },
+            new { name = "aSfxPirateSting", file = "sfx_pirate_sting.ogg" },
+        };
         var musSb = new StringBuilder();
         var sfxSb = new StringBuilder();
+        var ambSb = new StringBuilder();
         int audioId = 0;
         foreach (var m in musicDefs) { musSb.Append(BuildAudioClip(audioId, audioId + 1, m.name, m.file, 2, true)); audioId++; }
         foreach (var s in sfxDefs) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
+        foreach (var a in ambDefs) { ambSb.Append(BuildAudioClip(audioId, audioId + 1, a.name, a.file, 1, true)); audioId++; }
+        foreach (var s in sfxDefs2) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
         SetSectionInnerXml(doc, "//Game/AudioClips",
             "<AudioClipFolder Name=\"Main\"><SubFolders>" +
             "<AudioClipFolder Name=\"Music\"><SubFolders /><AudioClips>" + musSb.ToString() + "</AudioClips>" +
             "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Inherit</DefaultPriority><DefaultRepeat>True</DefaultRepeat><DefaultType>2</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>" +
             "<AudioClipFolder Name=\"Sounds\"><SubFolders /><AudioClips>" + sfxSb.ToString() + "</AudioClips>" +
             "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Inherit</DefaultPriority><DefaultRepeat>False</DefaultRepeat><DefaultType>3</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>" +
+            "<AudioClipFolder Name=\"Ambient\"><SubFolders /><AudioClips>" + ambSb.ToString() + "</AudioClips>" +
+            "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Inherit</DefaultPriority><DefaultRepeat>True</DefaultRepeat><DefaultType>1</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>" +
             "</SubFolders><AudioClips />" +
             "<AudioClipFolder><DefaultBundlingType>InGameEXE</DefaultBundlingType><DefaultPriority>Normal</DefaultPriority><DefaultRepeat>False</DefaultRepeat><DefaultType>1</DefaultType><DefaultVolume>100</DefaultVolume></AudioClipFolder></AudioClipFolder>");
 

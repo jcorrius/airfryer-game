@@ -103,13 +103,47 @@ def write_ogg(name, audio, gain=0.85):
     print(f"  [audio] {name:24s} {len(audio)/SAMPLE_RATE:5.2f}s  ({size_kb:5.1f} KB)")
 
 
-def synth_loop(bpm, bars, bass_seq, arp_seq, lead_seq, cutoff_base=900, grit=0.0, drum_level=0.25):
+def crossfade_loop(audio, xf_ms=80):
+    """Make an audio buffer loop seamlessly by crossfading its tail into its start."""
+    xf = min(int(SAMPLE_RATE * xf_ms / 1000.0), len(audio) // 8)
+    if xf <= 1:
+        return audio
+    out = audio.copy()
+    fade = np.linspace(0.0, 1.0, xf)
+    tail = out[-xf:].copy()
+    out[:xf] = out[:xf] * fade + tail * (1.0 - fade)
+    return out[:-xf]
+
+
+def synth_loop(bpm, bars, bass_seq, arp_seq, lead_seq, cutoff_base=900, grit=0.0, drum_level=0.25, pad_chords=None):
     beat_s = 60.0 / bpm
     step_s = beat_s / 2.0  # 8th notes
+    bar_s = beat_s * 4.0
     total_steps = bars * 8
     total_n = int(total_steps * step_s * SAMPLE_RATE)
-    mix = np.zeros(total_n, dtype=np.float64)
+    # Render a small overlap tail so pads/reverb crossfade seamlessly across the loop boundary
+    pad_tail_n = int(0.12 * SAMPLE_RATE)
+    mix = np.zeros(total_n + pad_tail_n, dtype=np.float64)
     rng = np.random.default_rng(42)
+
+    # Warm detuned analog chord pad layer (changes per bar)
+    if pad_chords:
+        for bar in range(bars):
+            chord = pad_chords[bar % len(pad_chords)]
+            b0 = int(bar * bar_s * SAMPLE_RATE)
+            b_len = min(int((bar_s + 0.10) * SAMPLE_RATE), len(mix) - b0)
+            if b_len <= 0:
+                continue
+            bt = np.arange(b_len) / SAMPLE_RATE
+            pad = np.zeros(b_len, dtype=np.float64)
+            for note in chord:
+                f = midi_to_freq(note)
+                pad += 0.40 * saw(bt, f * 0.996) + 0.40 * saw(bt, f * 1.004) + 0.25 * np.sin(2.0 * np.pi * f * bt)
+            pad /= max(len(chord), 1)
+            # Slow bar-to-bar analog filter sweep
+            sweep = 0.72 + 0.28 * np.sin(2.0 * np.pi * (bar / max(bars, 1)))
+            pad = lowpass(pad, cutoff_base * 0.85 * sweep)
+            mix[b0:b0 + b_len] += pad * env_adsr(b_len, 0.18, 0.22, 0.72, 0.24) * 0.24
 
     for step in range(total_steps):
         start = int(step * step_s * SAMPLE_RATE)
@@ -117,60 +151,59 @@ def synth_loop(bpm, bars, bass_seq, arp_seq, lead_seq, cutoff_base=900, grit=0.0
         end = min(start + length, total_n)
         n = end - start
         t = np.arange(n) / SAMPLE_RATE
+        # Subtle evolving filter movement across the loop
+        bar_frac = (step / 8.0) / max(bars, 1)
+        filt_mod = 0.82 + 0.30 * np.sin(2.0 * np.pi * bar_frac)
 
-        # Driving analog bass
+        # Driving analog bass (with subtle octave warmth)
         b_note = bass_seq[step % len(bass_seq)]
         if b_note is not None:
             f = midi_to_freq(b_note)
-            w = 0.65 * saw(t, f) + 0.35 * pulse(t, f * 0.5, 0.5)
-            w = lowpass(w, cutoff_base * 0.65)
-            mix[start:end] += w * env_ad(n, 0.006, step_s * 0.72) * 0.42
+            w = 0.58 * saw(t, f) + 0.30 * pulse(t, f * 0.5, 0.5) + 0.18 * np.sin(2.0 * np.pi * f * 0.5 * t)
+            w = lowpass(w, cutoff_base * 0.68 * filt_mod)
+            mix[start:end] += w * env_ad(n, 0.006, step_s * 0.75) * 0.44
 
-        # John Carpenter arpeggio
+        # John Carpenter arpeggio (gentle stereo-like chorus detune)
         a_note = arp_seq[step % len(arp_seq)]
         if a_note is not None:
             f = midi_to_freq(a_note)
-            w = 0.5 * pulse(t, f, 0.25) + 0.5 * saw(t, f * 1.003)
-            w = lowpass(w, cutoff_base * 1.8)
-            mix[start:end] += w * env_ad(n, 0.004, step_s * 0.52) * 0.24
+            w = 0.45 * pulse(t, f, 0.25) + 0.35 * saw(t, f * 1.003) + 0.20 * saw(t, f * 0.997)
+            w = lowpass(w, cutoff_base * 1.9 * filt_mod)
+            mix[start:end] += w * env_ad(n, 0.004, step_s * 0.54) * 0.24
 
-        # Michael Land / Synthwave lead
+        # Michael Land / Synthwave FM lead
         l_note = lead_seq[step % len(lead_seq)]
         if l_note is not None:
             f = midi_to_freq(l_note)
-            mod = np.sin(2.0 * np.pi * f * 2.0 * t) * 1.4
-            fm = np.sin(2.0 * np.pi * f * t + mod)
-            l_len = min(int(step_s * 1.8 * SAMPLE_RATE), total_n - start)
+            l_len = min(int(step_s * 1.85 * SAMPLE_RATE), len(mix) - start)
             lt = np.arange(l_len) / SAMPLE_RATE
-            lmod = np.sin(2.0 * np.pi * f * 2.0 * lt) * 1.2
-            lfm = np.sin(2.0 * np.pi * f * lt + lmod)
-            mix[start:start + l_len] += lfm * env_adsr(l_len, 0.015, 0.12, 0.55, 0.12) * 0.26
+            lmod = np.sin(2.0 * np.pi * f * 2.0 * lt) * (1.25 + 0.25 * np.sin(2.0 * np.pi * 5.2 * lt))
+            lfm = np.sin(2.0 * np.pi * f * lt + lmod) + 0.22 * np.sin(2.0 * np.pi * f * 2.0 * lt)
+            mix[start:start + l_len] += lfm * env_adsr(l_len, 0.015, 0.12, 0.55, 0.14) * 0.24
 
-        # Retro synth drums
+        # Retro synth drums (punchier kick, gated-feel snare, swung hats)
         if drum_level > 0:
             if step % 4 == 0:  # kick
-                k_n = min(int(0.16 * SAMPLE_RATE), total_n - start)
+                k_n = min(int(0.18 * SAMPLE_RATE), len(mix) - start)
                 kt = np.arange(k_n) / SAMPLE_RATE
-                kf = 125.0 * np.exp(-kt * 24.0) + 42.0
-                kick = np.sin(2.0 * np.pi * np.cumsum(kf) / SAMPLE_RATE) * np.exp(-kt * 16.0)
-                mix[start:start + k_n] += kick * drum_level * 1.2
+                kf = 135.0 * np.exp(-kt * 24.0) + 40.0
+                kick = np.sin(2.0 * np.pi * np.cumsum(kf) / SAMPLE_RATE) * np.exp(-kt * 15.0)
+                mix[start:start + k_n] += kick * drum_level * 1.25
             elif step % 4 == 2:  # snare
-                s_n = min(int(0.12 * SAMPLE_RATE), total_n - start)
-                sn = bandpass(rng.standard_normal(s_n), 900, 4200) * np.exp(-np.arange(s_n) / (0.04 * SAMPLE_RATE))
-                mix[start:start + s_n] += sn * drum_level * 0.85
+                s_n = min(int(0.14 * SAMPLE_RATE), len(mix) - start)
+                st = np.arange(s_n) / SAMPLE_RATE
+                sn = bandpass(rng.standard_normal(s_n), 850, 4600) * np.exp(-st / 0.045)
+                body = np.sin(2.0 * np.pi * 190.0 * st) * np.exp(-st * 34.0) * 0.35
+                mix[start:start + s_n] += (sn + body) * drum_level * 0.85
             if step % 2 == 1:  # crisp hat
-                h_n = min(int(0.035 * SAMPLE_RATE), total_n - start)
-                hat = highpass(rng.standard_normal(h_n), 5200) * np.exp(-np.arange(h_n) / (0.012 * SAMPLE_RATE))
-                mix[start:start + h_n] += hat * drum_level * 0.35
+                h_n = min(int(0.038 * SAMPLE_RATE), len(mix) - start)
+                hat = highpass(rng.standard_normal(h_n), 5200) * np.exp(-np.arange(h_n) / (0.013 * SAMPLE_RATE))
+                mix[start:start + h_n] += hat * drum_level * 0.36
 
     if grit > 0:
         mix = np.tanh(mix * (1.0 + grit * 2.0)) / (1.0 + grit * 0.6)
-    mix = add_reverb(mix, (55, 110), (0.18, 0.10))
-    # Gentle edge fade for seamless looping
-    fade = min(int(0.04 * SAMPLE_RATE), total_n // 10)
-    mix[:fade] *= np.linspace(0, 1, fade)
-    mix[-fade:] *= np.linspace(1, 0, fade)
-    return mix
+    mix = add_reverb(mix, (55, 110, 185), (0.20, 0.12, 0.06))
+    return crossfade_loop(mix, xf_ms=100)
 
 
 def generate_bgm():
@@ -183,9 +216,10 @@ def generate_bgm():
             bass_seq=[48, 48, 55, 48, 53, 53, 55, 52],
             arp_seq=[60, 64, 67, 72, 69, 65, 64, 67],
             lead_seq=[72, None, 74, 76, None, 79, 76, 74, 72, None, 69, 72, None, 67, None, None],
-            cutoff_base=1100, drum_level=0.14,
+            cutoff_base=1150, drum_level=0.15,
+            pad_chords=[[48, 52, 55, 60], [53, 57, 60, 65], [55, 59, 62, 67], [48, 52, 55, 64]],
         ),
-        gain=0.68,
+        gain=0.70,
     )
     # 2. Suspense Low (110 BPM, eerie minor John Carpenter pulse)
     write_ogg(
@@ -195,9 +229,10 @@ def generate_bgm():
             bass_seq=[38, 38, 38, 38, 41, 41, 40, 40],
             arp_seq=[62, 65, 69, 65, 62, 65, 70, 65],
             lead_seq=[None, None, 74, None, 73, None, None, None, 72, None, 70, None, 69, None, None, None],
-            cutoff_base=750, grit=0.15, drum_level=0.20,
+            cutoff_base=800, grit=0.16, drum_level=0.22,
+            pad_chords=[[38, 45, 50, 53], [41, 48, 53, 57], [40, 46, 52, 55], [38, 45, 49, 53]],
         ),
-        gain=0.72,
+        gain=0.74,
     )
     # 3. Heat Rising (132 BPM, driving 03:14 sauna tension)
     write_ogg(
@@ -207,9 +242,10 @@ def generate_bgm():
             bass_seq=[38, 38, 45, 38, 41, 41, 43, 40],
             arp_seq=[62, 69, 65, 74, 62, 69, 70, 67],
             lead_seq=[74, 74, None, 77, 76, None, 74, 73, 74, None, 81, None, 79, 77, 76, 73],
-            cutoff_base=1200, grit=0.35, drum_level=0.32,
+            cutoff_base=1250, grit=0.35, drum_level=0.33,
+            pad_chords=[[50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 49, 52]],
         ),
-        gain=0.76,
+        gain=0.78,
     )
     # 4. Overdrive Sauna (158 BPM, frantic convection climax)
     write_ogg(
@@ -219,9 +255,10 @@ def generate_bgm():
             bass_seq=[38, 50, 38, 50, 41, 53, 40, 52],
             arp_seq=[62, 74, 65, 77, 68, 80, 67, 79],
             lead_seq=[86, 85, 81, 77, 86, 84, 82, 81, 86, 88, 89, 86, 85, None, 81, None],
-            cutoff_base=1650, grit=0.55, drum_level=0.40,
+            cutoff_base=1700, grit=0.55, drum_level=0.42,
+            pad_chords=[[50, 53, 57, 62], [44, 50, 53, 56], [46, 50, 53, 58], [45, 49, 52, 55]],
         ),
-        gain=0.80,
+        gain=0.82,
     )
     # 5. Credits Synth (118 BPM, nostalgic 80s synthwave)
     write_ogg(
@@ -231,9 +268,10 @@ def generate_bgm():
             bass_seq=[45, 45, 45, 45, 41, 41, 41, 41, 48, 48, 48, 48, 43, 43, 43, 43],
             arp_seq=[57, 60, 64, 69, 60, 64, 69, 72],
             lead_seq=[76, None, 74, 72, None, 76, 79, None, 81, None, 79, 76, 74, None, 72, 71],
-            cutoff_base=1350, grit=0.10, drum_level=0.28,
+            cutoff_base=1400, grit=0.10, drum_level=0.30,
+            pad_chords=[[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]],
         ),
-        gain=0.75,
+        gain=0.76,
     )
 
 
@@ -472,6 +510,153 @@ def generate_sfx():
     th2 = np.sin(2 * np.pi * 54 * np.maximum(0.0, t - 0.075)) * (t >= 0.075) * np.exp(-(t - 0.075) * 34) * 0.55
     tk = np.sin(2 * np.pi * 1950 * t) * np.exp(-t * 160) * 0.18
     write_ogg("sfx_heat_tick.ogg", th1 + th2 + tk, gain=0.50)
+
+    # --- Ambient Room Beds (seamless crossfaded loops) ---
+    rng_a = np.random.default_rng(707)
+    # Terrace Day: soft Mediterranean sea breeze + faint distant Palma sparrow chirps (4.0s)
+    n = int(4.25 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    breeze = bandpass(rng_a.standard_normal(n), 180, 950) * (0.55 + 0.35 * np.sin(2.0 * np.pi * 0.48 * t))
+    chirps = np.zeros(n)
+    for t0, f0, f1 in [(0.75, 2900, 3800), (1.02, 3200, 2600), (2.55, 3100, 4100), (2.78, 3500, 2950)]:
+        s0 = int(t0 * SAMPLE_RATE)
+        cn = int(0.11 * SAMPLE_RATE)
+        ct = np.arange(cn) / SAMPLE_RATE
+        cf = f0 + (f1 - f0) * (ct / 0.11)
+        chirps[s0:s0 + cn] += np.sin(2.0 * np.pi * np.cumsum(cf) / SAMPLE_RATE) * np.sin(np.pi * ct / 0.11) * 0.24
+    write_ogg("sfx_amb_terrace_day.ogg", crossfade_loop(breeze * 0.65 + chirps, 250), gain=0.45)
+
+    # Terrace Night: warm quiet Palma air + soft distant cicada/cricket shimmer (4.0s)
+    n = int(4.25 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    night_air = bandpass(rng_a.standard_normal(n), 120, 620) * (0.45 + 0.25 * np.sin(2.0 * np.pi * 0.35 * t))
+    # Gentle pulsing 4.2 kHz cricket bed
+    pulse_env = (np.sin(2.0 * np.pi * 1.5 * t) > 0.15).astype(np.float64)
+    pulse_env = lowpass(pulse_env, 14)
+    crick = (np.sin(2.0 * np.pi * 4180 * t) + 0.35 * np.sin(2.0 * np.pi * 4320 * t)) * pulse_env * (0.5 + 0.5 * np.sin(2.0 * np.pi * 19.0 * t))
+    write_ogg("sfx_amb_terrace_night.ogg", crossfade_loop(night_air * 0.70 + crick * 0.16, 250), gain=0.40)
+
+    # Kitchen Fridge: very quiet domestic compressor hum (3.0s)
+    n = int(3.2 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    hum = (
+        np.sin(2.0 * np.pi * 50.0 * t) * 0.55
+        + np.sin(2.0 * np.pi * 100.0 * t) * 0.32
+        + np.sin(2.0 * np.pi * 150.0 * t) * 0.14
+        + lowpass(rng_a.standard_normal(n), 220) * 0.16
+    )
+    write_ogg("sfx_amb_kitchen_fridge.ogg", crossfade_loop(hum, 200), gain=0.42)
+
+    # Hallway Clock: quiet wall/digital relay tick-tock at 60 BPM (2.0s)
+    n = int(2.0 * SAMPLE_RATE)
+    clk = np.zeros(n)
+    for t0, freq_t, amp in [(0.02, 2350, 0.90), (1.02, 1820, 0.68)]:
+        s0 = int(t0 * SAMPLE_RATE)
+        cn = int(0.045 * SAMPLE_RATE)
+        ct = np.arange(cn) / SAMPLE_RATE
+        clk[s0:s0 + cn] += (
+            np.sin(2.0 * np.pi * freq_t * ct) * np.exp(-ct * 145) * 0.55
+            + bandpass(rng_a.standard_normal(cn), 900, 3800) * np.exp(-ct * 170) * 0.55
+        ) * amp
+    write_ogg("sfx_amb_hallway_clock.ogg", clk, gain=0.50)
+
+    # --- Micro-Foley SFX ---
+    # Ceramic tile footstep (75 ms)
+    n = int(0.075 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    ft = (
+        bandpass(rng_a.standard_normal(n), 900, 2500) * np.exp(-t * 68) * 0.65
+        + np.sin(2.0 * np.pi * 185.0 * t) * np.exp(-t * 72) * 0.55
+    )
+    write_ogg("sfx_footstep_tile.ogg", ft, gain=0.55)
+
+    # Warm hollow wood/rug footstep (85 ms)
+    n = int(0.085 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    fw = (
+        bandpass(rng_a.standard_normal(n), 340, 1100) * np.exp(-t * 50) * 0.60
+        + np.sin(2.0 * np.pi * 128.0 * t) * np.exp(-t * 48) * 0.70
+    )
+    write_ogg("sfx_footstep_wood.ogg", fw, gain=0.58)
+
+    # Freezer rubber-gasket suction pop + subtle cold puff (180 ms)
+    n = int(0.18 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    pop = np.sin(2.0 * np.pi * np.cumsum(95.0 + 165.0 * np.exp(-t * 36)) / SAMPLE_RATE) * np.exp(-t * 28) * 0.85
+    puff = bandpass(rng_a.standard_normal(n), 1200, 4200) * np.clip((t - 0.02) / 0.02, 0, 1) * np.exp(-t * 16) * 0.45
+    write_ogg("sfx_freezer_pop.ogg", pop + puff, gain=0.72)
+
+    # Pleasant 90s adventure item-pickup cloth rustle + soft chime (140 ms)
+    n = int(0.14 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    rust = bandpass(rng_a.standard_normal(n), 600, 2600) * np.exp(-t * 38) * 0.45
+    ch1 = np.sin(2.0 * np.pi * 587.33 * t) * np.exp(-t * 26) * 0.45
+    ch2 = np.sin(2.0 * np.pi * 880.0 * np.maximum(0.0, t - 0.04)) * (t >= 0.04) * np.exp(-(t - 0.04) * 28) * 0.45
+    write_ogg("sfx_pickup.ogg", rust + ch1 + ch2, gain=0.60)
+
+    # 90s LucasArts Caribbean steel-drum/marimba pirate homage sting (~3.2s, original D-Dorian calypso riff)
+    bpm_p = 124.0
+    step_p = (60.0 / bpm_p) / 2.0  # 8th note (~0.242s)
+    dur_p = 3.25
+    n_p = int(dur_p * SAMPLE_RATE)
+    pirate = np.zeros(n_p, dtype=np.float64)
+    rng_p = np.random.default_rng(1990)
+
+    # Syncopated steel-drum / marimba melody (MIDI note, start step, length in steps)
+    melody = [
+        (62, 0, 1.0), (65, 1, 0.9), (69, 2, 1.4), (72, 4, 0.9),
+        (71, 5, 0.9), (69, 6, 1.5), (67, 8, 1.0), (69, 9, 0.9),
+        (65, 10, 1.2), (64, 11.5, 0.7), (62, 12.2, 2.0),
+    ]
+    for note, s_idx, s_len in melody:
+        f0 = midi_to_freq(note)
+        i0 = int(s_idx * step_p * SAMPLE_RATE)
+        ln = min(int(s_len * step_p * SAMPLE_RATE * 1.15), n_p - i0)
+        if ln <= 0:
+            continue
+        mt = np.arange(ln) / SAMPLE_RATE
+        # Bright hollow steel-drum pan overtones + crisp mallet click
+        tone = (
+            np.sin(2.0 * np.pi * f0 * mt) * 0.70
+            + np.sin(2.0 * np.pi * (f0 * 2.0) * mt) * 0.42 * np.exp(-mt * 6.5)
+            + np.sin(2.0 * np.pi * (f0 * 3.01) * mt) * 0.22 * np.exp(-mt * 14.0)
+        )
+        mallet = bandpass(rng_p.standard_normal(ln), 1200, 4500) * np.exp(-mt * 95) * 0.22
+        env_m = np.minimum(1.0, mt / 0.005) * np.exp(-mt * 5.2)
+        pirate[i0:i0 + ln] += (tone + mallet) * env_m * 0.58
+
+    # Bouncy calypso bass (root/fifth syncopation)
+    bass_hits = [(38, 0), (45, 2.5), (38, 4), (43, 6), (41, 8), (45, 10.5), (38, 12)]
+    for note, s_idx in bass_hits:
+        f0 = midi_to_freq(note)
+        i0 = int(s_idx * step_p * SAMPLE_RATE)
+        ln = min(int(step_p * 1.8 * SAMPLE_RATE), n_p - i0)
+        if ln <= 0:
+            continue
+        bt = np.arange(ln) / SAMPLE_RATE
+        bw = lowpass(0.65 * np.sin(2.0 * np.pi * f0 * bt) + 0.35 * pulse(bt, f0, 0.4), 380)
+        pirate[i0:i0 + ln] += bw * np.minimum(1.0, bt / 0.008) * np.exp(-bt * 6.2) * 0.52
+
+    # Tropical clave woodblock accents + light shaker
+    for s_idx in (0, 1.5, 3, 5, 6, 8, 9.5, 11, 12):
+        i0 = int(s_idx * step_p * SAMPLE_RATE)
+        ln = min(int(0.055 * SAMPLE_RATE), n_p - i0)
+        if ln <= 0:
+            continue
+        ct = np.arange(ln) / SAMPLE_RATE
+        pirate[i0:i0 + ln] += np.sin(2.0 * np.pi * 2450.0 * ct) * np.exp(-ct * 95) * 0.16
+    for s_idx in range(13):
+        i0 = int(s_idx * step_p * SAMPLE_RATE)
+        ln = min(int(0.045 * SAMPLE_RATE), n_p - i0)
+        if ln <= 0:
+            continue
+        sh = highpass(rng_p.standard_normal(ln), 5600) * np.exp(-np.arange(ln) / (0.014 * SAMPLE_RATE))
+        pirate[i0:i0 + ln] += sh * 0.10
+
+    pirate = add_reverb(pirate, (43, 89, 149), (0.24, 0.16, 0.09))
+    tail_n = int(0.32 * SAMPLE_RATE)
+    pirate[-tail_n:] *= np.linspace(1.0, 0.0, tail_n)
+    write_ogg("sfx_pirate_sting.ogg", pirate, gain=0.76)
 
 
 if __name__ == "__main__":
