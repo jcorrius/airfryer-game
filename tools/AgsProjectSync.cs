@@ -338,6 +338,8 @@ class AgsProjectSync {
         if (sGuiLeft != null) sGuiLeft.InnerText = "True";
         var sMusicMaxCh = doc.SelectSingleNode("//AudioClipTypes/AudioClipType[TypeID='2']/MaxChannels");
         if (sMusicMaxCh != null) sMusicMaxCh.InnerText = "2";
+        var sSaveShots = doc.SelectSingleNode("//Settings/SaveScreenshots");
+        if (sSaveShots != null) sSaveShots.InnerText = "True";
 
         // Sync single-source VERSION file into Game.agf metadata & menu labels
         string verFile = Path.Combine(repoRoot, "VERSION");
@@ -542,6 +544,8 @@ class AgsProjectSync {
         int wallaBtnSendHover = Convert.ToInt32(uiDict["wallaBtnSendHover"]);
         int wallaBtnCloseIdle = Convert.ToInt32(uiDict["wallaBtnCloseIdle"]);
         int wallaBtnCloseHover = Convert.ToInt32(uiDict["wallaBtnCloseHover"]);
+        int thumbEmpty = Convert.ToInt32(uiDict["thumbEmpty"]);
+        int crtScanlines = Convert.ToInt32(uiDict["crtScanlines"]);
         var guisSb = new StringBuilder();
 
         // GUI 0: gVerbBar (0,188,480,82)
@@ -595,15 +599,19 @@ class AgsProjectSync {
         pm.Append(BuildGuiLabel(7, "lblPauseVersion", 10, 176, 200, 14, 0, 48631, verDisplay, "MiddleCenter"));
         guisSb.Append(BuildNormalGui(4, "gPauseMenu", 130, 38, 220, 194, 0, 0, pauseMenuBg, false, pm.ToString()));
 
-        // GUI 5: gSaveLoad (90,22,300,226)
+        // GUI 5: gSaveLoad (62,17,356,236) with 40x22 room thumbnails beside each slot
         var sl = new StringBuilder();
-        sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 280, 20, 2, 22420, "SAVE / LOAD", "MiddleCenter"));
+        sl.Append(BuildGuiLabel(0, "lblSaveTitle", 10, 8, 336, 20, 2, 22420, "SAVE / LOAD", "MiddleCenter"));
         for (int i = 1; i <= 6; i++) {
-            sl.Append(BuildGuiButton(i, "btnSlot" + i, 16, 34 + i * 24, 268, 20, 0, 65535, "SLOT " + i, slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+            sl.Append(BuildGuiButton(i, "btnSlot" + i, 64, 34 + i * 25, 268, 20, 0, 65535, "SLOT " + i, slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         }
-        sl.Append(BuildGuiButton(7, "btnSaveCancel", 90, 202, 120, 18, 0, 48631, "CANCEL", 0, ""));
-        sl.Append(BuildGuiButton(8, "btnSlotAuto", 16, 34, 268, 20, 0, 22420, "AUTO", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        guisSb.Append(BuildNormalGui(5, "gSaveLoad", 90, 22, 300, 226, 0, 0, saveLoadBg, false, sl.ToString()));
+        sl.Append(BuildGuiButton(7, "btnSaveCancel", 118, 210, 120, 18, 0, 48631, "CANCEL", 0, ""));
+        sl.Append(BuildGuiButton(8, "btnSlotAuto", 64, 34, 268, 20, 0, 22420, "AUTO", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        sl.Append(BuildGuiButton(9, "btnThumbAuto", 18, 33, 40, 22, 0, 65535, "", thumbEmpty, 0, 0, ""));
+        for (int i = 1; i <= 6; i++) {
+            sl.Append(BuildGuiButton(9 + i, "btnThumb" + i, 18, 33 + i * 25, 40, 22, 0, 65535, "", thumbEmpty, 0, 0, ""));
+        }
+        guisSb.Append(BuildNormalGui(5, "gSaveLoad", 62, 17, 356, 236, 0, 0, saveLoadBg, false, sl.ToString()));
 
         // GUI 6: gWallapop (110,36,260,186)
         var wp = new StringBuilder();
@@ -617,16 +625,17 @@ class AgsProjectSync {
         wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 64,  22, 0, 64364, "X",    wallaBtnCloseIdle, wallaBtnCloseHover, wallaBtnCloseHover, ""));
         guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 0, 0, wallapopBg, false, wp.ToString()));
 
-        // GUI 7: gSettings (90,34,300,202)
+        // GUI 7: gSettings (90,21,300,228)
         var stg = new StringBuilder();
         stg.Append(BuildGuiLabel(0, "lblSettingsTitle", 10, 8,   280, 20, 2, 22420, "SETTINGS", "MiddleCenter"));
-        stg.Append(BuildGuiButton(1, "btnSetTextSpeed", 16, 38,  268, 20, 0, 65535, "TEXT SPEED: NORMAL", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(2, "btnSetMusicVol",  16, 64,  268, 20, 0, 65535, "MUSIC: 100%",        slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(3, "btnSetSfxVol",    16, 90,  268, 20, 0, 65535, "SFX: 100%",          slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(4, "btnSetDisplay",   16, 116, 268, 20, 0, 65535, "DISPLAY: WINDOWED",  slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(5, "btnSetLanguage",  16, 142, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 178, 120, 18, 0, 48631, "BACK", 0, ""));
-        guisSb.Append(BuildNormalGui(7, "gSettings", 90, 34, 300, 202, 0, 0, settingsBg, false, stg.ToString()));
+        stg.Append(BuildGuiButton(1, "btnSetTextSpeed",  16, 36,  268, 20, 0, 65535, "TEXT SPEED: NORMAL", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(2, "btnSetMusicVol",   16, 60,  268, 20, 0, 65535, "MUSIC: 100%",        slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(3, "btnSetSfxVol",     16, 84,  268, 20, 0, 65535, "SFX: 100%",          slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(4, "btnSetDisplay",    16, 108, 268, 20, 0, 65535, "DISPLAY: WINDOWED",  slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(5, "btnSetLanguage",   16, 156, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 202, 120, 18, 0, 48631, "BACK", 0, ""));
+        stg.Append(BuildGuiButton(7, "btnSetCrt",        16, 132, 268, 20, 0, 65535, "CRT SCANLINES: OFF", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        guisSb.Append(BuildNormalGui(7, "gSettings", 90, 21, 300, 228, 0, 0, settingsBg, false, stg.ToString()));
 
         // GUI 8: gMainMenu (0,0,480,270, transparent over Room 1 frame 1)
         var mm = new StringBuilder();
@@ -653,6 +662,9 @@ class AgsProjectSync {
         infoGui.Append(BuildGuiLabel(1, "lblInfoBody",   18, 38,  324, 148, 0, 65535, "", "TopLeft"));
         infoGui.Append(BuildGuiButton(2, "btnInfoClose", 90, 194, 180, 20, 0, 65535, "CLOSE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         guisSb.Append(BuildNormalGui(10, "gInfoOverlay", 60, 24, 360, 222, 0, 0, infoOverlayBg, false, infoGui.ToString()));
+
+        // GUI 11: gScanlines (0,0,480,270 — optional non-clickable CRT scanline overlay)
+        guisSb.Append(BuildNormalGui(11, "gScanlines", 0, 0, 480, 270, 0, 0, crtScanlines, false, "", false));
 
         SetSectionInnerXml(doc, "//Game/GUIs",
             "<GUIFolder Name=\"Main\"><SubFolders /><GUIs>" + guisSb.ToString() + "</GUIs></GUIFolder>");

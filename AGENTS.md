@@ -17,8 +17,8 @@ This file contains all project context, architecture invariants, build commands,
   - **Player-Facing Text:** **4 languages** (`ca`, `es`, `en`, `fr`) stored in `locales/*.json` and `locales/credits.json`.
   - **Catalan (`ca`) Dialect Contrast:** **Adrià** speaks central Barcelona / Poble-sec Catalan (*"de trinca"*, *"al Poble-sec"*, *"no diguis bajanades"*). **Eliott** speaks Palma Mallorcan with *article salat* (*es*, *sa*, *ses*, *idò*, *moix*, *encalentesc*).
 - **Character Visual Canon:**
-  - **Adrià** (45, Barcelona dad): **bald** with a smooth rounded scalp and prominent eyebrows (right eyebrow becomes a **charred singed stub** from Act 1 after the croquette blast!).
-  - **Eliott** (6, Palma boy): **blond** hair with a messy tuft; orange tee, blue shorts. Plays **central defender** in soccer (referenced in father–son `LOOK AT` / `TALK TO` banter). Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
+  - **Adrià** (45, Barcelona dad): **bald** with a smooth rounded scalp, warm tanned Mediterranean skin, short dark/salt-and-pepper beard stubble, **twin small silver hoop earrings on his left ear**, thick dark eyebrows (right eyebrow becomes a **charred singed stub** from Act 1 after the croquette blast!), **black graphic rock-band t-shirt** with stylized crimson-red chest motif, bright green wristband on his right wrist, olive-khaki shorts, dark sneakers.
+  - **Eliott** (6, Palma boy): **medium-length tousled golden-honey blond hair** with soft side-swept/parted bangs and ear-length locks framing his face, big expressive dark-brown eyes, **navy/slate-blue graphic tee** with crisp white chest print, khaki/tan shorts, red sneakers. Plays **central defender** in soccer (referenced in father–son `LOOK AT` / `TALK TO` banter). Final B reveals an embedded steel airfryer basket in his chest and twin glowing red HAL-9000 pupils.
   - **Mic** (bedroom plush toy): **TV3 (Catalan TV) kids' puppet plushie** — round orange yarn hair/tufts, playful stitched puppet face, striped tee (do **not** draw it as a yellow duck).
 - **Design Rules:**
   - **Zero soft-locks** (LucasArts golden rule): player cannot die or get stuck. Alternate solutions work (`iKitchenCloth` OR `iBathroomTowel` for heat handling; `iGoldenSculpture` OR croquette crumbs for cockroach bait).
@@ -45,7 +45,7 @@ airfryer-game/
 │   ├── LocaleIds.ash/.asc      # Auto-generated LocaleKey enum from locales/*.json
 │   ├── CreditsData.ash/.asc    # Auto-generated LucasArts credits from locales/credits.json
 │   ├── Locale{CA,ES,EN,FR}.ash/.asc  # Auto-generated string switch tables
-│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence (incl. gWindowedMode)
+│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence (incl. gWindowedMode, gCrtScanlines)
 │   ├── AudioDirector.ash/.asc  # Dynamic 80s synth BGM tiers & Foley SFX helpers
 │   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, gTvChannel, AirfryerState, GameFlags, StartChapterTransition, ShowHotspotHighlights, CleanupTransientSprites/SafeQuitGame
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
@@ -63,14 +63,14 @@ airfryer-game/
 │   ├── masks/                  # 480x270 8-bit indexed PNG masks (walk, walkbehind, hotspots, regions)
 │   ├── sprites/                # Character sheets, Airfryer FSM, props, FX, 12-frame melting title
 │   ├── items/                  # 18 inventory icons (32x24 RGBA PNG, incl. item_rubber_chicken.png, item_wrapped_airfryer.png & alt item_wrapped_airfryer_towel.png, item_wet_towel.png)
-│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, wallapop_bg, hud_temp_bg)
+│   ├── ui/                     # Cursors (15x15 incl. cursor_pointer.png), portraits (28x28), brushed-steel console & menu panels (pause_menu_bg, saveload_bg, settings_bg, info_overlay_bg, manual_popup_bg, wallapop_bg, hud_temp_bg, thumb_empty, fx_scanlines)
 │   └── manifest.json           # Single source of truth for sprite IDs, views, items & rooms
 ├── video/                      # ending_a.ogv, ending_b.ogv, README.md — 480x272 Ogg Theora shock-ending stings
 ├── audio/src/                  # Intermediate WAVs from tools/generate_audio.py
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 474 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 477 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package

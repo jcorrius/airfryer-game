@@ -2179,6 +2179,156 @@
       "id": 436,
       "file": "art/ui/walla_btn_close_hover.png",
       "alpha": false
+    },
+    {
+      "id": 437,
+      "file": "art/sprites/adria_action_0_0.png",
+      "alpha": true
+    },
+    {
+      "id": 438,
+      "file": "art/sprites/adria_action_0_1.png",
+      "alpha": true
+    },
+    {
+      "id": 439,
+      "file": "art/sprites/adria_action_0_2.png",
+      "alpha": true
+    },
+    {
+      "id": 440,
+      "file": "art/sprites/adria_action_0_3.png",
+      "alpha": true
+    },
+    {
+      "id": 441,
+      "file": "art/sprites/adria_action_1_0.png",
+      "alpha": true
+    },
+    {
+      "id": 442,
+      "file": "art/sprites/adria_action_1_1.png",
+      "alpha": true
+    },
+    {
+      "id": 443,
+      "file": "art/sprites/adria_action_1_2.png",
+      "alpha": true
+    },
+    {
+      "id": 444,
+      "file": "art/sprites/adria_action_1_3.png",
+      "alpha": true
+    },
+    {
+      "id": 445,
+      "file": "art/sprites/adria_action_2_0.png",
+      "alpha": true
+    },
+    {
+      "id": 446,
+      "file": "art/sprites/adria_action_2_1.png",
+      "alpha": true
+    },
+    {
+      "id": 447,
+      "file": "art/sprites/adria_action_2_2.png",
+      "alpha": true
+    },
+    {
+      "id": 448,
+      "file": "art/sprites/adria_action_2_3.png",
+      "alpha": true
+    },
+    {
+      "id": 449,
+      "file": "art/sprites/eliott_action_0_0.png",
+      "alpha": true
+    },
+    {
+      "id": 450,
+      "file": "art/sprites/eliott_action_0_1.png",
+      "alpha": true
+    },
+    {
+      "id": 451,
+      "file": "art/sprites/eliott_action_0_2.png",
+      "alpha": true
+    },
+    {
+      "id": 452,
+      "file": "art/sprites/eliott_action_0_3.png",
+      "alpha": true
+    },
+    {
+      "id": 453,
+      "file": "art/sprites/fx_menu_airfryer_0.png",
+      "alpha": true
+    },
+    {
+      "id": 454,
+      "file": "art/sprites/fx_menu_airfryer_1.png",
+      "alpha": true
+    },
+    {
+      "id": 455,
+      "file": "art/sprites/fx_menu_airfryer_2.png",
+      "alpha": true
+    },
+    {
+      "id": 456,
+      "file": "art/sprites/fx_menu_airfryer_3.png",
+      "alpha": true
+    },
+    {
+      "id": 457,
+      "file": "art/sprites/fx_kitchen_curtain_0.png",
+      "alpha": true
+    },
+    {
+      "id": 458,
+      "file": "art/sprites/fx_kitchen_curtain_1.png",
+      "alpha": true
+    },
+    {
+      "id": 459,
+      "file": "art/sprites/fx_kitchen_curtain_2.png",
+      "alpha": true
+    },
+    {
+      "id": 460,
+      "file": "art/sprites/fx_kitchen_curtain_3.png",
+      "alpha": true
+    },
+    {
+      "id": 461,
+      "file": "art/sprites/fx_shelf_mugs_0.png",
+      "alpha": true
+    },
+    {
+      "id": 462,
+      "file": "art/sprites/fx_shelf_mugs_1.png",
+      "alpha": true
+    },
+    {
+      "id": 463,
+      "file": "art/sprites/fx_shelf_mugs_2.png",
+      "alpha": true
+    },
+    {
+      "id": 464,
+      "file": "art/sprites/fx_shelf_mugs_3.png",
+      "alpha": true
+    },
+    {
+      "id": 465,
+      "file": "art/ui/thumb_empty.png",
+      "alpha": false
+    },
+    {
+      "id": 466,
+      "file": "art/ui/fx_scanlines.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -2816,6 +2966,73 @@
           429
         ]
       ]
+    },
+    {
+      "name": "vAdriaAction",
+      "loops": [
+        [
+          437,
+          438,
+          439,
+          440
+        ],
+        [
+          441,
+          442,
+          443,
+          444
+        ],
+        [
+          445,
+          446,
+          447,
+          448
+        ]
+      ]
+    },
+    {
+      "name": "vEliottAction",
+      "loops": [
+        [
+          449,
+          450,
+          451,
+          452
+        ]
+      ]
+    },
+    {
+      "name": "vMenuAirfryer",
+      "loops": [
+        [
+          453,
+          454,
+          455,
+          456
+        ]
+      ]
+    },
+    {
+      "name": "vKitchenCurtain",
+      "loops": [
+        [
+          457,
+          458,
+          459,
+          460
+        ]
+      ]
+    },
+    {
+      "name": "vShelfMugs",
+      "loops": [
+        [
+          461,
+          462,
+          463,
+          464
+        ]
+      ]
     }
   ],
   "items": [
@@ -2942,7 +3159,9 @@
     "wallaBtnSendIdle": 433,
     "wallaBtnSendHover": 434,
     "wallaBtnCloseIdle": 435,
-    "wallaBtnCloseHover": 436
+    "wallaBtnCloseHover": 436,
+    "thumbEmpty": 465,
+    "crtScanlines": 466
   },
   "props": {
     "eliottTrapped": 158,
@@ -3030,7 +3249,10 @@
     "terraceBirds0": 393,
     "heatVignette": 397,
     "tvGlowBlue": 430,
-    "tvGlowRed": 431
+    "tvGlowRed": 431,
+    "menuAirfryer": 453,
+    "kitchenCurtain": 457,
+    "shelfMugs": 461
   },
   "rooms": [
     {
@@ -3046,7 +3268,16 @@
       "hotspots": "art/masks/lang_hotspots.png",
       "regions": "art/masks/lang_regions.png",
       "hotspotDefs": [],
-      "objects": []
+      "objects": [
+        {
+          "name": "oMenuAirfryer",
+          "x": 22,
+          "y": 244,
+          "sprite": 453,
+          "visible": false,
+          "clickable": false
+        }
+      ]
     },
     {
       "number": 2,
@@ -3356,6 +3587,22 @@
           "x": 0,
           "y": 187,
           "sprite": 397,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oKitchenCurtain",
+          "x": 103,
+          "y": 110,
+          "sprite": 457,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oShelfMugs",
+          "x": 144,
+          "y": 28,
+          "sprite": 461,
           "visible": false,
           "clickable": false
         }

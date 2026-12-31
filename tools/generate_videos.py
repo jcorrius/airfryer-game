@@ -420,6 +420,16 @@ def generate_ending_a(force=False):
 def strip_ending_b_background(img_rgb):
     """Flood-fill remove the sunny terrace background around Eliott onto a pure-black void."""
     arr = np.array(img_rgb.convert("RGB"), dtype=np.uint8)
+    # If the source already has a pure dark/black void background, return it directly so
+    # dark clothing (e.g. Eliott's navy-blue tee) is never eroded by the legacy flood-fill.
+    corner_means = [
+        arr[:20, :20].mean(),
+        arr[:20, -20:].mean(),
+        arr[-20:, :20].mean(),
+        arr[-20:, -20:].mean(),
+    ]
+    if max(corner_means) < 18.0:
+        return img_rgb.convert("RGBA")
     h, w, _ = arr.shape
     dark = arr.max(axis=2) < 48
 
@@ -504,9 +514,9 @@ def generate_ending_b(force=False):
     duration_s = 6.5
     total_frames = int(round(duration_s * FPS))
     # Measured pixel centers on 960x540 working canvas
-    basket_x, basket_y = 484, 424
-    left_eye = (423, 228)
-    right_eye = (533, 228)
+    basket_x, basket_y = 484, 434
+    left_eye = (423, 232)
+    right_eye = (532, 232)
     eyes_mid = ((left_eye[0] + right_eye[0]) * 0.5, (left_eye[1] + right_eye[1]) * 0.5)
     rng = np.random.default_rng(202)
 
@@ -537,13 +547,13 @@ def generate_ending_b(force=False):
                 # Camera path: chest basket -> ominous slow tilt up to face -> twin crimson eyes push-in
                 if t < 1.55:
                     zoom = 1.68 - 0.08 * (t / 1.55)
-                    cx, cy = float(basket_x), 418.0
+                    cx, cy = float(basket_x), 424.0
                     shake_x = shake_y = 0.0
                 elif t < 3.30:
                     p = smoothstep((t - 1.55) / 1.75)
                     zoom = 1.60 - 0.35 * p
                     cx = basket_x + (eyes_mid[0] - basket_x) * p
-                    cy = 418.0 + (eyes_mid[1] + 22.0 - 418.0) * p
+                    cy = 424.0 + (eyes_mid[1] + 22.0 - 424.0) * p
                     shake_x = shake_y = 0.0
                 else:
                     p = ease_out_cubic((t - 3.30) / 2.45)

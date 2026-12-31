@@ -7,6 +7,7 @@ import int gSfxVolume;     // 0, 25, 50, 75, 100
 import int gEndingsMask;   // bit 0 = Final A, bit 1 = Final B
 import int gWindowedMode;  // -1=unset, 0=fullscreen, 1=windowed
 import int gLastSaveSlot;  // 0=none, 1..7=last saved slot
+import int gCrtScanlines;  // 0=off, 1=on
 
 import String L(LocaleKey key);
 import void SetLanguage(LanguageId lang);

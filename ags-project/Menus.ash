@@ -7,6 +7,7 @@ import void OpenPauseMenu();
 import void ClosePauseMenu();
 import void OpenSaveLoadMenu(bool isSaveMode);
 import void CloseSaveLoadMenu();
+import void FreeSaveThumbnails();
 import void OpenSettingsMenu();
 import void CloseSettingsMenu();
 import void OpenManualPopup();

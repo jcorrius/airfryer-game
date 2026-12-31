@@ -68,7 +68,7 @@
       <RunGameLoopsWhileDialogOptionsDisplayed>True</RunGameLoopsWhileDialogOptionsDisplayed>
       <SaveGameFileExtension />
       <SaveGameFolderName>AIRFRYER</SaveGameFolderName>
-      <SaveScreenshots>False</SaveScreenshots>
+      <SaveScreenshots>True</SaveScreenshots>
       <ScaleCharacterSpriteOffsets>True</ScaleCharacterSpriteOffsets>
       <ScaleMovementSpeedWithMaskResolution>False</ScaleMovementSpeedWithMaskResolution>
       <ScriptAPIVersion>Highest</ScriptAPIVersion>
@@ -2032,18 +2032,18 @@
               <BackgroundImage>20</BackgroundImage>
               <BorderColor>0</BorderColor>
               <Clickable>True</Clickable>
-              <Height>226</Height>
+              <Height>236</Height>
               <ID>5</ID>
-              <Left>90</Left>
+              <Left>62</Left>
               <Name>gSaveLoad</Name>
               <OnClick />
               <PopupStyle>Normal</PopupStyle>
               <PopupYPos>0</PopupYPos>
               <ScriptModule>GlobalScript.asc</ScriptModule>
-              <Top>22</Top>
+              <Top>17</Top>
               <Transparency>0</Transparency>
               <Visible>False</Visible>
-              <Width>300</Width>
+              <Width>356</Width>
               <ZOrder>5</ZOrder>
             </NormalGUI>
             <Controls>
@@ -2070,7 +2070,7 @@
                 <Top>8</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
-                <Width>280</Width>
+                <Width>336</Width>
                 <ZOrder>0</ZOrder>
               </GUILabel>
               <GUIButton>
@@ -2087,7 +2087,7 @@
                 <Height>20</Height>
                 <ID>1</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2108,7 +2108,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>58</Top>
+                <Top>59</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2129,7 +2129,7 @@
                 <Height>20</Height>
                 <ID>2</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2150,7 +2150,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>82</Top>
+                <Top>84</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2171,7 +2171,7 @@
                 <Height>20</Height>
                 <ID>3</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2192,7 +2192,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>106</Top>
+                <Top>109</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2213,7 +2213,7 @@
                 <Height>20</Height>
                 <ID>4</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2234,7 +2234,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>130</Top>
+                <Top>134</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2255,7 +2255,7 @@
                 <Height>20</Height>
                 <ID>5</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2276,7 +2276,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>154</Top>
+                <Top>159</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2297,7 +2297,7 @@
                 <Height>20</Height>
                 <ID>6</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2318,7 +2318,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>178</Top>
+                <Top>184</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2339,7 +2339,7 @@
                 <Height>18</Height>
                 <ID>7</ID>
                 <Image>0</Image>
-                <Left>90</Left>
+                <Left>118</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2360,7 +2360,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>202</Top>
+                <Top>210</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>120</Width>
@@ -2381,7 +2381,7 @@
                 <Height>20</Height>
                 <ID>8</ID>
                 <Image>26</Image>
-                <Left>16</Left>
+                <Left>64</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
@@ -2408,6 +2408,300 @@
                 <Width>268</Width>
                 <WrapText>False</WrapText>
                 <ZOrder>8</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>9</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumbAuto</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>33</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>9</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>10</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb1</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>58</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>10</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>11</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb2</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>83</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>11</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>12</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb3</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>108</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>12</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>13</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb4</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>133</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>13</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>14</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb5</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>158</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>14</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>22</Height>
+                <ID>15</ID>
+                <Image>465</Image>
+                <Left>18</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>0</MouseoverImage>
+                <Name>btnThumb6</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>0</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text />
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>183</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>40</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>15</ZOrder>
               </GUIButton>
             </Controls>
           </GUIMain>
@@ -2812,7 +3106,7 @@
               <BackgroundImage>21</BackgroundImage>
               <BorderColor>0</BorderColor>
               <Clickable>True</Clickable>
-              <Height>202</Height>
+              <Height>228</Height>
               <ID>7</ID>
               <Left>90</Left>
               <Name>gSettings</Name>
@@ -2820,7 +3114,7 @@
               <PopupStyle>Normal</PopupStyle>
               <PopupYPos>0</PopupYPos>
               <ScriptModule>GlobalScript.asc</ScriptModule>
-              <Top>34</Top>
+              <Top>21</Top>
               <Transparency>0</Transparency>
               <Visible>False</Visible>
               <Width>300</Width>
@@ -2888,7 +3182,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>38</Top>
+                <Top>36</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2930,7 +3224,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>64</Top>
+                <Top>60</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -2972,7 +3266,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>90</Top>
+                <Top>84</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -3014,7 +3308,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>116</Top>
+                <Top>108</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -3056,7 +3350,7 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>65535</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>142</Top>
+                <Top>156</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>268</Width>
@@ -3098,12 +3392,54 @@
                 <TextAlignment>MiddleCenter</TextAlignment>
                 <TextColor>48631</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
-                <Top>178</Top>
+                <Top>202</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
                 <Width>120</Width>
                 <WrapText>False</WrapText>
                 <ZOrder>6</ZOrder>
+              </GUIButton>
+              <GUIButton>
+                <BackgroundColor>0</BackgroundColor>
+                <BorderColor>0</BorderColor>
+                <BorderShadeColor>0</BorderShadeColor>
+                <BorderWidth>0</BorderWidth>
+                <ClickAction>RunScript</ClickAction>
+                <Clickable>True</Clickable>
+                <ClipImage>False</ClipImage>
+                <ColorStyle>Default</ColorStyle>
+                <Enabled>True</Enabled>
+                <Font>0</Font>
+                <Height>20</Height>
+                <ID>7</ID>
+                <Image>26</Image>
+                <Left>16</Left>
+                <Locked>False</Locked>
+                <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
+                <MouseOverBorderColor>0</MouseOverBorderColor>
+                <MouseOverTextColor>0</MouseOverTextColor>
+                <MouseoverImage>27</MouseoverImage>
+                <Name>btnSetCrt</Name>
+                <NewModeNumber>0</NewModeNumber>
+                <OnClick />
+                <PaddingX>0</PaddingX>
+                <PaddingY>0</PaddingY>
+                <PushedBackgroundColor>0</PushedBackgroundColor>
+                <PushedBorderColor>0</PushedBorderColor>
+                <PushedImage>27</PushedImage>
+                <PushedTextColor>0</PushedTextColor>
+                <ShowBorder>False</ShowBorder>
+                <SolidBackground>False</SolidBackground>
+                <Text xml:space="preserve">CRT SCANLINES: OFF</Text>
+                <TextAlignment>MiddleCenter</TextAlignment>
+                <TextColor>65535</TextColor>
+                <TextOutlineColor>0</TextOutlineColor>
+                <Top>132</Top>
+                <Translated>True</Translated>
+                <Visible>True</Visible>
+                <Width>268</Width>
+                <WrapText>False</WrapText>
+                <ZOrder>7</ZOrder>
               </GUIButton>
             </Controls>
           </GUIMain>
@@ -3667,6 +4003,28 @@
                 <ZOrder>2</ZOrder>
               </GUIButton>
             </Controls>
+          </GUIMain>
+          <GUIMain>
+            <NormalGUI>
+              <BackgroundColor>0</BackgroundColor>
+              <BackgroundImage>466</BackgroundImage>
+              <BorderColor>0</BorderColor>
+              <Clickable>False</Clickable>
+              <Height>270</Height>
+              <ID>11</ID>
+              <Left>0</Left>
+              <Name>gScanlines</Name>
+              <OnClick />
+              <PopupStyle>Normal</PopupStyle>
+              <PopupYPos>0</PopupYPos>
+              <ScriptModule>GlobalScript.asc</ScriptModule>
+              <Top>0</Top>
+              <Transparency>0</Transparency>
+              <Visible>False</Visible>
+              <Width>480</Width>
+              <ZOrder>11</ZOrder>
+            </NormalGUI>
+            <Controls />
           </GUIMain>
         </GUIs>
       </GUIFolder>
@@ -5097,13 +5455,13 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="20" Width="300" Height="226" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="20" Width="356" Height="236" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\ui\saveload_bg.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>226</ImportHeight>
-              <ImportWidth>300</ImportWidth>
+              <ImportHeight>236</ImportHeight>
+              <ImportWidth>356</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -5113,12 +5471,12 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="21" Width="300" Height="202" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="21" Width="300" Height="228" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\ui\settings_bg.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>202</ImportHeight>
+              <ImportHeight>228</ImportHeight>
               <ImportWidth>300</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
@@ -11769,6 +12127,486 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
+          <Sprite Slot="437" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_0_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="438" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_0_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="439" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_0_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="440" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_0_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="441" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_1_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="442" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_1_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="443" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_1_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="444" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_1_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="445" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_2_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="446" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_2_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="447" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_2_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="448" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\adria_action_2_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>56</ImportHeight>
+              <ImportWidth>28</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="449" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\eliott_action_0_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>20</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="450" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\eliott_action_0_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>20</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="451" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\eliott_action_0_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>20</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="452" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\eliott_action_0_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>40</ImportHeight>
+              <ImportWidth>20</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="453" Width="108" Height="190" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_menu_airfryer_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>190</ImportHeight>
+              <ImportWidth>108</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="454" Width="108" Height="190" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_menu_airfryer_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>190</ImportHeight>
+              <ImportWidth>108</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="455" Width="108" Height="190" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_menu_airfryer_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>190</ImportHeight>
+              <ImportWidth>108</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="456" Width="108" Height="190" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_menu_airfryer_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>190</ImportHeight>
+              <ImportWidth>108</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="457" Width="24" Height="111" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_kitchen_curtain_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>111</ImportHeight>
+              <ImportWidth>24</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="458" Width="24" Height="111" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_kitchen_curtain_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>111</ImportHeight>
+              <ImportWidth>24</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="459" Width="24" Height="111" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_kitchen_curtain_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>111</ImportHeight>
+              <ImportWidth>24</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="460" Width="24" Height="111" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_kitchen_curtain_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>111</ImportHeight>
+              <ImportWidth>24</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="461" Width="80" Height="26" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_shelf_mugs_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>26</ImportHeight>
+              <ImportWidth>80</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="462" Width="80" Height="26" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_shelf_mugs_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>26</ImportHeight>
+              <ImportWidth>80</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="463" Width="80" Height="26" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_shelf_mugs_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>26</ImportHeight>
+              <ImportWidth>80</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="464" Width="80" Height="26" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\fx_shelf_mugs_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>26</ImportHeight>
+              <ImportWidth>80</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="465" Width="40" Height="22" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\thumb_empty.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>22</ImportHeight>
+              <ImportWidth>40</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="466" Width="480" Height="270" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\ui\fx_scanlines.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>270</ImportHeight>
+              <ImportWidth>480</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
         </Sprites>
       </SpriteFolder>
     </Sprites>
@@ -14707,6 +15545,274 @@
                     <Flipped>False</Flipped>
                     <ID>3</ID>
                     <Image>429</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+            </Loops>
+          </View>
+          <View>
+            <ID>29</ID>
+            <Name>vAdriaAction</Name>
+            <Loops>
+              <Loop>
+                <ID>0</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>437</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>438</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>439</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>440</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+              <Loop>
+                <ID>1</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>441</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>442</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>443</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>444</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+              <Loop>
+                <ID>2</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>445</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>446</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>447</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>448</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+            </Loops>
+          </View>
+          <View>
+            <ID>30</ID>
+            <Name>vEliottAction</Name>
+            <Loops>
+              <Loop>
+                <ID>0</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>449</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>450</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>451</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>452</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+            </Loops>
+          </View>
+          <View>
+            <ID>31</ID>
+            <Name>vMenuAirfryer</Name>
+            <Loops>
+              <Loop>
+                <ID>0</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>453</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>454</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>455</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>456</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+            </Loops>
+          </View>
+          <View>
+            <ID>32</ID>
+            <Name>vKitchenCurtain</Name>
+            <Loops>
+              <Loop>
+                <ID>0</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>457</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>458</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>459</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>460</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                </Frames>
+              </Loop>
+            </Loops>
+          </View>
+          <View>
+            <ID>33</ID>
+            <Name>vShelfMugs</Name>
+            <Loops>
+              <Loop>
+                <ID>0</ID>
+                <RunNextLoop>False</RunNextLoop>
+                <Frames>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>0</ID>
+                    <Image>461</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>1</ID>
+                    <Image>462</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>2</ID>
+                    <Image>463</Image>
+                    <Sound>0</Sound>
+                  </ViewFrame>
+                  <ViewFrame>
+                    <Delay>0</Delay>
+                    <Flipped>False</Flipped>
+                    <ID>3</ID>
+                    <Image>464</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>

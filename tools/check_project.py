@@ -299,6 +299,8 @@ def check_gui_text_fit(errors):
             f"{u['set_music_vol']}: 100%",
             f"{u['set_sfx_vol']}: 100%",
             f"{u['set_display']}: {u['set_fullscreen']}",
+            f"{u['set_crt']}: {u['set_on']}",
+            f"{u['set_crt']}: {u['set_off']}",
             f"{u['menu_language']}: CASTELLANO",
         ):
             if f0.getlength(s) > 260:

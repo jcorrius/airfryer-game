@@ -596,9 +596,7 @@ def generate_main_menu_bg():
     # Subtle red convection glow seam around basket
     d.line([(42, 164), (110, 164)], fill=(210, 42, 34), width=1)
     d.line([(42, 225), (110, 225)], fill=(140, 28, 24), width=1)
-    # Rising heat-shimmer arcs above the airfryer
-    for hx, hy in [(50, 62), (76, 56), (102, 62)]:
-        d.arc([hx - 6, hy, hx + 6, hy + 16], 110, 250, fill=(190, 56, 42), width=1)
+    # (Animated rising heat wisps are drawn dynamically by oMenuAirfryer so they never double-draw)
 
     # Bold blood-red AIRFRYER title banner centered at top (y=12..54)
     font_path = os.path.join(ROOT, "ags-project", "AGSFNT2.TTF")
@@ -692,19 +690,26 @@ def save_spr(img, path, overwrite=False):
 
 
 def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink=False, sweat=0):
-    """Draw Adria (45yo bald Barcelona dad, 28x56 px)."""
+    """Draw Adria (45yo bald Barcelona dad from reference, 28x56 px)."""
     img = Image.new("RGBA", (28, 56), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    outline = (24, 18, 24, 255)
-    skin = (232, 186, 148, 255)
-    skin_hi = (248, 214, 182, 255)
-    skin_sh = (204, 154, 118, 255)
-    brow_col = (66, 48, 38, 255)
-    shirt = (64, 116, 156, 255)
-    shirt_sh = (44, 84, 118, 255)
-    shorts = (138, 122, 92, 255)
-    shorts_sh = (104, 90, 66, 255)
-    shoes = (76, 52, 42, 255)
+    outline = (20, 16, 20, 255)
+    skin = (224, 174, 138, 255)
+    skin_hi = (242, 202, 168, 255)
+    skin_sh = (192, 142, 108, 255)
+    brow_col = (48, 36, 30, 255)
+    stubble = (96, 78, 68, 255)
+    stubble_lt = (138, 118, 106, 255)
+    shirt = (30, 32, 38, 255)         # black rock-band graphic tee
+    shirt_sh = (18, 20, 25, 255)
+    tee_red = (204, 42, 42, 255)      # crimson band logo motif
+    tee_red_hi = (238, 96, 78, 255)
+    wristband = (64, 204, 78, 255)    # bright green wristband (right wrist)
+    hoop_col = (214, 222, 232, 255)   # twin silver hoop earrings (left ear)
+    hoop_sh = (138, 148, 162, 255)
+    shorts = (126, 118, 86, 255)      # olive-khaki shorts
+    shorts_sh = (94, 88, 62, 255)
+    shoes = (62, 46, 42, 255)
 
     leg_off = [0, -2, 0, 2][step % 4]
     bob = [0, -1, 0, -1][step % 4]
@@ -723,56 +728,73 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
     d.rectangle([7, 30 + bob, 20, 40 + bob], fill=shorts, outline=outline)
     d.line([(14, 32 + bob), (14, 39 + bob)], fill=shorts_sh)
 
-    # Torso (cotton t-shirt)
+    # Torso (black graphic rock-band t-shirt)
     d.rectangle([6, 18 + bob, 21, 32 + bob], fill=shirt, outline=outline)
     d.rectangle([16, 19 + bob, 20, 31 + bob], fill=shirt_sh)
-    # Collar
     d.rectangle([11, 18 + bob, 16, 20 + bob], fill=skin)
+    if facing == "down":
+        # Stylized crimson rock-band chest print
+        d.line([(9, 22 + bob), (18, 22 + bob)], fill=tee_red)
+        d.rectangle([10, 23 + bob, 17, 27 + bob], fill=(46, 20, 24, 255))
+        d.point([(10, 23 + bob), (12, 24 + bob), (14, 23 + bob), (16, 24 + bob), (17, 23 + bob)], fill=tee_red_hi)
+        d.line([(11, 26 + bob), (16, 26 + bob)], fill=tee_red)
+    elif facing == "right":
+        d.line([(15, 22 + bob), (20, 22 + bob)], fill=tee_red)
+        d.point([(17, 24 + bob), (19, 24 + bob)], fill=tee_red_hi)
+    elif facing == "left":
+        d.line([(7, 22 + bob), (12, 22 + bob)], fill=tee_red)
+        d.point([(8, 24 + bob), (10, 24 + bob)], fill=tee_red_hi)
 
-    # Arms
+    # Arms (+ green wristband on right wrist, bandage option)
     arm_sw = -leg_off
+    ry = 28 + bob + arm_sw // 2
+    ly = 28 + bob - arm_sw // 2
     d.rectangle([3, 19 + bob, 6, 30 + bob + arm_sw // 2], fill=shirt, outline=outline)
-    d.rectangle([3, 28 + bob + arm_sw // 2, 6, 33 + bob + arm_sw // 2], fill=skin, outline=outline)
+    d.rectangle([3, ry, 6, ry + 5], fill=skin, outline=outline)
+    d.line([(3, ry + 3), (6, ry + 3)], fill=wristband)  # bright green wristband
     d.rectangle([21, 19 + bob, 24, 30 + bob - arm_sw // 2], fill=shirt_sh, outline=outline)
-    d.rectangle([21, 28 + bob - arm_sw // 2, 24, 33 + bob - arm_sw // 2], fill=skin_sh, outline=outline)
+    d.rectangle([21, ly, 24, ly + 5], fill=skin_sh, outline=outline)
     if bandage:
-        d.rectangle([21, 31 + bob, 24, 32 + bob], fill=(245, 228, 200, 255))
+        d.rectangle([21, ly + 2, 24, ly + 4], fill=(245, 228, 200, 255))
 
     # Bald rounded head with warm scalp highlight
     d.rounded_rectangle([7, 4 + bob, 20, 18 + bob], radius=4, fill=skin, outline=outline)
-    # Subtle side shading & top scalp shine
     d.rectangle([18, 8 + bob, 19, 16 + bob], fill=skin_sh)
     d.rectangle([10, 5 + bob, 13, 6 + bob], fill=skin_hi)
     d.point([(9, 6 + bob), (14, 6 + bob)], fill=skin_hi)
-    # Ears
+    # Ears (+ twin small silver hoop earrings on left ear = viewer's right in down view)
     if facing in ("down", "up"):
         d.rectangle([6, 10 + bob, 7, 13 + bob], fill=skin, outline=outline)
         d.rectangle([20, 10 + bob, 21, 13 + bob], fill=skin_sh, outline=outline)
+        hx = 21 if facing == "down" else 6
+        d.point([(hx, 12 + bob), (hx, 14 + bob)], fill=hoop_col)
+        d.point([(hx, 13 + bob)], fill=hoop_sh)
 
     if facing == "up":
-        # Back of bald head with subtle neck/crown shading
         d.rectangle([10, 5 + bob, 13, 6 + bob], fill=skin_hi)
         d.rectangle([8, 15 + bob, 19, 17 + bob], fill=skin_sh)
     elif facing == "down":
-        # Eyes (blink draws closed eyelids)
         if blink:
             d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
             d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
         else:
             d.point([(10, 11 + bob), (17, 11 + bob)], fill=outline)
-        # Flushed cheeks during Act 3 sauna sweating
         if sweat > 0:
             d.point([(8, 13 + bob), (9, 13 + bob), (18, 13 + bob), (19, 13 + bob)], fill=(236, 152, 134, 255))
-        # Prominent eyebrows (right eyebrow singed stub in Act 1+)
+        # Thick dark eyebrows (right eyebrow singed stub in Act 1+)
         d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
+        d.point([(10, 10 + bob)], fill=brow_col)
         if singed:
-            d.point([(16, 9 + bob), (17, 10 + bob)], fill=(30, 22, 18, 255))  # charred stub!
+            d.point([(16, 9 + bob), (17, 10 + bob)], fill=(30, 22, 18, 255))
             d.point([(18, 9 + bob)], fill=(90, 62, 50, 255))
         else:
             d.line([(15, 9 + bob), (18, 9 + bob)], fill=brow_col)
-        # Light stubble
-        for sx in range(9, 19, 2):
-            d.point([(sx, 16 + bob)], fill=(150, 115, 90, 255))
+            d.point([(17, 10 + bob)], fill=brow_col)
+        # Short dark/salt-and-pepper beard stubble along cheeks & jaw
+        for sx in range(8, 20, 2):
+            d.point([(sx, 15 + bob)], fill=stubble_lt)
+            d.point([(sx, 16 + bob)], fill=stubble)
+            d.point([(sx + 1, 17 + bob)], fill=stubble)
         # Mouth
         if talk == 1:
             d.rectangle([12, 14 + bob, 15, 16 + bob], fill=(120, 48, 48, 255))
@@ -781,7 +803,7 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
         else:
             d.line([(12, 15 + bob), (15, 15 + bob)], fill=skin_sh)
     elif facing == "right":
-        d.rectangle([8, 10 + bob, 9, 13 + bob], fill=skin_sh)  # ear hint
+        d.rectangle([8, 10 + bob, 9, 13 + bob], fill=skin_sh)
         if blink:
             d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
         else:
@@ -792,10 +814,15 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
             d.line([(15, 9 + bob), (18, 9 + bob)], fill=brow_col)
         if sweat > 0:
             d.point([(16, 13 + bob), (17, 13 + bob)], fill=(236, 152, 134, 255))
+        for sx in range(13, 20, 2):
+            d.point([(sx, 16 + bob)], fill=stubble)
         if talk > 0:
             d.rectangle([17, 14 + bob, 19, 15 + bob], fill=(120, 48, 48, 255))
     elif facing == "left":
-        d.rectangle([18, 10 + bob, 19, 13 + bob], fill=skin_sh)  # ear hint
+        # Facing left shows left ear clearly with twin silver hoop earrings
+        d.rectangle([18, 10 + bob, 19, 13 + bob], fill=skin_sh)
+        d.point([(18, 12 + bob), (18, 14 + bob)], fill=hoop_col)
+        d.point([(19, 13 + bob)], fill=hoop_sh)
         if blink:
             d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
         else:
@@ -803,10 +830,11 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
         d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
         if sweat > 0:
             d.point([(10, 13 + bob), (11, 13 + bob)], fill=(236, 152, 134, 255))
+        for sx in range(8, 15, 2):
+            d.point([(sx, 16 + bob)], fill=stubble)
         if talk > 0:
             d.rectangle([8, 14 + bob, 10, 15 + bob], fill=(120, 48, 48, 255))
     if sweat > 0:
-        # Animated glistening forehead sweat droplets + hand-fanning wave
         drop_col = (158, 224, 255, 235)
         dy = (sweat - 1) * 2
         if facing != "up":
@@ -823,17 +851,20 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
 
 
 def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trapped=False, blink=False, holding_mic=False):
-    """Draw Eliott (6yo blond Palma boy, 20x40 px)."""
+    """Draw Eliott (6yo Palma boy from reference: tousled medium golden-honey hair, navy graphic tee, 20x40 px)."""
     img = Image.new("RGBA", (20, 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    outline = (24, 18, 24, 255)
-    skin = (240, 198, 162, 255)
-    hair = (242, 206, 86, 255)
-    hair_sh = (204, 158, 48, 255)
-    shirt = (224, 96, 52, 255)  # warm bright orange/coral tee
-    shirt_sh = (182, 68, 36, 255)
-    shorts = (58, 92, 138, 255)
-    shoes = (214, 62, 54, 255)
+    outline = (22, 16, 20, 255)
+    skin = (234, 188, 152, 255)
+    skin_sh = (202, 152, 118, 255)
+    hair_hi = (226, 184, 78, 255)     # golden-honey highlight
+    hair = (182, 134, 48, 255)        # medium honey-blond
+    hair_sh = (142, 98, 34, 255)      # warm shaded strands
+    shirt = (48, 72, 116, 255)        # navy/slate-blue graphic tee
+    shirt_sh = (34, 52, 86, 255)
+    tee_print = (224, 232, 244, 255)  # subtle crisp white chest print
+    shorts = (158, 134, 96, 255)      # warm khaki/tan shorts
+    shoes = (204, 56, 48, 255)        # red sneakers
 
     leg_off = [0, -1, 0, 1][step % 4]
     bob = [0, -1, 0, -1][step % 4]
@@ -847,84 +878,107 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
     d.rectangle([11 - leg_off, 34, 15 - leg_off, 37], fill=shoes, outline=outline)
     d.rectangle([5, 24 + bob, 14, 30 + bob], fill=shorts, outline=outline)
 
-    # Torso
+    # Torso (navy/slate-blue graphic tee)
     d.rectangle([4, 15 + bob, 15, 25 + bob], fill=shirt, outline=outline)
     d.rectangle([12, 16 + bob, 14, 24 + bob], fill=shirt_sh)
+    if not cyborg and facing != "up":
+        if facing == "down":
+            d.line([(6, 19 + bob), (12, 19 + bob)], fill=tee_print)
+            d.point([(7, 20 + bob), (9, 21 + bob), (11, 20 + bob)], fill=(176, 194, 224, 255))
+        elif facing == "right":
+            d.line([(10, 19 + bob), (14, 19 + bob)], fill=tee_print)
+        elif facing == "left":
+            d.line([(5, 19 + bob), (9, 19 + bob)], fill=tee_print)
 
     if cyborg:
         # Final B: lifted shirt showing embedded steel airfryer basket in chest!
         d.rectangle([5, 16 + bob, 14, 24 + bob], fill=(58, 62, 68, 255), outline=(22, 24, 28, 255))
         d.rectangle([6, 17 + bob, 13, 22 + bob], fill=(108, 114, 122, 255))
         d.line([(6, 19 + bob), (13, 19 + bob)], fill=(30, 32, 36, 255))
-        d.rectangle([8, 20 + bob, 11, 21 + bob], fill=(220, 42, 24, 255))  # glowing red handle/slot
-        # Rising warm glow
+        d.rectangle([8, 20 + bob, 11, 21 + bob], fill=(220, 42, 24, 255))
         d.point([(7, 16 + bob), (12, 16 + bob)], fill=(255, 140, 80, 220))
 
     # Arms
     if trapped:
         d.rectangle([1, 16, 4, 23], fill=skin, outline=outline)
-        d.rectangle([15, 14, 19, 19], fill=(255, 110, 90, 255), outline=outline)  # reaching right, reddened
+        d.rectangle([15, 14, 19, 19], fill=(255, 110, 90, 255), outline=outline)
     else:
         d.rectangle([2, 16 + bob, 4, 24 + bob], fill=skin, outline=outline)
         arm_col = (242, 240, 232, 255) if bandage else skin
         d.rectangle([15, 16 + bob, 17, 24 + bob], fill=arm_col, outline=outline)
 
-    # Head (slightly bigger proportion for cute LucasArts kid) with golden-blond hair
-    d.rectangle([4, 4 + bob, 15, 15 + bob], fill=skin, outline=outline)
-    d.rectangle([4, 2 + bob, 15, 7 + bob], fill=hair, outline=outline)
-    d.line([(5, 6 + bob), (14, 6 + bob)], fill=hair_sh)
-    d.point([(6, 1 + bob), (11, 1 + bob)], fill=hair)  # messy blond tuft
-    d.point([(7, 1 + bob), (12, 1 + bob)], fill=hair_sh)
+    # Head with tousled medium-length golden-honey hair & ear-length locks framing face
+    d.rounded_rectangle([4, 4 + bob, 15, 15 + bob], radius=3, fill=skin, outline=outline)
+    # Rounded crown (not boxy!)
+    d.rounded_rectangle([3, 2 + bob, 16, 8 + bob], radius=3, fill=hair, outline=outline)
+    d.line([(5, 3 + bob), (13, 3 + bob)], fill=hair_hi)
+    d.point([(7, 1 + bob), (10, 1 + bob), (12, 2 + bob)], fill=hair_hi)
     if facing == "up":
-        d.rectangle([4, 4 + bob, 15, 11 + bob], fill=hair)
-        d.rectangle([5, 9 + bob, 14, 11 + bob], fill=hair_sh)
+        # Full tousled back of medium-length blond hair down to nape
+        d.rounded_rectangle([3, 3 + bob, 16, 14 + bob], radius=3, fill=hair, outline=outline)
+        d.line([(5, 4 + bob), (13, 4 + bob)], fill=hair_hi)
+        d.line([(4, 11 + bob), (15, 11 + bob)], fill=hair_sh)
+        d.line([(5, 13 + bob), (14, 13 + bob)], fill=hair_sh)
+        d.point([(7, 7 + bob), (12, 8 + bob)], fill=hair_hi)
     elif facing == "down":
+        # Soft side-swept / parted bangs across forehead & ear-length locks framing cheeks
+        d.polygon([(3, 6 + bob), (5, 6 + bob), (5, 13 + bob), (3, 14 + bob)], fill=hair, outline=outline)
+        d.polygon([(14, 6 + bob), (16, 6 + bob), (16, 14 + bob), (14, 13 + bob)], fill=hair_sh, outline=outline)
+        d.line([(5, 6 + bob), (9, 7 + bob)], fill=hair_hi)
+        d.line([(10, 6 + bob), (14, 7 + bob)], fill=hair)
+        d.point([(5, 7 + bob), (8, 8 + bob), (11, 7 + bob), (13, 8 + bob)], fill=hair_sh)
+        d.point([(4, 9 + bob), (15, 10 + bob)], fill=hair_hi)
+        # Big expressive dark-brown eyes
         if cyborg:
-            # Twin glowing HAL-9000 red lens pupils!
-            d.rectangle([6, 8 + bob, 8, 10 + bob], fill=(255, 30, 20, 255))
-            d.rectangle([11, 8 + bob, 13, 10 + bob], fill=(255, 30, 20, 255))
-            d.point([(7, 9 + bob), (12, 9 + bob)], fill=(255, 220, 180, 255))
+            d.rectangle([6, 9 + bob, 8, 11 + bob], fill=(255, 30, 20, 255))
+            d.rectangle([11, 9 + bob, 13, 11 + bob], fill=(255, 30, 20, 255))
+            d.point([(7, 10 + bob), (12, 10 + bob)], fill=(255, 220, 180, 255))
         elif blink:
-            d.line([(6, 9 + bob), (8, 9 + bob)], fill=(180, 132, 104, 255))
-            d.line([(11, 9 + bob), (13, 9 + bob)], fill=(180, 132, 104, 255))
+            d.line([(6, 10 + bob), (8, 10 + bob)], fill=skin_sh)
+            d.line([(11, 10 + bob), (13, 10 + bob)], fill=skin_sh)
         else:
-            d.point([(7, 9 + bob), (12, 9 + bob)], fill=outline)
+            d.rectangle([6, 9 + bob, 7, 10 + bob], fill=(42, 26, 18, 255))
+            d.rectangle([12, 9 + bob, 13, 10 + bob], fill=(42, 26, 18, 255))
+            d.point([(6, 9 + bob), (12, 9 + bob)], fill=(120, 88, 64, 255))
         if talk == 1:
             d.rectangle([8, 12 + bob, 11, 14 + bob], fill=(120, 48, 48, 255))
         elif talk == 2:
             d.line([(8, 13 + bob), (11, 13 + bob)], fill=(120, 48, 48, 255))
         elif cyborg:
-            d.line([(7, 13 + bob), (12, 13 + bob)], fill=(80, 30, 30, 255))  # eerie impassive smile
+            d.line([(7, 13 + bob), (12, 13 + bob)], fill=(80, 30, 30, 255))
         else:
-            d.line([(8, 13 + bob), (11, 13 + bob)], fill=(180, 120, 95, 255))
+            d.line([(8, 13 + bob), (11, 13 + bob)], fill=skin_sh)
     elif facing == "right":
-        d.rectangle([4, 4 + bob, 9, 10 + bob], fill=hair)
-        d.line([(5, 9 + bob), (8, 9 + bob)], fill=hair_sh)
+        d.polygon([(3, 4 + bob), (10, 4 + bob), (9, 13 + bob), (3, 13 + bob)], fill=hair, outline=outline)
+        d.line([(5, 6 + bob), (9, 6 + bob)], fill=hair_hi)
+        d.line([(5, 11 + bob), (8, 12 + bob)], fill=hair_sh)
+        d.point([(11, 7 + bob), (13, 7 + bob)], fill=hair)  # swept front fringe
         if blink and not cyborg:
-            d.line([(12, 9 + bob), (14, 9 + bob)], fill=(180, 132, 104, 255))
+            d.line([(12, 10 + bob), (14, 10 + bob)], fill=skin_sh)
         else:
-            d.point([(13, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
+            d.rectangle([12, 9 + bob, 13, 10 + bob], fill=(255, 30, 20, 255) if cyborg else (42, 26, 18, 255))
     elif facing == "left":
-        d.rectangle([10, 4 + bob, 15, 10 + bob], fill=hair)
-        d.line([(11, 9 + bob), (14, 9 + bob)], fill=hair_sh)
+        d.polygon([(9, 4 + bob), (16, 4 + bob), (16, 13 + bob), (10, 13 + bob)], fill=hair, outline=outline)
+        d.line([(10, 6 + bob), (14, 6 + bob)], fill=hair_hi)
+        d.line([(11, 11 + bob), (14, 12 + bob)], fill=hair_sh)
+        d.point([(6, 7 + bob), (8, 7 + bob)], fill=hair)  # swept front fringe
         if blink and not cyborg:
-            d.line([(5, 9 + bob), (7, 9 + bob)], fill=(180, 132, 104, 255))
+            d.line([(5, 10 + bob), (7, 10 + bob)], fill=skin_sh)
         else:
-            d.point([(6, 9 + bob)], fill=(255, 30, 20, 255) if cyborg else outline)
+            d.rectangle([6, 9 + bob, 7, 10 + bob], fill=(255, 30, 20, 255) if cyborg else (42, 26, 18, 255))
     if holding_mic and not cyborg and not trapped:
-        # Miniature TV3 El Mic plush tucked under Eliott's arm (orange yarn, green ears, pale face patch, pink nose)
         mx = 0 if facing in ("down", "left") else 13
         if facing == "up":
             mx = 1
         my = 17 + bob
         d.rectangle([mx, my + 2, mx + 5, my + 8], fill=(236, 126, 40, 255), outline=outline)
-        d.point([(mx, my + 1), (mx + 5, my + 1)], fill=(72, 168, 68, 255))  # floppy green ears
+        d.point([(mx, my + 1), (mx + 5, my + 1)], fill=(72, 168, 68, 255))
         if facing != "up":
-            d.rectangle([mx + 1, my + 3, mx + 4, my + 5], fill=(246, 236, 214, 255))  # stitched eye patch
+            d.rectangle([mx + 1, my + 3, mx + 4, my + 5], fill=(246, 236, 214, 255))
             d.point([(mx + 2, my + 4), (mx + 3, my + 4)], fill=outline)
-            d.point([(mx + 2, my + 5)], fill=(236, 118, 132, 255))  # rosy pom-pom nose
+            d.point([(mx + 2, my + 5)], fill=(236, 118, 132, 255))
         else:
-            d.line([(mx + 1, my + 6), (mx + 4, my + 6)], fill=(72, 168, 68, 255))  # striped back hint
+            d.line([(mx + 1, my + 6), (mx + 4, my + 6)], fill=(72, 168, 68, 255))
     return img
 
 
@@ -1549,12 +1603,12 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     )
     spr_saveload_bg = add_spr(
         "saveload_bg.png",
-        make_panel_bg(300, 226, seed=143, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 198)),
+        make_panel_bg(356, 236, seed=143, title_rect=(10, 7, 345, 27), well_rect=(12, 31, 343, 206)),
         subdir="ui", alpha=False,
     )
     spr_settings_bg = add_spr(
         "settings_bg.png",
-        make_panel_bg(300, 202, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 174)),
+        make_panel_bg(300, 228, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 198)),
         subdir="ui", alpha=False,
     )
     info_bg = make_panel_bg(360, 222, seed=145, title_rect=(12, 7, 347, 28), well_rect=(12, 33, 347, 190))
@@ -3053,6 +3107,222 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     manifest["ui"]["wallaBtnCloseIdle"] = add_spr("walla_btn_close_idle.png", make_wide_btn(64, 22, False, 157), subdir="ui", alpha=False)
     manifest["ui"]["wallaBtnCloseHover"] = add_spr("walla_btn_close_hover.png", make_wide_btn(64, 22, True, 158), subdir="ui", alpha=False)
 
+    # --- v0.4.0 Phase 2 sprites & views (appended AFTER ID 436 so IDs 1..436 never shift!) ---
+    # 1. Custom character action animations (vAdriaAction: 3 loops, vEliottAction: 1 loop)
+    def draw_adria_action(kind, frame):
+        img = Image.new("RGBA", (28, 56), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ol = (20, 16, 20, 255)
+        skin = (224, 174, 138, 255)
+        skin_hi = (242, 202, 168, 255)
+        skin_sh = (192, 142, 108, 255)
+        shirt = (30, 32, 38, 255)
+        shirt_sh = (18, 20, 25, 255)
+        tee_red = (204, 42, 42, 255)
+        wristband = (64, 204, 78, 255)
+        hoop = (214, 222, 232, 255)
+        shorts = (126, 118, 86, 255)
+        shoes = (62, 46, 42, 255)
+        pot = (164, 172, 184, 255)
+        pot_hi = (218, 226, 236, 255)
+
+        lean = 0
+        bob = 0
+        if kind == 0:  # reach / pickup
+            lean = [0, 2, 2, 0][frame]
+            bob = [0, 2, 2, 0][frame]
+        elif kind == 1:  # Act 1 steam-blast recoil
+            lean = [-1, -2, -2, -1][frame]
+            bob = [0, -2, -1, 0][frame]
+        elif kind == 2:  # Act 3.3 overhead pot-swinging smash
+            lean = [-1, 0, 2, 1][frame]
+            bob = [-1, 0, 2, 0][frame]
+
+        d.ellipse([6, 50, 22, 55], fill=(0, 0, 0, 85))
+        # Legs & shorts
+        d.rectangle([8, 38 + bob, 12, 49], fill=skin, outline=ol)
+        d.rectangle([15, 38 + bob, 19, 49], fill=skin_sh, outline=ol)
+        d.rectangle([7, 48, 13, 52], fill=shoes, outline=ol)
+        d.rectangle([14, 48, 20, 52], fill=shoes, outline=ol)
+        d.rectangle([7, 30 + bob, 20, 40 + bob], fill=shorts, outline=ol)
+        # Torso
+        tx = 6 + lean
+        d.rectangle([tx, 18 + bob, tx + 15, 32 + bob], fill=shirt, outline=ol)
+        d.rectangle([tx + 10, 19 + bob, tx + 14, 31 + bob], fill=shirt_sh)
+        d.line([(tx + 3, 22 + bob), (tx + 12, 22 + bob)], fill=tee_red)
+        # Head (bald, stubble, twin hoops on left ear)
+        hx = 7 + lean
+        d.rounded_rectangle([hx, 4 + bob, hx + 13, 18 + bob], radius=4, fill=skin, outline=ol)
+        d.rectangle([hx + 3, 5 + bob, hx + 6, 6 + bob], fill=skin_hi)
+        d.rectangle([hx + 13, 10 + bob, hx + 14, 13 + bob], fill=skin_sh, outline=ol)
+        d.point([(hx + 14, 12 + bob), (hx + 14, 14 + bob)], fill=hoop)
+        d.line([(hx + 2, 9 + bob), (hx + 5, 9 + bob)], fill=(48, 36, 30, 255))
+        if kind == 1:
+            # Startled wide eyes + singed right eyebrow stub + open gasp
+            d.point([(hx + 8, 9 + bob), (hx + 9, 10 + bob)], fill=(30, 22, 18, 255))
+            d.rectangle([hx + 2, 11 + bob, hx + 4, 12 + bob], fill=(250, 250, 255, 255))
+            d.point([(hx + 3, 11 + bob)], fill=ol)
+            d.rectangle([hx + 9, 11 + bob, hx + 11, 12 + bob], fill=(250, 250, 255, 255))
+            d.point([(hx + 10, 11 + bob)], fill=ol)
+            d.rectangle([hx + 5, 14 + bob, hx + 8, 16 + bob], fill=(120, 48, 48, 255))
+            # Both hands raised shielding singed eyebrow!
+            d.rectangle([tx - 3, 12 + bob, tx, 22 + bob], fill=skin, outline=ol)
+            d.line([(tx - 3, 18 + bob), (tx, 18 + bob)], fill=wristband)
+            d.rectangle([tx + 15, 11 + bob, tx + 18, 22 + bob], fill=skin_sh, outline=ol)
+        elif kind == 0:
+            d.point([(hx + 3, 11 + bob), (hx + 10, 11 + bob)], fill=ol)
+            # Reaching arm forward-right
+            ext = [0, 3, 4, 1][frame]
+            d.rectangle([tx - 3, 20 + bob, tx, 30 + bob], fill=shirt, outline=ol)
+            d.rectangle([tx - 3, 28 + bob, tx, 32 + bob], fill=skin, outline=ol)
+            d.line([(tx - 3, 30 + bob), (tx, 30 + bob)], fill=wristband)
+            d.rectangle([tx + 14, 19 + bob, tx + 18 + ext, 23 + bob], fill=skin, outline=ol)
+        elif kind == 2:
+            d.point([(hx + 3, 11 + bob), (hx + 10, 11 + bob)], fill=ol)
+            d.line([(hx + 4, 15 + bob), (hx + 9, 15 + bob)], fill=(120, 48, 48, 255))
+            # Overhead -> mid -> slam -> recoil pot swing
+            py = [1, 8, 22, 12][frame]
+            px = [8, 14, 15, 13][frame]
+            d.rectangle([tx + 12, min(20 + bob, py + 4), tx + 16, max(24 + bob, py + 8)], fill=skin, outline=ol)
+            d.rectangle([tx - 3, min(18 + bob, py + 6), tx, 26 + bob], fill=shirt, outline=ol)
+            d.line([(tx - 3, 24 + bob), (tx, 24 + bob)], fill=wristband)
+            d.rounded_rectangle([px, py, px + 10, py + 9], radius=2, fill=pot, outline=ol)
+            d.line([(px + 1, py + 2), (px + 8, py + 2)], fill=pot_hi)
+            if frame == 2:
+                # Metallic impact spark burst
+                for sx, sy in [(px + 11, py + 2), (px + 12, py + 6), (px + 9, py - 1)]:
+                    d.point([(sx, sy)], fill=(255, 240, 140, 255))
+        return img
+
+    def draw_eliott_crouch(frame):
+        img = Image.new("RGBA", (20, 40), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ol = (22, 16, 20, 255)
+        skin = (234, 188, 152, 255)
+        hair_hi = (226, 184, 78, 255)
+        hair = (182, 134, 48, 255)
+        hair_sh = (142, 98, 34, 255)
+        shirt = (48, 72, 116, 255)
+        shorts = (158, 134, 96, 255)
+        shoes = (204, 56, 48, 255)
+        drop = [0, 4, 5, 1][frame]
+        d.ellipse([4, 35, 16, 39], fill=(0, 0, 0, 80))
+        # Bent knees / crouched legs
+        d.rectangle([5, 31, 9, 36], fill=skin, outline=ol)
+        d.rectangle([11, 31, 15, 36], fill=skin, outline=ol)
+        d.rectangle([4, 34, 9, 37], fill=shoes, outline=ol)
+        d.rectangle([11, 34, 16, 37], fill=shoes, outline=ol)
+        d.rectangle([5, 24 + drop // 2, 14, 30 + drop // 2], fill=shorts, outline=ol)
+        # Lowered torso + reaching arm
+        d.rectangle([4, 15 + drop, 15, 25 + drop], fill=shirt, outline=ol)
+        d.rectangle([2, 17 + drop, 4, 25 + drop], fill=skin, outline=ol)
+        d.rectangle([15, 17 + drop, 18, 26 + drop], fill=skin, outline=ol)
+        # Head with tousled honey-blond hair
+        d.rounded_rectangle([4, 4 + drop, 15, 15 + drop], radius=3, fill=skin, outline=ol)
+        d.rounded_rectangle([3, 2 + drop, 16, 8 + drop], radius=3, fill=hair, outline=ol)
+        d.line([(5, 3 + drop), (13, 3 + drop)], fill=hair_hi)
+        d.polygon([(3, 6 + drop), (5, 6 + drop), (5, 13 + drop), (3, 14 + drop)], fill=hair, outline=ol)
+        d.polygon([(14, 6 + drop), (16, 6 + drop), (16, 14 + drop), (14, 13 + drop)], fill=hair_sh, outline=ol)
+        d.rectangle([6, 9 + drop, 7, 10 + drop], fill=(42, 26, 18, 255))
+        d.rectangle([12, 9 + drop, 13, 10 + drop], fill=(42, 26, 18, 255))
+        return img
+
+    adria_action_loops = []
+    for k in range(3):
+        lframes = []
+        for f in range(4):
+            lframes.append(add_spr(f"adria_action_{k}_{f}.png", draw_adria_action(k, f), is_char=True))
+        adria_action_loops.append(lframes)
+    manifest["views"].append({"name": "vAdriaAction", "loops": adria_action_loops})
+
+    eliott_action_loops = [[add_spr(f"eliott_action_0_{f}.png", draw_eliott_crouch(f), is_char=True) for f in range(4)]]
+    manifest["views"].append({"name": "vEliottAction", "loops": eliott_action_loops})
+
+    # 2. Animated Main Menu Airfryer overlay (108x190 RGBA aligned at (22, 244) over bg_main_menu.png)
+    menu_af_frames = []
+    for f in range(4):
+        im_m = Image.new("RGBA", (108, 190), (0, 0, 0, 0))
+        md = ImageDraw.Draw(im_m)
+        # Breathing HAL-9000 crimson eye glow centered at (54, 74) -> screen (76, 128)
+        eye_a = [40, 88, 128, 82][f]
+        md.ellipse([26, 46, 82, 102], fill=(220, 26, 20, eye_a // 3))
+        md.ellipse([36, 56, 72, 92], fill=(255, 48, 30, eye_a))
+        md.ellipse([44, 64, 64, 84], fill=(255, 118, 72, min(255, eye_a + 35)))
+        md.ellipse([49, 68, 58, 77], fill=(255, 224, 190, min(255, eye_a + 60)))
+        # Pulsing convection heat seam across basket
+        seam_a = [120, 190, 255, 175][f]
+        md.line([(20, 110), (88, 110)], fill=(255, 62, 38, seam_a), width=2)
+        md.line([(20, 171), (88, 171)], fill=(220, 44, 30, seam_a // 2), width=1)
+        # Rising heat wisps drifting cleanly above the chassis top bezel (screen y=55..75)
+        shift = f * 2
+        for wx, wy in [(28, 9), (54, 5), (80, 9)]:
+            y0 = wy - shift
+            if y0 >= 0:
+                md.arc([wx - 5, y0, wx + 5, y0 + 12], 115, 245, fill=(255, 96, 56, [150, 195, 145, 90][f]), width=1)
+        menu_af_frames.append(add_spr(f"fx_menu_airfryer_{f}.png", im_m, is_prop=True))
+    props["menuAirfryer"] = menu_af_frames[0]
+    manifest["views"].append({"name": "vMenuAirfryer", "loops": [menu_af_frames]})
+
+    # 3. Swaying Kitchen terrace curtain (24x111 RGBA at (103, 110), matching painted hem y=108..110)
+    curtain_frames = []
+    for f in range(4):
+        im_c = Image.new("RGBA", (24, 111), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(im_c)
+        sway = [0, 3, 5, 2][f]
+        pts = [(2, 0), (14, 0), (14 + sway // 2, 42), (16 + sway, 80), (14 + sway, 107), (2, 110)]
+        cd.polygon(pts, fill=(244, 224, 186, 112))
+        cd.line([(13, 0), (13 + sway // 2, 42), (15 + sway, 80), (13 + sway, 107)], fill=(255, 244, 218, 170))
+        cd.line([(7, 0), (7 + sway // 3, 56), (7 + sway // 2, 109)], fill=(208, 176, 132, 98))
+        cd.line([(2, 110), (14 + sway, 107)], fill=(196, 162, 118, 120))
+        curtain_frames.append(add_spr(f"fx_kitchen_curtain_{f}.png", im_c, is_prop=True))
+    props["kitchenCurtain"] = curtain_frames[0]
+    manifest["views"].append({"name": "vKitchenCurtain", "loops": [curtain_frames]})
+
+    # 4. Rattling Kitchen wall-shelf jars & mugs vibration ticks (80x26 RGBA at (144, 28), top=3)
+    mugs_frames = []
+    for f in range(4):
+        im_mg = Image.new("RGBA", (80, 26), (0, 0, 0, 0))
+        mgd = ImageDraw.Draw(im_mg)
+        jx = [-1, 1, 0, 1][f]
+        jy = [0, -1, 0, -1][f]
+        alpha_main = [190, 225, 160, 215][f]
+        alpha_rim = [150, 210, 120, 195][f]
+        tick_col = (255, 232, 180, alpha_main)
+        rim_col = (255, 248, 218, alpha_rim)
+        # Aligned to actual shelf items: left wide jar (9..19,13..22), tall jar (23..31,11..22), mugs (53..61,14..22 & 65..73,14..22)
+        items = [(9, 13, 19, 22), (23, 11, 31, 22), (53, 14, 61, 22), (65, 14, 73, 22)]
+        for x0, y0, x1, y1 in items:
+            # Tiny side rattle ticks
+            lx = x0 - 2 + jx
+            rx = x1 + 2 + jx
+            ty0 = y0 + 2 + jy
+            ty1 = min(y1 - 2, y0 + 5) + jy
+            mgd.line([(lx, ty0), (lx, ty1)], fill=tick_col)
+            mgd.line([(rx, ty0 + 1), (rx, min(y1 - 1, ty1 + 1))], fill=tick_col)
+            # Subtle clink shimmer dot on top rim alternating across frames
+            if (f % 2 == 0 and x0 < 40) or (f % 2 == 1 and x0 >= 40):
+                mgd.line([(x0 + 2, y0 + jy), (x1 - 2, y0 + jy)], fill=rim_col)
+        mugs_frames.append(add_spr(f"fx_shelf_mugs_{f}.png", im_mg, is_prop=True))
+    props["shelfMugs"] = mugs_frames[0]
+    manifest["views"].append({"name": "vShelfMugs", "loops": [mugs_frames]})
+
+    # 5. Save-slot empty thumbnail placeholder (40x22 opaque UI)
+    thumb_im = Image.new("RGBA", (40, 22), (16, 18, 25, 255))
+    td = ImageDraw.Draw(thumb_im)
+    draw_bevel(td, 0, 0, 39, 21, (10, 12, 16, 255), (68, 76, 94, 255))
+    td.line([(12, 11), (27, 11)], fill=(44, 50, 64, 255))
+    manifest["ui"]["thumbEmpty"] = add_spr("thumb_empty.png", thumb_im, subdir="ui", alpha=False)
+
+    # 6. Optional retro CRT scanline + soft screen-edge vignette overlay (480x270 RGBA UI)
+    crt_arr = np.zeros((H, W, 4), dtype=np.uint8)
+    crt_arr[1::2, :, 3] = 34
+    yy_c, xx_c = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx_c = (xx_c - W * 0.5) / (W * 0.5)
+    dy_c = (yy_c - H * 0.5) / (H * 0.5)
+    vig_c = np.clip((dx_c * dx_c + dy_c * dy_c - 0.65) / 1.35, 0.0, 1.0)
+    crt_arr[:, :, 3] = np.clip(crt_arr[:, :, 3].astype(np.float32) + vig_c * 42.0, 0, 76).astype(np.uint8)
+    manifest["ui"]["crtScanlines"] = add_spr("fx_scanlines.png", Image.fromarray(crt_arr, "RGBA"), subdir="ui", alpha=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -3062,7 +3332,10 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             "bgs": ["art/backgrounds/bg_language.png", "art/backgrounds/bg_main_menu.png"],
             "walk": "art/masks/lang_walk.png", "walkbehind": "art/masks/lang_walkbehind.png",
             "hotspots": "art/masks/lang_hotspots.png", "regions": "art/masks/lang_regions.png",
-            "hotspotDefs": [], "objects": [],
+            "hotspotDefs": [],
+            "objects": [
+                {"name": "oMenuAirfryer", "x": 22, "y": 244, "sprite": props["menuAirfryer"], "visible": False, "clickable": False},
+            ],
         },
         {
             "number": 2, "name": "Prologue Intro", "showPlayer": False,
@@ -3125,6 +3398,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oVortexPage2", "x": 160, "y": 64, "sprite": props["vortexPage0"], "visible": False, "clickable": False},
                 {"name": "oElectricSparks", "x": 150, "y": 74, "sprite": props["electricSparks0"], "visible": False, "clickable": False},
                 {"name": "oHeatVignette", "x": 0, "y": 187, "sprite": props["heatVignette"], "visible": False, "clickable": False},
+                {"name": "oKitchenCurtain", "x": 103, "y": 110, "sprite": props["kitchenCurtain"], "visible": False, "clickable": False},
+                {"name": "oShelfMugs", "x": 144, "y": 28, "sprite": props["shelfMugs"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3342,6 +3617,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_ITEM_WET_TOWEL {manifest['props']['itemWetTowel']}",
         f"#define SPR_TV_GLOW_BLUE {manifest['props']['tvGlowBlue']}",
         f"#define SPR_TV_GLOW_RED {manifest['props']['tvGlowRed']}",
+        f"#define SPR_THUMB_EMPTY {manifest['ui']['thumbEmpty']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):
