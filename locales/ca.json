@@ -74,7 +74,9 @@
     "postcredits_both": "2/2 finals desbloquejats! Gràcies per jugar a AIRFRYER!",
     "quicksave_label": "Desat ràpid",
     "autosave_label": "AUTO",
-    "prologue_true_story": "Aquesta és una història real.\nEls fets relatats varen ocórrer a Palma.\n\nPer respecte als supervivents, els noms han estat canviats."
+    "prologue_true_story": "Aquesta és una història real.\nEls fets relatats varen ocórrer a Palma.\n\nPer respecte als supervivents, els noms han estat canviats.",
+    "menu_continue": "CONTINUAR PARTIDA",
+    "autosave_readonly": "AUTO (desat automàtic)"
   },
   "items": {
     "manual": "Manual groguenc",
@@ -472,6 +474,8 @@
     "vhs_tapes_use": "La cinta del concert en directe dels Pixies ja és dins el vídeo, només cal engegar el VHS!",
     "tv_ch_pixies_adria": "Ui! Els Pixies en directe! 'Where Is My Mind?' a tot volum—això sí que era rock alternatiu!",
     "tv_ch_pixies_eliott": "Uf, papa, aquests Pixies fan molt de renou! Per què crida així es cantant?!",
-    "act2_mic_drop": "Queda aquí a nes teu coixí, Mic. Ara torn!"
+    "act2_mic_drop": "Queda aquí a nes teu coixí, Mic. Ara torn!",
+    "talk_airfryer_act3_eliott": "Papa! No m'agrada com xiula! Apaga-la, per favor!",
+    "mic_tv_on_gag": "Mira, Mic, ja funciona sa tele! Seiem aquí junts a mirar-la un poc!"
   }
 }

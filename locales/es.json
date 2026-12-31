@@ -74,7 +74,9 @@
     "postcredits_both": "¡2/2 finales desbloqueados! ¡Gracias por jugar a AIRFRYER!",
     "quicksave_label": "Guardado rápido",
     "autosave_label": "AUTO",
-    "prologue_true_story": "Esta es una historia real.\nLos hechos relatados ocurrieron en Palma.\n\nPor respeto a los supervivientes, los nombres han sido cambiados."
+    "prologue_true_story": "Esta es una historia real.\nLos hechos relatados ocurrieron en Palma.\n\nPor respeto a los supervivientes, los nombres han sido cambiados.",
+    "menu_continue": "CONTINUAR PARTIDA",
+    "autosave_readonly": "AUTO (guardado automático)"
   },
   "items": {
     "manual": "Manual amarillento",
@@ -472,6 +474,8 @@
     "vhs_tapes_use": "La cinta del concierto de los Pixies ya está dentro, ¡solo hay que darle al VHS!",
     "tv_ch_pixies_adria": "¡Uy! ¡Los Pixies en directo! 'Where Is My Mind?' a todo volumen... ¡eso sí que era rock alternativo!",
     "tv_ch_pixies_eliott": "¡Uf, papá, estos Pixies hacen muchísimo ruido! ¡¿Por qué grita así el cantante?!",
-    "act2_mic_drop": "Quédate aquí en tu almohada, Mic. ¡Ahora vuelvo!"
+    "act2_mic_drop": "Quédate aquí en tu almohada, Mic. ¡Ahora vuelvo!",
+    "talk_airfryer_act3_eliott": "¡Papá! ¡No me gusta cómo silba! ¡Apágala, por favor!",
+    "mic_tv_on_gag": "¡Mira, Mic, ya funciona la tele! ¡Vamos a verla un ratito!"
   }
 }

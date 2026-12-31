@@ -474,6 +474,10 @@ class AgsProjectSync {
             new { name = "aSfxDoorClose", file = "sfx_door_close.ogg" },
             new { name = "aSfxDoorSlide", file = "sfx_door_slide.ogg" },
             new { name = "aSfxFaucetWater", file = "sfx_faucet_water.ogg" },
+            new { name = "aSfxTvStatic", file = "sfx_tv_static.ogg" },
+            new { name = "aSfxPixiesRiff", file = "sfx_pixies_riff.ogg" },
+            new { name = "aSfxPlushSqueak", file = "sfx_plush_squeak.ogg" },
+            new { name = "aSfxHeatTick", file = "sfx_heat_tick.ogg" },
         };
         var musSb = new StringBuilder();
         var sfxSb = new StringBuilder();
@@ -603,14 +607,15 @@ class AgsProjectSync {
 
         // GUI 8: gMainMenu (0,0,480,270, transparent over Room 1 frame 1)
         var mm = new StringBuilder();
-        mm.Append(BuildGuiLabel(0, "lblMainSubtitle",  40,  58, 400, 18, 1, 65024, "THE POINT & CLICK ADVENTURE", "MiddleCenter"));
-        mm.Append(BuildGuiButton(1, "btnMainNewGame",  150, 90,  180, 20, 0, 65535, "NEW GAME",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        mm.Append(BuildGuiButton(2, "btnMainLoad",     150, 116, 180, 20, 0, 65535, "LOAD GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        mm.Append(BuildGuiButton(3, "btnMainSettings", 150, 142, 180, 20, 0, 65535, "SETTINGS",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        mm.Append(BuildGuiButton(4, "btnMainHelp",     150, 168, 180, 20, 0, 65535, "HELP",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
-        mm.Append(BuildGuiButton(5, "btnMainQuit",     150, 194, 180, 20, 0, 64364, "QUIT",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiLabel(0, "lblMainSubtitle",  40,  54, 400, 18, 1, 65024, "THE POINT & CLICK ADVENTURE", "MiddleCenter"));
+        mm.Append(BuildGuiButton(1, "btnMainNewGame",  150, 102, 180, 20, 0, 65535, "NEW GAME",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(2, "btnMainLoad",     150, 126, 180, 20, 0, 65535, "LOAD GAME", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(3, "btnMainSettings", 150, 150, 180, 20, 0, 65535, "SETTINGS",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(4, "btnMainHelp",     150, 174, 180, 20, 0, 65535, "HELP",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
+        mm.Append(BuildGuiButton(5, "btnMainQuit",     150, 198, 180, 20, 0, 64364, "QUIT",      menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         mm.Append(BuildGuiLabel(6, "lblMainVersion",   350, 246, 116, 14, 0, 48631, verDisplay, "TopRight"));
         mm.Append(BuildGuiLabel(7, "lblMainEndings",   14,  246, 220, 14, 0, 22420, "", "TopLeft"));
+        mm.Append(BuildGuiButton(8, "btnMainContinue", 150, 78,  180, 20, 0, 22420, "CONTINUE",  menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         guisSb.Append(BuildNormalGui(8, "gMainMenu", 0, 0, 480, 270, 0, 0, false, mm.ToString()));
 
         // GUI 9: gManualPopup (80,18,320,234)

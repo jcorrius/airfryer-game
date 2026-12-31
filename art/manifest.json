@@ -1984,6 +1984,176 @@
       "id": 397,
       "file": "art/sprites/fx_heat_vignette.png",
       "alpha": true
+    },
+    {
+      "id": 398,
+      "file": "art/sprites/vEliottMicIdle_down_0.png",
+      "alpha": true
+    },
+    {
+      "id": 399,
+      "file": "art/sprites/vEliottMicIdle_down_1.png",
+      "alpha": true
+    },
+    {
+      "id": 400,
+      "file": "art/sprites/vEliottMicIdle_down_2.png",
+      "alpha": true
+    },
+    {
+      "id": 401,
+      "file": "art/sprites/vEliottMicIdle_down_3.png",
+      "alpha": true
+    },
+    {
+      "id": 402,
+      "file": "art/sprites/vEliottMicIdle_left_0.png",
+      "alpha": true
+    },
+    {
+      "id": 403,
+      "file": "art/sprites/vEliottMicIdle_left_1.png",
+      "alpha": true
+    },
+    {
+      "id": 404,
+      "file": "art/sprites/vEliottMicIdle_left_2.png",
+      "alpha": true
+    },
+    {
+      "id": 405,
+      "file": "art/sprites/vEliottMicIdle_left_3.png",
+      "alpha": true
+    },
+    {
+      "id": 406,
+      "file": "art/sprites/vEliottMicIdle_right_0.png",
+      "alpha": true
+    },
+    {
+      "id": 407,
+      "file": "art/sprites/vEliottMicIdle_right_1.png",
+      "alpha": true
+    },
+    {
+      "id": 408,
+      "file": "art/sprites/vEliottMicIdle_right_2.png",
+      "alpha": true
+    },
+    {
+      "id": 409,
+      "file": "art/sprites/vEliottMicIdle_right_3.png",
+      "alpha": true
+    },
+    {
+      "id": 410,
+      "file": "art/sprites/vEliottMicIdle_up_0.png",
+      "alpha": true
+    },
+    {
+      "id": 411,
+      "file": "art/sprites/vEliottMicIdle_up_1.png",
+      "alpha": true
+    },
+    {
+      "id": 412,
+      "file": "art/sprites/vEliottMicIdle_up_2.png",
+      "alpha": true
+    },
+    {
+      "id": 413,
+      "file": "art/sprites/vEliottMicIdle_up_3.png",
+      "alpha": true
+    },
+    {
+      "id": 414,
+      "file": "art/sprites/vEliottBandagedIdle_down_0.png",
+      "alpha": true
+    },
+    {
+      "id": 415,
+      "file": "art/sprites/vEliottBandagedIdle_down_1.png",
+      "alpha": true
+    },
+    {
+      "id": 416,
+      "file": "art/sprites/vEliottBandagedIdle_down_2.png",
+      "alpha": true
+    },
+    {
+      "id": 417,
+      "file": "art/sprites/vEliottBandagedIdle_down_3.png",
+      "alpha": true
+    },
+    {
+      "id": 418,
+      "file": "art/sprites/vEliottBandagedIdle_left_0.png",
+      "alpha": true
+    },
+    {
+      "id": 419,
+      "file": "art/sprites/vEliottBandagedIdle_left_1.png",
+      "alpha": true
+    },
+    {
+      "id": 420,
+      "file": "art/sprites/vEliottBandagedIdle_left_2.png",
+      "alpha": true
+    },
+    {
+      "id": 421,
+      "file": "art/sprites/vEliottBandagedIdle_left_3.png",
+      "alpha": true
+    },
+    {
+      "id": 422,
+      "file": "art/sprites/vEliottBandagedIdle_right_0.png",
+      "alpha": true
+    },
+    {
+      "id": 423,
+      "file": "art/sprites/vEliottBandagedIdle_right_1.png",
+      "alpha": true
+    },
+    {
+      "id": 424,
+      "file": "art/sprites/vEliottBandagedIdle_right_2.png",
+      "alpha": true
+    },
+    {
+      "id": 425,
+      "file": "art/sprites/vEliottBandagedIdle_right_3.png",
+      "alpha": true
+    },
+    {
+      "id": 426,
+      "file": "art/sprites/vEliottBandagedIdle_up_0.png",
+      "alpha": true
+    },
+    {
+      "id": 427,
+      "file": "art/sprites/vEliottBandagedIdle_up_1.png",
+      "alpha": true
+    },
+    {
+      "id": 428,
+      "file": "art/sprites/vEliottBandagedIdle_up_2.png",
+      "alpha": true
+    },
+    {
+      "id": 429,
+      "file": "art/sprites/vEliottBandagedIdle_up_3.png",
+      "alpha": true
+    },
+    {
+      "id": 430,
+      "file": "art/sprites/fx_tv_glow_blue.png",
+      "alpha": true
+    },
+    {
+      "id": 431,
+      "file": "art/sprites/fx_tv_glow_red.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -2563,6 +2733,64 @@
           396
         ]
       ]
+    },
+    {
+      "name": "vEliottMicIdle",
+      "loops": [
+        [
+          398,
+          399,
+          400,
+          401
+        ],
+        [
+          402,
+          403,
+          404,
+          405
+        ],
+        [
+          406,
+          407,
+          408,
+          409
+        ],
+        [
+          410,
+          411,
+          412,
+          413
+        ]
+      ]
+    },
+    {
+      "name": "vEliottBandagedIdle",
+      "loops": [
+        [
+          414,
+          415,
+          416,
+          417
+        ],
+        [
+          418,
+          419,
+          420,
+          421
+        ],
+        [
+          422,
+          423,
+          424,
+          425
+        ],
+        [
+          426,
+          427,
+          428,
+          429
+        ]
+      ]
     }
   ],
   "items": [
@@ -2770,7 +2998,9 @@
     "electricSparks0": 385,
     "terraceStars0": 389,
     "terraceBirds0": 393,
-    "heatVignette": 397
+    "heatVignette": 397,
+    "tvGlowBlue": 430,
+    "tvGlowRed": 431
   },
   "rooms": [
     {
@@ -3492,6 +3722,14 @@
           "x": 272,
           "y": 70,
           "sprite": 302,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oTvGlow",
+          "x": 300,
+          "y": 176,
+          "sprite": 430,
           "visible": false,
           "clickable": false
         }

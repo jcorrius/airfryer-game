@@ -75,7 +75,8 @@ Pre-built releases are published on GitHub Releases:
 
 ## Controls
 
-- **Left-click:** Walk / execute selected verb / use item *(double-click an open door for instant exit; hold in credits to fast-forward)*
+- **Left-click:** Walk / execute selected verb / use item *(double-click an open door for instant exit; double-click manual/phone to open; hold in credits to fast-forward)*
+- **Mouse wheel:** Scroll inventory when carrying more than 8 items
 - **Right-click:** Smart *Look At* / cancel selected item *(in credits: skip to post-credits gag)*
 - **1–9:** Select the 9 SCUMM verbs directly
 - **Space / H:** Toggle hotspot & exit highlights

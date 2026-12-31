@@ -74,7 +74,9 @@
     "postcredits_both": "2/2 endings unlocked! Thanks for playing AIRFRYER!",
     "quicksave_label": "QuickSave",
     "autosave_label": "AUTO",
-    "prologue_true_story": "This is a true story.\nThe events depicted took place in Palma.\n\nOut of respect for the survivors, the names have been changed."
+    "prologue_true_story": "This is a true story.\nThe events depicted took place in Palma.\n\nOut of respect for the survivors, the names have been changed.",
+    "menu_continue": "CONTINUE",
+    "autosave_readonly": "AUTO (managed automatically)"
   },
   "items": {
     "manual": "Yellowed manual",
@@ -472,6 +474,8 @@
     "vhs_tapes_use": "The Pixies live concert tape is already inside—just use the VHS player!",
     "tv_ch_pixies_adria": "Whoa! Pixies live in concert! 'Where Is My Mind?' at full blast—now THAT is alternative rock!",
     "tv_ch_pixies_eliott": "Ugh, Dad, these Pixies guys are SO loud! Why is the singer screaming like that?!",
-    "act2_mic_drop": "Stay cozy on your pillow, Mic. I'll be right back!"
+    "act2_mic_drop": "Stay cozy on your pillow, Mic. I'll be right back!",
+    "talk_airfryer_act3_eliott": "Dad! I don't like how it's hissing! Turn it off, please!",
+    "mic_tv_on_gag": "Look, Mic, the TV is on! Let's watch it together for a bit!"
   }
 }

@@ -3018,6 +3018,29 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     vign[:, :, 3] = np.clip((edge ** 1.7) * 165.0, 0, 165).astype(np.uint8)
     props["heatVignette"] = add_spr("fx_heat_vignette.png", Image.fromarray(vign, "RGBA"), is_prop=True)
 
+    # Extra idle views for Eliott holding Mic & Epilogue bandage (appended AFTER vTerraceBirds!)
+    build_idle_view("vEliottMicIdle", lambda f, i: draw_eliott(f, 0, 0, False, False, False, blink=(i == 1), holding_mic=True))
+    build_idle_view("vEliottBandagedIdle", lambda f, i: draw_eliott(f, 0, 0, True, False, False, blink=(i == 1), holding_mic=False))
+
+    # Living Room CRT TV ambient floor/cabinet light spill (140x120 RGBA)
+    gy, gx = np.mgrid[0:120, 0:140]
+    gdist = np.sqrt(((gx - 92.0) / 56.0) ** 2 + ((gy - 36.0) / 48.0) ** 2)
+    gfall = np.clip(1.0 - gdist, 0.0, 1.0) ** 1.6
+    # Subtle soft floor bias down-left toward viewer
+    glow_blue = np.zeros((120, 140, 4), dtype=np.uint8)
+    glow_blue[:, :, 0] = 85
+    glow_blue[:, :, 1] = 165
+    glow_blue[:, :, 2] = 255
+    glow_blue[:, :, 3] = np.clip(gfall * 56.0, 0, 56).astype(np.uint8)
+    props["tvGlowBlue"] = add_spr("fx_tv_glow_blue.png", Image.fromarray(glow_blue, "RGBA"), is_prop=True)
+
+    glow_red = np.zeros((120, 140, 4), dtype=np.uint8)
+    glow_red[:, :, 0] = 245
+    glow_red[:, :, 1] = 42
+    glow_red[:, :, 2] = 32
+    glow_red[:, :, 3] = np.clip(gfall * 68.0, 0, 68).astype(np.uint8)
+    props["tvGlowRed"] = add_spr("fx_tv_glow_red.png", Image.fromarray(glow_red, "RGBA"), is_prop=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -3188,6 +3211,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oPatchNoTool", "x": 220, "y": 146, "sprite": props["patchNoTool"], "visible": False, "clickable": False},
                 {"name": "oTvStatic", "x": 380, "y": 92, "sprite": props["tvStatic0"], "visible": False, "clickable": False},
                 {"name": "oFrameStraight", "x": 272, "y": 70, "sprite": props["frameStraight"], "visible": False, "clickable": False},
+                {"name": "oTvGlow", "x": 300, "y": 176, "sprite": props["tvGlowBlue"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3304,6 +3328,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_ITEM_WRAPPED_AIRFRYER_TOWEL {manifest['props']['itemWrappedAirfryerTowel']}",
         f"#define SPR_ITEM_WET_CLOTH {manifest['props']['itemWetCloth']}",
         f"#define SPR_ITEM_WET_TOWEL {manifest['props']['itemWetTowel']}",
+        f"#define SPR_TV_GLOW_BLUE {manifest['props']['tvGlowBlue']}",
+        f"#define SPR_TV_GLOW_RED {manifest['props']['tvGlowRed']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):

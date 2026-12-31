@@ -423,6 +423,56 @@ def generate_sfx():
     water = water[:-xf]
     write_ogg("sfx_faucet_water.ogg", water, gain=0.78)
 
+    # Crisp CRT channel switch + brief static burst (Living Room TV)
+    rng_tv = np.random.default_rng(1989)
+    n = int(0.35 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    cl = np.sin(2 * np.pi * 1600 * t) * np.exp(-t * 140) * 0.7
+    st = bandpass(rng_tv.standard_normal(n), 900, 5200) * np.exp(-t * 7.5) * 0.85
+    write_ogg("sfx_tv_static.ogg", cl + st, gain=0.60)
+
+    # Warm 80s fuzzy bass + alternative-rock chord sting (Pixies VHS)
+    n = int(1.8 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    # Classic E - C#m - G# - A progression feel (original brief sting)
+    roots = [82.41, 138.59, 103.83, 110.0]
+    riff = np.zeros(n)
+    seg = int(0.42 * SAMPLE_RATE)
+    for i, f0 in enumerate(roots):
+        s0 = i * seg
+        s1 = min(n, s0 + seg)
+        lt = np.arange(s1 - s0) / SAMPLE_RATE
+        env = np.minimum(1.0, lt / 0.015) * np.exp(-lt * 2.8)
+        bass = np.tanh((np.sin(2 * np.pi * f0 * lt) + 0.5 * np.sin(4 * np.pi * f0 * lt)) * 2.2) * 0.55
+        chord = (
+            np.sin(2 * np.pi * (f0 * 4.0) * lt)
+            + 0.65 * np.sin(2 * np.pi * (f0 * 5.0) * lt)
+            + 0.55 * np.sin(2 * np.pi * (f0 * 6.0) * lt)
+        )
+        chord = np.tanh(chord * 1.6) * 0.28
+        riff[s0:s1] += (bass + chord) * env
+    riff = bandpass(riff, 65, 3800)
+    tail_fade = np.minimum(1.0, (1.8 - t) / 0.12)
+    write_ogg("sfx_pixies_riff.ogg", riff * tail_fade, gain=0.68)
+
+    # Soft fabric pat + gentle warm plushie squeak (Mic pickup / drop / talk)
+    rng_m = np.random.default_rng(313)
+    n = int(0.18 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    pat = bandpass(rng_m.standard_normal(n), 320, 1400) * np.exp(-t * 36) * 0.55
+    freq = 620.0 + 380.0 * np.sin(np.pi * np.clip(t / 0.13, 0.0, 1.0))
+    phase = 2.0 * np.pi * np.cumsum(freq) / SAMPLE_RATE
+    sq = np.sin(phase) * np.exp(-((t - 0.055) / 0.038) ** 2) * 0.45
+    write_ogg("sfx_plush_squeak.ogg", pat + sq, gain=0.55)
+
+    # Low muffled thermal relay / heartbeat thump-tick (Act 3 >= 70 C)
+    n = int(0.16 * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    th1 = np.sin(2 * np.pi * 68 * t) * np.exp(-t * 28) * 0.85
+    th2 = np.sin(2 * np.pi * 54 * np.maximum(0.0, t - 0.075)) * (t >= 0.075) * np.exp(-(t - 0.075) * 34) * 0.55
+    tk = np.sin(2 * np.pi * 1950 * t) * np.exp(-t * 160) * 0.18
+    write_ogg("sfx_heat_tick.ogg", th1 + th2 + tk, gain=0.50)
+
 
 if __name__ == "__main__":
     generate_bgm()

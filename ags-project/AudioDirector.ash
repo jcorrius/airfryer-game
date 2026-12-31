@@ -24,3 +24,7 @@ import void PlayDoorClose();
 import void PlayDoorSlide();
 import void StartFaucetWater(int vol);
 import void StopFaucetWater();
+import void PlayTvStatic();
+import void PlayPixiesRiff();
+import void PlayPlushSqueak();
+import void PlayHeatTick();

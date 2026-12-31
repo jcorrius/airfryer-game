@@ -215,6 +215,7 @@ def check_gui_text_fit(errors):
         ("ui.verb_give", f3, 70, "verb btn 74px"),
         ("ui.verb_pull", f3, 70, "verb btn 74px"),
         ("ui.menu_resume", f0, 174, "menu btn 180px"),
+        ("ui.menu_continue", f0, 174, "menu btn 180px"),
         ("ui.menu_new_game", f0, 174, "menu btn 180px"),
         ("ui.menu_save", f0, 174, "menu btn 180px"),
         ("ui.menu_load", f0, 174, "menu btn 180px"),
@@ -292,6 +293,8 @@ def check_gui_text_fit(errors):
         ):
             if f0.getlength(s) > 260:
                 errors.append(f"Settings overflow [{l}]: {f0.getlength(s):.1f}px > 260px ({s!r})")
+        if f0.getlength(u["autosave_readonly"]) > 260:
+            errors.append(f"Auto-Save readonly overflow [{l}]: {f0.getlength(u['autosave_readonly']):.1f}px > 260px ({u['autosave_readonly']!r})")
         rooms = [v for k, v in u.items() if k.startswith("room_")]
         for rname in rooms:
             qs = f"{u['menu_slot']} 1: {u['quicksave_label']} - {rname}"

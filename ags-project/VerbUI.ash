@@ -17,12 +17,15 @@ import bool gVerbBarEnabled;
 import bool gClearPendingNextTick;
 import bool gRightClickLook;
 import bool gFastDoorExit;
+import int gPendingDoorWalkHs;
 
 import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);
 import void ClearPendingVerb();
+import void CancelPendingDoorWalk();
 import void FinishRightClickLook();
 import void UpdateDoubleClickTimer();
+import void UpdateDoorWalk();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);

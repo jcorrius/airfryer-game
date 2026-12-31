@@ -26,7 +26,8 @@ HOW TO PLAY
 
 CONTROLS
 --------
-- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit)
+- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
+- Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
 - 1-9: Select the 9 verbs directly
 - Space / H: Highlight active hotspots & exits
@@ -50,7 +51,8 @@ HOW TO PLAY
 
 CONTROLS
 --------
-- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit)
+- Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
+- Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
 - 1-9: Select the 9 verbs directly
 - Space / H: Highlight active hotspots & exits

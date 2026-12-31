@@ -190,8 +190,9 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 114 112",  # pick Mic back up again
     "WAIT 3",
     "GUI 0 1",  # GO TO
-    "CLICK 46 90",  # back to Hallway (door stays open!)
+    "DBLCLICK 46 90",  # double-click open door back to Hallway (instant exit!)
     "WAIT 4",
+    "ASSERT_ROOM 4",
     "# Bathroom (door_bathroom 14..82, 36..166) — OPEN first, then enter!",
     "GUI 0 2",  # OPEN
     "CLICK 48 100",
@@ -498,6 +499,7 @@ SCRIPT_ALT_PATHS_I18N = [
     "WAIT 2",
     "ASSERT_ITEM_NAME 18 serviette",
     "SNAP 23_towel_wrapped_terrace",
+    "HIGHLIGHT",
     "QUICKSAVE",
     "WAIT 2",
     "ASSERT_SLOT_SET 1",
