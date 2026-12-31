@@ -23,6 +23,7 @@ import void SetVerbBarVisible(bool visible);
 import void SelectVerb(VerbId v);
 import void ClearPendingVerb();
 import void CancelPendingDoorWalk();
+import void CancelPendingInvExamine();
 import void FinishRightClickLook();
 import void UpdateDoubleClickTimer();
 import void UpdateDoorWalk();

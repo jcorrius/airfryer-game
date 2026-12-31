@@ -178,6 +178,10 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 4",  # PICK UP
     "CLICK 252 108",  # hToyBox -> Goku, Batman, red car
     "WAIT 3",
+    "VERB_KEY 6",  # TALK TO
+    "CLICK 114 112",  # oMicPlush on bed (exercises PlayPlushSqueak)
+    "WAIT 2",
+    "GUI 0 4",  # PICK UP
     "CLICK 114 112",  # oMicPlush
     "WAIT 3",
     "SNAP 07b_bedroom_no_toys",
@@ -474,6 +478,12 @@ SCRIPT_ALT_PATHS_I18N = [
     "ASSERT_ROOM 3",
     "SNAP 22_french_kitchen",
     "ASSERT_ITEM_NAME 13 Smartphone",
+    "# Exercise CancelPendingInvExamine() after GO TO single-click on iSmartphone",
+    "VERB_KEY 1",
+    "INV 13",
+    "CLICK 210 152",
+    "WAIT 2",
+    "ASSERT_ROOM 3",
     "# Load mid-Act 2 Kitchen save (slot 3) — Eliott holds iBathroomTowel (12), Adria is at (416, 98)",
     "LOAD 3",
     "WAIT 5",

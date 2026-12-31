@@ -100,6 +100,16 @@ def check_rooms_and_masks(manifest, errors):
         wk_arr = np.array(Image.open(os.path.join(ROOT, r["walk"])))
         walk_masks[rnum] = wk_arr
 
+        if 3 <= rnum <= 8:
+            wh, ww = wk_arr.shape
+            for h in r["hotspotDefs"]:
+                wx, wy = int(h.get("walkX", 0)), int(h.get("walkY", 0))
+                if wx > 0 or wy > 0:
+                    if not (0 <= wx < ww and 0 <= wy < wh):
+                        errors.append(f"Room {rnum} hotspot {h['name']} walkTo out of bounds: ({wx},{wy})")
+                    elif int(wk_arr[wy, wx]) == 0:
+                        errors.append(f"Room {rnum} hotspot {h['name']} walkTo non-walkable: ({wx},{wy})")
+
         mask_ids = {int(x) for x in np.unique(hs_arr) if x > 0}
         def_ids = {int(h["id"]) for h in r["hotspotDefs"]}
         if mask_ids != def_ids:
@@ -311,6 +321,27 @@ def check_gui_text_fit(errors):
             errors.append(f"Action line overflow [{l}]: {f3.getlength(al):.1f}px > 450px ({al!r})")
 
 
+def check_locale_format_parity(errors):
+    locales = {l: json.load(open(os.path.join(LOCALES_DIR, f"{l}.json"), encoding="utf-8")) for l in LANGS}
+    base = locales[LANGS[0]]
+    for sec, entries in base.items():
+        if not isinstance(entries, dict):
+            continue
+        for k, base_val in entries.items():
+            if not isinstance(base_val, str):
+                continue
+            expected = sorted(re.findall(r"%[sd]", base_val))
+            for l in LANGS[1:]:
+                val = locales[l].get(sec, {}).get(k)
+                if not isinstance(val, str):
+                    continue
+                actual = sorted(re.findall(r"%[sd]", val))
+                if actual != expected:
+                    errors.append(
+                        f"Format specifier mismatch [{l}] {sec}.{k}: expected={expected} actual={actual}"
+                    )
+
+
 def main():
     errors = []
     manifest = json.load(open(MANIFEST_PATH, encoding="utf-8"))
@@ -319,6 +350,7 @@ def main():
     check_audio_parity(errors)
     walk_masks = check_rooms_and_masks(manifest, errors)
     check_walk_coords_and_shakes(walk_masks, errors)
+    check_locale_format_parity(errors)
     check_gui_text_fit(errors)
 
     if errors:
@@ -326,7 +358,7 @@ def main():
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         sys.exit(1)
-    print(f"[check_project OK] BOMs, globals, audio, masks, handlers, walk coords, ShakeScreen & 4-lang GUI fit valid.")
+    print(f"[check_project OK] BOMs, globals, audio, masks, handlers, walk coords, format parity, ShakeScreen & 4-lang GUI fit valid.")
 
 
 if __name__ == "__main__":
