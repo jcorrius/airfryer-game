@@ -2154,6 +2154,31 @@
       "id": 431,
       "file": "art/sprites/fx_tv_glow_red.png",
       "alpha": true
+    },
+    {
+      "id": 432,
+      "file": "art/ui/wallapop_bg.png",
+      "alpha": false
+    },
+    {
+      "id": 433,
+      "file": "art/ui/walla_btn_send_idle.png",
+      "alpha": false
+    },
+    {
+      "id": 434,
+      "file": "art/ui/walla_btn_send_hover.png",
+      "alpha": false
+    },
+    {
+      "id": 435,
+      "file": "art/ui/walla_btn_close_idle.png",
+      "alpha": false
+    },
+    {
+      "id": 436,
+      "file": "art/ui/walla_btn_close_hover.png",
+      "alpha": false
     }
   ],
   "views": [
@@ -2912,7 +2937,12 @@
     "menuBtnIdle": 24,
     "menuBtnHover": 25,
     "slotBtnIdle": 26,
-    "slotBtnHover": 27
+    "slotBtnHover": 27,
+    "wallapopBg": 432,
+    "wallaBtnSendIdle": 433,
+    "wallaBtnSendHover": 434,
+    "wallaBtnCloseIdle": 435,
+    "wallaBtnCloseHover": 436
   },
   "props": {
     "eliottTrapped": 158,

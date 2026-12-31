@@ -519,6 +519,11 @@ class AgsProjectSync {
         int menuBtnHover = Convert.ToInt32(uiDict["menuBtnHover"]);
         int slotBtnIdle = Convert.ToInt32(uiDict["slotBtnIdle"]);
         int slotBtnHover = Convert.ToInt32(uiDict["slotBtnHover"]);
+        int wallapopBg = Convert.ToInt32(uiDict["wallapopBg"]);
+        int wallaBtnSendIdle = Convert.ToInt32(uiDict["wallaBtnSendIdle"]);
+        int wallaBtnSendHover = Convert.ToInt32(uiDict["wallaBtnSendHover"]);
+        int wallaBtnCloseIdle = Convert.ToInt32(uiDict["wallaBtnCloseIdle"]);
+        int wallaBtnCloseHover = Convert.ToInt32(uiDict["wallaBtnCloseHover"]);
         var guisSb = new StringBuilder();
 
         // GUI 0: gVerbBar (0,188,480,82)
@@ -584,15 +589,15 @@ class AgsProjectSync {
 
         // GUI 6: gWallapop (110,36,260,186)
         var wp = new StringBuilder();
-        wp.Append(BuildGuiLabel(0, "lblWallaTitle",  10, 8, 240, 20, 2, 2016, "WALLAPOP", "MiddleCenter"));
+        wp.Append(BuildGuiLabel(0, "lblWallaTitle",  10, 8, 240, 20, 2, 22420, "WALLAPOP", "MiddleCenter"));
         wp.Append(BuildGuiLabel(1, "lblWallaPrompt", 12, 34, 236, 40, 0, 65535, "", "MiddleCenter"));
-        wp.Append(BuildGuiLabel(2, "lblWallaReview", 12, 76, 236, 36, 0, 48631, "", "MiddleCenter"));
+        wp.Append(BuildGuiLabel(2, "lblWallaReview", 12, 76, 236, 36, 0, 57150, "", "MiddleCenter"));
         for (int st = 1; st <= 5; st++) {
             wp.Append(BuildGuiButton(2 + st, "btnWallaStar" + st, 42 + (st - 1) * 36, 118, 30, 24, 2, 65504, "★", 0, ""));
         }
-        wp.Append(BuildGuiButton(8, "btnWallaSend",  40, 152, 110, 22, 0, 65535, "SEND", 0, ""));
-        wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 60, 22, 0, 48631, "X", 0, ""));
-        guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 16, 2016, false, wp.ToString()));
+        wp.Append(BuildGuiButton(8, "btnWallaSend",  36,  152, 114, 22, 0, 65535, "SEND", wallaBtnSendIdle,  wallaBtnSendHover,  wallaBtnSendHover,  ""));
+        wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 64,  22, 0, 64364, "X",    wallaBtnCloseIdle, wallaBtnCloseHover, wallaBtnCloseHover, ""));
+        guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 0, 0, wallapopBg, false, wp.ToString()));
 
         // GUI 7: gSettings (90,34,300,202)
         var stg = new StringBuilder();

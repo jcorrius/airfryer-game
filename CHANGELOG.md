@@ -32,6 +32,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
 
 ### Fixed
+- **4 visual & hotspot polish fixes + credits update:**
+  - **Credits update (`locales/credits.json`):** Updated beta tester names (`Aura Corrius`, `David Corrius`, `Mar Corrius`) and removed `(Wallapop Seller)` from Special Thanks.
+  - **Kitchen `hOven` & `hWallShelves` hotspot alignment:** Realigned `hOven` (`[290, 22, 328, 60]`) onto the actual dark oven glass and `hWallShelves` (`[144, 2, 224, 27]`) onto the shelves clear of the Airfryer below, updating their `Space`/`H` highlight pips in `GameState.asc` (`(309, 41)` and `(184, 14)`) (`tools/generate_art.py`, `art/masks/kitchen_hotspots.png`, `ags-project/GameState.asc`).
+  - **Brushed-steel `gWallapop` review modal:** Replaced the raw black/neon-green placeholder panel and borderless buttons with a matched `wallapop_bg.png` (`260×186`) featuring Wallapop-teal accent trim, status LEDs, and framed `walla_btn_{send,close}_{idle,hover}.png` buttons (`431` → `436` sprites, IDs `432..436` appended without shifting existing IDs) (`tools/generate_art.py`, `tools/AgsProjectSync.cs`).
+  - **Stronger Living Room CRT ambient glow:** Boosted `fx_tv_glow_{blue,red}.png` radial opacity and falloff so active TV channels cast a visible cool-blue or HAL-9000 crimson spill onto the floor (`tools/generate_art.py`).
+  - **Vertically centered Prologue true-story card:** Computed `cardY = (270 - GetTextHeight(...)) / 2` in `room2.asc` so the deadpan *Fargo* card sits dead-center across all 4 languages (`ags-project/room2.asc`).
 - **9 final pre-release v0.3.0 audit fixes:**
   - **Cancel pending inventory double-click timer (`CancelPendingInvExamine()`):** Cleared `gPendingInvExamineTicks`/`gPendingInvExamineItem` on play-area clicks, other inventory branches, `ESC`/`F1`/`F5`/`F9`/`TAB`, `eEventEnterRoomBeforeFadein`, and `eEventRestoreGame` so deferred `iManual`/`iSmartphone` examines never leak across walks, rooms, or saves (`VerbUI.ash/.asc`, `GlobalScript.asc`, `PlaytestBot.asc`).
   - **Restore character views & portraits on save load:** Called `UpdateCharacterViews()` and `UpdateCharSwitchPortraits()` inside `eEventRestoreGame` for seamless `v0.2.0` → `v0.3.0` save compatibility (`GlobalScript.asc`).

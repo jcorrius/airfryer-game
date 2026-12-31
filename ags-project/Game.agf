@@ -2413,9 +2413,9 @@
           </GUIMain>
           <GUIMain>
             <NormalGUI>
-              <BackgroundColor>16</BackgroundColor>
-              <BackgroundImage>0</BackgroundImage>
-              <BorderColor>2016</BorderColor>
+              <BackgroundColor>0</BackgroundColor>
+              <BackgroundImage>432</BackgroundImage>
+              <BorderColor>0</BorderColor>
               <Clickable>True</Clickable>
               <Height>186</Height>
               <ID>6</ID>
@@ -2450,7 +2450,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text>WALLAPOP</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>2016</TextColor>
+                <TextColor>22420</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>8</Top>
                 <Translated>True</Translated>
@@ -2502,7 +2502,7 @@
                 <SolidBackground>False</SolidBackground>
                 <Text />
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>48631</TextColor>
+                <TextColor>57150</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>76</Top>
                 <Translated>True</Translated>
@@ -2733,13 +2733,13 @@
                 <Font>0</Font>
                 <Height>22</Height>
                 <ID>8</ID>
-                <Image>0</Image>
-                <Left>40</Left>
+                <Image>433</Image>
+                <Left>36</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
                 <MouseOverTextColor>0</MouseOverTextColor>
-                <MouseoverImage>0</MouseoverImage>
+                <MouseoverImage>434</MouseoverImage>
                 <Name>btnWallaSend</Name>
                 <NewModeNumber>0</NewModeNumber>
                 <OnClick />
@@ -2747,7 +2747,7 @@
                 <PaddingY>0</PaddingY>
                 <PushedBackgroundColor>0</PushedBackgroundColor>
                 <PushedBorderColor>0</PushedBorderColor>
-                <PushedImage>0</PushedImage>
+                <PushedImage>434</PushedImage>
                 <PushedTextColor>0</PushedTextColor>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
@@ -2758,7 +2758,7 @@
                 <Top>152</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
-                <Width>110</Width>
+                <Width>114</Width>
                 <WrapText>False</WrapText>
                 <ZOrder>8</ZOrder>
               </GUIButton>
@@ -2775,13 +2775,13 @@
                 <Font>0</Font>
                 <Height>22</Height>
                 <ID>9</ID>
-                <Image>0</Image>
+                <Image>435</Image>
                 <Left>160</Left>
                 <Locked>False</Locked>
                 <MouseOverBackgroundColor>0</MouseOverBackgroundColor>
                 <MouseOverBorderColor>0</MouseOverBorderColor>
                 <MouseOverTextColor>0</MouseOverTextColor>
-                <MouseoverImage>0</MouseoverImage>
+                <MouseoverImage>436</MouseoverImage>
                 <Name>btnWallaClose</Name>
                 <NewModeNumber>0</NewModeNumber>
                 <OnClick />
@@ -2789,18 +2789,18 @@
                 <PaddingY>0</PaddingY>
                 <PushedBackgroundColor>0</PushedBackgroundColor>
                 <PushedBorderColor>0</PushedBorderColor>
-                <PushedImage>0</PushedImage>
+                <PushedImage>436</PushedImage>
                 <PushedTextColor>0</PushedTextColor>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
                 <Text>X</Text>
                 <TextAlignment>MiddleCenter</TextAlignment>
-                <TextColor>48631</TextColor>
+                <TextColor>64364</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
                 <Top>152</Top>
                 <Translated>True</Translated>
                 <Visible>True</Visible>
-                <Width>60</Width>
+                <Width>64</Width>
                 <WrapText>False</WrapText>
                 <ZOrder>9</ZOrder>
               </GUIButton>
@@ -11687,6 +11687,86 @@
               <ImportMethod>LeaveAsIs</ImportMethod>
               <TransparentColorIndex>0</TransparentColorIndex>
               <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="432" Width="260" Height="186" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\wallapop_bg.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>186</ImportHeight>
+              <ImportWidth>260</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="433" Width="114" Height="22" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\walla_btn_send_idle.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>22</ImportHeight>
+              <ImportWidth>114</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="434" Width="114" Height="22" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\walla_btn_send_hover.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>22</ImportHeight>
+              <ImportWidth>114</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="435" Width="64" Height="22" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\walla_btn_close_idle.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>22</ImportHeight>
+              <ImportWidth>64</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="436" Width="64" Height="22" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+            <Source>
+              <FileName>..\art\ui\walla_btn_close_hover.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>22</ImportHeight>
+              <ImportWidth>64</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
         </Sprites>

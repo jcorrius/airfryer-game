@@ -403,8 +403,8 @@ def generate_masks():
         (6, "rect", [246, 2, 290, 38]),      # freezer (actual upper silver door)
         (7, "rect", [430, 86, 472, 128]),    # sink faucet
         (8, "rect", [352, 66, 414, 112]),    # stove / metal pot
-        (9, "rect", [294, 48, 336, 86]),     # built-in oven (eyebrow reflection!)
-        (10, "rect", [142, 20, 214, 52]),    # wall shelves
+        (9, "rect", [290, 22, 328, 60]),     # built-in oven (eyebrow reflection!)
+        (10, "rect", [144, 2, 224, 27]),     # wall shelves (clear of airfryer below)
         (11, "rect", [404, 152, 468, 186]),  # kitchen cloth (folded checkered cloth at bottom-right)
     ])
     make_indexed_mask("kitchen_regions.png", [
@@ -3022,24 +3022,36 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     build_idle_view("vEliottMicIdle", lambda f, i: draw_eliott(f, 0, 0, False, False, False, blink=(i == 1), holding_mic=True))
     build_idle_view("vEliottBandagedIdle", lambda f, i: draw_eliott(f, 0, 0, True, False, False, blink=(i == 1), holding_mic=False))
 
-    # Living Room CRT TV ambient floor/cabinet light spill (140x120 RGBA)
+    # Living Room CRT TV ambient floor/cabinet light spill (140x120 RGBA: bezel bloom + floor pool)
     gy, gx = np.mgrid[0:120, 0:140]
-    gdist = np.sqrt(((gx - 92.0) / 56.0) ** 2 + ((gy - 36.0) / 48.0) ** 2)
-    gfall = np.clip(1.0 - gdist, 0.0, 1.0) ** 1.6
-    # Subtle soft floor bias down-left toward viewer
+    halo = np.clip(1.0 - np.sqrt(((gx - 94.0) / 44.0) ** 2 + ((gy - 34.0) / 32.0) ** 2), 0.0, 1.0)
+    pool = np.clip(1.0 - np.sqrt(((gx - 68.0) / 82.0) ** 2 + ((gy - 82.0) / 36.0) ** 2), 0.0, 1.0)
+    gfall = np.clip(np.maximum(halo * 0.45, pool), 0.0, 1.0) ** 1.35
     glow_blue = np.zeros((120, 140, 4), dtype=np.uint8)
-    glow_blue[:, :, 0] = 85
-    glow_blue[:, :, 1] = 165
+    glow_blue[:, :, 0] = 56
+    glow_blue[:, :, 1] = 178
     glow_blue[:, :, 2] = 255
-    glow_blue[:, :, 3] = np.clip(gfall * 56.0, 0, 56).astype(np.uint8)
+    glow_blue[:, :, 3] = np.clip(gfall * 96.0, 0, 96).astype(np.uint8)
     props["tvGlowBlue"] = add_spr("fx_tv_glow_blue.png", Image.fromarray(glow_blue, "RGBA"), is_prop=True)
 
     glow_red = np.zeros((120, 140, 4), dtype=np.uint8)
-    glow_red[:, :, 0] = 245
-    glow_red[:, :, 1] = 42
-    glow_red[:, :, 2] = 32
-    glow_red[:, :, 3] = np.clip(gfall * 68.0, 0, 68).astype(np.uint8)
+    glow_red[:, :, 0] = 255
+    glow_red[:, :, 1] = 36
+    glow_red[:, :, 2] = 26
+    glow_red[:, :, 3] = np.clip(gfall * 115.0, 0, 115).astype(np.uint8)
     props["tvGlowRed"] = add_spr("fx_tv_glow_red.png", Image.fromarray(glow_red, "RGBA"), is_prop=True)
+
+    # Brushed-steel Wallapop modal panel & framed buttons (appended AFTER tvGlowRed so IDs 1..431 never shift!)
+    walla_bg = make_panel_bg(260, 186, seed=146, title_rect=(10, 7, 249, 27), well_rect=(12, 31, 247, 146))
+    wd = ImageDraw.Draw(walla_bg)
+    wd.line([(11, 27), (248, 27)], fill=(19, 193, 172, 255), width=1)
+    make_led(wd, 18, 17, core=(255, 58, 42, 255), halo=(110, 24, 20, 255))
+    make_led(wd, 241, 17, core=(82, 242, 168, 255), halo=(28, 118, 84, 255))
+    manifest["ui"]["wallapopBg"] = add_spr("wallapop_bg.png", walla_bg, subdir="ui", alpha=False)
+    manifest["ui"]["wallaBtnSendIdle"] = add_spr("walla_btn_send_idle.png", make_wide_btn(114, 22, False, 155), subdir="ui", alpha=False)
+    manifest["ui"]["wallaBtnSendHover"] = add_spr("walla_btn_send_hover.png", make_wide_btn(114, 22, True, 156), subdir="ui", alpha=False)
+    manifest["ui"]["wallaBtnCloseIdle"] = add_spr("walla_btn_close_idle.png", make_wide_btn(64, 22, False, 157), subdir="ui", alpha=False)
+    manifest["ui"]["wallaBtnCloseHover"] = add_spr("walla_btn_close_hover.png", make_wide_btn(64, 22, True, 158), subdir="ui", alpha=False)
 
     manifest["props"] = props
 
