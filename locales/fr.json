@@ -68,12 +68,13 @@
     "room_bathroom": "Salle de bain",
     "manual_caption": "??? (POULET PANIQUÉ) !!!  ->  MAX 200 C",
     "wallapop_chat_title": "CHAT WALLAPOP — AIRFRYER 15 €",
-    "wallapop_chat_body": "Vendeur : Comme neuve ! Seulement 15 € !\nVendeur : À peine hantée—enfin, à peine utilisée !\nAdrià : Elle économise l'électricité ? Je prends !\nVendeur : Bien sûr ! Ni reprise, ni exorcisme !\n\n(Statut : Livrée à Palma — Avis en attente)",
+    "wallapop_chat_body": "Vendeur : Comme neuve ! Seulement 15 € !\nVendeur : À peine hantée—enfin, à peine utilisée !\nAdrià : Elle économise l'électricité ? Je prends !\nVendeur : Bien sûr ! Ni reprise, ni exorcisme !\n\n(Livrée à Palma — Transcription originale, vendeur anonymisé)",
     "postcredits_hint_a": "Fin 1/2 débloquée ! (Psst... et le petit-déj ?)",
     "postcredits_hint_b": "Fin 1/2 débloquée ! (Psst... avez-vous laissé l'avis Wallapop ?)",
     "postcredits_both": "2/2 fins débloquées ! Merci d'avoir joué à AIRFRYER !",
     "quicksave_label": "Sauv. rapide",
-    "autosave_label": "AUTO"
+    "autosave_label": "AUTO",
+    "prologue_true_story": "Ceci est une histoire vraie.\nLes événements relatés se sont déroulés à Palma.\n\nPar respect pour les survivants, les noms ont été changés."
   },
   "items": {
     "manual": "Manuel jauni",
@@ -470,6 +471,7 @@
     "tv_ch_hal_eliott": "Papa... c'est le même œil rouge que la machine ! Elle nous espionne par la télé !",
     "vhs_tapes_use": "La cassette du concert des Pixies est déjà dedans, il suffit d'utiliser le VHS !",
     "tv_ch_pixies_adria": "Oh ! Les Pixies en concert ! 'Where Is My Mind?' à fond—ça c'était du vrai rock alternatif !",
-    "tv_ch_pixies_eliott": "Pouah, papa, ces Pixies font trop de bruit ! Pourquoi le chanteur crie comme ça ?!"
+    "tv_ch_pixies_eliott": "Pouah, papa, ces Pixies font trop de bruit ! Pourquoi le chanteur crie comme ça ?!",
+    "act2_mic_drop": "Reste bien au chaud sur ton oreiller, Mic. Je reviens vite !"
   }
 }

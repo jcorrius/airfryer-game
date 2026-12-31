@@ -68,12 +68,13 @@
     "room_bathroom": "Baño",
     "manual_caption": "??? (POLLO EN PÁNICO) !!!  ->  MÁX 200 C",
     "wallapop_chat_title": "CHAT WALLAPOP — AIRFRYER 15 €",
-    "wallapop_chat_body": "Vendedor: ¡Como nueva! ¡Solo 15 €!\nVendedor: Casi sin maldecir... ¡digo, sin usar!\nAdrià: ¿Ahorra luz? ¡Me la quedo ya!\nVendedor: ¡Claro! ¡Sin devoluciones ni exorcismos!\n\n(Estado: Entregada en Palma — Pendiente valorar)",
+    "wallapop_chat_body": "Vendedor: ¡Como nueva! ¡Solo 15 €!\nVendedor: Casi sin maldecir... ¡digo, sin usar!\nAdrià: ¿Ahorra luz? ¡Me la quedo ya!\nVendedor: ¡Claro! ¡Sin devoluciones ni exorcismos!\n\n(Entregada en Palma — Transcripción original, vendedor anonimizado)",
     "postcredits_hint_a": "¡Final 1/2 desbloqueado! (Psst... ¿y el desayuno?)",
     "postcredits_hint_b": "¡Final 1/2 desbloqueado! (Psst... ¿dejaste tu reseña en Wallapop?)",
     "postcredits_both": "¡2/2 finales desbloqueados! ¡Gracias por jugar a AIRFRYER!",
     "quicksave_label": "Guardado rápido",
-    "autosave_label": "AUTO"
+    "autosave_label": "AUTO",
+    "prologue_true_story": "Esta es una historia real.\nLos hechos relatados ocurrieron en Palma.\n\nPor respeto a los supervivientes, los nombres han sido cambiados."
   },
   "items": {
     "manual": "Manual amarillento",
@@ -470,6 +471,7 @@
     "tv_ch_hal_eliott": "Papá... ¡es el mismo ojo rojo que la máquina! ¡Nos vigila desde la tele!",
     "vhs_tapes_use": "La cinta del concierto de los Pixies ya está dentro, ¡solo hay que darle al VHS!",
     "tv_ch_pixies_adria": "¡Uy! ¡Los Pixies en directo! 'Where Is My Mind?' a todo volumen... ¡eso sí que era rock alternativo!",
-    "tv_ch_pixies_eliott": "¡Uf, papá, estos Pixies hacen muchísimo ruido! ¡¿Por qué grita así el cantante?!"
+    "tv_ch_pixies_eliott": "¡Uf, papá, estos Pixies hacen muchísimo ruido! ¡¿Por qué grita así el cantante?!",
+    "act2_mic_drop": "Quédate aquí en tu almohada, Mic. ¡Ahora vuelvo!"
   }
 }

@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- **Repeatable Mic drop-back-on-bed interaction:** Eliott can now put **Mic** back on his bed/pillow at any time (`USE`/`GIVE iMicPlush` on `hBed` or `hMicSpot`, or `USE` on the empty `hMicSpot`) and pick him back up repeatedly, syncing `V_ELIOTT_MIC_WALK` ↔ `V_ELIOTT_WALK`, `oMicPlush`, labels, and the `Space`/`H` highlight pip (`room6.asc`, `locales/*.json` → `466` → `467` keys per language, `tools/playtest.py` round-trip check).
+- **Subtle *Fargo*-style "based on a true story" framing:** Added a deadpan, skippable white-on-black opening card in the Prologue (`ui.prologue_true_story`, `room2.asc` via leak-free `AllocTransientSprite`/`ShowTransientOverlay`/`CleanupTransientSprites`, with `room_Leave()` cleanup and a `check_project.py` fit check) and updated the mid-game Wallapop seller chat footer (`ui.wallapop_chat_body`) into an anonymized original-transcript note across all 4 languages (`465` → `466` keys per language).
 - **v0.3.0 Pillar 4 — Expanded QA matrix, static checker, changelog-driven releases & PR CI:**
   - Added `tools/check_project.py` verifying zero UTF-8 BOMs, `import`/`export` global parity, audio clip parity, room handler & mask parity, walkable coordinates, `ShakeScreenBackground` delay `>= 2`, and 4-language TTF GUI text fit across all buttons/slots/overlays (integrated into `tools/build.py` and CI).
   - Added `tools/extract_release_notes.py` to generate full GitHub Release notes directly from `CHANGELOG.md`, wired into `.github/workflows/release.yml` (`body_path: dist/release_notes.md`, replacing auto-generated notes).

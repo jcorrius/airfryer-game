@@ -181,6 +181,14 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 114 112",  # oMicPlush
     "WAIT 3",
     "SNAP 07b_bedroom_no_toys",
+    "GUI 0 7",  # USE
+    "INV 9",    # iMicPlush
+    "CLICK 160 110",  # hBed -> PutMicBackOnBed()
+    "WAIT 3",
+    "SNAP 07c_bedroom_mic_dropped",
+    "GUI 0 4",  # PICK UP
+    "CLICK 114 112",  # pick Mic back up again
+    "WAIT 3",
     "GUI 0 1",  # GO TO
     "CLICK 46 90",  # back to Hallway (door stays open!)
     "WAIT 4",
