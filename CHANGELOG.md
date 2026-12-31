@@ -32,6 +32,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
 
 ### Fixed
+- **v0.3.0 pre-release fixes (6 issues):**
+  - **Non-blocking inventory double-click `OPEN`:** Deferred `ExamineItem()` on `eVerbGoTo` left-click for `iManual` and `iSmartphone` by 10 ticks (`250 ms`) so a second click isn't swallowed by blocking speech bubbles (`VerbUI.asc`).
+  - **Main Menu `CONTINUE` tracks the most recent save slot:** Persisted `gLastSaveSlot` (`1..7`) in `settings.json` on manual saves, `F5` QuickSave, and Act Auto-Save Slot 7, falling back cleanly to Slot 7 then Slots `1..6` (`Localization.ash/.asc`, `Menus.asc`, `GlobalScript.asc`, `PlaytestBot.asc`).
+  - **Door-walk partner clearance & verb-switch cancellation:** Raised `UpdateDoorWalk()` arrival tolerance from `16` to `36` px so a solid partner beside a doorway doesn't block single-click exits, and cancelled pending door walks inside `SelectVerb()` (`VerbUI.asc`).
+  - **Living Room `oTvGlow` refresh & docs/release-template sync:** Called `RefreshLivingVisuals()` on `gLocaleDirty` in `room7.asc`, aligned `PlaytestBot.asc` `ESC` handling with `GlobalScript.asc`, and updated `tools/extract_release_notes.py`, `README.md`, and `art/README.md` for `v0.3.0`.
 - **v0.3.0 audit bug fixes (10 issues resolved):**
   - **Non-blocking double-click instant door exits:** Reworked open/unlocked door clicks in `VerbUI.asc` (`TriggerOpenDoorClick()` + `UpdateDoorWalk()` + `IsOpenUnlockedDoor()`) so Click 1 uses non-blocking `eNoBlock` walking instead of locking out input, allowing Click 2 to genuinely cancel the walk and transition immediately (`VerbUI.ash/.asc`, `GlobalScript.asc`, `PlaytestBot.asc` `DBLCLICK`, `tools/playtest.py` Room 6 exit test).
   - **Eliott idle views preserving Mic & Epilogue bandage:** Added 4-loop `vEliottMicIdle` and `vEliottBandagedIdle` views so Mic and the Epilogue arm bandage no longer disappear during Eliott's idle blink (`tools/generate_art.py`, `GameState.asc`).
