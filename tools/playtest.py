@@ -244,6 +244,9 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p22",
+    "# Save mid-Act 2 Kitchen checkpoint (slot 3) for Scenario C alternate bath-towel / French / QuickSave checks",
+    "SAVE 3",
+    "WAIT 2",
     "# Verify Eliott refuses to carry the heavy/hot Airfryer (no silent switch to Adria or jump to Terrace)",
     "GUI 0 7",  # USE
     "INV 12",   # iBathroomTowel (Eliott holds it)
@@ -447,14 +450,76 @@ SCRIPT_ENGLISH_ENDING_B = [
     "QUIT",
 ]
 
+# Alternate paths + 4-language UI check (ES Main Menu, FR Kitchen, bath-towel Airfryer wrap, QuickSave/QuickLoad & Auto-Save Slot 7)
+SCRIPT_ALT_PATHS_I18N = [
+    "WAIT 4",
+    "GUI 3 2",  # CASTELLANO -> Main Menu
+    "WAIT 2",
+    "SNAP 21_spanish_main_menu",
+    "ESC",  # back to Language Select
+    "WAIT 2",
+    "GUI 3 4",  # FRANÇAIS -> Main Menu
+    "WAIT 2",
+    "GUI 8 1",  # NEW GAME -> Prologue -> Kitchen
+    "WAIT 6",
+    "ASSERT_ROOM 3",
+    "SNAP 22_french_kitchen",
+    "ASSERT_ITEM_NAME 13 Smartphone",
+    "# Load mid-Act 2 Kitchen save (slot 3) — Eliott holds iBathroomTowel (12), Adria is at (416, 98)",
+    "LOAD 3",
+    "WAIT 5",
+    "ASSERT_ROOM 3",
+    "ASSERT_ACT 2",
+    "# Eliott gives iBathroomTowel (12) to Adria in Kitchen, TAB switches to Adria, wraps Airfryer -> Terrace",
+    "GUI 0 8",  # GIVE
+    "INV 12",
+    "CLICK 416 74",  # Adria standing near Kitchen doorway
+    "WAIT 4",
+    "TAB",
+    "WAIT 2",
+    "GUI 0 7",  # USE
+    "INV 12",
+    "CLICK 180 46",  # oAirfryer -> iWrappedAirfryer (bath-towel variant!) -> Terrace
+    "WAIT 5",
+    "ASSERT_ROOM 5",
+    "ASSERT_ITEM_NAME 18 serviette",
+    "# Pause Menu & QuickSave/QuickLoad must preserve French bath-towel wrapped Airfryer name",
+    "ESC",
+    "WAIT 2",
+    "ESC",
+    "WAIT 2",
+    "ASSERT_ITEM_NAME 18 serviette",
+    "SNAP 23_towel_wrapped_terrace",
+    "QUICKSAVE",
+    "WAIT 2",
+    "ASSERT_SLOT_SET 1",
+    "QUICKLOAD",
+    "WAIT 5",
+    "ASSERT_ROOM 5",
+    "ASSERT_ITEM_NAME 18 serviette",
+    "# Place wrapped Airfryer on Terrace table & verify Auto-Save Slot 7 loads Act 4 Epilogue",
+    "GUI 0 7",  # USE
+    "INV 18",
+    "CLICK 290 110",  # hOutdoorTable
+    "WAIT 4",
+    "LOAD 7",
+    "WAIT 5",
+    "ASSERT_ROOM 5",
+    "ASSERT_ACT 4",
+    "LOG_STATE alt_paths_complete",
+    "QUIT",
+]
 
-def run_scenario(name, lines, seed_save_from=None):
+
+def run_scenario(name, lines, seed_saves=None):
     run_dir = os.path.join(RUN_ROOT, name)
     if os.path.exists(run_dir):
         shutil.rmtree(run_dir)
     os.makedirs(run_dir, exist_ok=True)
-    if seed_save_from and os.path.exists(seed_save_from):
-        shutil.copy2(seed_save_from, os.path.join(run_dir, "agssave.002"))
+    if seed_saves:
+        for src, dst_name in seed_saves.items():
+            if os.path.exists(src):
+                shutil.copy2(src, os.path.join(run_dir, dst_name))
 
     script_path = os.path.join(run_dir, "playtest_script.txt")
     with open(script_path, "w", encoding="utf-8") as f:
@@ -510,7 +575,7 @@ def run_scenario(name, lines, seed_save_from=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", choices=["all", "a", "b"], default="all")
+    parser.add_argument("--scenario", choices=["all", "a", "b", "c"], default="all")
     args = parser.parse_args()
 
     assert os.path.exists(AGS_DATA), f"Missing compiled game: {AGS_DATA}"
@@ -519,7 +584,15 @@ def main():
         ok_all = run_scenario("full_ending_a", SCRIPT_FULL_ENDING_A) and ok_all
     if args.scenario in ("all", "b"):
         save2 = os.path.join(RUN_ROOT, "full_ending_a", "agssave.002")
-        ok_all = run_scenario("ending_b", SCRIPT_ENGLISH_ENDING_B, seed_save_from=save2) and ok_all
+        ok_all = run_scenario("ending_b", SCRIPT_ENGLISH_ENDING_B, seed_saves={save2: "agssave.002"}) and ok_all
+    if args.scenario in ("all", "c"):
+        save3 = os.path.join(RUN_ROOT, "full_ending_a", "agssave.003")
+        save7 = os.path.join(RUN_ROOT, "full_ending_a", "agssave.007")
+        ok_all = run_scenario(
+            "alt_paths_i18n",
+            SCRIPT_ALT_PATHS_I18N,
+            seed_saves={save3: "agssave.003", save7: "agssave.007"},
+        ) and ok_all
 
     if not ok_all:
         sys.exit(1)

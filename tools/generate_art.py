@@ -100,6 +100,12 @@ def grade_variant(rgb_play, out_name, tint_rgb=(1.0, 1.0, 1.0), add_rgb=(0, 0, 0
     canvas.save(os.path.join(BG_DIR, out_name), "PNG")
 
 
+TERRACE_TWINKLE_STARS = [
+    (12, 16), (62, 6), (102, 7), (146, 11), (164, 21),
+    (191, 6), (229, 13), (248, 25), (299, 11), (318, 7),
+]
+
+
 def make_terrace_night(rgb_play, out_name, colors=96):
     """Grade the Palma terrace illustration into an atmospheric 23:40 night scene.
     Keeps terrace_morning.png untouched by operating on a copy of the base playfield.
@@ -232,17 +238,19 @@ def make_terrace_night(rgb_play, out_name, colors=96):
     # 4b. Deterministic 1px pixel-art stars across clear dark sky pixels
     rng_s = np.random.default_rng(2340)
     candidates = []
-    for sy in range(2, 34):
+    for sy in range(2, 27):
         for sx in range(6, 322):
-            if sky_mask[sy, sx] > 0.92 and math.hypot(sx - mx, sy - my) >= 10.5:
+            if (sky_mask[sy, sx] > 0.95
+                    and math.hypot(sx - mx, sy - my) >= 12.0
+                    and all(math.hypot(sx - tx, sy - ty) >= 12.0 for tx, ty in TERRACE_TWINKLE_STARS)):
                 candidates.append((sx, sy))
     rng_s.shuffle(candidates)
     placed_stars = []
     for sx, sy in candidates:
-        if len(placed_stars) >= 32:
+        if len(placed_stars) >= 12:
             break
         # Keep stars comfortably spaced for a clean 480x270 pixel-art night sky
-        if all(math.hypot(sx - px, sy - py) >= 11.0 for px, py in placed_stars):
+        if all(math.hypot(sx - px, sy - py) >= 22.0 for px, py in placed_stars):
             placed_stars.append((sx, sy))
             bright = float(rng_s.uniform(0.72, 1.0))
             if len(placed_stars) <= 2:
@@ -373,15 +381,17 @@ def generate_masks():
     print("Generating exact room masks (walkable, walkbehind, hotspots, regions)...")
     # Kitchen (room3)
     make_indexed_mask("kitchen_walk.png", [
-        (1, "poly", [(86, 124), (300, 124), (300, 102), (326, 102), (328, 120), (346, 185), (46, 185)]),
-        (1, "poly", [(300, 102), (424, 90), (424, 106), (324, 114), (300, 114)]),
+        (1, "poly", [(86, 124), (294, 124), (294, 97), (314, 97), (314, 128), (336, 162), (344, 185), (46, 185)]),
+        (1, "poly", [(312, 97), (422, 96), (422, 102), (312, 103)]),
     ])
     make_indexed_mask("kitchen_walkbehind.png", [
         (1, "poly", [
-            (329, 71), (366, 71), (372, 68), (392, 68), (398, 71), (401, 76),
-            (412, 81), (424, 87), (438, 94),
-            (441, 90), (447, 86), (456, 86), (462, 90), (464, 98), (464, 108),
-            (479, 117), (479, 187), (354, 187), (329, 114),
+            (329, 71), (395, 71), (404, 77), (419, 86), (435, 95),
+            (437, 89), (443, 85), (452, 85), (459, 89), (462, 96), (463, 108),
+            (479, 117), (479, 187), (354, 187), (329, 128),
+        ]),
+        (2, "poly", [
+            (365, 71), (365, 67), (372, 66), (393, 66), (399, 68), (400, 74), (395, 71),
         ]),
     ])
     make_indexed_mask("kitchen_hotspots.png", [
@@ -434,6 +444,13 @@ def generate_masks():
     make_indexed_mask("terrace_walkbehind.png", [
         (1, "rect", [240, 86, 344, 144]),    # outdoor table & chairs
         (2, "rect", [2, 114, 76, 186]),      # foreground trash bin
+        (3, "rect", [329, 0, 410, 48]),      # right stucco house wall (clips birds & stars)
+        (3, "poly", [(6, 0), (30, 8), (30, 12), (6, 4)]),      # left clothesline rope
+        (3, "poly", [(25, 3), (62, 11), (62, 24), (25, 24)]),  # upper hanging white towel
+        (3, "poly", [(62, 12), (98, 17), (98, 24), (62, 24)]), # upper blue shirt & towel
+        (3, "rect", [128, 13, 136, 24]),                       # clothesline wooden pole top
+        (3, "poly", [(183, 24), (187, 11), (192, 24)]),        # La Seu left spire tip
+        (3, "poly", [(197, 24), (201, 13), (206, 24)]),        # La Seu right spire tip
     ])
     make_indexed_mask("terrace_hotspots.png", [
         (1, "rect", [6, 114, 78, 186]),      # trash_bin (Final A red LED!)
@@ -2218,6 +2235,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         karr = load_bg_arr(kbname)
         rng_p = np.random.default_rng(600 + ki)
         pp = np.zeros((36, 44, 4), dtype=np.uint8)
+        ppw = np.zeros((18, 44, 4), dtype=np.uint8)
         for y in range(36):
             gy = 62 + y
             for x in range(44):
@@ -2235,22 +2253,27 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                         col = karr[62, 372, :3]
                     else:
                         col = karr[60 + ((gy - 67) % 4), gx, :3]
-                    pp[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+                    if y < 18:
+                        ppw[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+                        ppw[y, x, 3] = 255
                 elif gy == edge_yi - 1:
                     # 1px natural counter back-edge shadow line
                     pp[y, x, :3] = np.clip(karr[71, 350 + (x % 8), :3], 0, 255).astype(np.uint8)
+                    pp[y, x, 3] = 255
                 elif gy < 89 or gx > stove_right_x:
                     # Clean bright marble counter surface
                     grain = float(rng_p.integers(-2, 3))
                     col = karr[min(gy, 87), 344 + (x % 14), :3].astype(np.float32) + grain
                     pp[y, x, :3] = np.clip(col, 0, 255).astype(np.uint8)
+                    pp[y, x, 3] = 255
                 else:
                     # Empty rear stovetop burners: perspective-clone clean front burner row
                     sy = min(karr.shape[0] - 1, gy + 10)
                     sx = min(karr.shape[1] - 1, gx + 10)
                     pp[y, x, :3] = np.clip(karr[sy, sx, :3], 0, 255).astype(np.uint8)
-                pp[y, x, 3] = 255
+                    pp[y, x, 3] = 255
         props[f"patchNoPot{ki}"] = add_spr(f"patch_kitchen_no_pot_{ki}.png", Image.fromarray(pp, "RGBA"), alpha=True, is_patch=True)
+        props[f"patchNoPotWall{ki}"] = add_spr(f"patch_kitchen_no_pot_wall_{ki}.png", Image.fromarray(ppw, "RGBA"), alpha=True, is_patch=True)
 
     # 5. Bedroom empty toy box & clean rug (60x48 at x=230, y=138 -> bbox x=230..289, y=91..138)
     bed_arr = load_bg_arr("bedroom_day.png")
@@ -2555,7 +2578,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         kh_arr = np.array(kh)
         for ly in range(119):
             for lx in range(79):
-                if kwb[ly, 394 + lx] > 0:
+                if kwb[ly, 394 + lx] == 1:
                     kh_arr[ly, lx, 3] = 0
         props[f"doorKitchenHallClosed{ki}"] = add_spr(
             f"door_kitchen_hall_closed_{ki}.png",
@@ -2950,18 +2973,12 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     props["electricSparks0"] = spark_frames[0]
     manifest["views"].append({"name": "vElectricSparks", "loops": [spark_frames]})
 
-    # Terrace twinkling night stars (4 frames 480x72, left/center sky avoiding kitchen doorway)
-    star_coords = [
-        (24, 12), (56, 28), (82, 9), (112, 22), (138, 14), (164, 34),
-        (192, 10), (218, 26), (242, 15), (274, 8), (298, 29), (326, 13),
-        (352, 24), (44, 42), (96, 38), (150, 46), (206, 40), (260, 44),
-        (314, 39), (344, 48), (68, 18), (176, 19), (284, 20), (366, 11),
-    ]
+    # Terrace twinkling night stars (4 frames 330x36, strictly inside clear night sky)
     star_frames = []
     for stf in range(4):
-        stm = Image.new("RGBA", (480, 72), (0, 0, 0, 0))
+        stm = Image.new("RGBA", (330, 36), (0, 0, 0, 0))
         std = ImageDraw.Draw(stm)
-        for idx, (sx, sy) in enumerate(star_coords):
+        for idx, (sx, sy) in enumerate(TERRACE_TWINKLE_STARS):
             phase = (idx + stf) % 4
             if phase == 0:
                 std.point([(sx, sy)], fill=(255, 252, 236, 240))
@@ -2974,12 +2991,12 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     props["terraceStars0"] = star_frames[0]
     manifest["views"].append({"name": "vTerraceStars", "loops": [star_frames]})
 
-    # Distant Palma morning swifts gliding across the Terrace sky (4 frames 64x24)
+    # Distant Palma morning swifts gliding across the Terrace sky (4 frames 64x16)
     bird_frames = []
     wing_dy = [-2, 0, 2, 0]
-    bird_offsets = [(8, 8), (28, 13), (48, 6)]
+    bird_offsets = [(8, 5), (28, 10), (48, 4)]
     for bf in range(4):
-        bim = Image.new("RGBA", (64, 24), (0, 0, 0, 0))
+        bim = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
         bd = ImageDraw.Draw(bim)
         for bidx, (bx, by) in enumerate(bird_offsets):
             wy = wing_dy[(bf + bidx) % 4]
@@ -3032,7 +3049,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 "art/backgrounds/kitchen_soot_morning.png",
             ],
             "walk": "art/masks/kitchen_walk.png", "walkbehind": "art/masks/kitchen_walkbehind.png",
-            "walkBehindBaselines": {"1": 112},
+            "walkBehindBaselines": {"1": 128, "2": 128},
             "hotspots": "art/masks/kitchen_hotspots.png", "regions": "art/masks/kitchen_regions.png",
             "hotspotDefs": [
                 {"id": 1, "name": "hHallwayDoor", "walkX": 416, "walkY": 98},
@@ -3059,6 +3076,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oFlyingManual", "x": 240, "y": 60, "sprite": props["flyingManual"], "visible": False, "clickable": False},
                 {"name": "oPatchNoCloth", "x": 404, "y": 186, "sprite": props["patchNoCloth0"], "visible": False, "clickable": False},
                 {"name": "oPatchNoPot", "x": 361, "y": 97, "sprite": props["patchNoPot0"], "visible": False, "clickable": False},
+                {"name": "oPatchNoPotWall", "x": 361, "y": 79, "sprite": props["patchNoPotWall0"], "visible": False, "clickable": False},
                 {"name": "oDoorTerraceOpen", "x": 14, "y": 162, "sprite": props["doorKitchenTerraceOpen0"], "visible": False, "clickable": False},
                 {"name": "oDoorHallwayClosed", "x": 394, "y": 118, "sprite": props["doorKitchenHallClosed0"], "visible": False, "clickable": False},
                 {"name": "oWallOutlet", "x": 233, "y": 52, "sprite": props["wallOutlet"], "visible": True, "clickable": True},
@@ -3110,7 +3128,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 "art/backgrounds/terrace_morning.png",
             ],
             "walk": "art/masks/terrace_walk.png", "walkbehind": "art/masks/terrace_walkbehind.png",
-            "walkBehindBaselines": {"1": 144, "2": 186},
+            "walkBehindBaselines": {"1": 144, "2": 186, "3": 5},
             "hotspots": "art/masks/terrace_hotspots.png", "regions": "art/masks/terrace_regions.png",
             "hotspotDefs": [
                 {"id": 1, "name": "hTrashBin", "walkX": 86, "walkY": 168},
@@ -3125,8 +3143,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oTrashLed", "x": 38, "y": 134, "sprite": props["trashLed"], "visible": False, "clickable": False},
                 {"name": "oSobrassadaPlate", "x": 276, "y": 96, "sprite": props["sobrassadaProp"], "visible": False, "clickable": True},
                 {"name": "oDoorSlidingClosed", "x": 432, "y": 187, "sprite": props["doorTerraceSlidingClosed0"], "visible": True, "clickable": False},
-                {"name": "oTerraceStars", "x": 0, "y": 71, "sprite": props["terraceStars0"], "visible": False, "clickable": False},
-                {"name": "oTerraceBirds", "x": 80, "y": 46, "sprite": props["terraceBirds0"], "visible": False, "clickable": False},
+                {"name": "oTerraceStars", "x": 0, "y": 35, "sprite": props["terraceStars0"], "visible": False, "clickable": False},
+                {"name": "oTerraceBirds", "x": 80, "y": 18, "sprite": props["terraceBirds0"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3250,6 +3268,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_PATCH_NO_POT_2 {manifest['props']['patchNoPot2']}",
         f"#define SPR_PATCH_NO_POT_3 {manifest['props']['patchNoPot3']}",
         f"#define SPR_PATCH_NO_POT_4 {manifest['props']['patchNoPot4']}",
+        f"#define SPR_PATCH_NO_POT_WALL_0 {manifest['props']['patchNoPotWall0']}",
+        f"#define SPR_PATCH_NO_POT_WALL_1 {manifest['props']['patchNoPotWall1']}",
+        f"#define SPR_PATCH_NO_POT_WALL_2 {manifest['props']['patchNoPotWall2']}",
+        f"#define SPR_PATCH_NO_POT_WALL_3 {manifest['props']['patchNoPotWall3']}",
+        f"#define SPR_PATCH_NO_POT_WALL_4 {manifest['props']['patchNoPotWall4']}",
         f"#define SPR_DOOR_HALL_BATH_CLOSED_0 {manifest['props']['doorHallBathClosed0']}",
         f"#define SPR_DOOR_HALL_BATH_CLOSED_1 {manifest['props']['doorHallBathClosed1']}",
         f"#define SPR_DOOR_HALL_KITCHEN_CLOSED_0 {manifest['props']['doorHallKitchenClosed0']}",

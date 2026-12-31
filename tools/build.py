@@ -36,9 +36,10 @@ def main():
     run(["python3", "tools/compile_locales.py"])
     run(["python3", "tools/compile_locales.py", "--check"])
 
-    # 2. Verify art assets, manifest & ending videos
+    # 2. Verify art assets, manifest, ending videos & static project invariants
     run(["python3", "tools/generate_art.py", "--verify"])
     run(["python3", "tools/generate_videos.py", "--verify"])
+    run(["python3", "tools/check_project.py"])
 
     # 3. Compile AgsProjectSync.cs (x86 .NET 4.0)
     sync_exe = os.path.join(ROOT, "tools", "bin", "AgsProjectSync.exe")

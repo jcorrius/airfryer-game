@@ -75,6 +75,8 @@ airfryer-game/
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
 │   ├── compile_locales.py      # Validates key parity & TTF glyphs; generates Locale* & CreditsData
+│   ├── check_project.py        # Static checks: BOMs, globals, audio, masks, handlers, walk coords, ShakeScreen & 4-lang GUI fit
+│   ├── extract_release_notes.py # Extracts CHANGELOG.md section into full GitHub Release notes markdown
 │   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --chapters-only / --masks-only / --ui-only / --patches-only / --doors-only / --props-only / --force / --verify
 │   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 18 Foley SFX (.ogg via ffmpeg)
 │   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
@@ -82,7 +84,9 @@ airfryer-game/
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
 │   └── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
 ├── .gitattributes              # Cross-platform LF/CRLF rules, binary media/OGV/AGS flags, linguist-generated hints
-├── .github/workflows/release.yml  # Tag-triggered Windows build & GitHub Release workflow
+├── .github/workflows/
+│   ├── ci.yml                  # Fast Ubuntu push/PR validation workflow
+│   └── release.yml             # Tag-triggered Windows build & changelog-driven GitHub Release workflow
 ├── dist/                       # Git-ignored build output ZIPs
 └── README.md                   # User-facing documentation & downloads
 ```
@@ -113,6 +117,8 @@ airfryer-game/
   python3 tools/compile_locales.py --check
   python3 tools/generate_art.py --verify
   python3 tools/generate_videos.py --verify
+  python3 tools/check_project.py
+  python3 tools/extract_release_notes.py --check
   ```
 - **Automated end-to-end playtest suite (both endings + screenshots):**
   ```bash

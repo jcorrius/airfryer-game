@@ -8527,7 +8527,23 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="237" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="237" Width="44" Height="18" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\patch_kitchen_no_pot_wall_0.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>18</ImportHeight>
+              <ImportWidth>44</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="238" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8543,7 +8559,23 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="238" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="239" Width="44" Height="18" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\patch_kitchen_no_pot_wall_1.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>18</ImportHeight>
+              <ImportWidth>44</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="240" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8559,7 +8591,23 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="239" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="241" Width="44" Height="18" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\patch_kitchen_no_pot_wall_2.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>18</ImportHeight>
+              <ImportWidth>44</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="242" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8575,7 +8623,23 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="240" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="243" Width="44" Height="18" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\patch_kitchen_no_pot_wall_3.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>18</ImportHeight>
+              <ImportWidth>44</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="244" Width="44" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_kitchen_no_pot_4.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8591,7 +8655,23 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="241" Width="60" Height="48" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="245" Width="44" Height="18" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+            <Source>
+              <FileName>..\art\sprites\patch_kitchen_no_pot_wall_4.png</FileName>
+              <OffsetX>0</OffsetX>
+              <OffsetY>0</OffsetY>
+              <ImportHeight>18</ImportHeight>
+              <ImportWidth>44</ImportWidth>
+              <ImportAsTile>False</ImportAsTile>
+              <Frame>0</Frame>
+              <RemapToGamePalette>False</RemapToGamePalette>
+              <RemapToRoomPalette>False</RemapToRoomPalette>
+              <ImportMethod>LeaveAsIs</ImportMethod>
+              <TransparentColorIndex>0</TransparentColorIndex>
+              <ImportAlphaChannel>True</ImportAlphaChannel>
+            </Source>
+          </Sprite>
+          <Sprite Slot="246" Width="60" Height="48" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\patch_bedroom_no_toys.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8607,7 +8687,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="242" Width="28" Height="12" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="247" Width="28" Height="12" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_living_no_tool.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8623,7 +8703,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="243" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="248" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_hall_bath_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8639,7 +8719,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="244" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="249" Width="56" Height="173" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_hall_bath_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8655,7 +8735,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="245" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="250" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_kitchen_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8671,7 +8751,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="246" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="251" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_kitchen_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8687,7 +8767,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="247" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="252" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_eliott_open_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8703,7 +8783,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="248" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
+          <Sprite Slot="253" Width="54" Height="126" ColorDepth="32" Resolution="Real" AlphaChannel="False">
             <Source>
               <FileName>..\art\sprites\door_hall_eliott_open_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8719,7 +8799,7 @@
               <ImportAlphaChannel>False</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="249" Width="42" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="254" Width="42" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_bedroom_hall_open.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8735,7 +8815,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="250" Width="40" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="255" Width="40" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_bath_hall_open.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8751,7 +8831,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="251" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="256" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_terrace_open_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8767,7 +8847,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="252" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="257" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_terrace_open_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8783,7 +8863,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="253" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="258" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_terrace_open_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8799,7 +8879,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="254" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="259" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_terrace_open_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8815,7 +8895,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="255" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="260" Width="93" Height="163" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_terrace_open_4.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8831,7 +8911,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="256" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="261" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_hall_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8847,7 +8927,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="257" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="262" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_hall_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8863,7 +8943,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="258" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="263" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_hall_closed_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8879,7 +8959,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="259" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="264" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_hall_closed_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8895,7 +8975,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="260" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="265" Width="79" Height="119" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_kitchen_hall_closed_4.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8911,7 +8991,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="261" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="266" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_terrace_sliding_closed_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8927,7 +9007,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="262" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="267" Width="48" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\door_terrace_sliding_closed_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8943,7 +9023,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="263" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="268" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\faucet_water_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8959,7 +9039,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="264" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="269" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\faucet_water_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8975,7 +9055,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="265" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="270" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\faucet_water_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -8991,7 +9071,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="266" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="271" Width="24" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\faucet_water_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9007,7 +9087,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="267" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="272" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9023,7 +9103,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="268" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="273" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9039,7 +9119,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="269" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="274" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act1_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9055,7 +9135,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="270" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="275" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act1_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9071,7 +9151,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="271" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="276" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act2_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9087,7 +9167,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="272" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="277" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act2_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9103,7 +9183,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="273" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="278" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act2n_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9119,7 +9199,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="274" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="279" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act2n_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9135,7 +9215,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="275" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="280" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act4_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9151,7 +9231,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="276" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="281" Width="31" Height="13" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\hallway_clock_act4_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9167,7 +9247,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="277" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="282" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_static_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9183,7 +9263,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="278" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="283" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_static_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9199,7 +9279,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="279" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="284" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_static_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9215,7 +9295,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="280" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="285" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_static_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9231,7 +9311,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="281" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="286" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_plats_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9247,7 +9327,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="282" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="287" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_plats_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9263,7 +9343,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="283" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="288" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_plats_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9279,7 +9359,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="284" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="289" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_plats_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9295,7 +9375,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="285" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="290" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_pixies_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9311,7 +9391,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="286" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="291" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_pixies_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9327,7 +9407,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="287" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="292" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_pixies_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9343,7 +9423,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="288" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="293" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_pixies_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9359,7 +9439,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="289" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="294" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_vegeta_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9375,7 +9455,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="290" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="295" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_vegeta_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9391,7 +9471,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="291" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="296" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_vegeta_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9407,7 +9487,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="292" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="297" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_vegeta_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9423,7 +9503,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="293" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="298" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_hal_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9439,7 +9519,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="294" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="299" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_hal_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9455,7 +9535,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="295" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="300" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_hal_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9471,7 +9551,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="296" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="301" Width="30" Height="42" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\tv_hal_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9487,7 +9567,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="297" Width="54" Height="60" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="302" Width="54" Height="60" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\patch_living_frame_straight.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9503,7 +9583,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="298" Width="32" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="303" Width="32" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\items\item_wrapped_airfryer_towel.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9519,7 +9599,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="299" Width="32" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="304" Width="32" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\items\item_wet_towel.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9535,7 +9615,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="300" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="305" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_down_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9551,7 +9631,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="301" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="306" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_down_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9567,7 +9647,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="302" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="307" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_down_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9583,7 +9663,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="303" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="308" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_down_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9599,7 +9679,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="304" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="309" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_left_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9615,7 +9695,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="305" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="310" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_left_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9631,7 +9711,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="306" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="311" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_left_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9647,7 +9727,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="307" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="312" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_left_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9663,7 +9743,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="308" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="313" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_right_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9679,7 +9759,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="309" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="314" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_right_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9695,7 +9775,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="310" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="315" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_right_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9711,7 +9791,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="311" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="316" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_right_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9727,7 +9807,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="312" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="317" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_up_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9743,7 +9823,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="313" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="318" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_up_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9759,7 +9839,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="314" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="319" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_up_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9775,7 +9855,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="315" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="320" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaIdle_up_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9791,7 +9871,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="316" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="321" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_down_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9807,7 +9887,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="317" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="322" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_down_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9823,7 +9903,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="318" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="323" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_down_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9839,7 +9919,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="319" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="324" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_down_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9855,7 +9935,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="320" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="325" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_left_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9871,7 +9951,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="321" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="326" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_left_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9887,7 +9967,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="322" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="327" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_left_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9903,7 +9983,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="323" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="328" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_left_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9919,7 +9999,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="324" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="329" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_right_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9935,7 +10015,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="325" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="330" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_right_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9951,7 +10031,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="326" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="331" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_right_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9967,7 +10047,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="327" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="332" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_right_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9983,7 +10063,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="328" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="333" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_up_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -9999,7 +10079,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="329" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="334" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_up_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10015,7 +10095,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="330" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="335" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_up_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10031,7 +10111,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="331" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="336" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSingedIdle_up_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10047,7 +10127,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="332" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="337" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_down_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10063,7 +10143,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="333" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="338" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_down_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10079,7 +10159,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="334" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="339" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_down_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10095,7 +10175,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="335" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="340" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_down_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10111,7 +10191,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="336" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="341" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_left_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10127,7 +10207,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="337" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="342" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_left_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10143,7 +10223,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="338" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="343" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_left_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10159,7 +10239,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="339" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="344" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_left_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10175,7 +10255,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="340" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="345" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_right_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10191,7 +10271,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="341" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="346" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_right_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10207,7 +10287,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="342" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="347" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_right_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10223,7 +10303,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="343" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="348" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_right_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10239,7 +10319,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="344" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="349" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_up_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10255,7 +10335,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="345" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="350" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_up_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10271,7 +10351,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="346" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="351" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_up_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10287,7 +10367,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="347" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="352" Width="28" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vAdriaSweatIdle_up_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10303,7 +10383,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="348" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="353" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_down_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10319,7 +10399,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="349" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="354" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_down_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10335,7 +10415,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="350" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="355" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_down_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10351,7 +10431,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="351" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="356" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_down_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10367,7 +10447,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="352" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="357" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_left_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10383,7 +10463,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="353" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="358" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_left_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10399,7 +10479,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="354" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="359" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_left_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10415,7 +10495,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="355" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="360" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_left_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10431,7 +10511,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="356" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="361" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_right_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10447,7 +10527,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="357" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="362" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_right_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10463,7 +10543,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="358" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="363" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_right_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10479,7 +10559,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="359" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="364" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_right_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10495,7 +10575,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="360" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="365" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_up_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10511,7 +10591,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="361" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="366" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_up_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10527,7 +10607,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="362" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="367" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_up_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10543,7 +10623,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="363" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="368" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottIdle_up_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10559,7 +10639,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="364" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="369" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_down_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10575,7 +10655,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="365" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="370" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_down_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10591,7 +10671,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="366" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="371" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_down_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10607,7 +10687,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="367" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="372" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_down_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10623,7 +10703,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="368" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="373" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_left_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10639,7 +10719,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="369" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="374" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_left_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10655,7 +10735,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="370" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="375" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_left_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10671,7 +10751,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="371" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="376" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_left_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10687,7 +10767,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="372" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="377" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_right_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10703,7 +10783,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="373" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="378" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_right_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10719,7 +10799,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="374" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="379" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_right_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10735,7 +10815,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="375" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="380" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_right_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10751,7 +10831,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="376" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="381" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_up_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10767,7 +10847,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="377" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="382" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_up_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10783,7 +10863,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="378" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="383" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_up_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10799,7 +10879,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="379" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="384" Width="20" Height="40" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\vEliottMicWalk_up_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10815,7 +10895,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="380" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="385" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_electric_sparks_0.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10831,7 +10911,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="381" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="386" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_electric_sparks_1.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10847,7 +10927,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="382" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="387" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_electric_sparks_2.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10863,7 +10943,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="383" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="388" Width="64" Height="56" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_electric_sparks_3.png</FileName>
               <OffsetX>0</OffsetX>
@@ -10879,13 +10959,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="384" Width="480" Height="72" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="389" Width="330" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_stars_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>72</ImportHeight>
-              <ImportWidth>480</ImportWidth>
+              <ImportHeight>36</ImportHeight>
+              <ImportWidth>330</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -10895,13 +10975,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="385" Width="480" Height="72" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="390" Width="330" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_stars_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>72</ImportHeight>
-              <ImportWidth>480</ImportWidth>
+              <ImportHeight>36</ImportHeight>
+              <ImportWidth>330</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -10911,13 +10991,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="386" Width="480" Height="72" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="391" Width="330" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_stars_2.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>72</ImportHeight>
-              <ImportWidth>480</ImportWidth>
+              <ImportHeight>36</ImportHeight>
+              <ImportWidth>330</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -10927,13 +11007,13 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="387" Width="480" Height="72" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="392" Width="330" Height="36" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_stars_3.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>72</ImportHeight>
-              <ImportWidth>480</ImportWidth>
+              <ImportHeight>36</ImportHeight>
+              <ImportWidth>330</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
               <RemapToGamePalette>False</RemapToGamePalette>
@@ -10943,12 +11023,12 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="388" Width="64" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="393" Width="64" Height="16" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_birds_0.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>24</ImportHeight>
+              <ImportHeight>16</ImportHeight>
               <ImportWidth>64</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
@@ -10959,12 +11039,12 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="389" Width="64" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="394" Width="64" Height="16" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_birds_1.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>24</ImportHeight>
+              <ImportHeight>16</ImportHeight>
               <ImportWidth>64</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
@@ -10975,12 +11055,12 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="390" Width="64" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="395" Width="64" Height="16" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_birds_2.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>24</ImportHeight>
+              <ImportHeight>16</ImportHeight>
               <ImportWidth>64</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
@@ -10991,12 +11071,12 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="391" Width="64" Height="24" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="396" Width="64" Height="16" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_terrace_birds_3.png</FileName>
               <OffsetX>0</OffsetX>
               <OffsetY>0</OffsetY>
-              <ImportHeight>24</ImportHeight>
+              <ImportHeight>16</ImportHeight>
               <ImportWidth>64</ImportWidth>
               <ImportAsTile>False</ImportAsTile>
               <Frame>0</Frame>
@@ -11007,7 +11087,7 @@
               <ImportAlphaChannel>True</ImportAlphaChannel>
             </Source>
           </Sprite>
-          <Sprite Slot="392" Width="480" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
+          <Sprite Slot="397" Width="480" Height="188" ColorDepth="32" Resolution="Real" AlphaChannel="True">
             <Source>
               <FileName>..\art\sprites\fx_heat_vignette.png</FileName>
               <OffsetX>0</OffsetX>
@@ -12543,28 +12623,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>263</Image>
+                    <Image>268</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>264</Image>
+                    <Image>269</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>265</Image>
+                    <Image>270</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>266</Image>
+                    <Image>271</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12583,14 +12663,14 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>267</Image>
+                    <Image>272</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>268</Image>
+                    <Image>273</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12603,14 +12683,14 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>269</Image>
+                    <Image>274</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>270</Image>
+                    <Image>275</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12623,14 +12703,14 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>271</Image>
+                    <Image>276</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>272</Image>
+                    <Image>277</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12643,14 +12723,14 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>273</Image>
+                    <Image>278</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>274</Image>
+                    <Image>279</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12663,14 +12743,14 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>275</Image>
+                    <Image>280</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>276</Image>
+                    <Image>281</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12689,28 +12769,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>277</Image>
+                    <Image>282</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>278</Image>
+                    <Image>283</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>279</Image>
+                    <Image>284</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>280</Image>
+                    <Image>285</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12723,28 +12803,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>281</Image>
+                    <Image>286</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>282</Image>
+                    <Image>287</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>283</Image>
+                    <Image>288</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>284</Image>
+                    <Image>289</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12757,28 +12837,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>285</Image>
+                    <Image>290</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>286</Image>
+                    <Image>291</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>287</Image>
+                    <Image>292</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>288</Image>
+                    <Image>293</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12791,28 +12871,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>289</Image>
+                    <Image>294</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>290</Image>
+                    <Image>295</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>291</Image>
+                    <Image>296</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>292</Image>
+                    <Image>297</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12825,28 +12905,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>293</Image>
+                    <Image>298</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>294</Image>
+                    <Image>299</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>295</Image>
+                    <Image>300</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>296</Image>
+                    <Image>301</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12865,28 +12945,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>300</Image>
+                    <Image>305</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>301</Image>
+                    <Image>306</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>302</Image>
+                    <Image>307</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>303</Image>
+                    <Image>308</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12899,28 +12979,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>304</Image>
+                    <Image>309</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>305</Image>
+                    <Image>310</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>306</Image>
+                    <Image>311</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>307</Image>
+                    <Image>312</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12933,28 +13013,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>308</Image>
+                    <Image>313</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>309</Image>
+                    <Image>314</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>310</Image>
+                    <Image>315</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>311</Image>
+                    <Image>316</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -12967,28 +13047,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>312</Image>
+                    <Image>317</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>313</Image>
+                    <Image>318</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>314</Image>
+                    <Image>319</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>315</Image>
+                    <Image>320</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13007,28 +13087,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>316</Image>
+                    <Image>321</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>317</Image>
+                    <Image>322</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>318</Image>
+                    <Image>323</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>319</Image>
+                    <Image>324</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13041,28 +13121,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>320</Image>
+                    <Image>325</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>321</Image>
+                    <Image>326</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>322</Image>
+                    <Image>327</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>323</Image>
+                    <Image>328</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13075,28 +13155,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>324</Image>
+                    <Image>329</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>325</Image>
+                    <Image>330</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>326</Image>
+                    <Image>331</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>327</Image>
+                    <Image>332</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13109,28 +13189,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>328</Image>
+                    <Image>333</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>329</Image>
+                    <Image>334</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>330</Image>
+                    <Image>335</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>331</Image>
+                    <Image>336</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13149,28 +13229,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>332</Image>
+                    <Image>337</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>333</Image>
+                    <Image>338</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>334</Image>
+                    <Image>339</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>335</Image>
+                    <Image>340</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13183,28 +13263,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>336</Image>
+                    <Image>341</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>337</Image>
+                    <Image>342</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>338</Image>
+                    <Image>343</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>339</Image>
+                    <Image>344</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13217,28 +13297,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>340</Image>
+                    <Image>345</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>341</Image>
+                    <Image>346</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>342</Image>
+                    <Image>347</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>343</Image>
+                    <Image>348</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13251,28 +13331,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>344</Image>
+                    <Image>349</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>345</Image>
+                    <Image>350</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>346</Image>
+                    <Image>351</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>347</Image>
+                    <Image>352</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13291,28 +13371,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>348</Image>
+                    <Image>353</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>349</Image>
+                    <Image>354</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>350</Image>
+                    <Image>355</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>351</Image>
+                    <Image>356</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13325,28 +13405,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>352</Image>
+                    <Image>357</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>353</Image>
+                    <Image>358</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>354</Image>
+                    <Image>359</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>355</Image>
+                    <Image>360</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13359,28 +13439,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>356</Image>
+                    <Image>361</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>357</Image>
+                    <Image>362</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>358</Image>
+                    <Image>363</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>359</Image>
+                    <Image>364</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13393,28 +13473,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>360</Image>
+                    <Image>365</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>361</Image>
+                    <Image>366</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>362</Image>
+                    <Image>367</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>363</Image>
+                    <Image>368</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13433,28 +13513,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>364</Image>
+                    <Image>369</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>365</Image>
+                    <Image>370</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>366</Image>
+                    <Image>371</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>367</Image>
+                    <Image>372</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13467,28 +13547,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>368</Image>
+                    <Image>373</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>369</Image>
+                    <Image>374</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>370</Image>
+                    <Image>375</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>371</Image>
+                    <Image>376</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13501,28 +13581,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>372</Image>
+                    <Image>377</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>373</Image>
+                    <Image>378</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>374</Image>
+                    <Image>379</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>375</Image>
+                    <Image>380</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13535,28 +13615,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>376</Image>
+                    <Image>381</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>377</Image>
+                    <Image>382</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>378</Image>
+                    <Image>383</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>379</Image>
+                    <Image>384</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13575,28 +13655,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>380</Image>
+                    <Image>385</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>381</Image>
+                    <Image>386</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>382</Image>
+                    <Image>387</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>383</Image>
+                    <Image>388</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13615,28 +13695,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>384</Image>
+                    <Image>389</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>385</Image>
+                    <Image>390</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>386</Image>
+                    <Image>391</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>387</Image>
+                    <Image>392</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
@@ -13655,28 +13735,28 @@
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>0</ID>
-                    <Image>388</Image>
+                    <Image>393</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>1</ID>
-                    <Image>389</Image>
+                    <Image>394</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>2</ID>
-                    <Image>390</Image>
+                    <Image>395</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                   <ViewFrame>
                     <Delay>0</Delay>
                     <Flipped>False</Flipped>
                     <ID>3</ID>
-                    <Image>391</Image>
+                    <Image>396</Image>
                     <Sound>0</Sound>
                   </ViewFrame>
                 </Frames>
