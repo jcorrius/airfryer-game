@@ -530,5 +530,7 @@ enum LocaleKey {
   eStr_dlg_combo_chicken_tv = 520,
   eStr_dlg_combo_chicken_freezer = 521,
   eStr_dlg_combo_chicken_airfryer = 522,
-  eStr_Count = 523
+  eStr_dlg_talk_af_act3_pre_adria = 523,
+  eStr_dlg_talk_af_act3_pre_eliott = 524,
+  eStr_Count = 525
 };

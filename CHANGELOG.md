@@ -48,6 +48,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
 
 ### Fixed
+- **9 `v0.4.0` audit fixes (Phases 1–3):**
+  - **Guard `F1` when `gTalkMenu` is open:** Prevented opening Help over `gTalkMenu` and stranding `gVerbBar` hidden on close (`ags-project/GlobalScript.asc`).
+  - **Fix `oShelfMugs` never triggering in continuous Act 3 gameplay:** Added `UpdateShelfMugs()` called from `RefreshKitchenVisuals()` and `room_RepExec()`, and moved `SetKitchenTemp(58)` before `RefreshKitchenVisuals()` during the Act 3.1 trap sequence (`ags-project/room3.asc`).
+  - **Remove dead duplicate Airfryer combo guards:** Removed the early `iRubberChicken` / `iMicPlush` returns in `InteractAirfryer()` so the new bespoke `combo_mic_airfryer` (with `PlayPlushSqueak()`) and `combo_chicken_airfryer` lines actually execute (`ags-project/room3.asc`).
+  - **Fix Act 3 Topic 3 welded-door spoiler:** Added `talk_af_act3_pre_{adria,eliott}` (`523` → `525` locale keys) gated on `!gFlags.doorLockedRedHot` so Adrià doesn't reference the fused latch before Eliott gets trapped (`ags-project/Menus.asc`, `locales/*.json`).
+  - **Fix combo speaker voice, gender & Mallorcan grammar:** Made `combo_screwdriver_vhs` speaker-neutral across all 4 languages, changed Catalan `combo_chicken_airfryer` *"Ni boja"* → *"Ni en broma"*, and updated `talk_fam_2_eliott` *"Les seves"* → *"Ses seves"* (`locales/*.json`).
+  - **Restrict partner clicks opening `gTalkMenu`:** Changed `cEliott_AnyClick()` / `cAdria_AnyClick()` so only `TALK TO` and friendly `GO TO` open `gTalkMenu`, while `OPEN`/`CLOSE`/`PICK UP`/`USE`/`PULL` return `FallbackResponse()` (`ags-project/GlobalScript.asc`).
+  - **Harden Act 1 Hallway night beat input & facing:** Stopped `cAdria`'s active `eNoBlock` walk before facing left and ignored key presses while `gAct1HallwayBeatPending` is true (`ags-project/room4.asc`, `ags-project/GlobalScript.asc`).
+  - **Draw CRT Scanlines (`gScanlines`) over `gTalkMenu`:** Added optional `zOrder` to `BuildNormalGui()` and set `gScanlines` `ZOrder = 99` so scanlines consistently overlay every GUI (`tools/AgsProjectSync.cs`).
+  - **Add missing jaw stubble & right eyebrow to `vAdriaAction`:** Added jaw stubble across all 3 action poses, a full second eyebrow on pickup (`kind=0`), and the singed stub on Act 3.3 pot smash (`kind=2`) (`tools/generate_art.py`, `art/sprites/adria_action_*.png`).
 - **4 visual & hotspot polish fixes + credits update:**
   - **Credits update (`locales/credits.json`):** Updated beta tester names (`Aura Corrius`, `David Corrius`, `Mar Corrius`) and removed `(Wallapop Seller)` from Special Thanks.
   - **Kitchen `hOven` & `hWallShelves` hotspot alignment:** Realigned `hOven` (`[290, 22, 328, 60]`) onto the actual dark oven glass and `hWallShelves` (`[144, 2, 224, 27]`) onto the shelves clear of the Airfryer below, updating their `Space`/`H` highlight pips in `GameState.asc` (`(309, 41)` and `(184, 14)`) (`tools/generate_art.py`, `art/masks/kitchen_hotspots.png`, `ags-project/GameState.asc`).

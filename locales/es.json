@@ -519,7 +519,7 @@
     "combo_slipper_tv": "¡Eh, fuera la zapatilla! ¡Esto no se arregla como la tele de la abuela en los 80!",
     "combo_slipper_poster": "Las películas de los 80 se respetan, ¡no se les tira la zapatilla!",
     "combo_slipper_toybox": "¡Si dejo la zapatilla en la caja de juguetes, luego me toca buscarla!",
-    "combo_screwdriver_vhs": "¡Si desmonto el VHS, papá me mata! O peor: ¡se me pierde la cinta de los Pixies!",
+    "combo_screwdriver_vhs": "¡Si desmontamos este VHS, nos quedaremos sin poder ver la cinta de los Pixies!",
     "combo_screwdriver_washer": "¡No toques la lavadora, que es el único electrodoméstico honrado de este piso!",
     "combo_screwdriver_oven": "El horno convencional es mi mejor amigo ahora mismo. ¡Nada de destornilladores!",
     "combo_mic_dbz": "¡Mira, Mic! ¡Son Goku! ¡Tú también tienes el pelo naranja como un Superguerrero!",
@@ -528,6 +528,8 @@
     "combo_chicken_poster": "Un pollo de goma con polea ante un póster clásico... ¡parece un crossover de los 90!",
     "combo_chicken_tv": "¡Si conecto la polea al televisor igual sintonizo un canal pirata del Caribe!",
     "combo_chicken_freezer": "¡Este pollo de goma ya está bien tieso, no hace falta congelarlo más!",
-    "combo_chicken_airfryer": "¿Pollo de goma en la airfryer? ¡Ni loco: olería a neumático y piratería!"
+    "combo_chicken_airfryer": "¿Pollo de goma en la airfryer? ¡Ni loco: olería a neumático y piratería!",
+    "talk_af_act3_pre_adria": "¡La habíamos dejado fuera y cerrada con llave! ¿Cómo demonios ha vuelto a la mesa de la cocina?!",
+    "talk_af_act3_pre_eliott": "Pues no le gusta dormir en la terraza, papá... ¡y ahora hace un calor espantoso!"
   }
 }

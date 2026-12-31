@@ -64,6 +64,10 @@ SCRIPT_FULL_ENDING_A = [
     "GUI 0 5",  # LOOK AT
     "CLICK 128 140",  # Eliott (central defender proud-dad line!)
     "WAIT 2",
+    "# Regression check: absurd verb (OPEN) on Eliott must give fallback, NOT open gTalkMenu",
+    "GUI 0 2",  # OPEN
+    "CLICK 128 140",  # Eliott -> fallback (subsequent GUI 0 clicks still work!)
+    "WAIT 2",
     "GUI 0 6",  # TALK TO
     "CLICK 128 140",  # Eliott -> opens gTalkMenu!
     "WAIT 2",
@@ -341,6 +345,18 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 8",
     "ASSERT_ROOM 3",
     "SNAP 12_act3_sauna",
+    "# Regression check: newly reachable Airfryer combos (iRubberChicken & iMicPlush) + pre-lockdown Act 3 Topic 3",
+    "GUI 0 7",  # USE
+    "INV 17",   # iRubberChicken (Eliott holds it; if not on Adria, falls back cleanly)
+    "CLICK 180 46",  # oAirfryer
+    "WAIT 2",
+    "GUI 0 6",  # TALK TO
+    "CLICK 128 162",  # Eliott in Act 3 pre-photo Kitchen -> opens gTalkMenu
+    "WAIT 2",
+    "GUI 12 2",  # 3. Airfryer theory (pre-lockdown — no welded-latch spoiler!)
+    "WAIT 2",
+    "GUI 12 3",  # 4. Never mind (closes gTalkMenu)
+    "WAIT 2",
     "# Puzzle 3.1: Use smartphone (13) on Airfryer -> photo + Eliott trapped",
     "GUI 0 7",  # USE
     "INV 13",

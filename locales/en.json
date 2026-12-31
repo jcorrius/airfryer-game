@@ -519,7 +519,7 @@
     "combo_slipper_tv": "Hey, put the slipper away! This isn't Grandma's 1980s TV!",
     "combo_slipper_poster": "You respect 80s horror posters, you don't throw slippers at them!",
     "combo_slipper_toybox": "If I leave the slipper inside the toy box, I'll have to hunt for it later!",
-    "combo_screwdriver_vhs": "If I take apart the VCR, Dad will ground me! Or worse: eat the Pixies tape!",
+    "combo_screwdriver_vhs": "If we take apart this VCR, we'll lose the Pixies concert tape forever!",
     "combo_screwdriver_washer": "Leave the washing machine alone — it's the only honest appliance in this apartment!",
     "combo_screwdriver_oven": "The regular oven is my best friend right now. Keep the screwdriver away!",
     "combo_mic_dbz": "Look, Mic! It's Goku! Your orange yarn hair totally matches a Super Saiyan!",
@@ -528,6 +528,8 @@
     "combo_chicken_poster": "A rubber chicken with a pulley in front of a classic poster... feels like a 90s crossover!",
     "combo_chicken_tv": "If I hook this pulley to the TV maybe I'll pick up a pirate Caribbean channel!",
     "combo_chicken_freezer": "This rubber chicken is stiff enough already, no need to freeze it!",
-    "combo_chicken_airfryer": "Rubber chicken in the airfryer? No way — it'd smell like burning tires and piracy!"
+    "combo_chicken_airfryer": "Rubber chicken in the airfryer? No way — it'd smell like burning tires and piracy!",
+    "talk_af_act3_pre_adria": "We left it outside and locked the door! How on earth did it get back on the kitchen table?!",
+    "talk_af_act3_pre_eliott": "Guess it hates sleeping on the terrace, Dad... and it's getting boiling hot in here!"
   }
 }

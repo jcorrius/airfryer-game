@@ -163,14 +163,15 @@ class AgsProjectSync {
         return BuildNormalGui(id, name, left, top, w, h, bgCol, borderCol, bgImage, visible, controlsXml, true);
     }
 
-    static string BuildNormalGui(int id, string name, int left, int top, int w, int h, int bgCol, int borderCol, int bgImage, bool visible, string controlsXml, bool clickable) {
+    static string BuildNormalGui(int id, string name, int left, int top, int w, int h, int bgCol, int borderCol, int bgImage, bool visible, string controlsXml, bool clickable, int zOrder = -1) {
+        int zo = zOrder >= 0 ? zOrder : id;
         return string.Format(
             "<GUIMain><NormalGUI><BackgroundColor>{6}</BackgroundColor><BackgroundImage>{10}</BackgroundImage>" +
             "<BorderColor>{7}</BorderColor><Clickable>{11}</Clickable><Height>{5}</Height><ID>{0}</ID>" +
             "<Left>{2}</Left><Name>{1}</Name><OnClick /><PopupStyle>Normal</PopupStyle><PopupYPos>0</PopupYPos>" +
-            "<Top>{3}</Top><Transparency>0</Transparency><Visible>{8}</Visible><Width>{4}</Width><ZOrder>{0}</ZOrder></NormalGUI>" +
+            "<Top>{3}</Top><Transparency>0</Transparency><Visible>{8}</Visible><Width>{4}</Width><ZOrder>{12}</ZOrder></NormalGUI>" +
             "<Controls>{9}</Controls></GUIMain>",
-            id, Esc(name), left, top, w, h, bgCol, borderCol, visible ? "True" : "False", controlsXml, bgImage, clickable ? "True" : "False"
+            id, Esc(name), left, top, w, h, bgCol, borderCol, visible ? "True" : "False", controlsXml, bgImage, clickable ? "True" : "False", zo
         );
     }
 
@@ -666,8 +667,8 @@ class AgsProjectSync {
         infoGui.Append(BuildGuiButton(2, "btnInfoClose", 90, 194, 180, 20, 0, 65535, "CLOSE", menuBtnIdle, menuBtnHover, menuBtnHover, ""));
         guisSb.Append(BuildNormalGui(10, "gInfoOverlay", 60, 24, 360, 222, 0, 0, infoOverlayBg, false, infoGui.ToString()));
 
-        // GUI 11: gScanlines (0,0,480,270 — optional non-clickable CRT scanline overlay)
-        guisSb.Append(BuildNormalGui(11, "gScanlines", 0, 0, 480, 270, 0, 0, crtScanlines, false, "", false));
+        // GUI 11: gScanlines (0,0,480,270 — optional non-clickable CRT scanline overlay above all GUIs)
+        guisSb.Append(BuildNormalGui(11, "gScanlines", 0, 0, 480, 270, 0, 0, crtScanlines, false, "", false, 99));
 
         // GUI 12: gTalkMenu (0,188,480,82 — classic LucasArts topic-based father-son dialogue selector)
         var tm = new StringBuilder();

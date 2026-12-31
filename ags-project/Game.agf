@@ -4022,7 +4022,7 @@
               <Transparency>0</Transparency>
               <Visible>False</Visible>
               <Width>480</Width>
-              <ZOrder>11</ZOrder>
+              <ZOrder>99</ZOrder>
             </NormalGUI>
             <Controls />
           </GUIMain>

@@ -519,7 +519,7 @@
     "combo_slipper_tv": "Hé, range ce chausson ! Ce n'est pas la télé des années 80 de Mamie !",
     "combo_slipper_poster": "On respecte les affiches des années 80, on ne leur jette pas de chausson !",
     "combo_slipper_toybox": "Si je laisse le chausson dans le coffre à jouets, je vais encore le chercher partout !",
-    "combo_screwdriver_vhs": "Si je démonte le magnétoscope, papa me tue ! Ou pire : la cassette des Pixies disparaît !",
+    "combo_screwdriver_vhs": "Si on démonte ce magnétoscope, adieu la cassette du concert des Pixies !",
     "combo_screwdriver_washer": "Ne touche pas au lave-linge, c'est le seul appareil honnête de cet appartement !",
     "combo_screwdriver_oven": "Le four classique est mon meilleur ami maintenant. Pas de tournevis !",
     "combo_mic_dbz": "Regarde, Mic ! Son Goku ! Tes cheveux orange vont trop bien avec un Super Saiyan !",
@@ -528,6 +528,8 @@
     "combo_chicken_poster": "Un poulet en caoutchouc à poulie devant une affiche culte... on dirait un crossover des années 90 !",
     "combo_chicken_tv": "Si j'attache cette poulie à la télé, je capterai peut-être une chaîne pirate des Caraïbes !",
     "combo_chicken_freezer": "Ce poulet en caoutchouc est déjà assez raide, inutile de le congeler davantage !",
-    "combo_chicken_airfryer": "Un poulet en caoutchouc dans l'airfryer ? Jamais — ça sentirait le pneu brûlé et la piraterie !"
+    "combo_chicken_airfryer": "Un poulet en caoutchouc dans l'airfryer ? Jamais — ça sentirait le pneu brûlé et la piraterie !",
+    "talk_af_act3_pre_adria": "On l'avait laissée dehors porte fermée à clé ! Comment diable est-elle revenue sur la table ?!",
+    "talk_af_act3_pre_eliott": "Faut croire qu'elle déteste dormir sur la terrasse, papa... et il fait une chaleur étouffante !"
   }
 }

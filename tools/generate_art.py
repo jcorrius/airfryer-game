@@ -3157,6 +3157,10 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         d.rectangle([hx + 13, 10 + bob, hx + 14, 13 + bob], fill=skin_sh, outline=ol)
         d.point([(hx + 14, 12 + bob), (hx + 14, 14 + bob)], fill=hoop)
         d.line([(hx + 2, 9 + bob), (hx + 5, 9 + bob)], fill=(48, 36, 30, 255))
+        # Short dark/salt-and-pepper beard stubble along jaw across all action poses
+        for sx in range(hx + 1, hx + 13, 2):
+            d.point([(sx, 16 + bob)], fill=(116, 90, 74, 255))
+            d.point([(sx, 17 + bob)], fill=(86, 66, 56, 255))
         if kind == 1:
             # Startled wide eyes + singed right eyebrow stub + open gasp
             d.point([(hx + 8, 9 + bob), (hx + 9, 10 + bob)], fill=(30, 22, 18, 255))
@@ -3170,6 +3174,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             d.line([(tx - 3, 18 + bob), (tx, 18 + bob)], fill=wristband)
             d.rectangle([tx + 15, 11 + bob, tx + 18, 22 + bob], fill=skin_sh, outline=ol)
         elif kind == 0:
+            # Full second eyebrow + eyes
+            d.line([(hx + 8, 9 + bob), (hx + 11, 9 + bob)], fill=(48, 36, 30, 255))
             d.point([(hx + 3, 11 + bob), (hx + 10, 11 + bob)], fill=ol)
             # Reaching arm forward-right
             ext = [0, 3, 4, 1][frame]
@@ -3178,6 +3184,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
             d.line([(tx - 3, 30 + bob), (tx, 30 + bob)], fill=wristband)
             d.rectangle([tx + 14, 19 + bob, tx + 18 + ext, 23 + bob], fill=skin, outline=ol)
         elif kind == 2:
+            # Charred singed right-eyebrow stub during Act 3.3 pot smash
+            d.point([(hx + 8, 9 + bob), (hx + 9, 10 + bob)], fill=(30, 22, 18, 255))
             d.point([(hx + 3, 11 + bob), (hx + 10, 11 + bob)], fill=ol)
             d.line([(hx + 4, 15 + bob), (hx + 9, 15 + bob)], fill=(120, 48, 48, 255))
             # Overhead -> mid -> slam -> recoil pot swing
