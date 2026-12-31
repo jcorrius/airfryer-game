@@ -29,10 +29,10 @@ CONTROLS
 - Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
 - Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
-- 1-9: Select the 9 verbs directly
+- 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)
 - Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load / Settings / Quit)
+- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines / Quit)
 - F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 
@@ -54,10 +54,10 @@ CONTROLS
 - Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
 - Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
-- 1-9: Select the 9 verbs directly
+- 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)
 - Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load / Settings / Quit)
+- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines / Quit)
 - F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 

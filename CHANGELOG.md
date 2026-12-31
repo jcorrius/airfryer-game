@@ -48,6 +48,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Docs & regression tests:** Updated `F1` Help, `README.md`, `AGENTS.md`, and packaged READMEs with the new controls, and added `HIGHLIGHT`, `VERB_KEY`, and `ASSERT_SLOT_SET` assertions to `PlaytestBot.asc` / `tools/playtest.py`.
 
 ### Fixed
+- **Final `v0.4.0` polish & documentation sync:**
+  - **Keep Main Menu Airfryer animated behind submenus:** Changed `SyncMenuAirfryer()` to check `!gLangSelect.Visible` so `oMenuAirfryer` stays alive behind `Load`, `Settings`, and `Help` opened from the Main Menu (`ags-project/room1.asc`).
+  - **Dim swaying terrace curtain in dark lighting:** Applied `oKitchenCurtain.Transparency = 55` on night/red-overdrive frames (`bgFrame == 1 || bgFrame == 3`) and `0` in daytime (`ags-project/room3.asc`).
+  - **Hide gameplay UI during Final B reveal:** Called `HideAllGameplayUI()` and hid the mouse cursor at the start of `TriggerFinalB()` for a clean widescreen cyborg climax (`ags-project/GameState.asc`).
+  - **Sync player documentation to `v0.4.0`:** Updated `README.md` and packaged `README.txt` templates in `tools/package_windows.py` (`36` OGG clips, `CRT Scanlines`, `40×22` save thumbnails, topic-based `TALK TO` menu + `1–4`, custom action animations, Act 1 Hallway night beat, updated character/video canon).
 - **5 second-pass `v0.4.0` audit fixes:**
   - **Block playfield & inventory click-through while `gTalkMenu` is open:** Replaced the hardcoded 8-GUI modal check in `HandleInventoryScreenClick()` and `HandlePlayAreaClick()` with `IsAnyModalOpen()` so clicking doors or floors behind the open talk menu cannot walk away or change rooms mid-conversation (`ags-project/VerbUI.asc`, `tools/playtest.py`).
   - **Add Airfryer item combos on the Terrace (`oTerraceAirfryer_UseInv()`):** Wired `iSlipper`, `iMicPlush` (with `PlayPlushSqueak()`), and `iRubberChicken` to match the Kitchen Airfryer combos (`ags-project/room5.asc`).
