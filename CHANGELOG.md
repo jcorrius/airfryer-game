@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
 ### Added
 - **Classic LucasArts dialogue & narrative density:**
   - **Topic-based `TALK TO` father–son dialogue menu (`gTalkMenu`, GUI `12`):** Talking to Adrià or Eliott swaps the bottom `480×82` SCUMM verb bar for a brushed-steel 4-topic selector (`talk_menu_bg.png`, `talk_btn_{idle,hover}.png`; keyboard `1–4` & `ESC`) covering current puzzle hints, rotating father–son banter (soccer central defender, Poble-sec vs. Palma, iaia Francina, school / singed eyebrow), timeline-accurate escalating Airfryer paranoia across Acts 1–4, and exit — while preserving direct Act 1 manual handoff and urgent Act 3 rescue lines.
