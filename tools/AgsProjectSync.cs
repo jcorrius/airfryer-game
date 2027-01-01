@@ -450,7 +450,7 @@ class AgsProjectSync {
         SetSectionInnerXml(doc, "//Game/InventoryItems",
             "<InventoryItemFolder Name=\"Main\"><SubFolders /><InventoryItems>" + invSb.ToString() + "</InventoryItems></InventoryItemFolder>");
 
-        // Audio Clips (5 Music + 18 SFX)
+        // Audio Clips (5 Music + 4 Ambient + 27 SFX)
         var musicDefs = new[] {
             new { name = "aBgmCalm", file = "bgm_palma_calm.ogg" },
             new { name = "aBgmSuspense", file = "bgm_suspense_low.ogg" },
@@ -517,7 +517,7 @@ class AgsProjectSync {
         var sIdx = doc.SelectSingleNode("//Settings/AudioIndexer");
         if (sIdx != null) sIdx.InnerText = audioId.ToString();
 
-        // 11 GUIs (90s Brushed-Steel Appliance Console styling)
+        // 13 GUIs (90s Brushed-Steel Appliance Console styling)
         int pAdriaOn = Convert.ToInt32(uiDict["portraitAdriaOn"]);
         int pEliottOff = Convert.ToInt32(uiDict["portraitEliottOff"]);
         int verbBarBg = Convert.ToInt32(uiDict["verbBarBg"]);

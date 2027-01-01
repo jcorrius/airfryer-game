@@ -297,7 +297,7 @@ def generate_sfx():
     noise = rng.standard_normal(n)
     whoosh = bandpass(noise, 350, 2200) * np.clip(t / 0.04, 0, 1) * np.exp(-t * 2.8)
     sizzle = highpass(noise, 3800) * np.clip((t - 0.08) / 0.06, 0, 1) * np.exp(-(t - 0.08).clip(0) * 2.0)
-    write_ogg("sfx_pffft_xsss.ogg", whoosh * 0.9 + sizzle * 0.7, gain=0.88)
+    write_ogg("sfx_pffft_xsss.ogg", whoosh * 0.9 + sizzle * 0.7, gain=0.80)
 
     # PING! (cheerful yet sinister reverberant metallic timer bell)
     n = int(1.6 * SAMPLE_RATE)
@@ -415,7 +415,7 @@ def generate_sfx():
     t = np.arange(n) / SAMPLE_RATE
     crac = bandpass(rng.standard_normal(n), 400, 3500) * np.exp(-t * 26) * 1.4
     steam = highpass(rng.standard_normal(n), 2000) * np.clip(t / 0.05, 0, 1) * np.exp(-t * 1.2)
-    write_ogg("sfx_crac_xsss.ogg", crac + steam * 0.95, gain=0.92)
+    write_ogg("sfx_crac_xsss.ogg", crac + steam * 0.95, gain=0.76)
 
     # CLANG! (metal pot hitting digital panel + spark pop)
     n = int(0.95 * SAMPLE_RATE)
@@ -427,7 +427,7 @@ def generate_sfx():
         + np.sin(2 * np.pi * 2390 * t) * 0.25
     ) * np.exp(-t * 6.5)
     spark = highpass(rng.standard_normal(n), 4500) * np.exp(-t * 35) * 0.5
-    write_ogg("sfx_clang.ogg", add_reverb(clang + spark, (37, 89), (0.3, 0.16)), gain=0.92)
+    write_ogg("sfx_clang.ogg", add_reverb(clang + spark, (37, 89), (0.3, 0.16)), gain=0.80)
 
     # Wallapop notification ding
     n = int(0.55 * SAMPLE_RATE)

@@ -70,7 +70,7 @@ airfryer-game/
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 562 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 566 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
@@ -136,7 +136,7 @@ airfryer-game/
 5. **AGS event suffix names have NO leading underscore:** Use `Load`, `RepExec`, `AfterFadeIn`, `Leave`, `Look`, `Interact`, `Talk`, `AnyClick`, `PickUp`, `UseInv` (never `_Load`).
 6. **No initializers on global object pointers:** Write `AudioChannel* gBgmChannel;` (NOT `= null;`).
 7. **No method chaining off static calls:** Store `Character* ch = Character.GetAtScreenXY(...)` before calling `ch.RunInteraction(...)`.
-8. **`AudioClip` indexing & BGM crossfades:** `ID` is 0-indexed (`0..26`), `Index` is 1-indexed (`1..27` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 27 OGG clips use `BundlingType = InGameEXE`. `Music` (`TypeID=2`) sets `MaxChannels=2` in `Game.agf` to support smooth 24-tick BGM crossfades.
+8. **`AudioClip` indexing & BGM crossfades:** `ID` is 0-indexed (`0..35`), `Index` is 1-indexed (`1..36` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 36 OGG clips use `BundlingType = InGameEXE`. `Music` (`TypeID=2`) sets `MaxChannels=2` in `Game.agf` to support smooth 24-tick BGM crossfades.
 9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. `tools/package_windows.py` also copies `video/*.ogv` alongside both `AIRFRYER.exe` and `AIRFRYER.ags`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
 10. **Ogg Theora Video Encoding (`TheoraPlayer` compatibility):** Ending videos must be `.ogv` with `libtheora`, pixel format **`yuv420p`**, dimensions divisible by **16** (`480x272`), and 44.1 kHz stereo `libvorbis` audio. Always play via `PlayEndingVideo()` (which checks `$INSTALLDIR$` and falls back cleanly to a `PING!` sting if missing).
 11. **`RunInteraction()` is deferred, not synchronous:** `Character`/`Object`/`Hotspot.RunInteraction()` queues execution until *after* `on_mouse_click()` returns. Never mutate and synchronously restore `gCurrentVerb` or `gRightClickLook` in the same click handler; defer restoration to `GlobalScript.asc:repeatedly_execute()` via `FinishRightClickLook()` / `gClearPendingNextTick`.

@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- **Second-pass `v0.4.0` audit fixes (7 issues):**
+  - Kept `gAct1HallwayBeatPending` active throughout the entire Act 1 Hallway night beat and guarded `on_mouse_click()` against input during the cutscene (`room4.asc`, `GlobalScript.asc`).
+  - Ducked background music cleanly (`Volume = 8`) while `PlayPirateSting()` and `PlayPixiesRiff()` play, restoring full volume once the sting finishes (`AudioDirector.asc`).
+  - Forced `cEliott.FaceDirection(eDirectionDown)` before `LockView(V_ELIOTT_CYBORG_TALK)` in `TriggerFinalB()` so the cyborg reveal always faces the camera (`GameState.asc`).
+  - Reset `gEndingsMask`, `gWindowedMode`, `gLastSaveSlot`, `gCrtScanlines`, and `gSmartClick` cleanly when `settings.json` is missing in `LoadLanguageSetting()` (`Localization.asc`).
+  - Lowered peak gain on `sfx_pffft_xsss.ogg`, `sfx_crac_xsss.ogg`, and `sfx_clang.ogg` (`0.76–0.80`) to eliminate `0.0 dBFS` clipping risk (`tools/generate_audio.py`).
+  - Added missing opening `¡` in two Spanish lines (`talk_af_act2_mid_adria`, `talk_af_act3_pre_adria`) and noted Smart Click & CRT Scanlines in the `F1` Help overlay across all 4 languages (`locales/*.json`).
+  - Synced stale audio/GUI/controls counts in `AGENTS.md`, `README.md`, and `tools/AgsProjectSync.cs`.
+- **v0.4.0 audit bug fixes (10 issues):**
+  - Preserved visible `40×22` save-slot thumbnails when clicking an empty slot in Load mode (`Menus.asc`).
+  - Fixed Smart Single-Click previews/actions on blocked open doors (`IsDoorCurrentlyOpen`), kitchen wall outlet when the Airfryer is away, `oAirfryer`/`hAirfryer` Act 2.2 crumbs fallback & Act 2.3 pickup prompt, emptied nameless hotspots (`hSlipperSpot`), and second-clicking armed inventory items (unarms and opens `iManual`/`iSmartphone` overlays) (`VerbUI.asc`).
+  - Fixed unreachable Act 4 Epilogue Level-1 hint (`talk_epilogue_hint_*`), rotated Act 4 `TalkAirfryerTheory()` with the movie meta-joke, split Act 2 `TalkAirfryerTheory()` into pre-fusion / post-fusion (`talk_af_act2_mid_*`) / post-cockroach lines, added Act 2.3 carrying-Airfryer hint state (`step == 25`, `hint{2,3}_p23c`), and corrected Level-2 hint speakers & wording (`hint2_p22`, `hint2_p23a`, `hint2_p21b`, `hint2_p32`, `hint2_p4a`, `hint3_p12a`) across all 4 languages (`562` → `566` keys) (`Menus.asc`, `locales/*.json`).
+  - Prevented the 1-frame `oMenuAirfryer` flash when leaving in-game Language Settings (`room1.asc`).
+  - Fixed Catalan typos (`molts deures`, `es pèl taronja`) and Eliott's Mallorcan *article salat* lapses in Level-2 hints (`locales/ca.json`).
+  - Added regression checks in `tools/playtest.py` for Smart Click arm/unarm toggle and empty Load slot clicks.
+
 ### Added
 - **v0.4.0 Phase 4 — Graduated 3-Step Hints & Optional Smart Single-Click Mode:**
   - **Graduated 3-step hint system inside `gTalkMenu`:** Topic 1 now escalates per puzzle step from **Level 1** (subtle nudge) → **Level 2** (clear clue) → **Level 3** (direct step-by-step answer) across all 17 puzzle states, updating its button label and auto-resetting whenever puzzle progress advances — including urgent Act 3 rescue hints (`GameState.ash/.asc`, `Menus.ash/.asc`, `GlobalScript.asc`, `locales/*.json` `523` → `562` keys).

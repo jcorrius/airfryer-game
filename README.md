@@ -81,7 +81,7 @@ Pre-built releases are published on GitHub Releases:
 - **1–9:** Select the 9 SCUMM verbs directly *(keys `1–4` pick topics inside the `TALK TO` menu)*
 - **Space / H:** Toggle hotspot & exit highlights
 - **TAB** *(Act 2+)*: Switch between Adrià and Eliott (or click top-left portraits)
-- **ESC:** Pause menu (Resume / New Game / Save / Load with room thumbnails / Settings incl. CRT Scanlines / Quit); closes active talk/overlay menus, returns from Main Menu to Language Select, and exits from Language Select
+- **ESC:** Pause menu (Resume / New Game / Save / Load with room thumbnails / Settings incl. CRT Scanlines & Smart Click / Quit); closes active talk/overlay menus, returns from Main Menu to Language Select, and exits from Language Select
 - **F1:** Help & Shortcuts overlay
 - **F5 / F9:** Quick Save / Quick Load *(Act transitions also auto-save to the dedicated Auto-Save slot in Load Game)*
 

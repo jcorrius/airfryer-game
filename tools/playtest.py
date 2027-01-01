@@ -198,6 +198,10 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 2",
     "CLICK 396 76",  # Smart Click on hTvCrt (cycles TV channel!)
     "WAIT 2",
+    "INV 10",       # Smart Click arms iScrewdriver
+    "WAIT 1",
+    "INV 10",       # Second click unarms cleanly instead of looping forever
+    "WAIT 1",
     "ESC",
     "WAIT 2",
     "GUI 4 5",  # Settings
@@ -487,6 +491,8 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 2",
     "GUI 4 4",  # btnLoadMenu -> verify Auto-Save row in Load dialog
     "WAIT 2",
+    "GUI 5 4",  # Regression check: clicking empty slot 4 in Load mode must keep thumbnails intact
+    "WAIT 1",
     "SNAP 15c_load_autosave",
     "ESC",  # close Load menu (returns straight to gameplay)
     "WAIT 2",
