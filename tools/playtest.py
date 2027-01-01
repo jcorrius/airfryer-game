@@ -638,7 +638,46 @@ SCRIPT_ALT_PATHS_I18N = [
 ]
 
 
-def run_scenario(name, lines, seed_saves=None):
+SCRIPT_AUDIO_MUTE_RESTART = [
+    "# Verify restarting with 0% music & 0% SFX keeps all audio strictly muted, and Settings scales proportionally",
+    "WAIT 4",
+    "ASSERT_ROOM 1",
+    "GUI 3 1",  # CATALÀ -> Main Menu
+    "WAIT 2",
+    "GUI 8 1",  # NEW GAME -> Prologue -> Act 1 Kitchen
+    "WAIT 4",
+    "ASSERT_ROOM 3",
+    "WAIT 4",
+    "ASSERT_AUDIO 0 0 0 0 0",
+    "ESC",  # Pause Menu
+    "WAIT 2",
+    "GUI 4 5",  # Settings
+    "WAIT 2",
+    "GUI 7 2",  # Music: 0 -> 100
+    "WAIT 2",
+    "ASSERT_AUDIO 100 0 48 0 0",
+    "GUI 7 2",  # Music: 100 -> 75
+    "WAIT 2",
+    "ASSERT_AUDIO 75 0 36 0 0",
+    "GUI 7 3",  # SFX: 0 -> 100
+    "WAIT 2",
+    "ASSERT_AUDIO 75 100 36 20 0",
+    "GUI 7 3",  # SFX: 100 -> 75
+    "WAIT 2",
+    "ASSERT_AUDIO 75 75 36 15 0",
+    "GUI 7 2",  # Music: 75 -> 50
+    "GUI 7 2",  # Music: 50 -> 25
+    "GUI 7 2",  # Music: 25 -> 0
+    "GUI 7 3",  # SFX: 75 -> 50
+    "GUI 7 3",  # SFX: 50 -> 25
+    "GUI 7 3",  # SFX: 25 -> 0
+    "WAIT 2",
+    "ASSERT_AUDIO 0 0 0 0 0",
+    "QUIT",
+]
+
+
+def run_scenario(name, lines, seed_saves=None, initial_settings=None):
     run_dir = os.path.join(RUN_ROOT, name)
     if os.path.exists(run_dir):
         shutil.rmtree(run_dir)
@@ -647,6 +686,9 @@ def run_scenario(name, lines, seed_saves=None):
         for src, dst_name in seed_saves.items():
             if os.path.exists(src):
                 shutil.copy2(src, os.path.join(run_dir, dst_name))
+    if initial_settings is not None:
+        with open(os.path.join(run_dir, "settings.json"), "w", encoding="utf-8") as f:
+            f.write(initial_settings + "\n")
 
     script_path = os.path.join(run_dir, "playtest_script.txt")
     with open(script_path, "w", encoding="utf-8") as f:
@@ -702,7 +744,7 @@ def run_scenario(name, lines, seed_saves=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", choices=["all", "a", "b", "c"], default="all")
+    parser.add_argument("--scenario", choices=["all", "a", "b", "c", "d"], default="all")
     args = parser.parse_args()
 
     assert os.path.exists(AGS_DATA), f"Missing compiled game: {AGS_DATA}"
@@ -720,6 +762,9 @@ def main():
             SCRIPT_ALT_PATHS_I18N,
             seed_saves={save3: "agssave.003", save7: "agssave.007"},
         ) and ok_all
+    if args.scenario in ("all", "d"):
+        muted_cfg = '{"language":"ca","textSpeed":1,"musicVol":0,"sfxVol":0,"endingsMask":0,"windowed":1,"lastSaveSlot":0,"crtScanlines":0,"smartClick":0}'
+        ok_all = run_scenario("audio_mute_restart", SCRIPT_AUDIO_MUTE_RESTART, initial_settings=muted_cfg) and ok_all
 
     if not ok_all:
         sys.exit(1)

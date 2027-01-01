@@ -35,3 +35,7 @@ import void PlayFootstepWood(int vol);
 import void PlayFreezerPop();
 import void PlayItemPickup();
 import void PlayPirateSting();
+import void SyncAudioVolumes();
+import int GetActiveBgmVolume();
+import int GetActiveAmbVolume();
+import int GetActiveHumVolume();

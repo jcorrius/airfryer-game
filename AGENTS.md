@@ -156,6 +156,7 @@ airfryer-game/
 13. **GUI input & `[` line-break safety:** Keep `GUIHandleOnlyLeftMouseButton=True` in `Game.agf` (prevents right-clicking GUI buttons from triggering them) and `Clickable=False` on `gHudTemp` (so top-right playfield clicks pass through). Never place literal `[` characters in localized UI/credits strings — AGS interprets `[` as a forced line break (enforced by `tools/compile_locales.py --check`).
 14. **`ShakeScreenBackground(delay, amount, length)` requires `delay >= 2`:** Passing `delay < 2` throws a fatal AGS 3.6.3 runtime error (`invalid delay parameter`). Never hide engine API calls behind `!Playtest_IsActive()` so `tools/playtest.py` exercises every live code path.
 15. **Never call `Character.SetIdleView()` while `LockView()` is active:** AGS 3.6.3 emits `[WARN] SetCharacterIdle called while character view locked with SetCharacterView; idle ignored` into `warnings.log`, which fails `tools/playtest.py`. Skip `SetIdleView()` on locked branches (`gFlags.eliottTrapped`, `eEndingCyborgB`) inside `UpdateCharacterViews()`.
+16. **`Game.SetAudioTypeVolume()` is NOT a master gain multiplier in AGS 3.6.3:** Any explicit `AudioChannel.Volume = N` assignment overrides a `0%` mute, and `eVolExistingAndFuture` overwrites active channels with raw percentages (boosting mixed channels like BGM `48` up to `75`!). Always use `eVolSetFutureDefault`, route every channel volume through `ScaleMusicVol()` / `ScaleSfxVol()` (`PlaySfxClip()`), and call `SyncAudioVolumes()` on startup, restore, and Settings changes.
 
 ---
 

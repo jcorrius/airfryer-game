@@ -38,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Replaced deprecated Pillow `crop.getdata()` with `crop.tobytes()` in `tools/package_linux.py` and normalized tarball permissions/paths for cross-platform Windows CI builds.
 - Fixed Catalan typos/dialect consistency and missing Spanish opening `¡` punctuation across localized lines (`locales/ca.json`, `locales/es.json`).
 - Switched the Prologue *Fargo* true-story card (`ShowTrueStoryCard()`) from `eFontFont0` (`9pt`, where the `,` after *supervivents* lost its tail and resembled a period) to `eFontFont1` (`10pt` Bold, `432px` wrap width) so punctuation renders clearly across all 4 languages (`ags-project/room2.asc`, `tools/check_project.py`).
+- Fixed persistent `0%` Music/SFX mute being overridden after restarting or changing rooms, and fixed Settings volume stepping overwriting mixed channel levels instead of scaling them proportionally (`ags-project/AudioDirector.ash/.asc`, `ags-project/Localization.asc`, `ags-project/GlobalScript.asc`, `ags-project/Menus.asc`, `ags-project/GameState.asc`, `tools/playtest.py`).
 
 ## [0.3.0] - 2026-12-31
 
