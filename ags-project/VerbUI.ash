@@ -29,6 +29,8 @@ import void UpdateDoubleClickTimer();
 import void UpdateDoorWalk();
 import void UpdateVerbHighlight();
 import void UpdateActionLine();
+import void UpdateKeyboardCursor();
+import void TriggerKeyboardClick(MouseButton button);
 import void HandleInventoryItemClick(InventoryItem* item, MouseButton button);
 import void HandleInventoryScreenClick(int sx, int sy, MouseButton button);
 import void HandlePlayAreaClick(int sx, int sy, MouseButton button);

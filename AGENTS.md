@@ -82,12 +82,15 @@ airfryer-game/
 │   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
 │   ├── playtest.py             # Automated headless playtest runner for Final A & Final B (fails on non-empty warnings.log)
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
-│   └── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
+│   ├── package_windows.py      # Builds dist/AIRFRYER-Windows.zip & dist/AIRFRYER-Linux-Data.zip
+│   ├── package_linux.py        # Builds self-contained dist/AIRFRYER.AppDir/, AIRFRYER-Linux-x86_64.tar.gz & optional AppImage
+│   ├── package_web.py          # Builds local AGS 3.6.3 Web/Emscripten dist/web/ & dist/AIRFRYER-Web.zip (w/ Gamepad bridge)
+│   └── serve_web.py            # Local-only 127.0.0.1 HTTP preview server for dist/web/
 ├── .gitattributes              # Cross-platform LF/CRLF rules, binary media/OGV/AGS flags, linguist-generated hints
 ├── .github/workflows/
 │   ├── ci.yml                  # Fast Ubuntu push/PR validation workflow
 │   └── release.yml             # Tag-triggered Windows build & changelog-driven GitHub Release workflow
-├── dist/                       # Git-ignored build output ZIPs
+├── dist/                       # Git-ignored local build artifacts (Windows ZIP, Linux Data ZIP, portable Linux tar.gz + AppDir / optional AppImage, Web dir + ZIP)
 └── README.md                   # User-facing documentation & downloads
 ```
 
@@ -102,6 +105,8 @@ airfryer-game/
 - **Run compiled game natively on Linux:**
   ```bash
   /usr/bin/ags /home/jesus/git/airfryer-game/ags-project/Compiled/Data/AIRFRYER.ags
+  # Or self-contained AppDir (no system ags required):
+  dist/AIRFRYER.AppDir/AppRun
   ```
 - **Headless Linux smoke test:**
   ```bash
@@ -119,6 +124,13 @@ airfryer-game/
   python3 tools/generate_videos.py --verify
   python3 tools/check_project.py
   python3 tools/extract_release_notes.py --check
+  python3 tools/package_linux.py --verify
+  python3 tools/package_web.py --verify
+  python3 tools/serve_web.py --check
+  ```
+- **Local Web preview server (127.0.0.1 only):**
+  ```bash
+  python3 tools/serve_web.py
   ```
 - **Automated end-to-end playtest suite (both endings + screenshots):**
   ```bash
@@ -161,4 +173,4 @@ airfryer-game/
   - **Lock in bug fixes with regression checks:** Whenever fixing a gameplay, input, inventory, or state-machine bug, add or update an assertion in `tools/playtest.py` (or the relevant `tools/*.py --verify/--check` validator) so the bug cannot silently return.
 - **Update game version (only when requested):** Edit the single line in `VERSION` (e.g. `0.2.0`) and run `python3 tools/build.py` — updates the startup/language menu, `ESC` pause menu, `Game.agf` metadata, and packaged `README.txt` automatically.
 - **Edit or add localized dialogue:** Update all 4 files (`locales/ca.json`, `locales/es.json`, `locales/en.json`, `locales/fr.json`), run `python3 tools/compile_locales.py --check` to confirm 100% key parity & TTF glyph coverage, then run `python3 tools/build.py`.
-- **Publish a new GitHub Release:** Tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`) or run `gh release create` with `dist/AIRFRYER-Windows.zip` and `dist/AIRFRYER-Linux-Data.zip`.
+- **Publish a new GitHub Release:** Tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`) or run `gh release create` with `dist/AIRFRYER-Windows.zip`, `dist/AIRFRYER-Linux-Data.zip`, `dist/AIRFRYER-Linux-x86_64.tar.gz`, `dist/AIRFRYER-Web.zip`, and optional `dist/AIRFRYER-x86_64.AppImage`.

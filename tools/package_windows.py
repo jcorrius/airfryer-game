@@ -27,6 +27,7 @@ HOW TO PLAY
 CONTROLS
 --------
 - Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
+- Keyboard cursor / gamepad: Arrows / WASD (hold Shift = fast), Enter / E = Left-click, Backspace / Q = Right-click
 - Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
 - 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)
@@ -52,6 +53,7 @@ HOW TO PLAY
 CONTROLS
 --------
 - Left-click: Walk / execute selected verb / use item (double-click open door = quick exit; double-click manual/phone = open)
+- Keyboard cursor / gamepad: Arrows / WASD (hold Shift = fast), Enter / E = Left-click, Backspace / Q = Right-click
 - Mouse wheel: Scroll inventory (>8 items)
 - Right-click: Smart Look At / cancel selected item
 - 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)

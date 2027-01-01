@@ -80,8 +80,10 @@ def main():
         print("BUILD FAILED!")
         sys.exit(1)
 
-    # 7. Package Windows & Linux release ZIPs
+    # 7. Package Windows, Linux (Data + portable AppDir/tarball) & local Web builds
     run(["python3", "tools/package_windows.py"])
+    run(["python3", "tools/package_linux.py"])
+    run(["python3", "tools/package_web.py"])
     print("\n=== FULL AIRFRYER BUILD SUCCEEDED ===")
 
 

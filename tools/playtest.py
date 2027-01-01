@@ -212,6 +212,15 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 2",
     "ESC",
     "WAIT 2",
+    "# Regression check: keyboard cursor / gamepad clicks (playfield + modal GUI via GUI.ProcessClick)",
+    "KCLICK 396 76",
+    "WAIT 2",
+    "KRCLICK 396 76",
+    "WAIT 2",
+    "ESC",
+    "WAIT 2",
+    "KCLICK 240 82",  # btnResume in gPauseMenu (130+20+90, 38+34+10)
+    "WAIT 2",
     "# Exit Living Room to Hallway via left archway",
     "GUI 0 1",  # GO TO
     "CLICK 116 80",

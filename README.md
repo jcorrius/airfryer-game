@@ -10,6 +10,12 @@ Pre-built releases are published on GitHub Releases:
 - **[Latest Release](https://github.com/jcorrius/airfryer-game/releases/latest)**
   - **`AIRFRYER-Windows.zip`** — Standalone Windows build (`AIRFRYER.exe` with game data attached + `SDL2.dll` + ending shock videos `ending_a.ogv` & `ending_b.ogv`). Extract and run `AIRFRYER.exe`.
   - **`AIRFRYER-Linux-Data.zip`** — Cross-platform AGS data pack for native Linux / macOS AGS 3.6.3+ runtimes (`AIRFRYER.ags` + `ending_a.ogv` & `ending_b.ogv`; run `ags AIRFRYER.ags`).
+- **Self-contained & Web builds (local `dist/` outputs, not deployed remotely):**
+  - **Self-contained Linux bundle (`dist/AIRFRYER-Linux-x86_64.tar.gz` & `dist/AIRFRYER.AppDir/`):** Bundles AGS 3.6.3.17 (`ags64`), required `.so` libraries, `AIRFRYER.ags`, and `.ogv` videos for zero-dependency Linux / Steam Deck play (also builds `dist/AIRFRYER-x86_64.AppImage` automatically if `appimagetool` is installed). Run `./AIRFRYER` or `dist/AIRFRYER.AppDir/AppRun`.
+  - **Local Web / Emscripten build (`dist/web/` & `dist/AIRFRYER-Web.zip`):** Browser-playable build with `IDBFS` local saves and an HTML5 Gamepad API bridge. Preview locally with:
+    ```bash
+    python3 tools/serve_web.py
+    ```
 
 ### Installing AGS 3.6.3+ (Linux & macOS)
 
@@ -57,6 +63,12 @@ Pre-built releases are published on GitHub Releases:
 - **Play on Linux:**
   ```bash
   /usr/bin/ags ags-project/Compiled/Data/AIRFRYER.ags
+  # Or using the self-contained AppDir (no system ags required):
+  dist/AIRFRYER.AppDir/AppRun
+  ```
+- **Preview Web build locally (`http://127.0.0.1:8080/`):**
+  ```bash
+  python3 tools/serve_web.py
   ```
 - **Edit in AGS Editor (Linux + Wine):**
   ```bash
@@ -73,9 +85,22 @@ Pre-built releases are published on GitHub Releases:
   python3 tools/playtest.py
   ```
 
+### Build Artifacts (`dist/`)
+
+Generated locally by `python3 tools/build.py` (git-ignored):
+
+| Artifact | Target | Contents |
+| --- | --- | --- |
+| `dist/AIRFRYER-Windows.zip` | Windows standalone | `AIRFRYER.exe` (data attached), `SDL2.dll`, `winsetup.exe`, `ending_{a,b}.ogv`, `README.txt` |
+| `dist/AIRFRYER-Linux-Data.zip` | Cross-platform AGS data pack | `AIRFRYER.ags`, `acsetup.cfg`, `ending_{a,b}.ogv`, `README.txt` *(requires system `ags` 3.6.3+)* |
+| `dist/AIRFRYER-Linux-x86_64.tar.gz` | Portable Linux / Steam Deck | `./AIRFRYER` launcher, bundled AGS 3.6.3.17 `ags64` + 5 `.so` libs, `AIRFRYER.ags`, `ending_{a,b}.ogv`, icon, desktop entry, licenses, `README.txt` |
+| `dist/AIRFRYER.AppDir/` *(+ optional `dist/AIRFRYER-x86_64.AppImage`)* | Linux AppDir / AppImage | Ready to run via `AppRun` or pack into `.AppImage` when `appimagetool` is installed |
+| `dist/web/` & `dist/AIRFRYER-Web.zip` | Local Web / Emscripten (WASM) | `index.html` (`IDBFS` saves + HTML5 Gamepad bridge), `my_game_files.js`, `ags.js`, `ags.wasm`, `AIRFRYER.ags`, `acsetup.cfg`, `ending_{a,b}.ogv` |
+
 ## Controls
 
 - **Left-click:** Walk / execute selected verb / use item *(double-click an open door for instant exit; double-click manual/phone to open; hold in credits to fast-forward)*
+- **Keyboard cursor / Steam Deck / Gamepad:** `Arrows` / `WASD` to move cursor *(hold `Shift` for faster speed)*, `Enter` / `E` to left-click, `Backspace` / `Q` to right-click *(Web build includes an HTML5 Gamepad API bridge mapping left stick/D-pad, `A`/`B`/`X`/`Y`, `Start`, and `LB`/`RB`)*
 - **Mouse wheel:** Scroll inventory when carrying more than 8 items
 - **Right-click:** Smart *Look At* / cancel selected item *(in credits: skip to post-credits gag)*
 - **1–9:** Select the 9 SCUMM verbs directly *(keys `1–4` pick topics inside the `TALK TO` menu)*
