@@ -269,7 +269,7 @@ def check_gui_text_fit(errors):
         return lines * line_h
 
     multi_checks = [
-        ("ui.prologue_true_story", f0, 376, 120),
+        ("ui.prologue_true_story", f1, 432, 140),
         ("ui.help_body", f0, 324, 148),
         ("ui.wallapop_chat_body", f0, 324, 148),
         ("ui.manual_caption", f0, 284, 34),
