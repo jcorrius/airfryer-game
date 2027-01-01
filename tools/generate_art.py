@@ -1608,7 +1608,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     )
     spr_settings_bg = add_spr(
         "settings_bg.png",
-        make_panel_bg(300, 228, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 198)),
+        make_panel_bg(300, 252, seed=144, title_rect=(10, 7, 289, 27), well_rect=(12, 31, 287, 222)),
         subdir="ui", alpha=False,
     )
     info_bg = make_panel_bg(360, 222, seed=145, title_rect=(12, 7, 347, 28), well_rect=(12, 33, 347, 190))

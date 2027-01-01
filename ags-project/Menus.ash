@@ -19,6 +19,7 @@ import void OpenWallapopOverlay(bool postCreditsMode);
 import void CloseWallapopOverlay();
 import String GetRoomSaveName(int roomNum);
 import void TalkFatherSon();
+import void TalkGraduatedHint();
 import void TalkFamilyBanter();
 import void TalkAirfryerTheory();
 import void RefreshTalkMenuLabels();

@@ -32,7 +32,7 @@ CONTROLS
 - 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)
 - Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines / Quit)
+- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines & Smart Click / Quit)
 - F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 
@@ -57,7 +57,7 @@ CONTROLS
 - 1-9: Select the 9 verbs directly (1-4 inside the TALK TO dialogue menu)
 - Space / H: Highlight active hotspots & exits
 - TAB (Act 2+): Switch between Adrià and Eliott (or click top-left portraits)
-- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines / Quit)
+- ESC: Pause menu (Save / Load with thumbnails / Settings incl. CRT Scanlines & Smart Click / Quit)
 - F1: Help & Shortcuts
 - F5 / F9: Quick Save / Quick Load
 

@@ -108,7 +108,11 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 430 68",
     "WAIT 2",
     "ASSERT_ROOM 3",
-    "GUI 12 0",  # 1. What should we do now? (hint)
+    "GUI 12 0",  # 1. What should we do now? (Level 1 nudge)
+    "WAIT 2",
+    "GUI 12 0",  # 1. Clearer clue (Level 2)
+    "WAIT 2",
+    "GUI 12 0",  # 1. Direct answer (Level 3)
     "WAIT 2",
     "GUI 12 1",  # 2. Family banter (football / central defender!)
     "WAIT 2",
@@ -181,6 +185,29 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 298 48",  # hCrookedFrame -> straightened!
     "WAIT 4",
     "SNAP 05d_living_tv_frame",
+    "# Regression check: toggle Smart Click ON in Settings (GUI 7 8), single-click hTvCrt (default GO TO cycles channel), then toggle back to Classic",
+    "ESC",
+    "WAIT 2",
+    "GUI 4 5",  # Settings
+    "WAIT 2",
+    "GUI 7 8",  # btnSetControls -> SMART CLICK
+    "WAIT 2",
+    "ESC",      # back to Pause
+    "WAIT 2",
+    "ESC",      # resume gameplay
+    "WAIT 2",
+    "CLICK 396 76",  # Smart Click on hTvCrt (cycles TV channel!)
+    "WAIT 2",
+    "ESC",
+    "WAIT 2",
+    "GUI 4 5",  # Settings
+    "WAIT 2",
+    "GUI 7 8",  # btnSetControls -> back to CLASSIC
+    "WAIT 2",
+    "ESC",
+    "WAIT 2",
+    "ESC",
+    "WAIT 2",
     "# Exit Living Room to Hallway via left archway",
     "GUI 0 1",  # GO TO
     "CLICK 116 80",
@@ -605,7 +632,7 @@ def run_scenario(name, lines, seed_saves=None):
 
     print(f"\n=== Running playtest scenario: {name} ===")
     cmd = [
-        "timeout", "240",
+        "timeout", "320",
         "/usr/bin/ags",
         "--windowed",
         "--background",

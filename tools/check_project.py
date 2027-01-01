@@ -301,6 +301,8 @@ def check_gui_text_fit(errors):
             f"{u['set_display']}: {u['set_fullscreen']}",
             f"{u['set_crt']}: {u['set_on']}",
             f"{u['set_crt']}: {u['set_off']}",
+            f"{u['set_controls']}: {u['set_ctrl_classic']}",
+            f"{u['set_controls']}: {u['set_ctrl_smart']}",
             f"{u['menu_language']}: CASTELLANO",
         ):
             if f0.getlength(s) > 260:
@@ -308,7 +310,8 @@ def check_gui_text_fit(errors):
         if f0.getlength(u["autosave_readonly"]) > 260:
             errors.append(f"Auto-Save readonly overflow [{l}]: {f0.getlength(u['autosave_readonly']):.1f}px > 260px ({u['autosave_readonly']!r})")
         for tk in (
-            "talk_topic_hint", "talk_topic_family_0", "talk_topic_family_1",
+            "talk_topic_hint", "talk_topic_hint_2", "talk_topic_hint_3",
+            "talk_topic_family_0", "talk_topic_family_1",
             "talk_topic_family_2", "talk_topic_family_3", "talk_topic_family_3_pre",
             "talk_topic_airfryer", "talk_topic_exit",
         ):

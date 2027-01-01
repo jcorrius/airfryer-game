@@ -629,17 +629,18 @@ class AgsProjectSync {
         wp.Append(BuildGuiButton(9, "btnWallaClose", 160, 152, 64,  22, 0, 64364, "X",    wallaBtnCloseIdle, wallaBtnCloseHover, wallaBtnCloseHover, ""));
         guisSb.Append(BuildNormalGui(6, "gWallapop", 110, 36, 260, 186, 0, 0, wallapopBg, false, wp.ToString()));
 
-        // GUI 7: gSettings (90,21,300,228)
+        // GUI 7: gSettings (90,9,300,252)
         var stg = new StringBuilder();
         stg.Append(BuildGuiLabel(0, "lblSettingsTitle", 10, 8,   280, 20, 2, 22420, "SETTINGS", "MiddleCenter"));
         stg.Append(BuildGuiButton(1, "btnSetTextSpeed",  16, 36,  268, 20, 0, 65535, "TEXT SPEED: NORMAL", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         stg.Append(BuildGuiButton(2, "btnSetMusicVol",   16, 60,  268, 20, 0, 65535, "MUSIC: 100%",        slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         stg.Append(BuildGuiButton(3, "btnSetSfxVol",     16, 84,  268, 20, 0, 65535, "SFX: 100%",          slotBtnIdle, slotBtnHover, slotBtnHover, ""));
         stg.Append(BuildGuiButton(4, "btnSetDisplay",    16, 108, 268, 20, 0, 65535, "DISPLAY: WINDOWED",  slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(5, "btnSetLanguage",   16, 156, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 202, 120, 18, 0, 48631, "BACK", 0, ""));
+        stg.Append(BuildGuiButton(5, "btnSetLanguage",   16, 180, 268, 20, 0, 65535, "LANGUAGE: CATALÀ",   slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        stg.Append(BuildGuiButton(6, "btnSettingsClose", 90, 226, 120, 18, 0, 48631, "BACK", 0, ""));
         stg.Append(BuildGuiButton(7, "btnSetCrt",        16, 132, 268, 20, 0, 65535, "CRT SCANLINES: OFF", slotBtnIdle, slotBtnHover, slotBtnHover, ""));
-        guisSb.Append(BuildNormalGui(7, "gSettings", 90, 21, 300, 228, 0, 0, settingsBg, false, stg.ToString()));
+        stg.Append(BuildGuiButton(8, "btnSetControls",   16, 156, 268, 20, 0, 65535, "CONTROLS: CLASSIC",  slotBtnIdle, slotBtnHover, slotBtnHover, ""));
+        guisSb.Append(BuildNormalGui(7, "gSettings", 90, 9, 300, 252, 0, 0, settingsBg, false, stg.ToString()));
 
         // GUI 8: gMainMenu (0,0,480,270, transparent over Room 1 frame 1)
         var mm = new StringBuilder();

@@ -45,7 +45,7 @@ airfryer-game/
 │   ├── LocaleIds.ash/.asc      # Auto-generated LocaleKey enum from locales/*.json
 │   ├── CreditsData.ash/.asc    # Auto-generated LucasArts credits from locales/credits.json
 │   ├── Locale{CA,ES,EN,FR}.ash/.asc  # Auto-generated string switch tables
-│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence (incl. gWindowedMode, gCrtScanlines)
+│   ├── Localization.ash/.asc   # L(key), SetLanguage(), $SAVEGAMEDIR$/settings.json persistence (incl. gWindowedMode, gCrtScanlines, gSmartClick)
 │   ├── AudioDirector.ash/.asc  # Dynamic 80s synth BGM tiers & Foley SFX helpers
 │   ├── GameState.ash/.asc      # gAct, gActiveCharacter, gKitchenTemp, gTvChannel, AirfryerState, GameFlags, StartChapterTransition, ShowHotspotHighlights, CleanupTransientSprites/SafeQuitGame
 │   ├── CulturalGags.ash/.asc   # 2001, Christine, Gremlins, The Thing, Crumb/Burns, LucasArts meta
@@ -70,7 +70,7 @@ airfryer-game/
 ├── VERSION                     # Single-source game version displayed in menus & Game.agf metadata
 ├── CHANGELOG.md                # Release history & [Unreleased] log (kept updated on every change)
 ├── locales/
-│   ├── ca.json, es.json, en.json, fr.json  # 523 UI/item/hotspot/dialogue keys each
+│   ├── ca.json, es.json, en.json, fr.json  # 562 UI/item/hotspot/dialogue keys each
 │   └── credits.json            # Topical LucasArts-style credits + beta_testers list
 ├── tools/
 │   ├── build.py                # Master pipeline: locales -> art verify -> sync -> compile -> package
