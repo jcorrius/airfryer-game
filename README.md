@@ -8,14 +8,11 @@ Based on the original Catalan Bible, Screenplay, and GDD in [`reference/`](refer
 
 Pre-built releases are published on GitHub Releases:
 - **[Latest Release](https://github.com/jcorrius/airfryer-game/releases/latest)**
-  - **`AIRFRYER-Windows.zip`** — Standalone Windows build (`AIRFRYER.exe` with game data attached + `SDL2.dll` + ending shock videos `ending_a.ogv` & `ending_b.ogv`). Extract and run `AIRFRYER.exe`.
+  - **`AIRFRYER-Windows.zip`** — Standalone Windows build (`AIRFRYER.exe` with game data attached + `SDL2.dll` + `winsetup.exe` + ending shock videos `ending_a.ogv` & `ending_b.ogv`). Extract and run `AIRFRYER.exe`.
+  - **`AIRFRYER-Linux-x86_64.tar.gz`** — Self-contained portable Linux / Steam Deck bundle (AGS 3.6.3.17 `ags64` + 5 `.so` libraries + `AIRFRYER.ags` + `ending_{a,b}.ogv`, no system `ags` required). Extract and run `./AIRFRYER`.
   - **`AIRFRYER-Linux-Data.zip`** — Cross-platform AGS data pack for native Linux / macOS AGS 3.6.3+ runtimes (`AIRFRYER.ags` + `ending_a.ogv` & `ending_b.ogv`; run `ags AIRFRYER.ags`).
-- **Self-contained & Web builds (local `dist/` outputs, not deployed remotely):**
-  - **Self-contained Linux bundle (`dist/AIRFRYER-Linux-x86_64.tar.gz` & `dist/AIRFRYER.AppDir/`):** Bundles AGS 3.6.3.17 (`ags64`), required `.so` libraries, `AIRFRYER.ags`, and `.ogv` videos for zero-dependency Linux / Steam Deck play (also builds `dist/AIRFRYER-x86_64.AppImage` automatically if `appimagetool` is installed). Run `./AIRFRYER` or `dist/AIRFRYER.AppDir/AppRun`.
-  - **Local Web / Emscripten build (`dist/web/` & `dist/AIRFRYER-Web.zip`):** Browser-playable build with `IDBFS` local saves and an HTML5 Gamepad API bridge. Preview locally with:
-    ```bash
-    python3 tools/serve_web.py
-    ```
+  - **`AIRFRYER-Web.zip`** — Offline AGS 3.6.3 Emscripten/WebAssembly browser bundle (`index.html` w/ `IDBFS` local saves & HTML5 Gamepad API bridge, `ags.js`, `ags.wasm`, `AIRFRYER.ags`, `ending_{a,b}.ogv`). Serve `web/` locally with `python3 -m http.server 8080` (no remote Pages/itch.io deployment).
+- **Additional local source-build outputs (`dist/`):** `dist/AIRFRYER.AppDir/` (plus optional `dist/AIRFRYER-x86_64.AppImage` when `appimagetool` is installed) and unpacked `dist/web/` (preview via `python3 tools/serve_web.py`).
 
 ### Installing AGS 3.6.3+ (Linux & macOS)
 

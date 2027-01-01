@@ -61,6 +61,11 @@ jobs:
           $agsDir = $editor.DirectoryName
           $env:AGS_DIR = $agsDir
           $env:PATH = "$agsDir;$env:PATH"
+          if (-not (Test-Path "$agsDir\Linux") -or -not (Test-Path "$agsDir\Web")) {
+            throw "Expected Linux and Web runtime directories under $agsDir"
+          }
+          "AGS_LINUX_DIR=$agsDir\Linux" >> $env:GITHUB_ENV
+          "AGS_WEB_DIR=$agsDir\Web" >> $env:GITHUB_ENV
           $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
           New-Item -ItemType Directory -Force -Path "tools\bin" | Out-Null
           & $csc /nologo /platform:x86 `
@@ -79,14 +84,23 @@ jobs:
             throw "Compilation failed: AIRFRYER.exe not found."
           }
 
-      - name: Package Windows & Linux release ZIPs
-        run: python tools/package_windows.py
+      - name: Package & verify Windows, Linux & Web release artifacts
+        run: |
+          python tools/package_windows.py
+          python tools/package_linux.py
+          python tools/package_linux.py --verify
+          python tools/package_web.py
+          python tools/package_web.py --verify
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: AIRFRYER-builds
-          path: dist/*.zip
+          path: |
+            dist/AIRFRYER-Windows.zip
+            dist/AIRFRYER-Linux-Data.zip
+            dist/AIRFRYER-Linux-x86_64.tar.gz
+            dist/AIRFRYER-Web.zip
 
       - name: Extract changelog release notes (on tags)
         if: startsWith(github.ref, 'refs/tags/v')
@@ -99,4 +113,8 @@ jobs:
         with:
           name: "AIRFRYER ${{ github.ref_name }}"
           body_path: dist/release_notes.md
-          files: dist/*.zip
+          files: |
+            dist/AIRFRYER-Windows.zip
+            dist/AIRFRYER-Linux-Data.zip
+            dist/AIRFRYER-Linux-x86_64.tar.gz
+            dist/AIRFRYER-Web.zip

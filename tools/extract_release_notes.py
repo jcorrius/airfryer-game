@@ -21,7 +21,9 @@ TEMPLATE = """Release **{tag}** of **AIRFRYER: The Point & Click Adventure** —
 | Package | Platform | Contents |
 | --- | --- | --- |
 | **`AIRFRYER-Windows.zip`** | Windows | Standalone `AIRFRYER.exe` (game data attached), `SDL2.dll`, `winsetup.exe`, `ending_a.ogv`, `ending_b.ogv`, `README.txt` |
-| **`AIRFRYER-Linux-Data.zip`** | Linux / macOS | Cross-platform `AIRFRYER.ags` data pack, `ending_a.ogv`, `ending_b.ogv`, `README.txt` |
+| **`AIRFRYER-Linux-x86_64.tar.gz`** | Linux / Steam Deck (Portable) | Self-contained `./AIRFRYER` launcher, bundled AGS 3.6.3.17 `ags64` + 5 `.so` libraries, `AIRFRYER.ags`, `ending_a.ogv`, `ending_b.ogv`, icon, desktop entry, licenses, `README.txt` |
+| **`AIRFRYER-Linux-Data.zip`** | Linux / macOS (Data Pack) | Cross-platform `AIRFRYER.ags` data pack, `ending_a.ogv`, `ending_b.ogv`, `README.txt` *(requires system `ags` 3.6.3+)* |
+| **`AIRFRYER-Web.zip`** | Browser (Offline WASM Bundle) | AGS 3.6.3 Emscripten/WebAssembly build (`index.html` w/ `IDBFS` saves & HTML5 Gamepad bridge, `my_game_files.js`, `ags.js`, `ags.wasm`, `AIRFRYER.ags`, `acsetup.cfg`, `ending_a.ogv`, `ending_b.ogv`) |
 
 ---
 
@@ -38,7 +40,16 @@ TEMPLATE = """Release **{tag}** of **AIRFRYER: The Point & Click Adventure** —
 2. Keep `AIRFRYER.exe`, `SDL2.dll`, `ending_a.ogv`, and `ending_b.ogv` together in the same folder.
 3. Double-click **`AIRFRYER.exe`** to play.
 
-### Linux
+### Linux (Portable — Recommended)
+1. Download **`AIRFRYER-Linux-x86_64.tar.gz`** and extract it anywhere (including Steam Deck Desktop Mode):
+   ```bash
+   tar -xzf AIRFRYER-Linux-x86_64.tar.gz
+   cd AIRFRYER
+   ./AIRFRYER
+   ```
+   *(No system `ags` installation required. On Steam Deck, add `./AIRFRYER` as a non-Steam game in Gaming Mode.)*
+
+### Linux (Data Pack)
 1. Download **`AIRFRYER-Linux-Data.zip`** and extract it to a folder (keeping `ending_a.ogv` and `ending_b.ogv` next to `AIRFRYER.ags`).
 2. Install **AGS 3.6.3+**:
    - **Fedora:**
@@ -54,6 +65,15 @@ TEMPLATE = """Release **{tag}** of **AIRFRYER: The Point & Click Adventure** —
    ```bash
    ags AIRFRYER.ags
    ```
+
+### Web / Browser (Offline Bundle)
+1. Download and extract **`AIRFRYER-Web.zip`**.
+2. Serve the extracted `web/` folder locally over HTTP (required for WebAssembly & `IDBFS` saves):
+   ```bash
+   cd web
+   python3 -m http.server 8080
+   ```
+3. Open **`http://127.0.0.1:8080/`** in a modern browser.
 
 ### macOS
 Official AGS GitHub Releases do not currently include a pre-built macOS binary. Choose one of these options:
@@ -73,12 +93,13 @@ Official AGS GitHub Releases do not currently include a pre-built macOS binary. 
 
 ## Controls
 - **Left-click:** Walk / execute selected verb / use item *(double-click an open door for instant exit; double-click manual/phone to open; hold during credits to fast-forward)*
+- **Keyboard cursor / Steam Deck / Gamepad:** `Arrows` / `WASD` to move cursor *(hold `Shift` for faster speed)*, `Enter` / `E` to left-click, `Backspace` / `Q` to right-click *(Web build includes an HTML5 Gamepad API bridge mapping left stick/D-pad, `A`/`B`/`X`/`Y`, `Start`, and `LB`/`RB`)*
 - **Mouse wheel:** Scroll inventory when carrying more than 8 items
 - **Right-click:** Smart *Look At* / cancel selected item *(during credits: skip to post-credits gag)*
-- **1–9:** Select the 9 SCUMM verbs directly
+- **1–9:** Select the 9 SCUMM verbs directly *(keys `1–4` pick topics inside the `TALK TO` menu)*
 - **Space / H:** Toggle hotspot & exit highlights
 - **TAB** *(Act 2+)*: Switch between Adrià and Eliott (or click the top-left portraits)
-- **ESC:** Pause menu (Resume / New Game / Save / Load / Settings / Quit); returns from Main Menu to Language Select, and exits from Language Select
+- **ESC:** Pause menu (Resume / New Game / Save / Load with `40×22` room thumbnails / Settings incl. `CRT Scanlines` & `Smart Click` / Quit); closes active overlays, returns from Main Menu to Language Select, and exits from Language Select
 - **F1:** Help & Shortcuts overlay
 - **F5 / F9:** Quick Save / Quick Load *(Main Menu `Continue` resumes your most recent save; Act transitions auto-save to the dedicated Auto-Save slot)*
 

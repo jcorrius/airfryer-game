@@ -131,14 +131,14 @@ def verify_linux():
         p = os.path.join(APPDIR, rel)
         if not os.path.isfile(p) or os.path.getsize(p) == 0:
             errors.append(f"Missing or empty AppDir file: {rel}")
-        elif must_exec and not os.access(p, os.X_OK):
+        elif must_exec and os.name != "nt" and not os.access(p, os.X_OK):
             errors.append(f"AppDir file not executable: {rel}")
     icon_p = os.path.join(APPDIR, "airfryer.png")
     if os.path.isfile(icon_p):
         im = Image.open(icon_p).convert("RGBA")
         crop = im.crop((64, 64, 192, 192))
         bg = (22, 10, 14, 255)
-        if not any(px != bg for px in crop.getdata()):
+        if crop.tobytes() == bytes(bg) * (crop.width * crop.height):
             errors.append("airfryer.png center region is blank (no artwork rendered)")
     lib_dir = os.path.join(APPDIR, "usr", "lib")
     libs = [f for f in os.listdir(lib_dir) if ".so" in f] if os.path.isdir(lib_dir) else []
@@ -254,10 +254,13 @@ def build_linux():
         for dirpath, _, filenames in os.walk(p_root):
             for fn in sorted(filenames):
                 full = os.path.join(dirpath, fn)
-                arcname = os.path.relpath(full, stage)
+                arcname = os.path.relpath(full, stage).replace("\\", "/")
                 ti = tf.gettarinfo(full, arcname=arcname)
-                if arcname in ("AIRFRYER/AIRFRYER", "AIRFRYER/bin/ags64"):
-                    ti.mode = 0o755
+                ti.mode = 0o755 if arcname in ("AIRFRYER/AIRFRYER", "AIRFRYER/bin/ags64") else 0o644
+                ti.uid = 0
+                ti.gid = 0
+                ti.uname = ""
+                ti.gname = ""
                 with open(full, "rb") as fh:
                     tf.addfile(ti, fh)
     shutil.rmtree(stage)

@@ -522,7 +522,7 @@ def build_web():
         for fn in sorted(os.listdir(WEB_DIR)):
             full = os.path.join(WEB_DIR, fn)
             if os.path.isfile(full):
-                zf.write(full, arcname=os.path.join("web", fn))
+                zf.write(full, arcname=f"web/{fn}")
 
     print(f"[package_web OK] {WEB_DIR} ({len(gamefiles)} game files + runtime)")
     print(f"[package_web OK] {WEB_ZIP_PATH} ({os.path.getsize(WEB_ZIP_PATH) / (1024 * 1024):.2f} MB)")
