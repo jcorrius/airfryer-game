@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Fixed
+- **v0.4.0 Phase 5 audit fixes (6 issues):**
+  - Fixed Web Gamepad bridge double-firing every button press (dispatch once on `#canvas` with `bubbles: true`) and releasing held keys / resetting status badge on disconnect (`tools/package_web.py`).
+  - Fixed Web canvas shrinking to `480×270` on resize (`width/height: 100%; object-fit: contain;`, removed inline style pixel clamp) and checked HTTP status + `onerror` on XHR asset loads (`tools/package_web.py`).
+  - Fixed blank Linux AppDir/tarball icon (`ICON_SRC` → `art/sprites/airfryer_red_eye_0.png` with missing-file assertion) and strengthened `verify_linux()` / `verify_web()` checks (`tools/package_linux.py`, `tools/package_web.py`).
+  - Fixed `TriggerKeyboardClick()` so `Enter`/`E`/Gamepad `A` works inside Room 9's post-credits `gWallapop` modal, ensured `OpenWallapopOverlay()` restores `mouse.Visible = true`, tightened `gCharSwitch` bounds to `(4,4)–(71,35)`, and allowed `Backspace`/`Q`/`B` to cancel an armed item over the bottom verb bar (`ags-project/VerbUI.asc`, `ags-project/Menus.asc`, `tools/playtest.py`).
+  - Removed unused `import re` from `tools/package_linux.py` and `tools/package_web.py`.
 - **Second-pass `v0.4.0` audit fixes (7 issues):**
   - Kept `gAct1HallwayBeatPending` active throughout the entire Act 1 Hallway night beat and guarded `on_mouse_click()` against input during the cutscene (`room4.asc`, `GlobalScript.asc`).
   - Ducked background music cleanly (`Volume = 8`) while `PlayPirateSting()` and `PlayPixiesRiff()` play, restoring full volume once the sting finishes (`AudioDirector.asc`).

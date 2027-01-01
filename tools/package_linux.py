@@ -3,7 +3,6 @@
 
 import argparse
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -18,7 +17,7 @@ AGS_LINUX_DIR = os.environ.get(
 )
 DATA_DIR = os.path.join(ROOT, "ags-project", "Compiled", "Data")
 VIDEO_DIR = os.path.join(ROOT, "video")
-ICON_SRC = os.path.join(ROOT, "art", "sprites", "menu_airfryer_0.png")
+ICON_SRC = os.path.join(ROOT, "art", "sprites", "airfryer_red_eye_0.png")
 DIST_DIR = os.path.join(ROOT, "dist")
 APPDIR = os.path.join(DIST_DIR, "AIRFRYER.AppDir")
 TAR_PATH = os.path.join(DIST_DIR, "AIRFRYER-Linux-x86_64.tar.gz")
@@ -101,16 +100,16 @@ def write_linux_acsetup(src_cfg, dst_cfg):
 
 
 def generate_icon(out_path):
+    assert os.path.isfile(ICON_SRC), f"Missing icon source sprite: {ICON_SRC}"
     canvas = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     draw.rounded_rectangle([8, 8, 247, 247], radius=36, fill=(22, 10, 14, 255), outline=(229, 57, 53, 255), width=6)
-    if os.path.isfile(ICON_SRC):
-        src = Image.open(ICON_SRC).convert("RGBA")
-        scale = min(192 / src.width, 192 / src.height)
-        tw = max(1, int(round(src.width * scale)))
-        th = max(1, int(round(src.height * scale)))
-        resized = src.resize((tw, th), Image.NEAREST)
-        canvas.alpha_composite(resized, ((256 - tw) // 2, (256 - th) // 2))
+    src = Image.open(ICON_SRC).convert("RGBA")
+    scale = min(192 / src.width, 192 / src.height)
+    tw = max(1, int(round(src.width * scale)))
+    th = max(1, int(round(src.height * scale)))
+    resized = src.resize((tw, th), Image.NEAREST)
+    canvas.alpha_composite(resized, ((256 - tw) // 2, (256 - th) // 2))
     canvas.save(out_path, "PNG")
 
 
@@ -134,6 +133,13 @@ def verify_linux():
             errors.append(f"Missing or empty AppDir file: {rel}")
         elif must_exec and not os.access(p, os.X_OK):
             errors.append(f"AppDir file not executable: {rel}")
+    icon_p = os.path.join(APPDIR, "airfryer.png")
+    if os.path.isfile(icon_p):
+        im = Image.open(icon_p).convert("RGBA")
+        crop = im.crop((64, 64, 192, 192))
+        bg = (22, 10, 14, 255)
+        if not any(px != bg for px in crop.getdata()):
+            errors.append("airfryer.png center region is blank (no artwork rendered)")
     lib_dir = os.path.join(APPDIR, "usr", "lib")
     libs = [f for f in os.listdir(lib_dir) if ".so" in f] if os.path.isdir(lib_dir) else []
     if not libs:
@@ -144,9 +150,14 @@ def verify_linux():
         try:
             with tarfile.open(TAR_PATH, "r:gz") as tf:
                 names = tf.getnames()
-                for needed in ("AIRFRYER/AIRFRYER", "AIRFRYER/bin/ags64", "AIRFRYER/data/AIRFRYER.ags"):
+                for needed in ("AIRFRYER/AIRFRYER", "AIRFRYER/bin/ags64", "AIRFRYER/data/AIRFRYER.ags", "AIRFRYER/data/acsetup.cfg"):
                     if needed not in names:
                         errors.append(f"Tarball missing {needed}")
+                for fn in ogvs:
+                    if f"AIRFRYER/data/{fn}" not in names:
+                        errors.append(f"Tarball missing AIRFRYER/data/{fn}")
+                if not any(n.startswith("AIRFRYER/lib64/") and ".so" in n for n in names):
+                    errors.append("Tarball missing shared libraries under AIRFRYER/lib64/")
                 for ti in tf.getmembers():
                     if ti.name in ("AIRFRYER/AIRFRYER", "AIRFRYER/bin/ags64") and not (ti.mode & 0o111):
                         errors.append(f"Tarball entry missing executable bit: {ti.name}")

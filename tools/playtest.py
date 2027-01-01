@@ -221,6 +221,11 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 2",
     "KCLICK 240 82",  # btnResume in gPauseMenu (130+20+90, 38+34+10)
     "WAIT 2",
+    "GUI 0 7",        # USE
+    "INV 10",         # arm iScrewdriver
+    "WAIT 1",
+    "KRCLICK 120 220",  # Regression check: KRCLICK over bottom verb bar cancels armed item
+    "WAIT 1",
     "# Exit Living Room to Hallway via left archway",
     "GUI 0 1",  # GO TO
     "CLICK 116 80",
@@ -523,6 +528,8 @@ SCRIPT_FULL_ENDING_A = [
     "WAIT 20",
     "SKIP_CREDITS",
     "WAIT 4",
+    "KCLICK 239 166",  # Regression check: keyboard/gamepad click works inside Room 9 gWallapop (star 3)
+    "WAIT 2",
     "SNAP 18_postcredits_gag",
     "LOG_STATE final_a_complete",
     "QUIT",

@@ -3,7 +3,6 @@
 
 import argparse
 import os
-import re
 import shutil
 import sys
 import zipfile
@@ -68,7 +67,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     background: #000;
   }
   canvas.emscripten {
-    display: block; max-width: 100%; max-height: 100%;
+    display: block; width: 100%; height: 100%;
+    max-width: 100%; max-height: 100%; object-fit: contain;
     border: 0; background: #000; outline: none;
     image-rendering: -moz-crisp-edges;
     image-rendering: pixelated;
@@ -280,7 +280,12 @@ HTML_TEMPLATE = r"""<!doctype html>
             if (ev.lengthComputable) writeMsgOnCanvas("loading " + file_being_loaded + " " + Math.round(ev.loaded / ev.total * 100) + "%");
           };
           xhr.onload = function() {
-            if (!xhr.response) return;
+            if (xhr.status < 200 || xhr.status >= 300 || !xhr.response) {
+              overlayStatus.classList.remove("hidden");
+              statusElement.textContent = "Failed to load " + name + " (HTTP " + xhr.status + ")";
+              bcupElement.style.display = "none";
+              return;
+            }
             Module.FS_createDataFile("/", gamefiles[file_read_count], new Uint8Array(xhr.response), true, true, true);
             file_read_count += 1;
             if (file_read_count === file_total_count) {
@@ -289,6 +294,11 @@ HTML_TEMPLATE = r"""<!doctype html>
             } else {
               loadNext(gamefiles[file_read_count]);
             }
+          };
+          xhr.onerror = function() {
+            overlayStatus.classList.remove("hidden");
+            statusElement.textContent = "Network error loading " + name;
+            bcupElement.style.display = "none";
           };
           xhr.send(null);
         })(gamefiles[0]);
@@ -315,8 +325,16 @@ HTML_TEMPLATE = r"""<!doctype html>
           key: def.key, code: def.code, keyCode: def.keyCode, which: def.keyCode,
           bubbles: true, cancelable: true
         });
-        window.dispatchEvent(ev);
         document.getElementById("canvas").dispatchEvent(ev);
+      }
+      function releaseAll() {
+        for (var j = 0; j < map.length; j++) {
+          var def = map[j];
+          if (prev[def.name]) {
+            prev[def.name] = false;
+            emitKey(def, false);
+          }
+        }
       }
       function btn(gp, i) { return !!(gp.buttons && gp.buttons[i] && gp.buttons[i].pressed); }
       function poll() {
@@ -348,6 +366,10 @@ HTML_TEMPLATE = r"""<!doctype html>
               emitKey(def, cur);
             }
           }
+        } else {
+          releaseAll();
+          padBadge.textContent = "LOCAL WEB";
+          padBadge.style.color = "#8b95a8";
         }
         requestAnimationFrame(poll);
       }
@@ -369,7 +391,6 @@ HTML_TEMPLATE = r"""<!doctype html>
             var w = Module._ext_gfxmode_get_width(), h = Module._ext_gfxmode_get_height();
             if (c.width !== w || c.height !== h) {
               c.width = w; c.height = h;
-              c.style.width = w + "px"; c.style.height = h + "px";
               c.dispatchEvent(new Event("resize"));
             }
           }, 200);
@@ -456,9 +477,11 @@ def verify_web():
     idx = os.path.join(WEB_DIR, "index.html")
     if os.path.isfile(idx):
         itxt = open(idx, encoding="utf-8").read()
-        for ref in ("my_game_files.js", "ags.js", "IDBFS"):
+        for ref in ("my_game_files.js", "ags.js", "IDBFS", "object-fit: contain"):
             if ref not in itxt:
                 errors.append(f"index.html missing required reference: {ref}")
+        if "window.dispatchEvent(ev)" in itxt and 'document.getElementById("canvas").dispatchEvent(ev)' in itxt:
+            errors.append("index.html double-dispatches gamepad KeyboardEvent on both window and canvas")
     if not os.path.isfile(WEB_ZIP_PATH):
         errors.append("Missing dist/AIRFRYER-Web.zip")
     if errors:
