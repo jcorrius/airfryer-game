@@ -55,7 +55,7 @@ airfryer-game/
 │   ├── VerbUI.ash/.asc         # 480x270 SCUMM 9-verb panel, action line, 2x4 inventory
 │   ├── GlobalScript.ash/.asc   # Entry point, input routing, character interactions
 │   ├── room1..room10.crm/.asc  # Lang, Intro, Kitchen, Hallway, Terrace, Bedroom, Living, Bath, Credits, ChapterCard
-│   └── Audio/                  # 36 OGG music, ambience & Foley SFX files (5 BGM + 4 Ambient + 27 SFX, bundled InGameEXE)
+│   └── Audio/                  # 40 OGG music, ambience & Foley SFX files (7 44.1 kHz stereo BGM + 4 Ambient + 29 SFX, bundled InGameEXE)
 ├── art/                        # Editable PNG sources (linked via ..\art\... in Game.agf)
 │   ├── README.md               # Artist guide + hotspot mask color-index legend
 │   ├── raw/                    # Source 16:9 room illustrations (bg_*.png) & ending close-ups (ending_{a,b}_closeup.png)
@@ -78,7 +78,7 @@ airfryer-game/
 │   ├── check_project.py        # Static checks: BOMs, globals, audio, masks, handlers, walk coords, ShakeScreen & 4-lang GUI fit
 │   ├── extract_release_notes.py # Extracts CHANGELOG.md section into full GitHub Release notes markdown
 │   ├── generate_art.py         # Non-destructive by default; --characters-only / --reprocess-backgrounds / --chapters-only / --masks-only / --ui-only / --patches-only / --doors-only / --props-only / --force / --verify
-│   ├── generate_audio.py       # Synthesizes 5 BGM tracks + 4 Ambient beds + 27 Foley SFX (.ogg via ffmpeg)
+│   ├── generate_audio.py       # Synthesizes 7 44.1 kHz stereo BGM tracks + 4 Ambient beds + 29 Foley/sting SFX (.ogg via ffmpeg); --sfx-only / --verify
 │   ├── generate_videos.py      # Renders ending_a.ogv & ending_b.ogv (480x272 yuv420p Theora + 44.1 kHz Vorbis); --force / --verify
 │   ├── playtest.py             # Automated headless playtest runner for Final A & Final B (fails on non-empty warnings.log)
 │   ├── AgsProjectSync.cs       # x86 .NET 4.0 tool using AGS.Types.dll & AGS.Native.dll
@@ -122,6 +122,7 @@ airfryer-game/
   python3 tools/compile_locales.py --check
   python3 tools/generate_art.py --verify
   python3 tools/generate_videos.py --verify
+  python3 tools/generate_audio.py --verify
   python3 tools/check_project.py
   python3 tools/extract_release_notes.py --check
   python3 tools/package_linux.py --verify
@@ -148,7 +149,7 @@ airfryer-game/
 5. **AGS event suffix names have NO leading underscore:** Use `Load`, `RepExec`, `AfterFadeIn`, `Leave`, `Look`, `Interact`, `Talk`, `AnyClick`, `PickUp`, `UseInv` (never `_Load`).
 6. **No initializers on global object pointers:** Write `AudioChannel* gBgmChannel;` (NOT `= null;`).
 7. **No method chaining off static calls:** Store `Character* ch = Character.GetAtScreenXY(...)` before calling `ch.RunInteraction(...)`.
-8. **`AudioClip` indexing & BGM crossfades:** `ID` is 0-indexed (`0..35`), `Index` is 1-indexed (`1..36` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 36 OGG clips use `BundlingType = InGameEXE`. `Music` (`TypeID=2`) sets `MaxChannels=2` in `Game.agf` to support smooth 24-tick BGM crossfades.
+8. **`AudioClip` indexing & BGM crossfades:** `ID` is 0-indexed (`0..39`), `Index` is 1-indexed (`1..40` because `0` collides with `(None)` in `AudioClipTypeConverter`). All 40 OGG clips use `BundlingType = InGameEXE`. `Music` (`TypeID=2`) sets `MaxChannels=2` in `Game.agf` to support smooth 40-tick equal-power BGM crossfades.
 9. **Single-EXE Windows packaging:** `AttachDataToExe` is set to `True` in `tools/AgsProjectSync.cs` so `Compiled/Windows/AIRFRYER.exe` bundles the game data internally alongside `SDL2.dll`. `tools/package_windows.py` also copies `video/*.ogv` alongside both `AIRFRYER.exe` and `AIRFRYER.ags`. Do not hand-edit binary `acsprset.spr` or `room*.crm`; always regenerate via `AgsProjectSync.exe`.
 10. **Ogg Theora Video Encoding (`TheoraPlayer` compatibility):** Ending videos must be `.ogv` with `libtheora`, pixel format **`yuv420p`**, dimensions divisible by **16** (`480x272`), and 44.1 kHz stereo `libvorbis` audio. Always play via `PlayEndingVideo()` (which checks `$INSTALLDIR$` and falls back cleanly to a `PING!` sting if missing).
 11. **`RunInteraction()` is deferred, not synchronous:** `Character`/`Object`/`Hotspot.RunInteraction()` queues execution until *after* `on_mouse_click()` returns. Never mutate and synchronously restore `gCurrentVerb` or `gRightClickLook` in the same click handler; defer restoration to `GlobalScript.asc:repeatedly_execute()` via `FinishRightClickLook()` / `gClearPendingNextTick`.
@@ -157,6 +158,7 @@ airfryer-game/
 14. **`ShakeScreenBackground(delay, amount, length)` requires `delay >= 2`:** Passing `delay < 2` throws a fatal AGS 3.6.3 runtime error (`invalid delay parameter`). Never hide engine API calls behind `!Playtest_IsActive()` so `tools/playtest.py` exercises every live code path.
 15. **Never call `Character.SetIdleView()` while `LockView()` is active:** AGS 3.6.3 emits `[WARN] SetCharacterIdle called while character view locked with SetCharacterView; idle ignored` into `warnings.log`, which fails `tools/playtest.py`. Skip `SetIdleView()` on locked branches (`gFlags.eliottTrapped`, `eEndingCyborgB`) inside `UpdateCharacterViews()`.
 16. **`Game.SetAudioTypeVolume()` is NOT a master gain multiplier in AGS 3.6.3:** Any explicit `AudioChannel.Volume = N` assignment overrides a `0%` mute, and `eVolExistingAndFuture` overwrites active channels with raw percentages (boosting mixed channels like BGM `48` up to `75`!). Always use `eVolSetFutureDefault`, route every channel volume through `ScaleMusicVol()` / `ScaleSfxVol()` (`PlaySfxClip()`), and call `SyncAudioVolumes()` on startup, restore, and Settings changes.
+17. **Keep `Music` `AudioClipType` (`TypeID=2`) free of speech-ducking & legacy mode:** Default `Game.agf` sets `VolumeReductionWhileSpeechPlaying=30` and `BackwardsCompatibilityType=True` on Music — crushing text-only dialogue BGM and interfering with 2-channel crossfades. `tools/AgsProjectSync.cs` enforces `MaxChannels=2`, `BackwardsCompatibilityType=False`, and `VolumeReductionWhileSpeechPlaying=0`. Always play BGM at `eAudioPriorityVeryHigh` with the `UpdateMusicFade()` watchdog so SFX can never evict it.
 
 ---
 

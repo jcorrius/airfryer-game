@@ -386,6 +386,7 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 56 85",  # hTerraceDoor -> visually close & lock door -> Act III 03:14 Chapter Card -> Red-Lit Hallway (Room 4)!",
     "WAIT 10",
     "LOG_STATE act3_start",
+    "ASSERT_AUDIO 100 100 48 22 38",
     "ASSERT_ACT 3",
     "ASSERT_ROOM 4",
     "SNAP 12a_act3_red_hallway",
@@ -412,6 +413,7 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 180 46",
     "WAIT 6",
     "LOG_STATE after_p31_trap",
+    "ASSERT_AUDIO 100 100 48 0 38",
     "SNAP 13_act3_eliott_trapped",
     "# Verify red-hot slammed Kitchen hallway door cannot be opened!",
     "GUI 0 2",  # OPEN
@@ -436,6 +438,8 @@ SCRIPT_FULL_ENDING_A = [
     "CLICK 154 134",  # Eliott trapped near table
     "WAIT 6",
     "LOG_STATE after_p32_rescue",
+    "WAIT 42",
+    "ASSERT_AUDIO 100 100 48 0 38",
     "# Puzzle 3.3: Pick up metal pot (14) from stove -> fill at faucet -> shock -> smash!",
     "GUI 0 4",  # PICK UP
     "CLICK 380 86",  # hStove -> iMetalPot (14)

@@ -2694,6 +2694,26 @@
       "id": 539,
       "file": "art/sprites/prop_wall_outlet_4.png",
       "alpha": true
+    },
+    {
+      "id": 540,
+      "file": "art/sprites/adria_drill_0.png",
+      "alpha": true
+    },
+    {
+      "id": 541,
+      "file": "art/sprites/adria_drill_1.png",
+      "alpha": true
+    },
+    {
+      "id": 542,
+      "file": "art/sprites/adria_drill_2.png",
+      "alpha": true
+    },
+    {
+      "id": 543,
+      "file": "art/sprites/adria_drill_3.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -3534,6 +3554,17 @@
           532,
           533,
           534
+        ]
+      ]
+    },
+    {
+      "name": "vAdriaDrill",
+      "loops": [
+        [
+          540,
+          541,
+          542,
+          543
         ]
       ]
     }

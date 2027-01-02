@@ -46,7 +46,7 @@ Keep **RGBA 32-bit PNG** with transparent background and run `python3 tools/buil
   - `vEliottMicWalk_{down,left,right,up}_{0..3}.png`, `vEliottMicIdle_{down,left,right,up}_{0..3}.png`, `vEliottBandagedIdle_{down,left,right,up}_{0..3}.png`
   - `vAdriaIdle_{down,left,right,up}_{0..3}.png`, `vAdriaSingedIdle_{down,left,right,up}_{0..3}.png`, `vAdriaSweatIdle_{down,left,right,up}_{0..3}.png`, `vEliottIdle_{down,left,right,up}_{0..3}.png`
   - `vEliottCyborgTalk_{down,left,right,up}_{0..2}.png` *(Final B: chest basket + glowing red eyes)*
-  - `adria_action_{0..2}_{0..3}.png` (`vAdriaAction`: pickup, steam recoil, Act 3.3 pot smash), `eliott_action_0_{0..3}.png` (`vEliottAction`: crouch pickup)
+  - `adria_action_{0..2}_{0..3}.png` (`vAdriaAction`: pickup, steam recoil, Act 3.3 pot smash), `adria_drill_{0..3}.png` (`vAdriaDrill`: Act 2 Living Room wall drilling), `eliott_action_0_{0..3}.png` (`vEliottAction`: crouch pickup)
   - `eliott_trapped.png`, `eliott_cyborg.png`
 - **Character Switch Portraits (`art/ui/`, 28×28 px):**
   - `portrait_adria_on.png`, `portrait_adria_off.png`

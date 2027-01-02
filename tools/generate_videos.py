@@ -20,6 +20,11 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+_TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+from generate_audio import bl_saw, lowpass, highpass, bandpass, stereo_reverb, pan_mono
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(ROOT, "art", "raw")
 AUDIO_SRC = os.path.join(ROOT, "audio", "src")
@@ -98,14 +103,173 @@ def synth_loop_clip(clip, target_s, fade_in_s=0.1, fade_out_s=0.1):
     return out
 
 
-def write_stereo_wav(path, mono_l, mono_r=None):
-    if mono_r is None:
-        mono_r = mono_l
-    left = np.tanh(mono_l * 0.95)
-    right = np.tanh(mono_r * 0.95)
-    inter = np.empty(len(left) * 2, dtype=np.int16)
-    inter[0::2] = np.clip(left * 32000.0, -32767, 32767).astype(np.int16)
-    inter[1::2] = np.clip(right * 32000.0, -32767, 32767).astype(np.int16)
+def mix_at_stereo(buf, clip, start_s, gain=1.0, fade_in_s=0.0, fade_out_s=0.0):
+    if clip.size == 0:
+        return
+    c = np.atleast_2d(clip).astype(np.float64).copy()
+    if c.shape[0] == 1:
+        c = np.vstack([c, c])
+    if fade_in_s > 0:
+        n = min(c.shape[1], int(fade_in_s * SR))
+        if n > 0:
+            c[:, :n] *= np.linspace(0.0, 1.0, n, dtype=np.float64)
+    if fade_out_s > 0:
+        n = min(c.shape[1], int(fade_out_s * SR))
+        if n > 0:
+            c[:, -n:] *= np.linspace(1.0, 0.0, n, dtype=np.float64)
+    i0 = max(0, int(start_s * SR))
+    if i0 >= buf.shape[1]:
+        return
+    n = min(c.shape[1], buf.shape[1] - i0)
+    buf[:, i0:i0 + n] += c[:, :n] * gain
+
+
+def _chunked_lowpass(sig, cutoff_start, cutoff_end, chunks=24, order=3, sr=SR):
+    n = sig.shape[-1]
+    out = np.zeros_like(sig, dtype=np.float64)
+    step = max(1, int(math.ceil(n / chunks)))
+    xf = min(192, step // 4)
+    for k in range(chunks):
+        i0 = k * step
+        if i0 >= n:
+            break
+        i1 = min(n, i0 + step)
+        pad0 = max(0, i0 - xf)
+        pad1 = min(n, i1 + xf)
+        frac = (k + 0.5) / chunks
+        fc = cutoff_start * ((cutoff_end / cutoff_start) ** frac)
+        seg = lowpass(sig[..., pad0:pad1], fc, order=order, sr=sr)
+        out[..., i0:i1] = seg[..., i0 - pad0:i1 - pad0]
+    return out
+
+
+def synth_cinema_ping(sr=SR):
+    dur = 1.45
+    n = int(dur * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+    # Bright airfryer bell partials (slightly detuned L/R for rich stereo shimmer)
+    partials = [
+        (1760.0, 0.42, 0.48),
+        (3520.0, 0.16, 0.28),
+        (4850.6, 0.20, 0.22),
+        (7163.2, 0.09, 0.12),
+        (9504.0, 0.05, 0.07),
+    ]
+    st = np.zeros((2, n), dtype=np.float64)
+    att = np.minimum(1.0, t / 0.0018)
+    for f0, amp, dec in partials:
+        env = att * np.exp(-t / dec)
+        st[0] += np.sin(2.0 * np.pi * (f0 - 0.6) * t) * env * amp
+        st[1] += np.sin(2.0 * np.pi * (f0 + 0.6) * t) * env * amp
+    # Crisp striker transient
+    rng = np.random.default_rng(77)
+    click_n = int(0.012 * sr)
+    click = bandpass(rng.standard_normal(click_n), 2400, 9500, sr=sr) * np.exp(-np.arange(click_n) / (0.0022 * sr)) * 0.35
+    st[:, :click_n] += click
+    st = stereo_reverb(st, wet=0.28, decay=0.48, sr=sr)
+    st *= np.linspace(1.0, 0.0, n) ** 0.35
+    fade_end = int(0.08 * sr)
+    st[:, -fade_end:] *= np.linspace(1.0, 0.0, fade_end)
+    peak = float(np.max(np.abs(st)))
+    if peak > 1e-6:
+        st *= 0.90 / peak
+    return st
+
+
+def synth_cinema_clac(sr=SR):
+    dur = 0.28
+    n = int(dur * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+    rng = np.random.default_rng(19)
+    # Sharp mechanical thermostat spring snap + dual damped metallic body resonances
+    snap_n = int(0.025 * sr)
+    snap = highpass(rng.standard_normal(snap_n), 1400, sr=sr) * np.exp(-np.arange(snap_n) / (0.004 * sr)) * 0.85
+    body = (
+        0.55 * np.sin(2.0 * np.pi * 980.0 * t) * np.exp(-t / 0.014)
+        + 0.42 * np.sin(2.0 * np.pi * 2380.0 * t) * np.exp(-t / 0.009)
+        + 0.25 * np.sin(2.0 * np.pi * 4120.0 * t) * np.exp(-t / 0.006)
+    )
+    # Tiny secondary relay bounce 24ms later
+    b_idx = int(0.024 * sr)
+    bounce = np.zeros(n, dtype=np.float64)
+    bt = t[:n - b_idx]
+    bounce[b_idx:] = (0.28 * np.sin(2.0 * np.pi * 1540.0 * bt) * np.exp(-bt / 0.007))
+    mono = body + bounce
+    mono[:snap_n] += snap
+    st = pan_mono(mono, 0.0)
+    # Subtle stereo width on reflection
+    st = stereo_reverb(st, wet=0.18, decay=0.30, sr=sr)
+    peak = float(np.max(np.abs(st)))
+    if peak > 1e-6:
+        st *= 0.88 / peak
+    return st
+
+
+def synth_stereo_birds_breeze(duration_s, sr=SR, seed=42):
+    n = int(duration_s * sr)
+    rng = np.random.default_rng(seed)
+    # Warm stereo Palma terrace breeze
+    breeze_l = bandpass(rng.standard_normal(n), 180, 1400, order=2, sr=sr)
+    breeze_r = bandpass(rng.standard_normal(n), 210, 1550, order=2, sr=sr)
+    st = np.vstack([breeze_l, breeze_r]) * 0.06
+    # Sparrow chirps with smooth phase-integrated pitch envelopes
+    chirps = [
+        (0.18, 0.14, 3400, 4900, -0.45),
+        (0.36, 0.11, 3800, 5200, -0.40),
+        (0.72, 0.16, 4100, 3200, 0.52),
+        (1.05, 0.12, 3600, 5050, -0.25),
+        (1.22, 0.15, 4400, 3500, 0.35),
+        (1.62, 0.13, 3700, 4800, 0.48),
+    ]
+    for start_s, dur_s, f0, f1, pan in chirps:
+        cn = int(dur_s * sr)
+        i0 = int(start_s * sr)
+        if i0 + cn >= n:
+            continue
+        ct = np.arange(cn, dtype=np.float64) / sr
+        u = ct / dur_s
+        freq = f0 + (f1 - f0) * np.sin(u * np.pi * 0.85) + 180.0 * np.sin(2.0 * np.pi * 24.0 * ct)
+        phase = 2.0 * np.pi * np.cumsum(freq) / sr
+        env = np.sin(u * np.pi) ** 1.4
+        sig = (np.sin(phase) + 0.16 * np.sin(2.0 * phase)) * env * 0.18
+        st[:, i0:i0 + cn] += pan_mono(sig, pan)
+    st = stereo_reverb(st, wet=0.22, decay=0.38, sr=sr)
+    return st
+
+
+def synth_stereo_convection_hum(duration_s, sr=SR, seed=7):
+    n = int(duration_s * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+    rng = np.random.default_rng(seed)
+    air_l = bandpass(rng.standard_normal(n), 140, 920, order=2, sr=sr)
+    air_r = bandpass(rng.standard_normal(n), 165, 1020, order=2, sr=sr)
+    mod_l = 0.82 + 0.18 * np.sin(2.0 * np.pi * 7.2 * t)
+    mod_r = 0.82 + 0.18 * np.sin(2.0 * np.pi * 7.5 * t + 0.7)
+    motor_l = 0.24 * np.sin(2.0 * np.pi * 55.0 * t) + 0.16 * np.sin(2.0 * np.pi * 110.3 * t) + 0.08 * np.sin(2.0 * np.pi * 165.0 * t)
+    motor_r = 0.24 * np.sin(2.0 * np.pi * 55.4 * t) + 0.16 * np.sin(2.0 * np.pi * 109.7 * t) + 0.08 * np.sin(2.0 * np.pi * 166.0 * t)
+    return np.vstack([air_l * 0.22 * mod_l + motor_l, air_r * 0.22 * mod_r + motor_r])
+
+
+def write_stereo_wav(path, stereo_2xN, target_rms=0.18, peak_limit=0.88):
+    st = np.atleast_2d(stereo_2xN).astype(np.float64).copy()
+    if st.shape[0] == 1:
+        st = np.vstack([st, st])
+    # Remove DC offset per channel
+    st -= np.mean(st, axis=1, keepdims=True)
+    # Gentle RMS normalization capped so sparse SFX endings keep clean dynamics
+    rms = float(np.sqrt(np.mean(st ** 2)))
+    if rms > 1e-6:
+        gain = min(target_rms / rms, 2.2)
+        st *= gain
+    # Soft-knee analog-style saturation + strict peak ceiling
+    drive = 1.15
+    st = np.tanh(st * drive) / math.tanh(drive)
+    peak = float(np.max(np.abs(st)))
+    if peak > peak_limit:
+        st *= peak_limit / peak
+    inter = np.empty(st.shape[1] * 2, dtype=np.int16)
+    inter[0::2] = np.clip(st[0] * 32767.0, -32767, 32767).astype(np.int16)
+    inter[1::2] = np.clip(st[1] * 32767.0, -32767, 32767).astype(np.int16)
     with wave.open(path, "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
@@ -115,105 +279,137 @@ def write_stereo_wav(path, mono_l, mono_r=None):
 
 def build_audio_ending_a(duration_s, wav_path):
     n = int(duration_s * SR)
-    t = np.arange(n, dtype=np.float32) / SR
-    lbuf = np.zeros(n, dtype=np.float32)
-    rbuf = np.zeros(n, dtype=np.float32)
+    t = np.arange(n, dtype=np.float64) / SR
+    st = np.zeros((2, n), dtype=np.float64)
 
-    birds = load_wav_mono("sfx_birds_palma.wav")
-    clac = load_wav_mono("sfx_clac.wav")
-    hum = load_wav_mono("sfx_fan_hum.wav")
-    ping = load_wav_mono("sfx_ping.wav")
+    clac = synth_cinema_clac(SR)
+    ping = synth_cinema_ping(SR)
 
-    # 0.0 - 2.3s: peaceful morning birds that fade into dread
-    birds_bed = synth_loop_clip(birds, 2.35, fade_in_s=0.05, fade_out_s=0.65)
-    mix_at(lbuf, birds_bed, 0.0, gain=0.55)
-    mix_at(rbuf, birds_bed, 0.0, gain=0.50)
+    # 0.0 - 2.35s: peaceful stereo morning birds & breeze fading into dread
+    birds_bed = synth_stereo_birds_breeze(2.35, SR, seed=42)
+    mix_at_stereo(st, birds_bed, 0.0, gain=0.85, fade_in_s=0.05, fade_out_s=0.65)
 
-    # 1.2 - 4.8s: eerie low sub-bass synth drone swelling with the zoom
-    drone_env = np.clip((t - 1.2) / 1.4, 0.0, 1.0) * (t < 4.80).astype(np.float32)
-    drone_env *= np.where(t > 4.65, np.clip((4.80 - t) / 0.15, 0.0, 1.0), 1.0)
-    drone_l = (0.40 * np.sin(2 * math.pi * 55.0 * t) + 0.22 * np.sin(2 * math.pi * 110.4 * t) + 0.14 * np.sin(2 * math.pi * 58.27 * t)) * drone_env
-    drone_r = (0.40 * np.sin(2 * math.pi * 55.3 * t) + 0.22 * np.sin(2 * math.pi * 109.7 * t) + 0.14 * np.sin(2 * math.pi * 58.00 * t)) * drone_env
-    lbuf += drone_l
-    rbuf += drone_r
+    # 1.2 - 4.78s: dark Prophet-5 detuned stereo synth drone swelling with the zoom
+    d_n = int(3.58 * SR)
+    dt = np.arange(d_n, dtype=np.float64) / SR
+    drone = np.zeros((2, d_n), dtype=np.float64)
+    drone[0] = (
+        0.34 * np.sin(2.0 * np.pi * 55.0 * dt)
+        + 0.22 * bl_saw(dt, 55.0 * 0.996, sr=SR, max_h=12)
+        + 0.16 * bl_saw(dt, 58.27 * 1.003, sr=SR, max_h=10)
+        + 0.12 * bl_saw(dt, 110.2, sr=SR, max_h=8)
+    )
+    drone[1] = (
+        0.34 * np.sin(2.0 * np.pi * 55.3 * dt)
+        + 0.22 * bl_saw(dt, 55.0 * 1.004, sr=SR, max_h=12)
+        + 0.16 * bl_saw(dt, 58.27 * 0.997, sr=SR, max_h=10)
+        + 0.12 * bl_saw(dt, 109.7, sr=SR, max_h=8)
+    )
+    drone = _chunked_lowpass(drone, 210, 620, chunks=18, sr=SR)
+    drone = stereo_reverb(drone, wet=0.30, decay=0.52, sr=SR)
+    mix_at_stereo(st, drone, 1.20, gain=0.72, fade_in_s=1.20, fade_out_s=0.14)
 
-    # 2.60s: metallic CLAC! as the red LED ignites
-    mix_at(lbuf, clac, 2.60, gain=1.05)
-    mix_at(rbuf, clac, 2.60, gain=1.05)
+    # 2.60s: crisp 44.1 kHz stereo CLAC! as the red LED ignites
+    mix_at_stereo(st, clac, 2.60, gain=0.95)
 
-    # 2.65 - 4.78s: rising convection hum
-    hum_bed = synth_loop_clip(hum, 2.13, fade_in_s=0.12, fade_out_s=0.05)
-    ramp = np.linspace(0.35, 1.0, len(hum_bed), dtype=np.float32)
-    mix_at(lbuf, hum_bed * ramp, 2.65, gain=0.68)
-    mix_at(rbuf, hum_bed * ramp, 2.65, gain=0.68)
+    # 2.65 - 4.78s: rising stereo convection turbine hum
+    hum_bed = synth_stereo_convection_hum(2.13, SR, seed=7)
+    hum_bed = _chunked_lowpass(hum_bed, 420, 1500, chunks=16, sr=SR)
+    ramp = np.linspace(0.32, 1.0, hum_bed.shape[1], dtype=np.float64)
+    mix_at_stereo(st, hum_bed * ramp, 2.65, gain=0.68, fade_in_s=0.12, fade_out_s=0.06)
 
-    # 3.80s: subtle sub-bass thud on snap-zoom
-    boom_t = np.arange(int(0.6 * SR), dtype=np.float32) / SR
-    boom = np.sin(2 * math.pi * (88.0 * np.exp(-boom_t * 5.0) + 32.0) * boom_t) * np.exp(-boom_t * 4.5)
-    mix_at(lbuf, boom, 3.80, gain=0.60)
-    mix_at(rbuf, boom, 3.80, gain=0.60)
+    # 3.80s: phase-integrated sub-bass thud on snap-zoom
+    boom_t = np.arange(int(0.75 * SR), dtype=np.float64) / SR
+    boom_freq = 88.0 * np.exp(-boom_t * 5.2) + 32.0
+    boom_phase = 2.0 * np.pi * np.cumsum(boom_freq) / SR
+    boom = np.sin(boom_phase) * np.exp(-boom_t * 4.2)
+    boom_st = stereo_reverb(pan_mono(boom, 0.0), wet=0.22, decay=0.42, sr=SR)
+    mix_at_stereo(st, boom_st, 3.80, gain=0.70, fade_out_s=0.08)
 
-    # 4.80 - 4.95s: dead silence -> 4.95s cheerful PING!
-    mix_at(lbuf, ping, 4.95, gain=0.95)
-    mix_at(rbuf, ping, 4.95, gain=0.95)
+    # Enforce razor-clean dead-silence beat 4.80 - 4.95s before cheerful PING!
+    s_cut = int(4.76 * SR)
+    s_zero = int(4.80 * SR)
+    s_ping = int(4.95 * SR)
+    st[:, s_cut:s_zero] *= np.linspace(1.0, 0.0, s_zero - s_cut)
+    st[:, s_zero:s_ping] = 0.0
 
-    write_stereo_wav(wav_path, lbuf, rbuf)
+    # 4.95s: cheerful 44.1 kHz stereo PING!
+    mix_at_stereo(st, ping, 4.95, gain=0.92)
+
+    write_stereo_wav(wav_path, st, target_rms=0.17, peak_limit=0.88)
 
 
 def build_audio_ending_b(duration_s, wav_path):
     n = int(duration_s * SR)
-    t = np.arange(n, dtype=np.float32) / SR
-    lbuf = np.zeros(n, dtype=np.float32)
-    rbuf = np.zeros(n, dtype=np.float32)
+    st = np.zeros((2, n), dtype=np.float64)
 
-    clac = load_wav_mono("sfx_clac.wav")
-    hum = load_wav_mono("sfx_fan_hum.wav")
-    ping = load_wav_mono("sfx_ping.wav")
+    clac = synth_cinema_clac(SR)
+    ping = synth_cinema_ping(SR)
 
-    # 0.20s: sharp metallic CLAC! as the steel chest basket sits cracked open
-    mix_at(lbuf, clac, 0.20, gain=1.05)
-    mix_at(rbuf, clac, 0.20, gain=1.05)
+    # 0.20s: sharp 44.1 kHz stereo CLAC! as the steel chest basket sits cracked open
+    mix_at_stereo(st, clac, 0.20, gain=0.95)
 
-    # 0.0 - 5.80s: eerie rising convection hum
-    hum_bed = synth_loop_clip(hum, 5.80, fade_in_s=0.10, fade_out_s=0.06)
-    hum_t = np.arange(len(hum_bed), dtype=np.float32) / SR
-    hum_gain = np.where(hum_t < 3.30, 0.28 + 0.25 * (hum_t / 3.30), 0.72 + 0.25 * ((hum_t - 3.30) / 2.50))
-    mix_at(lbuf, hum_bed * hum_gain, 0.0, gain=0.72)
-    mix_at(rbuf, hum_bed * hum_gain, 0.0, gain=0.72)
+    # 0.0 - 5.80s: rising stereo convection hum
+    hum_bed = synth_stereo_convection_hum(5.80, SR, seed=11)
+    hum_t = np.arange(hum_bed.shape[1], dtype=np.float64) / SR
+    hum_gain = np.where(hum_t < 3.30, 0.26 + 0.26 * (hum_t / 3.30), 0.72 + 0.24 * ((hum_t - 3.30) / 2.50))
+    mix_at_stereo(st, hum_bed * hum_gain, 0.0, gain=0.62, fade_in_s=0.10, fade_out_s=0.06)
 
-    # 0.4 - 3.30s: rising dissonant tension riser (minor second + fifth)
-    riser_mask = ((t >= 0.4) & (t < 3.30)).astype(np.float32)
-    u = np.clip((t - 0.4) / 2.90, 0.0, 1.0)
-    riser_l = (0.28 * np.sin(2 * math.pi * (65.0 + 45.0 * u * u) * t)
-               + 0.16 * np.sin(2 * math.pi * (69.0 + 48.0 * u * u) * t)) * (u ** 1.6) * riser_mask
-    riser_r = (0.28 * np.sin(2 * math.pi * (65.4 + 45.2 * u * u) * t)
-               + 0.16 * np.sin(2 * math.pi * (68.6 + 47.8 * u * u) * t)) * (u ** 1.6) * riser_mask
-    lbuf += riser_l
-    rbuf += riser_r
+    # 0.40 - 3.30s: phase-integrated dissonant horror riser (minor 2nd, LP opens 280 -> 1600 Hz)
+    rn = int(2.90 * SR)
+    rt = np.arange(rn, dtype=np.float64) / SR
+    u = rt / 2.90
+    f1_l = 65.0 + 48.0 * (u ** 2)
+    f2_l = 69.0 + 51.0 * (u ** 2)
+    f1_r = 65.4 + 48.4 * (u ** 2)
+    f2_r = 68.6 + 50.6 * (u ** 2)
+    riser = np.zeros((2, rn), dtype=np.float64)
+    p1_l = 2.0 * np.pi * np.cumsum(f1_l) / SR
+    p2_l = 2.0 * np.pi * np.cumsum(f2_l) / SR
+    p1_r = 2.0 * np.pi * np.cumsum(f1_r) / SR
+    p2_r = 2.0 * np.pi * np.cumsum(f2_r) / SR
+    riser[0] = (0.28 * np.sin(p1_l) + 0.14 * np.sin(2.0 * p1_l) + 0.20 * np.sin(p2_l)) * (u ** 1.5)
+    riser[1] = (0.28 * np.sin(p1_r) + 0.14 * np.sin(2.0 * p1_r) + 0.20 * np.sin(p2_r)) * (u ** 1.5)
+    riser = _chunked_lowpass(riser, 280, 1600, chunks=18, sr=SR)
+    mix_at_stereo(st, riser, 0.40, gain=0.82, fade_out_s=0.04)
 
-    # 3.30s: BRUTAL SONIC HORROR IMPACT (sub-bass drop + sawtooth horror brass stab!)
+    # 3.30s: BRUTAL CARPENTER HORROR BRASS STAB (band-limited detuned saws + phase-integrated sub drop + dark hall reverb!)
     imp_len = int(2.45 * SR)
-    it = np.arange(imp_len, dtype=np.float32) / SR
-    sub = np.sin(2 * math.pi * (120.0 * np.exp(-it * 6.5) + 34.0) * it) * np.exp(-it * 1.45)
-    # Dissonant 80s horror synth chord (C#2, D2, G#2, G3 -> eerie tritone + minor 2nd)
-    stab = np.zeros(imp_len, dtype=np.float32)
-    for freq, amp in [(69.3, 0.22), (73.4, 0.22), (103.8, 0.16), (196.0, 0.12), (207.7, 0.12)]:
-        saw = 2.0 * ((freq * it) % 1.0) - 1.0
-        stab += saw * amp
-    stab *= np.exp(-it * 1.8) * np.minimum(1.0, it / 0.015)
-    # Tiny crunch transient
+    it = np.arange(imp_len, dtype=np.float64) / SR
+    sub_freq = 125.0 * np.exp(-it * 6.4) + 32.0
+    sub_phase = 2.0 * np.pi * np.cumsum(sub_freq) / SR
+    sub = np.sin(sub_phase) * np.exp(-it * 1.45)
+
+    # Dissonant 80s horror chord: C#2, D2, G#2, G3, G#3
+    chord = [(69.30, 0.22), (73.42, 0.22), (103.83, 0.16), (196.00, 0.12), (207.65, 0.12)]
+    stab = np.zeros((2, imp_len), dtype=np.float64)
+    for freq, amp in chord:
+        stab[0] += bl_saw(it, freq * 0.996, sr=SR, max_h=16) * amp
+        stab[1] += bl_saw(it, freq * 1.004, sr=SR, max_h=16) * amp
+    stab = _chunked_lowpass(stab, 2600, 520, chunks=20, sr=SR)
+    stab_env = np.exp(-it * 1.75) * np.minimum(1.0, it / 0.015)
+    stab *= stab_env
+
+    impact = stab * 0.85 + pan_mono(sub * 0.78, 0.0)
+    # Filtered crunch transient
     rng = np.random.default_rng(666)
-    noise = rng.standard_normal(int(0.12 * SR)).astype(np.float32) * np.exp(-np.arange(int(0.12 * SR)) / (0.03 * SR))
-    mix_at(lbuf, sub * 0.78 + stab * 0.75, 3.30, gain=1.0)
-    mix_at(rbuf, sub * 0.78 + stab * 0.72, 3.30, gain=1.0)
-    mix_at(lbuf, noise, 3.30, gain=0.45)
-    mix_at(rbuf, noise, 3.30, gain=0.45)
+    cr_n = int(0.14 * SR)
+    crunch = bandpass(rng.standard_normal(cr_n), 450, 4800, sr=SR) * np.exp(-np.arange(cr_n) / (0.03 * SR)) * 0.48
+    impact[:, :cr_n] += pan_mono(crunch, 0.0)
+    impact = stereo_reverb(impact, wet=0.34, decay=0.58, sr=SR)
+    mix_at_stereo(st, impact, 3.30, gain=0.95, fade_out_s=0.10)
 
-    # 5.80 - 5.95s: dead silence -> 5.95s cheerful PING!
-    mix_at(lbuf, ping, 5.95, gain=0.98)
-    mix_at(rbuf, ping, 5.95, gain=0.98)
+    # Enforce razor-clean dead-silence beat 5.80 - 5.95s before cheerful PING!
+    s_cut = int(5.76 * SR)
+    s_zero = int(5.80 * SR)
+    s_ping = int(5.95 * SR)
+    st[:, s_cut:s_zero] *= np.linspace(1.0, 0.0, s_zero - s_cut)
+    st[:, s_zero:s_ping] = 0.0
 
-    write_stereo_wav(wav_path, lbuf, rbuf)
+    # 5.95s: cheerful 44.1 kHz stereo PING!
+    mix_at_stereo(st, ping, 5.95, gain=0.94)
+
+    write_stereo_wav(wav_path, st, target_rms=0.18, peak_limit=0.88)
 
 
 def make_vignette(w, h, strength, tint_rgb=(20, 0, 0)):
@@ -321,7 +517,7 @@ def encode_ogv(frame_dir, wav_path, out_path):
         "-i", os.path.join(frame_dir, "frame_%04d.png"),
         "-i", wav_path,
         "-c:v", "libtheora", "-q:v", "8", "-pix_fmt", "yuv420p",
-        "-c:a", "libvorbis", "-ar", "44100", "-ac", "2", "-q:a", "5",
+        "-c:a", "libvorbis", "-ar", "44100", "-ac", "2", "-q:a", "6",
         out_path,
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)

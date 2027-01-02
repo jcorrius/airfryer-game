@@ -4303,6 +4303,143 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     for _oi, _pal in enumerate(outlet_palettes, start=1):
         props[f"wallOutlet{_oi}"] = add_spr(f"prop_wall_outlet_{_oi}.png", draw_wall_outlet(*_pal), is_prop=True)
 
+    # 18. Act 2 Adria wall-drilling animation (appended to preserve sprites 1..539 & views 1..42)
+    def draw_adria_drill(frame):
+        """Back/up view of bald Adria (28x56) holding a jittering yellow/black corded power drill."""
+        img = Image.new("RGBA", (28, 56), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ol = (26, 18, 22, 255)
+        skin_hi = (244, 204, 170, 255)
+        skin = (224, 174, 138, 255)
+        skin_mid = (204, 152, 118, 255)
+        skin_sh = (176, 126, 94, 255)
+        shirt_hi = (48, 52, 62, 255)
+        shirt = (30, 33, 40, 255)
+        shirt_sh = (19, 21, 27, 255)
+        wristband = (64, 206, 82, 255)
+        wrist_hi = (128, 240, 140, 255)
+        hoop_col = (220, 228, 238, 255)
+        hoop_sh = (138, 148, 164, 255)
+        shorts_hi = (148, 140, 104, 255)
+        shorts = (124, 116, 84, 255)
+        shorts_sh = (90, 82, 58, 255)
+        shoe_hi = (88, 68, 62, 255)
+        shoes = (58, 44, 40, 255)
+        sole = (212, 206, 196, 255)
+        drill_y = (238, 192, 42, 255)
+        drill_y_hi = (255, 228, 104, 255)
+        drill_blk = (42, 44, 52, 255)
+        steel = (196, 206, 220, 255)
+        steel_hi = (242, 248, 255, 255)
+
+        jx = [0, 1, 0, -1][frame % 4]
+        jy = [0, -1, 1, 0][frame % 4]
+
+        # Grounded contact shadow
+        d.ellipse([4, 49, 24, 55], fill=(10, 6, 8, 48))
+        d.ellipse([7, 50, 21, 54], fill=(8, 4, 6, 78))
+
+        # Calves & sneakers (slightly braced wide stance)
+        d.rounded_rectangle([8, 38, 12, 49], radius=1, fill=skin, outline=ol)
+        d.line([(9, 39), (9, 47)], fill=skin_hi)
+        d.rounded_rectangle([15, 38, 19, 49], radius=1, fill=skin_mid, outline=ol)
+        d.line([(18, 39), (18, 47)], fill=skin_sh)
+        d.rounded_rectangle([7, 48, 13, 52], radius=1, fill=shoes, outline=ol)
+        d.line([(8, 49), (11, 49)], fill=shoe_hi)
+        d.line([(8, 51), (12, 51)], fill=sole)
+        d.rounded_rectangle([14, 48, 20, 52], radius=1, fill=shoes, outline=ol)
+        d.line([(15, 49), (18, 49)], fill=shoe_hi)
+        d.line([(15, 51), (19, 51)], fill=sole)
+
+        # Olive-khaki shorts
+        d.rounded_rectangle([7, 30, 20, 40], radius=2, fill=shorts, outline=ol)
+        d.line([(8, 31), (8, 38)], fill=shorts_hi)
+        d.rectangle([16, 31, 19, 39], fill=shorts_sh)
+        d.line([(13, 34), (13, 39)], fill=ol)
+        d.line([(8, 31), (19, 31)], fill=shorts_sh)
+
+        # Back torso (black tee) with subtle shoulder recoil from drilling
+        d.polygon([(7, 18 + (jy if jy > 0 else 0)), (20, 18), (21, 31), (6, 31)], fill=shirt, outline=ol)
+        d.line([(7, 19), (7, 30)], fill=shirt_hi)
+        d.rectangle([16, 19, 19, 30], fill=shirt_sh)
+        d.line([(9, 29), (18, 29)], fill=shirt_sh)
+
+        # Left arm bracing slightly outward/up
+        d.rounded_rectangle([3, 19, 7, 25], radius=1, fill=shirt, outline=ol)
+        d.line([(4, 20), (4, 24)], fill=shirt_hi)
+        d.rounded_rectangle([3, 24, 6, 30], radius=1, fill=skin, outline=ol)
+        d.line([(4, 25), (4, 29)], fill=skin_hi)
+
+        # Hanging black power cord swaying gently from drill handle down right side
+        cord_sw = [0, 1, 0, -1][frame % 4]
+        cord_pts = [
+            (24 + jx, 19 + jy),
+            (25 + cord_sw, 26),
+            (24, 33),
+            (26 - cord_sw, 40),
+            (25, 48),
+        ]
+        d.line(cord_pts, fill=(24, 22, 26, 255), width=1)
+
+        # Raised right arm (viewer's RIGHT in back view) with green wristband gripping drill
+        d.rounded_rectangle([19, 17, 24, 23], radius=1, fill=shirt_sh, outline=ol)
+        d.rounded_rectangle([20, 11 + jy, 24, 19], radius=1, fill=skin_mid, outline=ol)
+        d.line([(20, 15 + jy), (24, 15 + jy)], fill=wristband)
+        d.point([(21, 15 + jy)], fill=wrist_hi)
+        # Hand wrapping drill grip
+        d.rounded_rectangle([21 + jx, 10 + jy, 25 + jx, 14 + jy], radius=1, fill=skin, outline=ol)
+
+        # Yellow & black corded power drill pointing up toward wall frame
+        bx, by = 22 + jx, 6 + jy
+        # Pistol grip handle
+        d.rectangle([bx, by + 4, bx + 2, by + 11], fill=drill_blk, outline=ol)
+        # Motor body (yellow housing + black vents)
+        d.rounded_rectangle([bx - 2, by, bx + 4, by + 6], radius=1, fill=drill_y, outline=ol)
+        d.line([(bx - 1, by + 1), (bx + 2, by + 1)], fill=drill_y_hi)
+        d.point([(bx + 2, by + 3), (bx + 2, by + 4)], fill=drill_blk)
+        # Black chuck + spinning steel bit
+        d.rectangle([bx, by - 2, bx + 2, by], fill=drill_blk, outline=ol)
+        d.line([(bx + 1, by - 5), (bx + 1, by - 2)], fill=steel, width=1)
+        if frame % 2 == 0:
+            d.point([(bx + 1, by - 4)], fill=steel_hi)
+        else:
+            d.point([(bx + 1, by - 5)], fill=steel_hi)
+
+        # Drifting white plaster dust puffs near drill tip
+        puff_sets = [
+            [(bx - 1, by - 5, 220), (bx + 4, by - 4, 190), (bx + 3, by - 2, 130)],
+            [(bx - 2, by - 4, 210), (bx + 3, by - 6, 230), (bx + 5, by - 1, 120)],
+            [(bx - 3, by - 3, 180), (bx + 2, by - 5, 200), (bx + 4, by + 1, 140), (bx - 1, by - 6, 160)],
+            [(bx - 1, by - 3, 190), (bx + 4, by - 3, 210), (bx + 2, by - 6, 150)],
+        ]
+        for px, py, pa in puff_sets[frame % 4]:
+            if 0 <= px < 28 and 0 <= py < 56:
+                d.point([(px, py)], fill=(244, 238, 228, pa))
+                if px + 1 < 28 and pa >= 200:
+                    d.point([(px + 1, py)], fill=(224, 218, 208, pa - 70))
+
+        # Bald rounded head (back view) + twin silver hoop earrings on left ear (viewer's LEFT)
+        d.rounded_rectangle([7, 4, 20, 18], radius=4, fill=skin, outline=ol)
+        d.rectangle([17, 7, 19, 15], fill=skin_mid)
+        d.line([(18, 9), (18, 14)], fill=skin_sh)
+        d.rectangle([10, 5, 14, 6], fill=skin_hi)
+        d.point([(9, 6), (10, 7), (15, 6)], fill=skin_hi)
+        d.rectangle([8, 14, 19, 17], fill=skin_sh)
+        # Ears
+        d.rounded_rectangle([6, 10, 8, 13], radius=1, fill=skin, outline=ol)
+        d.rounded_rectangle([19, 10, 21, 13], radius=1, fill=skin_mid, outline=ol)
+        # Twin silver hoops on anatomical left ear (viewer's LEFT in back view)
+        d.point([(6, 12), (6, 14)], fill=hoop_col)
+        d.point([(6, 13)], fill=hoop_sh)
+
+        return img
+
+    drill_frames = [
+        add_spr(f"adria_drill_{_df}.png", draw_adria_drill(_df), is_char=True)
+        for _df in range(4)
+    ]
+    manifest["views"].append({"name": "vAdriaDrill", "loops": [drill_frames]})
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs

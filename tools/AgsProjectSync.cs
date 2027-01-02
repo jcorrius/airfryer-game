@@ -339,6 +339,10 @@ class AgsProjectSync {
         if (sGuiLeft != null) sGuiLeft.InnerText = "True";
         var sMusicMaxCh = doc.SelectSingleNode("//AudioClipTypes/AudioClipType[TypeID='2']/MaxChannels");
         if (sMusicMaxCh != null) sMusicMaxCh.InnerText = "2";
+        var sMusicBackCompat = doc.SelectSingleNode("//AudioClipTypes/AudioClipType[TypeID='2']/BackwardsCompatibilityType");
+        if (sMusicBackCompat != null) sMusicBackCompat.InnerText = "False";
+        var sMusicSpeechDuck = doc.SelectSingleNode("//AudioClipTypes/AudioClipType[TypeID='2']/VolumeReductionWhileSpeechPlaying");
+        if (sMusicSpeechDuck != null) sMusicSpeechDuck.InnerText = "0";
         var sSaveShots = doc.SelectSingleNode("//Settings/SaveScreenshots");
         if (sSaveShots != null) sSaveShots.InnerText = "True";
 
@@ -450,7 +454,7 @@ class AgsProjectSync {
         SetSectionInnerXml(doc, "//Game/InventoryItems",
             "<InventoryItemFolder Name=\"Main\"><SubFolders /><InventoryItems>" + invSb.ToString() + "</InventoryItems></InventoryItemFolder>");
 
-        // Audio Clips (5 Music + 4 Ambient + 27 SFX)
+        // Audio Clips (7 Music + 4 Ambient + 29 SFX)
         var musicDefs = new[] {
             new { name = "aBgmCalm", file = "bgm_palma_calm.ogg" },
             new { name = "aBgmSuspense", file = "bgm_suspense_low.ogg" },
@@ -495,6 +499,14 @@ class AgsProjectSync {
             new { name = "aSfxPickup", file = "sfx_pickup.ogg" },
             new { name = "aSfxPirateSting", file = "sfx_pirate_sting.ogg" },
         };
+        var musicDefs2 = new[] {
+            new { name = "aBgmTitle", file = "bgm_main_title.ogg" },
+            new { name = "aBgmMischief", file = "bgm_act2_mischief.ogg" },
+        };
+        var sfxDefs3 = new[] {
+            new { name = "aSfxFootstepTile2", file = "sfx_footstep_tile_2.ogg" },
+            new { name = "aSfxFootstepWood2", file = "sfx_footstep_wood_2.ogg" },
+        };
         var musSb = new StringBuilder();
         var sfxSb = new StringBuilder();
         var ambSb = new StringBuilder();
@@ -503,6 +515,8 @@ class AgsProjectSync {
         foreach (var s in sfxDefs) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
         foreach (var a in ambDefs) { ambSb.Append(BuildAudioClip(audioId, audioId + 1, a.name, a.file, 1, true)); audioId++; }
         foreach (var s in sfxDefs2) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
+        foreach (var m in musicDefs2) { musSb.Append(BuildAudioClip(audioId, audioId + 1, m.name, m.file, 2, true)); audioId++; }
+        foreach (var s in sfxDefs3) { sfxSb.Append(BuildAudioClip(audioId, audioId + 1, s.name, s.file, 3, false)); audioId++; }
         SetSectionInnerXml(doc, "//Game/AudioClips",
             "<AudioClipFolder Name=\"Main\"><SubFolders>" +
             "<AudioClipFolder Name=\"Music\"><SubFolders /><AudioClips>" + musSb.ToString() + "</AudioClips>" +

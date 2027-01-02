@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- **Music & audio engine overhaul (`Option A`, zero gameplay changes):**
+  - **44.1 kHz stereo retro synth engine (`tools/generate_audio.py`):** Replaced `22 kHz` mono 1-bar loops with band-limited analog/FM instruments (Juno-60/Prophet-5 stereo pads, Moog/SH-101 punchy bass, chord-locked stereo arpeggiators, Rhodes/marimba/Carpenter/pizzicato/brass/synthwave leads with delayed vibrato, 80s drum machine with gated snare, tom fills & crashes), true stereo Schroeder reverb, dotted-8th stereo ping-pong delay, DAW-style tail-wrap seamless looping, and RMS loudness balancing (`<= -1.1 dBFS` peak).
+  - **7 multi-section stereo BGM tracks (`48–65s` each) + recurring 4-note Airfryer leitmotif:** Upgraded `bgm_palma_calm.ogg`, `bgm_suspense_low.ogg`, `bgm_heat_rising.ogg`, `bgm_overdrive_sauna.ogg`, and `bgm_credits_synth.ogg`, and added **`bgm_main_title.ogg`** (`aBgmTitle`, Room 1 Main Menu) and **`bgm_act2_mischief.ogg`** (`aBgmMischief`, Act 2 daytime Eliott house exploration) (`tools/AgsProjectSync.cs`, `ags-project/AudioDirector.asc`, `ags-project/GameState.asc`, `ags-project/Menus.asc`).
+  - **Upgraded `44.1 kHz` stereo musical stings:** Re-rendered `sfx_pirate_sting.ogg` (steel-drum pan + marimba harmony) and `sfx_pixies_riff.ogg` (dual-tracked stereo fuzz power chords + drums).
+  - **Smoother iMUSE-style transitions (`ags-project/AudioDirector.asc`):** Lengthened BGM crossfades from `24` → `40` ticks (`~1.0s`) with a smooth equal-power sine/cosine curve and added a `16`-tick ramp-back after sting ducking while preserving exact `0%` mute & proportional volume scaling.
+  - **Realistic `44.1 kHz` walking / footstep Foley (`tools/generate_audio.py`, `ags-project/GlobalScript.asc`, `ags-project/AudioDirector.ash/.asc`):** Replaced constant-pitch sine + white-noise footsteps with warm pink-weighted two-stage heel-to-toe sneaker impacts with subtle room reflections, added alternating right-foot variants (`sfx_footstep_tile_2.ogg`, `sfx_footstep_wood_2.ogg`), gentle off-step volume cadence, horizontal stereo position panning, and matched Hallway (`room4`) to its wood/rug floor surface.
+  - **Ending video audio quality upgrade (`tools/generate_videos.py`):** Replaced linear-upsampled `22 kHz` mono SFX, aliased sawtooth horror stabs, and unintegrated pitch sweeps in `video/ending_a.ogv` and `video/ending_b.ogv` with native `44.1 kHz` stereo synthesis (reusing band-limited `bl_saw`, `stereo_reverb`, `pan_mono`, and filters from `tools/generate_audio.py`), fresh stereo `CLAC!`/`PING!` & morning breeze/birds, phase-integrated sub-bass drops and horror riser, razor-clean dead-silence beats, RMS/peak soft-knee mastering (`<= 0.88`), and `libvorbis -q:a 6`.
+
+### Added
+- **Automated audio verification (`tools/generate_audio.py --verify`, wired into `tools/build.py`):** Validates `44.1 kHz` stereo format, minimum `40s` BGM duration, balanced RMS (`0.08–0.30`), and non-clipping peak headroom (`<= 0.96`) across all 7 BGM tracks and both musical stings.
+- **Act 2 Adrià wall-drilling animation (`vAdriaDrill`, View `43`):** Added 4-frame back-view drilling loop (`adria_drill_{0..3}.png`, raised right arm with green wristband, twin silver left-ear hoops, jittering yellow/black corded drill with spinning steel bit, swaying cord, and plaster dust puffs) for the Living Room Act 2 intro (`tools/generate_art.py`, `ags-project/room7.asc`).
+
+### Fixed
+- **Act 3 music disappearing when the Airfryer traps Eliott:** Disabled AGS's default speech-volume reduction on Music (`VolumeReductionWhileSpeechPlaying=0`) and legacy compatibility mode (`BackwardsCompatibilityType=False`) in `tools/AgsProjectSync.cs`, promoted BGM to `eAudioPriorityVeryHigh` with a self-healing channel watchdog in `ags-project/AudioDirector.asc`, lowered Act 3 convection hum base volume (`60` → `38`) so it sits comfortably beneath the soundtrack, and locked down all three Act 3 audio transitions with `ASSERT_AUDIO` checks in `tools/playtest.py`.
+
 ## [0.4.1] - 2027-01-02
 
 ### Changed
