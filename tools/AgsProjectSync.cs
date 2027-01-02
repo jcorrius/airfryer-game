@@ -564,8 +564,8 @@ class AgsProjectSync {
         vb.Append(BuildGuiButton(7, "btnVerbUse",    6,   59, 74, 17, 3, 57150, "USAR",     btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(8, "btnVerbGive",   83,  59, 74, 17, 3, 57150, "DONAR",    btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
         vb.Append(BuildGuiButton(9, "btnVerbPull",   160, 59, 74, 17, 3, 57150, "ESTIRAR",  btnVerbIdle,   btnVerbHover, btnVerbActive, ""));
-        // Offset invWindow by (+6,+2) because AGS top-left-aligns 32x24 icons inside 44x28 cells
-        vb.Append(BuildGuiInvWindow(10, "invWindow", 250, 23, 176, 56, 44, 28));
+        // Offset invWindow by (+2,+2) because AGS top-left-aligns 40x24 icons inside 44x28 cells
+        vb.Append(BuildGuiInvWindow(10, "invWindow", 246, 23, 176, 56, 44, 28));
         vb.Append(BuildGuiButton(11, "btnInvUp",     426, 21, 22, 26, 3, 65535, "", btnInvUpSpr,   btnInvUpHi,   btnInvUpHi,   ""));
         vb.Append(BuildGuiButton(12, "btnInvDown",   426, 49, 22, 26, 3, 65535, "", btnInvDownSpr, btnInvDownHi, btnInvDownHi, ""));
         vb.Append(BuildGuiButton(13, "btnMenu",      452, 21, 22, 54, 3, 22420, "", btnMenuSpr,    btnMenuHi,    btnMenuHi,    ""));

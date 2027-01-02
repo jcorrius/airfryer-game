@@ -424,14 +424,14 @@ def generate_masks():
         (1, "rect", [100, 46, 152, 104]),    # poster_2001
         (2, "rect", [158, 14, 226, 52]),     # poster_christine
         (3, "rect", [228, 48, 264, 96]),     # poster_gremlins
-        (4, "rect", [336, 44, 392, 106]),    # poster_thething
+        (4, "rect", [340, 12, 388, 77]),     # poster_thething (raised above intercom & breaker box)
         (5, "rect", [278, 0, 320, 20]),      # digital_clock
         (6, "rect", [160, 56, 222, 148]),    # door_kitchen
         (7, "rect", [268, 52, 328, 148]),    # door_eliott
         (8, "rect", [416, 44, 476, 166]),    # door_living_room
         (9, "rect", [14, 36, 82, 166]),      # door_bathroom
         (10, "rect", [90, 108, 156, 148]),   # comics_shelf_left
-        (11, "rect", [334, 108, 396, 148]),  # comics_shelf_right
+        (11, "rect", [334, 80, 408, 166]),   # intercom, breaker box & hallway console
     ])
     make_indexed_mask("hallway_regions.png", [])
 
@@ -565,9 +565,10 @@ def generate_main_menu_bg():
     im = Image.fromarray(arr.astype(np.uint8), "RGB")
     d = ImageDraw.Draw(im)
 
-    # Subtle brushed horizontal scanlines
-    for y in range(0, H, 2):
-        d.line([(0, y), (W - 1, y)], fill=tuple(max(0, c - 3) for c in im.getpixel((W // 2, y))), width=1) if False else None
+    # Subtle brushed horizontal scanlines (gentle atmospheric depth)
+    for y in range(1, H, 2):
+        row_c = im.getpixel((W // 2, y))
+        d.line([(0, y), (W - 1, y)], fill=(max(0, row_c[0] - 2), max(0, row_c[1] - 2), max(0, row_c[2] - 2)), width=1) if y % 4 == 1 else None
 
     # Right-side Palma rooftop silhouette balancing the airfryer on the left
     d.polygon([(352, 270), (352, 210), (378, 210), (378, 178), (404, 178), (404, 152), (424, 152), (424, 178), (452, 178), (452, 200), (480, 200), (480, 270)], fill=(10, 11, 16))
@@ -654,6 +655,11 @@ def generate_chapter_cards():
         if scan:
             # Subtle CRT / heat scanline mood for 03:14 horror card
             arr[::2, :, :3] = (arr[::2, :, :3].astype(np.float32) * 0.86).astype(np.uint8)
+        else:
+            # Gentle retro 2x2 pixel grain dither so gradients feel authentic LucasArts VGA
+            bayer = ((yy & 1) * 2 + (xx & 1)).astype(np.float32) - 1.5
+            for ch in range(3):
+                arr[:, :, ch] = np.clip(arr[:, :, ch].astype(np.float32) + bayer * 1.15, 0, 255).astype(np.uint8)
         arr[:, :, 3] = 255
         im = Image.fromarray(arr, "RGBA")
         d = ImageDraw.Draw(im)
@@ -690,48 +696,75 @@ def save_spr(img, path, overwrite=False):
 
 
 def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink=False, sweat=0):
-    """Draw Adria (45yo bald Barcelona dad from reference, 28x56 px)."""
+    """Draw Adria (45yo bald Barcelona dad from reference, 28x56 px) with soft 3-tone shading & talk gestures."""
     img = Image.new("RGBA", (28, 56), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    outline = (20, 16, 20, 255)
+    ol = (26, 18, 22, 255)
+    skin_hi = (244, 204, 170, 255)
     skin = (224, 174, 138, 255)
-    skin_hi = (242, 202, 168, 255)
-    skin_sh = (192, 142, 108, 255)
-    brow_col = (48, 36, 30, 255)
-    stubble = (96, 78, 68, 255)
-    stubble_lt = (138, 118, 106, 255)
-    shirt = (30, 32, 38, 255)         # black rock-band graphic tee
-    shirt_sh = (18, 20, 25, 255)
+    skin_mid = (204, 152, 118, 255)
+    skin_sh = (176, 126, 94, 255)
+    brow_col = (48, 34, 28, 255)
+    stubble = (92, 74, 64, 255)
+    stubble_lt = (138, 118, 104, 255)
+    shirt_hi = (48, 52, 62, 255)
+    shirt = (30, 33, 40, 255)         # black rock-band graphic tee
+    shirt_sh = (19, 21, 27, 255)
     tee_red = (204, 42, 42, 255)      # crimson band logo motif
-    tee_red_hi = (238, 96, 78, 255)
-    wristband = (64, 204, 78, 255)    # bright green wristband (right wrist)
-    hoop_col = (214, 222, 232, 255)   # twin silver hoop earrings (left ear)
-    hoop_sh = (138, 148, 162, 255)
-    shorts = (126, 118, 86, 255)      # olive-khaki shorts
-    shorts_sh = (94, 88, 62, 255)
-    shoes = (62, 46, 42, 255)
+    tee_red_hi = (242, 108, 86, 255)
+    wristband = (64, 206, 82, 255)    # bright green wristband (right wrist)
+    wrist_hi = (128, 240, 140, 255)
+    hoop_col = (220, 228, 238, 255)   # twin silver hoop earrings (left ear)
+    hoop_sh = (138, 148, 164, 255)
+    shorts_hi = (148, 140, 104, 255)
+    shorts = (124, 116, 84, 255)      # olive-khaki shorts
+    shorts_sh = (90, 82, 58, 255)
+    shoe_hi = (88, 68, 62, 255)
+    shoes = (58, 44, 40, 255)
+    sole = (212, 206, 196, 255)
 
     leg_off = [0, -2, 0, 2][step % 4]
     bob = [0, -1, 0, -1][step % 4]
 
-    # Shadow
-    d.ellipse([6, 50, 22, 55], fill=(0, 0, 0, 85))
+    # Grounded two-tier translucent elliptical contact shadow
+    d.ellipse([4, 49, 24, 55], fill=(10, 6, 8, 48))
+    d.ellipse([7, 50, 21, 54], fill=(8, 4, 6, 78))
 
-    # Legs & shorts
+    # Calves & rounded sneakers with light soles
     lx1, lx2 = 8 + leg_off, 15 - leg_off
     if facing in ("left", "right"):
         lx1, lx2 = 10 + leg_off, 14 - leg_off
-    d.rectangle([lx1, 38 + bob, lx1 + 4, 49], fill=skin, outline=outline)
-    d.rectangle([lx2, 38 + bob, lx2 + 4, 49], fill=skin_sh, outline=outline)
-    d.rectangle([lx1 - 1, 48, lx1 + 5, 52], fill=shoes, outline=outline)
-    d.rectangle([lx2 - 1, 48, lx2 + 5, 52], fill=shoes, outline=outline)
-    d.rectangle([7, 30 + bob, 20, 40 + bob], fill=shorts, outline=outline)
-    d.line([(14, 32 + bob), (14, 39 + bob)], fill=shorts_sh)
+    d.rounded_rectangle([lx1, 38 + bob, lx1 + 4, 49], radius=1, fill=skin, outline=ol)
+    d.line([(lx1 + 1, 39 + bob), (lx1 + 1, 47)], fill=skin_hi)
+    d.line([(lx1 + 3, 39 + bob), (lx1 + 3, 47)], fill=skin_mid)
+    d.rounded_rectangle([lx2, 38 + bob, lx2 + 4, 49], radius=1, fill=skin_mid, outline=ol)
+    d.line([(lx2 + 3, 39 + bob), (lx2 + 3, 47)], fill=skin_sh)
 
-    # Torso (black graphic rock-band t-shirt)
-    d.rectangle([6, 18 + bob, 21, 32 + bob], fill=shirt, outline=outline)
-    d.rectangle([16, 19 + bob, 20, 31 + bob], fill=shirt_sh)
-    d.rectangle([11, 18 + bob, 16, 20 + bob], fill=skin)
+    # Sneakers (subtle toe highlight + crisp sole)
+    d.rounded_rectangle([lx1 - 1, 48, lx1 + 5, 52], radius=1, fill=shoes, outline=ol)
+    d.line([(lx1, 49), (lx1 + 3, 49)], fill=shoe_hi)
+    d.line([(lx1, 51), (lx1 + 4, 51)], fill=sole)
+    d.rounded_rectangle([lx2 - 1, 48, lx2 + 5, 52], radius=1, fill=shoes, outline=ol)
+    d.line([(lx2, 49), (lx2 + 3, 49)], fill=shoe_hi)
+    d.line([(lx2, 51), (lx2 + 4, 51)], fill=sole)
+
+    # Olive-khaki shorts with soft leg shading & center fold
+    d.rounded_rectangle([7, 30 + bob, 20, 40 + bob], radius=2, fill=shorts, outline=ol)
+    d.line([(8, 31 + bob), (8, 38 + bob)], fill=shorts_hi)
+    d.rectangle([16, 31 + bob, 19, 39 + bob], fill=shorts_sh)
+    d.line([(13, 34 + bob), (13, 39 + bob)], fill=ol)
+    d.line([(8, 31 + bob), (19, 31 + bob)], fill=shorts_sh)  # belt/waistband shadow
+
+    # Torso (tapered black rock-band t-shirt with warm left rim highlight)
+    d.polygon([(7, 18 + bob), (20, 18 + bob), (21, 31 + bob), (6, 31 + bob)], fill=shirt, outline=ol)
+    d.line([(7, 19 + bob), (7, 30 + bob)], fill=shirt_hi)
+    d.line([(8, 19 + bob), (13, 19 + bob)], fill=shirt_hi)
+    d.rectangle([16, 19 + bob, 19, 30 + bob], fill=shirt_sh)
+    d.line([(9, 29 + bob), (18, 29 + bob)], fill=shirt_sh)  # hem fold
+    # Neckline
+    d.polygon([(11, 18 + bob), (16, 18 + bob), (15, 20 + bob), (12, 20 + bob)], fill=skin_mid)
+    d.point([(13, 19 + bob)], fill=skin)
+
     if facing == "down":
         # Stylized crimson rock-band chest print
         d.line([(9, 22 + bob), (18, 22 + bob)], fill=tee_red)
@@ -745,51 +778,85 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
         d.line([(7, 22 + bob), (12, 22 + bob)], fill=tee_red)
         d.point([(8, 24 + bob), (10, 24 + bob)], fill=tee_red_hi)
 
-    # Arms (+ green wristband on right wrist, bandage option)
+    # Arms (+ green wristband on right wrist, bandage option, expressive talk gesture!)
     arm_sw = -leg_off
-    ry = 28 + bob + arm_sw // 2
-    ly = 28 + bob - arm_sw // 2
-    d.rectangle([3, 19 + bob, 6, 30 + bob + arm_sw // 2], fill=shirt, outline=outline)
-    d.rectangle([3, ry, 6, ry + 5], fill=skin, outline=outline)
-    d.line([(3, ry + 3), (6, ry + 3)], fill=wristband)  # bright green wristband
-    d.rectangle([21, 19 + bob, 24, 30 + bob - arm_sw // 2], fill=shirt_sh, outline=outline)
-    d.rectangle([21, ly, 24, ly + 5], fill=skin_sh, outline=outline)
-    if bandage:
-        d.rectangle([21, ly + 2, 24, ly + 4], fill=(245, 228, 200, 255))
+    if talk == 1 and facing in ("down", "right", "left"):
+        # Raised conversational hand gesture on viewer-left arm
+        d.rounded_rectangle([3, 19 + bob, 7, 25 + bob], radius=1, fill=shirt, outline=ol)
+        d.line([(4, 20 + bob), (4, 24 + bob)], fill=shirt_hi)
+        d.rounded_rectangle([1, 22 + bob, 5, 27 + bob], radius=1, fill=skin, outline=ol)
+        d.line([(2, 25 + bob), (5, 25 + bob)], fill=wristband)
+        d.point([(2, 25 + bob)], fill=wrist_hi)
+        # Right resting arm
+        d.rounded_rectangle([20, 19 + bob, 24, 26 + bob], radius=1, fill=shirt_sh, outline=ol)
+        d.rounded_rectangle([21, 26 + bob, 24, 32 + bob], radius=1, fill=skin_mid, outline=ol)
+        if bandage:
+            d.rectangle([21, 28 + bob, 24, 30 + bob], fill=(246, 232, 206, 255))
+    elif talk == 2 and facing in ("down", "right", "left"):
+        # Opposite lower open-palm talk beat
+        d.rounded_rectangle([3, 19 + bob, 7, 25 + bob], radius=1, fill=shirt, outline=ol)
+        d.rounded_rectangle([2, 25 + bob, 6, 30 + bob], radius=1, fill=skin, outline=ol)
+        d.line([(2, 28 + bob), (6, 28 + bob)], fill=wristband)
+        d.point([(3, 28 + bob)], fill=wrist_hi)
+        d.rounded_rectangle([20, 19 + bob, 24, 24 + bob], radius=1, fill=shirt_sh, outline=ol)
+        d.rounded_rectangle([22, 23 + bob, 26, 28 + bob], radius=1, fill=skin_mid, outline=ol)
+        if bandage:
+            d.rectangle([22, 25 + bob, 25, 27 + bob], fill=(246, 232, 206, 255))
+    else:
+        ry = 26 + bob + arm_sw // 2
+        ly = 26 + bob - arm_sw // 2
+        # Short sleeve + forearm
+        d.rounded_rectangle([3, 19 + bob, 7, 25 + bob], radius=1, fill=shirt, outline=ol)
+        d.line([(4, 20 + bob), (4, 24 + bob)], fill=shirt_hi)
+        d.rounded_rectangle([3, ry, 6, ry + 7], radius=1, fill=skin, outline=ol)
+        d.line([(4, ry + 1), (4, ry + 5)], fill=skin_hi)
+        d.line([(3, ry + 4), (6, ry + 4)], fill=wristband)  # bright green wristband
+        d.point([(4, ry + 4)], fill=wrist_hi)
+        d.rounded_rectangle([20, 19 + bob, 24, 25 + bob], radius=1, fill=shirt_sh, outline=ol)
+        d.rounded_rectangle([21, ly, 24, ly + 7], radius=1, fill=skin_mid, outline=ol)
+        d.line([(23, ly + 1), (23, ly + 5)], fill=skin_sh)
+        if bandage:
+            d.rectangle([21, ly + 2, 24, ly + 5], fill=(246, 232, 206, 255))
 
-    # Bald rounded head with warm scalp highlight
-    d.rounded_rectangle([7, 4 + bob, 20, 18 + bob], radius=4, fill=skin, outline=outline)
-    d.rectangle([18, 8 + bob, 19, 16 + bob], fill=skin_sh)
-    d.rectangle([10, 5 + bob, 13, 6 + bob], fill=skin_hi)
-    d.point([(9, 6 + bob), (14, 6 + bob)], fill=skin_hi)
+    # Bald rounded head with warm 3-tone scalp highlight & jaw shading
+    d.rounded_rectangle([7, 4 + bob, 20, 18 + bob], radius=4, fill=skin, outline=ol)
+    d.rectangle([17, 7 + bob, 19, 15 + bob], fill=skin_mid)
+    d.line([(18, 9 + bob), (18, 14 + bob)], fill=skin_sh)
+    d.rectangle([10, 5 + bob, 14, 6 + bob], fill=skin_hi)
+    d.point([(9, 6 + bob), (10, 7 + bob), (15, 6 + bob)], fill=skin_hi)
     # Ears (+ twin small silver hoop earrings on left ear = viewer's right in down view)
     if facing in ("down", "up"):
-        d.rectangle([6, 10 + bob, 7, 13 + bob], fill=skin, outline=outline)
-        d.rectangle([20, 10 + bob, 21, 13 + bob], fill=skin_sh, outline=outline)
+        d.rounded_rectangle([6, 10 + bob, 8, 13 + bob], radius=1, fill=skin, outline=ol)
+        d.rounded_rectangle([19, 10 + bob, 21, 13 + bob], radius=1, fill=skin_mid, outline=ol)
         hx = 21 if facing == "down" else 6
         d.point([(hx, 12 + bob), (hx, 14 + bob)], fill=hoop_col)
         d.point([(hx, 13 + bob)], fill=hoop_sh)
 
     if facing == "up":
-        d.rectangle([10, 5 + bob, 13, 6 + bob], fill=skin_hi)
-        d.rectangle([8, 15 + bob, 19, 17 + bob], fill=skin_sh)
+        d.rectangle([10, 5 + bob, 14, 6 + bob], fill=skin_hi)
+        d.rectangle([8, 14 + bob, 19, 17 + bob], fill=skin_sh)
     elif facing == "down":
         if blink:
             d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
             d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
         else:
-            d.point([(10, 11 + bob), (17, 11 + bob)], fill=outline)
+            d.point([(10, 11 + bob), (17, 11 + bob)], fill=ol)
+            d.point([(10, 10 + bob), (17, 10 + bob)], fill=(120, 88, 70, 255))
+        # Nose bridge subtle highlight
+        d.point([(13, 12 + bob), (13, 13 + bob)], fill=skin_hi)
+        d.point([(14, 13 + bob)], fill=skin_mid)
         if sweat > 0:
             d.point([(8, 13 + bob), (9, 13 + bob), (18, 13 + bob), (19, 13 + bob)], fill=(236, 152, 134, 255))
-        # Thick dark eyebrows (right eyebrow singed stub in Act 1+)
-        d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
-        d.point([(10, 10 + bob)], fill=brow_col)
+        # Thick dark eyebrows (right eyebrow singed stub in Act 1+, expressive lift when talking!)
+        by_off = -1 if talk == 1 else 0
+        d.line([(9, 9 + bob + by_off), (12, 9 + bob + by_off)], fill=brow_col)
+        d.point([(10, 10 + bob + by_off)], fill=brow_col)
         if singed:
             d.point([(16, 9 + bob), (17, 10 + bob)], fill=(30, 22, 18, 255))
             d.point([(18, 9 + bob)], fill=(90, 62, 50, 255))
         else:
-            d.line([(15, 9 + bob), (18, 9 + bob)], fill=brow_col)
-            d.point([(17, 10 + bob)], fill=brow_col)
+            d.line([(15, 9 + bob + by_off), (18, 9 + bob + by_off)], fill=brow_col)
+            d.point([(17, 10 + bob + by_off)], fill=brow_col)
         # Short dark/salt-and-pepper beard stubble along cheeks & jaw
         for sx in range(8, 20, 2):
             d.point([(sx, 15 + bob)], fill=stubble_lt)
@@ -797,9 +864,10 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
             d.point([(sx + 1, 17 + bob)], fill=stubble)
         # Mouth
         if talk == 1:
-            d.rectangle([12, 14 + bob, 15, 16 + bob], fill=(120, 48, 48, 255))
+            d.rectangle([12, 14 + bob, 15, 16 + bob], fill=(124, 48, 48, 255))
+            d.line([(12, 14 + bob), (15, 14 + bob)], fill=(242, 232, 224, 255))
         elif talk == 2:
-            d.line([(12, 15 + bob), (16, 15 + bob)], fill=(120, 48, 48, 255))
+            d.line([(12, 15 + bob), (16, 15 + bob)], fill=(124, 48, 48, 255))
         else:
             d.line([(12, 15 + bob), (15, 15 + bob)], fill=skin_sh)
     elif facing == "right":
@@ -807,7 +875,7 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
         if blink:
             d.line([(16, 11 + bob), (18, 11 + bob)], fill=skin_sh)
         else:
-            d.point([(17, 11 + bob)], fill=outline)
+            d.point([(17, 11 + bob)], fill=ol)
         if singed:
             d.point([(16, 9 + bob)], fill=(30, 22, 18, 255))
         else:
@@ -816,8 +884,10 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
             d.point([(16, 13 + bob), (17, 13 + bob)], fill=(236, 152, 134, 255))
         for sx in range(13, 20, 2):
             d.point([(sx, 16 + bob)], fill=stubble)
-        if talk > 0:
-            d.rectangle([17, 14 + bob, 19, 15 + bob], fill=(120, 48, 48, 255))
+        if talk == 1:
+            d.rectangle([17, 14 + bob, 19, 16 + bob], fill=(124, 48, 48, 255))
+        elif talk == 2:
+            d.line([(17, 15 + bob), (19, 15 + bob)], fill=(124, 48, 48, 255))
     elif facing == "left":
         # Facing left shows left ear clearly with twin silver hoop earrings
         d.rectangle([18, 10 + bob, 19, 13 + bob], fill=skin_sh)
@@ -826,14 +896,16 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
         if blink:
             d.line([(9, 11 + bob), (11, 11 + bob)], fill=skin_sh)
         else:
-            d.point([(10, 11 + bob)], fill=outline)
+            d.point([(10, 11 + bob)], fill=ol)
         d.line([(9, 9 + bob), (12, 9 + bob)], fill=brow_col)
         if sweat > 0:
             d.point([(10, 13 + bob), (11, 13 + bob)], fill=(236, 152, 134, 255))
         for sx in range(8, 15, 2):
             d.point([(sx, 16 + bob)], fill=stubble)
-        if talk > 0:
-            d.rectangle([8, 14 + bob, 10, 15 + bob], fill=(120, 48, 48, 255))
+        if talk == 1:
+            d.rectangle([8, 14 + bob, 10, 16 + bob], fill=(124, 48, 48, 255))
+        elif talk == 2:
+            d.line([(8, 15 + bob), (10, 15 + bob)], fill=(124, 48, 48, 255))
     if sweat > 0:
         drop_col = (158, 224, 255, 235)
         dy = (sweat - 1) * 2
@@ -845,41 +917,69 @@ def draw_adria(facing="down", step=0, talk=0, singed=False, bandage=False, blink
             d.point([(18, 7 + bob + dy), (9, 8 + bob)], fill=drop_col)
         if sweat % 2 == 1 and facing != "left":
             # Raised fanning hand near temple
-            d.rectangle([22, 12 + bob, 25, 19 + bob], fill=skin, outline=outline)
+            d.rounded_rectangle([22, 12 + bob, 25, 19 + bob], radius=1, fill=skin, outline=ol)
             d.line([(23, 10 + bob), (26, 11 + bob)], fill=(232, 238, 248, 180))
     return img
 
 
-def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trapped=False, blink=False, holding_mic=False):
-    """Draw Eliott (6yo Palma boy from reference: tousled medium golden-honey hair, navy graphic tee, 20x40 px)."""
+def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trapped=False, blink=False, holding_mic=False, trap_frame=0):
+    """Draw Eliott (6yo Palma boy from reference: tousled golden-honey hair, navy graphic tee, 20x40 px) with 3-tone shading & 4-frame trapped loop."""
     img = Image.new("RGBA", (20, 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    outline = (22, 16, 20, 255)
+    ol = (26, 18, 22, 255)
+    skin_hi = (248, 212, 178, 255)
     skin = (234, 188, 152, 255)
-    skin_sh = (202, 152, 118, 255)
-    hair_hi = (226, 184, 78, 255)     # golden-honey highlight
+    skin_sh = (196, 146, 112, 255)
+    hair_hi = (232, 192, 86, 255)     # golden-honey highlight
     hair = (182, 134, 48, 255)        # medium honey-blond
-    hair_sh = (142, 98, 34, 255)      # warm shaded strands
-    shirt = (48, 72, 116, 255)        # navy/slate-blue graphic tee
-    shirt_sh = (34, 52, 86, 255)
-    tee_print = (224, 232, 244, 255)  # subtle crisp white chest print
-    shorts = (158, 134, 96, 255)      # warm khaki/tan shorts
-    shoes = (204, 56, 48, 255)        # red sneakers
+    hair_sh = (138, 94, 32, 255)      # warm shaded strands
+    shirt_hi = (66, 94, 146, 255)
+    shirt = (46, 70, 114, 255)        # navy/slate-blue graphic tee
+    shirt_sh = (30, 48, 82, 255)
+    tee_print = (232, 238, 248, 255)  # subtle crisp white chest print
+    shorts_hi = (178, 154, 114, 255)
+    shorts = (156, 132, 94, 255)      # warm khaki/tan shorts
+    shorts_sh = (122, 100, 68, 255)
+    shoe_hi = (232, 92, 80, 255)
+    shoes = (202, 54, 46, 255)        # red sneakers
+    sole = (238, 232, 220, 255)
 
-    leg_off = [0, -1, 0, 1][step % 4]
-    bob = [0, -1, 0, -1][step % 4]
+    if trapped:
+        # 4-frame struggling against convection pull!
+        leg_off = [0, 1, 0, -1][trap_frame % 4]
+        bob = [0, -1, 1, 0][trap_frame % 4]
+        hair_blow = [0, -1, -2, -1][trap_frame % 4]
+        tug_dy = [0, -2, 1, -1][trap_frame % 4]
+    else:
+        leg_off = [0, -1, 0, 1][step % 4]
+        bob = [0, -1, 0, -1][step % 4]
+        hair_blow = 0
+        tug_dy = 0
 
-    d.ellipse([4, 35, 16, 39], fill=(0, 0, 0, 80))
+    # Two-tier soft translucent ground shadow
+    d.ellipse([2, 34, 18, 39], fill=(10, 6, 8, 46))
+    d.ellipse([5, 35, 15, 39], fill=(8, 4, 6, 74))
 
-    # Legs
-    d.rectangle([6 + leg_off, 28 + bob, 9 + leg_off, 35], fill=skin, outline=outline)
-    d.rectangle([11 - leg_off, 28 + bob, 14 - leg_off, 35], fill=skin, outline=outline)
-    d.rectangle([5 + leg_off, 34, 9 + leg_off, 37], fill=shoes, outline=outline)
-    d.rectangle([11 - leg_off, 34, 15 - leg_off, 37], fill=shoes, outline=outline)
-    d.rectangle([5, 24 + bob, 14, 30 + bob], fill=shorts, outline=outline)
+    # Legs & red sneakers with white soles
+    d.rounded_rectangle([6 + leg_off, 28 + bob, 9 + leg_off, 35], radius=1, fill=skin, outline=ol)
+    d.line([(7 + leg_off, 29 + bob), (7 + leg_off, 33)], fill=skin_hi)
+    d.rounded_rectangle([11 - leg_off, 28 + bob, 14 - leg_off, 35], radius=1, fill=skin_sh, outline=ol)
+    d.rounded_rectangle([5 + leg_off, 34, 9 + leg_off, 37], radius=1, fill=shoes, outline=ol)
+    d.line([(6 + leg_off, 35), (8 + leg_off, 35)], fill=shoe_hi)
+    d.line([(6 + leg_off, 36), (8 + leg_off, 36)], fill=sole)
+    d.rounded_rectangle([11 - leg_off, 34, 15 - leg_off, 37], radius=1, fill=shoes, outline=ol)
+    d.line([(12 - leg_off, 35), (14 - leg_off, 35)], fill=shoe_hi)
+    d.line([(12 - leg_off, 36), (14 - leg_off, 36)], fill=sole)
 
-    # Torso (navy/slate-blue graphic tee)
-    d.rectangle([4, 15 + bob, 15, 25 + bob], fill=shirt, outline=outline)
+    # Khaki shorts with fold & shadow
+    d.rounded_rectangle([5, 24 + bob, 14, 30 + bob], radius=1, fill=shorts, outline=ol)
+    d.line([(6, 25 + bob), (6, 28 + bob)], fill=shorts_hi)
+    d.rectangle([11, 25 + bob, 13, 29 + bob], fill=shorts_sh)
+    d.line([(9, 27 + bob), (9, 29 + bob)], fill=ol)
+
+    # Tapered navy/slate-blue graphic tee
+    d.polygon([(5, 15 + bob), (14, 15 + bob), (15, 25 + bob), (4, 25 + bob)], fill=shirt, outline=ol)
+    d.line([(5, 16 + bob), (5, 23 + bob)], fill=shirt_hi)
     d.rectangle([12, 16 + bob, 14, 24 + bob], fill=shirt_sh)
     if not cyborg and facing != "up":
         if facing == "down":
@@ -898,32 +998,46 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
         d.rectangle([8, 20 + bob, 11, 21 + bob], fill=(220, 42, 24, 255))
         d.point([(7, 16 + bob), (12, 16 + bob)], fill=(255, 140, 80, 220))
 
-    # Arms
+    # Arms (+ animated struggling tug & talk gestures)
     if trapped:
-        d.rectangle([1, 16, 4, 23], fill=skin, outline=outline)
-        d.rectangle([15, 14, 19, 19], fill=(255, 110, 90, 255), outline=outline)
-    else:
-        d.rectangle([2, 16 + bob, 4, 24 + bob], fill=skin, outline=outline)
+        d.rounded_rectangle([1, 16 + bob - tug_dy // 2, 4, 23 + bob], radius=1, fill=skin, outline=ol)
+        d.line([(2, 17 + bob - tug_dy // 2), (2, 21 + bob)], fill=skin_hi)
+        # Right arm pulled straight toward the scorching Airfryer glow!
+        glow_arm = (255, 132, 92, 255) if trap_frame % 2 == 0 else (255, 92, 64, 255)
+        d.rounded_rectangle([15, 14 + tug_dy, 19, 19 + tug_dy], radius=1, fill=glow_arm, outline=ol)
+    elif talk == 1 and facing in ("down", "right", "left"):
+        d.rounded_rectangle([1, 15 + bob, 4, 22 + bob], radius=1, fill=skin, outline=ol)
+        arm_col = (242, 240, 232, 255) if bandage else skin_sh
+        d.rounded_rectangle([15, 16 + bob, 17, 24 + bob], radius=1, fill=arm_col, outline=ol)
+    elif talk == 2 and facing in ("down", "right", "left"):
+        d.rounded_rectangle([2, 16 + bob, 4, 24 + bob], radius=1, fill=skin, outline=ol)
         arm_col = (242, 240, 232, 255) if bandage else skin
-        d.rectangle([15, 16 + bob, 17, 24 + bob], fill=arm_col, outline=outline)
+        d.rounded_rectangle([15, 14 + bob, 18, 22 + bob], radius=1, fill=arm_col, outline=ol)
+    else:
+        d.rounded_rectangle([2, 16 + bob, 4, 24 + bob], radius=1, fill=skin, outline=ol)
+        d.line([(3, 17 + bob), (3, 22 + bob)], fill=skin_hi)
+        arm_col = (242, 240, 232, 255) if bandage else skin_sh
+        d.rounded_rectangle([15, 16 + bob, 17, 24 + bob], radius=1, fill=arm_col, outline=ol)
 
     # Head with tousled medium-length golden-honey hair & ear-length locks framing face
-    d.rounded_rectangle([4, 4 + bob, 15, 15 + bob], radius=3, fill=skin, outline=outline)
-    # Rounded crown (not boxy!)
-    d.rounded_rectangle([3, 2 + bob, 16, 8 + bob], radius=3, fill=hair, outline=outline)
-    d.line([(5, 3 + bob), (13, 3 + bob)], fill=hair_hi)
-    d.point([(7, 1 + bob), (10, 1 + bob), (12, 2 + bob)], fill=hair_hi)
+    d.rounded_rectangle([4, 4 + bob, 15, 15 + bob], radius=3, fill=skin, outline=ol)
+    d.line([(5, 6 + bob), (5, 13 + bob)], fill=skin_hi)
+    d.line([(14, 7 + bob), (14, 13 + bob)], fill=skin_sh)
+    # Rounded crown (ruffles slightly backward when trapped in convection wind!)
+    d.rounded_rectangle([3 + hair_blow // 2, 2 + bob, 16 + hair_blow // 2, 8 + bob], radius=3, fill=hair, outline=ol)
+    d.line([(5 + hair_blow // 2, 3 + bob), (13 + hair_blow // 2, 3 + bob)], fill=hair_hi)
+    d.point([(7 + hair_blow, 1 + bob), (10 + hair_blow, 1 + bob), (12 + hair_blow // 2, 2 + bob)], fill=hair_hi)
     if facing == "up":
         # Full tousled back of medium-length blond hair down to nape
-        d.rounded_rectangle([3, 3 + bob, 16, 14 + bob], radius=3, fill=hair, outline=outline)
+        d.rounded_rectangle([3, 3 + bob, 16, 14 + bob], radius=3, fill=hair, outline=ol)
         d.line([(5, 4 + bob), (13, 4 + bob)], fill=hair_hi)
         d.line([(4, 11 + bob), (15, 11 + bob)], fill=hair_sh)
         d.line([(5, 13 + bob), (14, 13 + bob)], fill=hair_sh)
         d.point([(7, 7 + bob), (12, 8 + bob)], fill=hair_hi)
     elif facing == "down":
         # Soft side-swept / parted bangs across forehead & ear-length locks framing cheeks
-        d.polygon([(3, 6 + bob), (5, 6 + bob), (5, 13 + bob), (3, 14 + bob)], fill=hair, outline=outline)
-        d.polygon([(14, 6 + bob), (16, 6 + bob), (16, 14 + bob), (14, 13 + bob)], fill=hair_sh, outline=outline)
+        d.polygon([(3, 6 + bob), (5, 6 + bob), (5, 13 + bob), (3, 14 + bob)], fill=hair, outline=ol)
+        d.polygon([(14, 6 + bob), (16, 6 + bob), (16, 14 + bob), (14, 13 + bob)], fill=hair_sh, outline=ol)
         d.line([(5, 6 + bob), (9, 7 + bob)], fill=hair_hi)
         d.line([(10, 6 + bob), (14, 7 + bob)], fill=hair)
         d.point([(5, 7 + bob), (8, 8 + bob), (11, 7 + bob), (13, 8 + bob)], fill=hair_sh)
@@ -939,26 +1053,34 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
         else:
             d.rectangle([6, 9 + bob, 7, 10 + bob], fill=(42, 26, 18, 255))
             d.rectangle([12, 9 + bob, 13, 10 + bob], fill=(42, 26, 18, 255))
-            d.point([(6, 9 + bob), (12, 9 + bob)], fill=(120, 88, 64, 255))
+            d.point([(6, 9 + bob), (12, 9 + bob)], fill=(128, 92, 68, 255))
         if talk == 1:
-            d.rectangle([8, 12 + bob, 11, 14 + bob], fill=(120, 48, 48, 255))
+            d.rectangle([8, 12 + bob, 11, 14 + bob], fill=(124, 48, 48, 255))
+            d.line([(8, 12 + bob), (11, 12 + bob)], fill=(242, 234, 226, 255))
         elif talk == 2:
-            d.line([(8, 13 + bob), (11, 13 + bob)], fill=(120, 48, 48, 255))
+            d.line([(8, 13 + bob), (11, 13 + bob)], fill=(124, 48, 48, 255))
         elif cyborg:
             d.line([(7, 13 + bob), (12, 13 + bob)], fill=(80, 30, 30, 255))
         else:
             d.line([(8, 13 + bob), (11, 13 + bob)], fill=skin_sh)
     elif facing == "right":
-        d.polygon([(3, 4 + bob), (10, 4 + bob), (9, 13 + bob), (3, 13 + bob)], fill=hair, outline=outline)
-        d.line([(5, 6 + bob), (9, 6 + bob)], fill=hair_hi)
-        d.line([(5, 11 + bob), (8, 12 + bob)], fill=hair_sh)
+        d.polygon([(3 + hair_blow // 2, 4 + bob), (10 + hair_blow // 2, 4 + bob), (9 + hair_blow, 13 + bob), (3 + hair_blow, 13 + bob)], fill=hair, outline=ol)
+        d.line([(5 + hair_blow // 2, 6 + bob), (9 + hair_blow // 2, 6 + bob)], fill=hair_hi)
+        d.line([(5 + hair_blow, 11 + bob), (8 + hair_blow, 12 + bob)], fill=hair_sh)
         d.point([(11, 7 + bob), (13, 7 + bob)], fill=hair)  # swept front fringe
-        if blink and not cyborg:
+        if trapped:
+            # Wide panicked eye + shouting mouth
+            d.rectangle([12, 8 + bob, 14, 10 + bob], fill=(248, 248, 248, 255))
+            d.point([(13, 9 + bob)], fill=ol)
+            d.rectangle([12, 12 + bob, 14, 14 + bob], fill=(124, 42, 42, 255))
+        elif blink and not cyborg:
             d.line([(12, 10 + bob), (14, 10 + bob)], fill=skin_sh)
         else:
             d.rectangle([12, 9 + bob, 13, 10 + bob], fill=(255, 30, 20, 255) if cyborg else (42, 26, 18, 255))
+            if talk == 1:
+                d.rectangle([13, 12 + bob, 14, 13 + bob], fill=(124, 48, 48, 255))
     elif facing == "left":
-        d.polygon([(9, 4 + bob), (16, 4 + bob), (16, 13 + bob), (10, 13 + bob)], fill=hair, outline=outline)
+        d.polygon([(9, 4 + bob), (16, 4 + bob), (16, 13 + bob), (10, 13 + bob)], fill=hair, outline=ol)
         d.line([(10, 6 + bob), (14, 6 + bob)], fill=hair_hi)
         d.line([(11, 11 + bob), (14, 12 + bob)], fill=hair_sh)
         d.point([(6, 7 + bob), (8, 7 + bob)], fill=hair)  # swept front fringe
@@ -966,87 +1088,192 @@ def draw_eliott(facing="down", step=0, talk=0, bandage=False, cyborg=False, trap
             d.line([(5, 10 + bob), (7, 10 + bob)], fill=skin_sh)
         else:
             d.rectangle([6, 9 + bob, 7, 10 + bob], fill=(255, 30, 20, 255) if cyborg else (42, 26, 18, 255))
+            if talk == 1:
+                d.rectangle([5, 12 + bob, 6, 13 + bob], fill=(124, 48, 48, 255))
     if holding_mic and not cyborg and not trapped:
         mx = 0 if facing in ("down", "left") else 13
         if facing == "up":
             mx = 1
         my = 17 + bob
-        d.rectangle([mx, my + 2, mx + 5, my + 8], fill=(236, 126, 40, 255), outline=outline)
+        d.rectangle([mx, my + 2, mx + 5, my + 8], fill=(236, 126, 40, 255), outline=ol)
         d.point([(mx, my + 1), (mx + 5, my + 1)], fill=(72, 168, 68, 255))
         if facing != "up":
             d.rectangle([mx + 1, my + 3, mx + 4, my + 5], fill=(246, 236, 214, 255))
-            d.point([(mx + 2, my + 4), (mx + 3, my + 4)], fill=outline)
+            d.point([(mx + 2, my + 4), (mx + 3, my + 4)], fill=ol)
             d.point([(mx + 2, my + 5)], fill=(236, 118, 132, 255))
         else:
             d.line([(mx + 1, my + 6), (mx + 4, my + 6)], fill=(72, 168, 68, 255))
     return img
 
 
+_AIRFRYER_BASE_CACHE = None
+
+
+def _get_airfryer_base():
+    global _AIRFRYER_BASE_CACHE
+    if _AIRFRYER_BASE_CACHE is not None:
+        return _AIRFRYER_BASE_CACHE
+    prop_sheet = os.path.join(RAW, "props_sheet_1.png")
+    if os.path.exists(prop_sheet):
+        _AIRFRYER_BASE_CACHE = extract_item_from_sheet(prop_sheet, 2, 2, 1, 1, out_w=32, out_h=31)
+    else:
+        _AIRFRYER_BASE_CACHE = False
+    return _AIRFRYER_BASE_CACHE
+
+
 def draw_airfryer(mode="off", frame=0):
-    """Draw the retro-industrial brushed-steel Airfryer (32x31 px)."""
+    """Draw the retro-industrial brushed-steel Airfryer (32x31 px) using illustrated props_sheet_1.png base + FSM overlays."""
+    dx = 0
+    if mode in ("cooking", "overdrive"):
+        dx = -1 if frame % 2 == 0 else 1
+
+    base = _get_airfryer_base()
+    if base:
+        img = Image.new("RGBA", (32, 31), (0, 0, 0, 0))
+        d_sh = ImageDraw.Draw(img)
+        d_sh.ellipse([2 + dx, 27, 29 + dx, 30], fill=(14, 8, 6, 62))
+        d_sh.ellipse([5 + dx, 27, 26 + dx, 30], fill=(10, 6, 6, 108))
+
+        ba = np.array(base, dtype=np.float32)
+        if mode == "overdrive":
+            ba[:, :, 0] = np.clip(ba[:, :, 0] * 1.28 + 38.0, 0, 255)
+            ba[:, :, 1] = np.clip(ba[:, :, 1] * 0.72, 0, 255)
+            ba[:, :, 2] = np.clip(ba[:, :, 2] * 0.62, 0, 255)
+        elif mode == "destroyed":
+            ba[:, :, :3] = np.clip(ba[:, :, :3] * 0.56, 0, 255)
+        elif mode in ("cooking", "open_trap"):
+            ba[:, :, 0] = np.clip(ba[:, :, 0] * 1.08 + 10.0, 0, 255)
+            ba[:, :, 1] = np.clip(ba[:, :, 1] * 0.96, 0, 255)
+            ba[:, :, 2] = np.clip(ba[:, :, 2] * 0.92, 0, 255)
+        tinted = Image.fromarray(ba.astype(np.uint8), "RGBA")
+        img.paste(tinted, (dx, 0), base)
+        d = ImageDraw.Draw(img)
+
+        # Basket heat seam / open_trap glow & steam (lower drawer seam sits around y=18..19)
+        if mode in ("cooking", "overdrive"):
+            seam_col = (255, 118, 52, 235) if mode == "overdrive" and frame == 0 else (255, 68, 34, 210)
+            d.line([(6 + dx, 18), (12 + dx, 18)], fill=seam_col)
+            d.line([(18 + dx, 18), (24 + dx, 18)], fill=seam_col)
+        elif mode == "open_trap":
+            d.rectangle([6 + dx, 17, 25 + dx, 21], fill=(38, 12, 8, 255))
+            d.line([(7 + dx, 19), (24 + dx, 19)], fill=(252, 118, 46, 255))
+            d.line([(13 + dx, 18), (17 + dx, 18)], fill=(255, 206, 118, 255))
+            sy = frame * 2
+            d.point([(10, 13 - sy), (15, 11 - sy), (21, 14 - sy)], fill=(252, 238, 218, 210))
+
+        # Central HAL-9000 eye lens centered at (15+dx, 9) -> bbox (13..17, 7..11)
+        if mode == "off":
+            d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(42, 14, 16, 255))
+            d.point([(14 + dx, 8)], fill=(120, 68, 68, 180))
+        elif mode == "red_eye":
+            intens = [196, 255, 224][frame % 3]
+            d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(128, 16, 16, 255))
+            d.ellipse([14 + dx, 8, 16 + dx, 10], fill=(intens, 34, 24, 255))
+            d.point([(14 + dx, 8)], fill=(255, 224, 206, 255))
+        elif mode in ("cooking", "open_trap"):
+            d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(182, 22, 16, 255))
+            d.ellipse([14 + dx, 8, 16 + dx, 10], fill=(255, 68, 32, 255))
+            d.point([(14 + dx, 8)], fill=(255, 238, 212, 255))
+        elif mode == "overdrive":
+            d.ellipse([12 + dx, 6, 18 + dx, 12], fill=(255, 48, 20, 215))
+            d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(255, 138, 42, 255))
+            d.ellipse([14 + dx, 8, 16 + dx, 10], fill=(255, 242, 168, 255))
+        elif mode == "wink":
+            if frame in (0, 3):
+                d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(148, 18, 18, 255))
+                d.ellipse([14 + dx, 8, 16 + dx, 10], fill=(255, 48, 28, 255))
+                d.point([(14 + dx, 8)], fill=(255, 236, 214, 255))
+            elif frame == 1:
+                d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(48, 52, 60, 255))
+                d.line([(13 + dx, 9), (17 + dx, 9)], fill=(255, 62, 34, 255))
+            else:
+                d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(48, 52, 60, 255))
+                d.line([(12 + dx, 9), (18 + dx, 9)], fill=(255, 72, 38, 255))
+                d.line([(14 + dx, 9), (16 + dx, 9)], fill=(255, 224, 176, 255))
+        elif mode == "destroyed":
+            d.ellipse([13 + dx, 7, 17 + dx, 11], fill=(24, 20, 22, 255))
+            d.line([(8, 6), (15, 10), (22, 8)], fill=(208, 232, 255, 220) if frame == 0 else (96, 98, 106, 230))
+            d.ellipse([12, 0 if frame else 1, 18, 4], fill=(138, 140, 150, 155))
+        return img
+
     img = Image.new("RGBA", (32, 31), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     dx = 0
-    if mode == "cooking":
-        dx = -1 if frame % 2 == 0 else 1
-    elif mode == "overdrive":
+    if mode in ("cooking", "overdrive"):
         dx = -1 if frame % 2 == 0 else 1
 
-    # Soft tabletop contact shadow
-    d.ellipse([3 + dx, 27, 28 + dx, 30], fill=(16, 10, 8, 95))
+    # Two-tier tabletop contact shadow
+    d.ellipse([2 + dx, 27, 29 + dx, 30], fill=(14, 8, 6, 62))
+    d.ellipse([5 + dx, 27, 26 + dx, 30], fill=(10, 6, 6, 108))
     # Rubber feet
     d.rectangle([6 + dx, 26, 10 + dx, 29], fill=(24, 24, 28, 255))
     d.rectangle([21 + dx, 26, 25 + dx, 29], fill=(24, 24, 28, 255))
-    # Main brushed-steel industrial body
-    body_col = (68, 72, 80, 255)
+    # Main brushed-steel industrial body with metallic left rim & top bevel
+    body_col = (68, 74, 84, 255)
+    hi_col = (118, 126, 140, 255)
+    mid_col = (88, 94, 106, 255)
+    sh_col = (46, 50, 58, 255)
     if mode == "overdrive":
-        body_col = (118, 56, 48, 255)
+        body_col = (122, 54, 46, 255)
+        hi_col = (182, 92, 68, 255)
+        mid_col = (146, 68, 56, 255)
+        sh_col = (74, 30, 28, 255)
     elif mode == "destroyed":
         body_col = (44, 42, 46, 255)
-    d.rounded_rectangle([3 + dx, 1, 28 + dx, 27], radius=3, fill=body_col, outline=(18, 18, 22, 255))
-    d.rectangle([5 + dx, 3, 10 + dx, 25], fill=(92, 96, 106, 255) if mode != "destroyed" else (58, 54, 58, 255))
-    # Side cooling vents
+        hi_col = (70, 66, 72, 255)
+        mid_col = (56, 52, 58, 255)
+        sh_col = (28, 26, 30, 255)
+    d.rounded_rectangle([3 + dx, 1, 28 + dx, 27], radius=3, fill=body_col, outline=(18, 16, 20, 255))
+    d.rectangle([5 + dx, 3, 10 + dx, 25], fill=mid_col)
+    d.line([(4 + dx, 3), (4 + dx, 24)], fill=hi_col)
+    d.line([(6 + dx, 2), (25 + dx, 2)], fill=hi_col)  # brushed top lip specular
+    d.rectangle([23 + dx, 3, 27 + dx, 25], fill=sh_col)
+    # Side cooling vents with ember bleed in overdrive
     for vy in (6, 9, 12):
-        d.line([(23 + dx, vy), (26 + dx, vy)], fill=(24, 24, 28, 255))
+        vcol = (255, 84, 40, 220) if mode == "overdrive" and frame == 0 else (20, 20, 24, 255)
+        d.line([(23 + dx, vy), (26 + dx, vy)], fill=vcol)
+        d.line([(23 + dx, vy + 1), (26 + dx, vy + 1)], fill=(12, 12, 14, 255))
 
-    # Basket seam
+    # Basket seam + hot glow line
     basket_dy = 3 if mode == "open_trap" else 0
-    d.rectangle([6 + dx, 16 + basket_dy, 25 + dx, 25 + basket_dy], fill=(48, 50, 56, 255), outline=(18, 18, 22, 255))
+    d.rounded_rectangle([6 + dx, 16 + basket_dy, 25 + dx, 25 + basket_dy], radius=1, fill=(46, 48, 56, 255), outline=(18, 18, 22, 255))
+    d.line([(7 + dx, 17 + basket_dy), (24 + dx, 17 + basket_dy)], fill=(255, 92, 46, 220) if mode in ("cooking", "overdrive", "open_trap") else (76, 82, 92, 255))
     # Basket dark opening when open_trap
     if mode == "open_trap":
         d.rectangle([7 + dx, 14, 24 + dx, 18], fill=(32, 10, 8, 255))
-        d.line([(9 + dx, 16), (22 + dx, 16)], fill=(220, 90, 40, 255))
-        # Steam wisps
+        d.line([(9 + dx, 16), (22 + dx, 16)], fill=(242, 106, 48, 255))
         sy = frame * 2
-        d.point([(11, 11 - sy), (16, 9 - sy), (20, 12 - sy)], fill=(245, 232, 210, 190))
-    # Handle
-    d.rectangle([12 + dx, 18 + basket_dy, 19 + dx, 23 + basket_dy], fill=(28, 28, 32, 255), outline=(130, 134, 144, 255))
+        d.point([(11, 11 - sy), (16, 9 - sy), (20, 12 - sy)], fill=(250, 236, 214, 205))
+    # Brushed steel handle
+    d.rounded_rectangle([12 + dx, 18 + basket_dy, 19 + dx, 23 + basket_dy], radius=1, fill=(28, 30, 36, 255), outline=(146, 154, 168, 255))
+    d.line([(13 + dx, 19 + basket_dy), (18 + dx, 19 + basket_dy)], fill=(192, 200, 214, 255))
 
-    # Central HAL-9000 red rotary dial
-    eye_outer = (108, 20, 20, 255)
+    # Central HAL-9000 red rotary dial with chrome outer bezel
+    eye_outer = (116, 20, 20, 255)
     eye_core = (60, 14, 14, 255)
     if mode == "off":
         eye_outer = (54, 34, 34, 255)
     elif mode == "red_eye":
-        intens = [180, 255, 210][frame % 3]
-        eye_core = (intens, 20, 20, 255)
+        intens = [188, 255, 220][frame % 3]
+        eye_core = (intens, 24, 20, 255)
     elif mode in ("cooking", "open_trap"):
-        eye_core = (255, 34, 20, 255)
+        eye_core = (255, 38, 20, 255)
     elif mode == "overdrive":
-        eye_outer = (255, 45, 20, 255)
-        eye_core = (255, 215, 110, 255)
+        eye_outer = (255, 52, 22, 255)
+        eye_core = (255, 224, 126, 255)
     elif mode == "destroyed":
         eye_outer = (32, 26, 26, 255)
         eye_core = (20, 18, 18, 255)
     elif mode == "wink":
-        eye_outer = (108, 20, 20, 255)
-        eye_core = (255, 38, 24, 255)
+        eye_outer = (116, 20, 20, 255)
+        eye_core = (255, 42, 26, 255)
 
+    d.ellipse([10 + dx, 3, 21 + dx, 14], outline=(168, 176, 192, 255))
     d.ellipse([11 + dx, 4, 20 + dx, 13], fill=eye_outer, outline=(18, 18, 22, 255))
     if mode == "wink":
         if frame == 0:
             d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
-            d.point([(14 + dx, 7)], fill=(255, 232, 212, 255))
+            d.point([(14 + dx, 7)], fill=(255, 236, 218, 255))
         elif frame == 1:
             d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
             d.rectangle([12 + dx, 5, 19 + dx, 7], fill=(56, 60, 68, 255))
@@ -1055,18 +1282,18 @@ def draw_airfryer(mode="off", frame=0):
             # Conspiratorial horizontal crimson wink slit
             d.rectangle([12 + dx, 5, 19 + dx, 12], fill=(56, 60, 68, 255))
             d.rectangle([12 + dx, 8, 19 + dx, 9], fill=(255, 58, 32, 255))
-            d.line([(14 + dx, 8), (17 + dx, 8)], fill=(255, 210, 160, 255))
+            d.line([(14 + dx, 8), (17 + dx, 8)], fill=(255, 216, 168, 255))
         else:
             d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
-            d.point([(14 + dx, 7), (15 + dx, 7)], fill=(255, 238, 210, 255))
+            d.point([(14 + dx, 7), (15 + dx, 7)], fill=(255, 240, 216, 255))
     else:
         d.ellipse([13 + dx, 6, 18 + dx, 11], fill=eye_core)
         if mode in ("red_eye", "cooking", "open_trap", "overdrive"):
-            d.point([(14 + dx, 7)], fill=(255, 230, 210, 255))
+            d.point([(14 + dx, 7), (15, 7) if dx == 0 else (15 + dx, 7)], fill=(255, 236, 216, 255))
+            d.point([(17 + dx, 10)], fill=(255, 120, 64, 210))
     if mode == "destroyed":
-        # Cracks & smoke
-        d.line([(8, 5), (16, 11), (22, 8)], fill=(200, 220, 255, 180) if frame == 0 else (90, 90, 95, 220))
-        d.ellipse([12, 0 if frame else 1, 18, 5], fill=(130, 130, 138, 150))
+        d.line([(8, 5), (16, 11), (22, 8)], fill=(208, 228, 255, 210) if frame == 0 else (92, 92, 98, 230))
+        d.ellipse([12, 0 if frame else 1, 18, 5], fill=(134, 134, 144, 155))
     return img
 
 
@@ -1114,60 +1341,314 @@ def draw_melting_title_frame(frame, total=12):
     return img
 
 
+RAW_ITEM_SHEET_MAP = {
+    # Sheet 1 (4x2)
+    "manual": ("items_sheet_1.png", 4, 2, 0, 0),
+    "croquettes": ("items_sheet_1.png", 4, 2, 1, 0),
+    "kitchen_cloth": ("items_sheet_1.png", 4, 2, 2, 0),
+    "wet_cloth": ("items_sheet_1.png", 4, 2, 3, 0),
+    "metal_pot": ("items_sheet_1.png", 4, 2, 0, 1),
+    "pot_with_water": ("items_sheet_1.png", 4, 2, 1, 1),
+    "sobrassada_toast": ("items_sheet_1.png", 4, 2, 2, 1),
+    "bathroom_towel": ("items_sheet_1.png", 4, 2, 3, 1),
+    # Sheet 2 (4x2)
+    "wet_towel": ("items_sheet_2.png", 4, 2, 0, 0),
+    "toy_goku": ("items_sheet_2.png", 4, 2, 1, 0),
+    "toy_batman": ("items_sheet_2.png", 4, 2, 2, 0),
+    "toy_red_car": ("items_sheet_2.png", 4, 2, 3, 0),
+    "golden_sculpture": ("items_sheet_2.png", 4, 2, 0, 1),
+    "mic_plush": ("items_sheet_2.png", 4, 2, 1, 1),
+    "screwdriver": ("items_sheet_2.png", 4, 2, 2, 1),
+    "slipper": ("items_sheet_2.png", 4, 2, 3, 1),
+    # Sheet 3 (2x2)
+    "smartphone": ("items_sheet_3.png", 2, 2, 0, 0),
+    "rubber_chicken": ("items_sheet_3.png", 2, 2, 1, 0),
+    "wrapped_airfryer": ("items_sheet_3.png", 2, 2, 0, 1),
+    "wrapped_airfryer_towel": ("items_sheet_3.png", 2, 2, 1, 1),
+}
+
+_SHEET_CELLS_CACHE = {}
+
+
+def _find_sheet_item_boxes(sheet_path, cols, rows):
+    """Detect exact connected-component bounding boxes for every item in a magenta-keyed grid sheet."""
+    from collections import deque
+
+    if sheet_path in _SHEET_CELLS_CACHE:
+        return _SHEET_CELLS_CACHE[sheet_path]
+    sheet = Image.open(sheet_path).convert("RGB")
+    arr = np.array(sheet, dtype=np.int16)
+    h, w, _ = arr.shape
+
+    # Sample background RGB from outer sheet corners
+    corners = [arr[2, 2], arr[2, w - 3], arr[h - 3, 2], arr[h - 3, w - 3]]
+    bg_rgb = np.median(np.array(corners, dtype=np.float32), axis=0)
+
+    def is_bg_arr(a):
+        diff = a.astype(np.float32) - bg_rgb[None, None, :]
+        dist = np.sqrt(np.sum(diff * diff, axis=2))
+        mag = (a[:, :, 0] > 155) & (a[:, :, 2] > 155) & (a[:, :, 1] < np.minimum(a[:, :, 0], a[:, :, 2]) - 42)
+        return (dist < 96.0) | mag
+
+    # Work at 1/2 resolution for instant connected-component clustering, then scale boxes up
+    fg_full = ~is_bg_arr(arr)
+    # Use small cell-level BFS/row-col gap projection first: find pure-magenta horizontal row bands
+    # then within each row band find pure-magenta vertical column gaps!
+    row_has_fg = fg_full.sum(axis=1) > 8
+    y_bands = []
+    in_b = False
+    for y in range(h):
+        if row_has_fg[y] and not in_b:
+            y0 = y
+            in_b = True
+        elif not row_has_fg[y] and in_b:
+            if y - y0 > 40:
+                y_bands.append((max(0, y0 - 2), min(h, y + 2)))
+            in_b = False
+    if in_b and h - y0 > 40:
+        y_bands.append((max(0, y0 - 2), h))
+
+    boxes = {}
+    if len(y_bands) == rows:
+        for ri, (by0, by1) in enumerate(y_bands):
+            col_has_fg = fg_full[by0:by1, :].sum(axis=0) > 6
+            x_bands = []
+            in_x = False
+            for x in range(w):
+                if col_has_fg[x] and not in_x:
+                    x0 = x
+                    in_x = True
+                elif not col_has_fg[x] and in_x:
+                    if x - x0 > 35:
+                        x_bands.append((max(0, x0 - 2), min(w, x + 2)))
+                    in_x = False
+            if in_x and w - x0 > 35:
+                x_bands.append((max(0, x0 - 2), w))
+            # If an item has a detached water droplet right below/beside it, merge tiny gaps < 28px
+            merged = []
+            for xb in x_bands:
+                if merged and xb[0] - merged[-1][1] < 24 and len(x_bands) > cols:
+                    merged[-1] = (merged[-1][0], xb[1])
+                else:
+                    merged.append(xb)
+            if len(merged) == cols:
+                for ci, (bx0, bx1) in enumerate(merged):
+                    boxes[(ci, ri)] = (bx0, by0, bx1, by1)
+            else:
+                cw = w / cols
+                for ci in range(cols):
+                    boxes[(ci, ri)] = (int(round(ci * cw)), by0, int(round((ci + 1) * cw)), by1)
+    else:
+        cw = w / cols
+        ch = h / rows
+        for ri in range(rows):
+            for ci in range(cols):
+                boxes[(ci, ri)] = (int(round(ci * cw)), int(round(ri * ch)),
+                                   int(round((ci + 1) * cw)), int(round((ri + 1) * ch)))
+
+    _SHEET_CELLS_CACHE[sheet_path] = (sheet, bg_rgb, boxes)
+    return _SHEET_CELLS_CACHE[sheet_path]
+
+
+def extract_item_from_sheet(sheet_path, cols, rows, col, row, out_w=40, out_h=24):
+    """Extract one illustrated item from a magenta-keyed grid sheet into a crisp 40x24 RGBA LucasArts icon."""
+    from collections import deque
+
+    sheet, bg_rgb, boxes = _find_sheet_item_boxes(sheet_path, cols, rows)
+    x0, y0, x1, y1 = boxes[(col, row)]
+    cell = np.array(sheet.crop((x0, y0, x1, y1)), dtype=np.int16)
+    h, w, _ = cell.shape
+
+    # Border-seeded 4-neighbor BFS flood fill (never erodes interior pinks/reds like El Mic's nose!)
+    def is_bg_pixel(rgb):
+        r, g, b = int(rgb[0]), int(rgb[1]), int(rgb[2])
+        dist = ((r - bg_rgb[0]) ** 2 + (g - bg_rgb[1]) ** 2 + (b - bg_rgb[2]) ** 2) ** 0.5
+        if dist < 96.0:
+            return True
+        if r > 155 and b > 155 and g < min(r, b) - 42:
+            return True
+        return False
+
+    bg_mask = np.zeros((h, w), dtype=bool)
+    q = deque()
+    for bx in range(w):
+        for by in (0, h - 1):
+            if not bg_mask[by, bx] and is_bg_pixel(cell[by, bx]):
+                bg_mask[by, bx] = True
+                q.append((by, bx))
+    for by in range(h):
+        for bx in (0, w - 1):
+            if not bg_mask[by, bx] and is_bg_pixel(cell[by, bx]):
+                bg_mask[by, bx] = True
+                q.append((by, bx))
+
+    while q:
+        cy, cx = q.popleft()
+        if cy > 0 and not bg_mask[cy - 1, cx] and is_bg_pixel(cell[cy - 1, cx]):
+            bg_mask[cy - 1, cx] = True
+            q.append((cy - 1, cx))
+        if cy + 1 < h and not bg_mask[cy + 1, cx] and is_bg_pixel(cell[cy + 1, cx]):
+            bg_mask[cy + 1, cx] = True
+            q.append((cy + 1, cx))
+        if cx > 0 and not bg_mask[cy, cx - 1] and is_bg_pixel(cell[cy, cx - 1]):
+            bg_mask[cy, cx - 1] = True
+            q.append((cy, cx - 1))
+        if cx + 1 < w and not bg_mask[cy, cx + 1] and is_bg_pixel(cell[cy, cx + 1]):
+            bg_mask[cy, cx + 1] = True
+            q.append((cy, cx + 1))
+
+    # Also knock out enclosed pure-magenta holes (e.g., gaps between limbs/pulley/handles)
+    pure_mag = (cell[:, :, 0] > 180) & (cell[:, :, 2] > 180) & (cell[:, :, 1] < 85)
+    bg_mask |= pure_mag
+
+    # Mild 2-pass magenta fringe despill on pixels touching background
+    rgba = np.zeros((h, w, 4), dtype=np.uint8)
+    rgba[:, :, :3] = np.clip(cell, 0, 255).astype(np.uint8)
+    rgba[:, :, 3] = np.where(bg_mask, 0, 255).astype(np.uint8)
+    for _ in range(2):
+        alpha = rgba[:, :, 3] == 0
+        nbr_bg = np.zeros((h, w), dtype=bool)
+        nbr_bg[1:, :] |= alpha[:-1, :]
+        nbr_bg[:-1, :] |= alpha[1:, :]
+        nbr_bg[:, 1:] |= alpha[:, :-1]
+        nbr_bg[:, :-1] |= alpha[:, 1:]
+        edge = (~alpha) & nbr_bg
+        er = rgba[:, :, 0].astype(np.int16)
+        eg = rgba[:, :, 1].astype(np.int16)
+        eb = rgba[:, :, 2].astype(np.int16)
+        mag_fringe = edge & (er > 110) & (eb > 110) & (eg < np.minimum(er, eb) - 24)
+        rgba[mag_fringe, 3] = 0
+
+    # Tight-crop to foreground bounds
+    ys, xs = np.where(rgba[:, :, 3] > 0)
+    if len(xs) == 0:
+        return Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
+    crop = Image.fromarray(rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+    # Downsample with aspect ratio preserved inside (out_w-2, out_h-2) leaving 1px room for crisp dark outline
+    max_w, max_h = out_w - 2, out_h - 2
+    scale = min(max_w / crop.width, max_h / crop.height)
+    nw = max(1, int(round(crop.width * scale)))
+    nh = max(1, int(round(crop.height * scale)))
+    # Premultiplied resize via separate alpha prevents magenta bleed!
+    c_arr = np.array(crop, dtype=np.float32)
+    a_norm = c_arr[:, :, 3:4] / 255.0
+    pm = np.concatenate([c_arr[:, :, :3] * a_norm, c_arr[:, :, 3:4]], axis=2)
+    pm_im = Image.fromarray(np.clip(pm, 0, 255).astype(np.uint8), "RGBA").resize((nw, nh), Image.Resampling.LANCZOS)
+    pma = np.array(pm_im, dtype=np.float32)
+    mask_fg = pma[:, :, 3] >= 104
+    rgb_out = np.zeros((nh, nw, 3), dtype=np.uint8)
+    safe_a = np.maximum(pma[:, :, 3:4] / 255.0, 1e-4)
+    un_pm = np.clip(pma[:, :, :3] / safe_a, 0, 255)
+    rgb_out[mask_fg] = un_pm[mask_fg].astype(np.uint8)
+
+    # Quantize opaque foreground to crisp retro LucasArts palette (~42 colors, no noisy dither)
+    q_src = Image.fromarray(rgb_out, "RGB").quantize(colors=42, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    q_rgb = np.array(q_src, dtype=np.uint8)
+
+    # Center onto (out_w, out_h) RGBA canvas
+    canvas = np.zeros((out_h, out_w, 4), dtype=np.uint8)
+    ox = (out_w - nw) // 2
+    oy = (out_h - nh) // 2
+    canvas[oy:oy + nh, ox:ox + nw, :3] = np.where(mask_fg[:, :, None], q_rgb, 0)
+    canvas[oy:oy + nh, ox:ox + nw, 3] = np.where(mask_fg, 255, 0)
+
+    # Ensure clean 1px dark LucasArts outline around silhouette without bloating wide items
+    fg = canvas[:, :, 3] > 0
+    nbr = np.zeros_like(fg)
+    nbr[1:, :] |= fg[:-1, :]
+    nbr[:-1, :] |= fg[1:, :]
+    nbr[:, 1:] |= fg[:, :-1]
+    nbr[:, :-1] |= fg[:, 1:]
+    ol_px = (~fg) & nbr
+    ol_rgb = np.array([20, 16, 22, 255], dtype=np.uint8)
+    canvas[ol_px] = ol_rgb
+    return Image.fromarray(canvas, "RGBA")
+
+
 def draw_item_icon(name):
-    """Draw a crisp 32x24 pixel-art inventory icon."""
+    """Return a crisp 40x24 LucasArts pixel-art inventory icon (raw sheet extractor with procedural fallback)."""
+    if name in RAW_ITEM_SHEET_MAP:
+        sheet_fn, cols, rows, col, row = RAW_ITEM_SHEET_MAP[name]
+        sheet_path = os.path.join(RAW, sheet_fn)
+        if os.path.exists(sheet_path):
+            return extract_item_from_sheet(sheet_path, cols, rows, col, row, out_w=40, out_h=24)
     img = Image.new("RGBA", (32, 24), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     ol = (20, 16, 20, 255)
     if name == "manual":
-        d.rectangle([7, 3, 24, 20], fill=(224, 208, 146, 255), outline=ol)
-        d.line([(10, 7), (21, 7)], fill=(90, 70, 48, 255))
-        d.line([(10, 10), (21, 10)], fill=(90, 70, 48, 255))
+        d.rounded_rectangle([7, 3, 24, 20], radius=1, fill=(232, 216, 152, 255), outline=ol)
+        d.line([(8, 4), (23, 4)], fill=(250, 240, 192, 255))
+        d.line([(8, 19), (23, 19)], fill=(178, 156, 102, 255))
+        d.line([(10, 7), (21, 7)], fill=(96, 70, 44, 255))
+        d.line([(10, 10), (21, 10)], fill=(116, 86, 56, 255))
         # Panicked chicken doodle!
-        d.ellipse([12, 12, 19, 18], fill=(255, 244, 200, 255), outline=(140, 40, 30, 255))
+        d.ellipse([12, 12, 19, 18], fill=(255, 246, 206, 255), outline=(148, 42, 30, 255))
         d.point([(14, 14), (17, 14)], fill=ol)
+        d.point([(15, 16), (16, 16)], fill=(214, 96, 36, 255))
     elif name == "croquettes":
-        d.rectangle([4, 6, 27, 19], fill=(168, 204, 224, 255), outline=ol)
+        d.rounded_rectangle([4, 6, 27, 19], radius=1, fill=(156, 196, 220, 255), outline=ol)
+        d.line([(5, 7), (26, 7)], fill=(214, 238, 252, 255))
+        d.line([(5, 18), (26, 18)], fill=(104, 142, 170, 255))
         for cx in (9, 15, 21):
-            d.ellipse([cx - 3, 10, cx + 3, 16], fill=(198, 146, 78, 255), outline=(120, 78, 32, 255))
+            d.ellipse([cx - 3, 10, cx + 3, 16], fill=(208, 152, 80, 255), outline=(112, 70, 28, 255))
+            d.point([(cx - 1, 11), (cx, 11)], fill=(242, 202, 128, 255))
     elif name == "kitchen_cloth":
         d.polygon([(6, 6), (25, 5), (27, 18), (5, 19)], fill=(238, 232, 220, 255), outline=ol)
-        d.line([(10, 6), (10, 18)], fill=(196, 62, 54, 255), width=2)
-        d.line([(20, 6), (20, 18)], fill=(196, 62, 54, 255), width=2)
+        d.line([(7, 7), (24, 6)], fill=(252, 248, 240, 255))
+        d.line([(6, 18), (26, 17)], fill=(190, 180, 166, 255))
+        d.line([(10, 6), (10, 18)], fill=(198, 60, 52, 255), width=2)
+        d.line([(20, 6), (20, 18)], fill=(198, 60, 52, 255), width=2)
     elif name == "wet_cloth":
-        d.polygon([(6, 6), (25, 5), (27, 18), (5, 19)], fill=(162, 196, 224, 255), outline=ol)
-        d.line([(10, 6), (10, 18)], fill=(130, 72, 92, 255), width=2)
-        d.line([(20, 6), (20, 18)], fill=(130, 72, 92, 255), width=2)
-        d.point([(13, 21), (19, 22), (25, 20)], fill=(96, 178, 255, 255))
+        d.polygon([(6, 6), (25, 5), (27, 18), (5, 19)], fill=(154, 192, 224, 255), outline=ol)
+        d.line([(7, 7), (24, 6)], fill=(204, 230, 250, 255))
+        d.line([(6, 18), (26, 17)], fill=(106, 142, 176, 255))
+        d.line([(10, 6), (10, 18)], fill=(134, 68, 92, 255), width=2)
+        d.line([(20, 6), (20, 18)], fill=(134, 68, 92, 255), width=2)
+        d.ellipse([12, 20, 14, 22], fill=(104, 192, 255, 255))
+        d.point([(19, 22), (24, 20)], fill=(152, 224, 255, 255))
     elif name == "wet_towel":
         # Waterlogged folded coral-indigo bath towel matching item_bathroom_towel.png
-        d.rounded_rectangle([6, 5, 25, 19], radius=3, fill=(156, 108, 126, 255), outline=ol)
-        d.line([(8, 10), (23, 10)], fill=(114, 72, 92, 255), width=2)
-        d.line([(8, 15), (23, 15)], fill=(114, 72, 92, 255), width=2)
-        d.line([(9, 6), (22, 6)], fill=(182, 214, 240, 255), width=1)
-        d.point([(11, 21), (17, 22), (23, 20)], fill=(96, 178, 255, 255))
+        d.rounded_rectangle([6, 5, 25, 19], radius=3, fill=(152, 106, 128, 255), outline=ol)
+        d.line([(8, 10), (23, 10)], fill=(108, 68, 90, 255), width=2)
+        d.line([(8, 15), (23, 15)], fill=(108, 68, 90, 255), width=2)
+        d.line([(9, 6), (22, 6)], fill=(192, 224, 248, 255), width=1)
+        d.ellipse([10, 20, 12, 22], fill=(104, 192, 255, 255))
+        d.point([(17, 22), (23, 20)], fill=(152, 224, 255, 255))
     elif name == "toy_goku":
-        d.rectangle([12, 8, 19, 18], fill=(236, 118, 32, 255), outline=ol)
-        d.rectangle([12, 4, 19, 9], fill=(240, 198, 160, 255), outline=ol)
+        d.rounded_rectangle([12, 8, 19, 18], radius=1, fill=(242, 122, 30, 255), outline=ol)
+        d.line([(13, 9), (13, 16)], fill=(255, 174, 88, 255))
+        d.line([(12, 14), (19, 14)], fill=(42, 68, 146, 255))  # blue belt sash
+        d.rounded_rectangle([12, 4, 19, 9], radius=1, fill=(242, 198, 160, 255), outline=ol)
         d.polygon([(11, 5), (14, 1), (16, 4), (19, 1), (21, 5)], fill=(28, 26, 30, 255))
+        d.point([(14, 6), (17, 6)], fill=ol)
         d.rectangle([12, 18, 15, 22], fill=(42, 68, 146, 255))
         d.rectangle([16, 18, 19, 22], fill=(42, 68, 146, 255))
     elif name == "toy_batman":
-        d.polygon([(7, 9), (24, 9), (26, 21), (5, 21)], fill=(38, 40, 52, 255), outline=ol)
-        d.rectangle([12, 8, 19, 18], fill=(82, 86, 98, 255), outline=ol)
+        d.polygon([(7, 9), (24, 9), (26, 21), (5, 21)], fill=(36, 40, 54, 255), outline=ol)
+        d.line([(8, 10), (7, 19)], fill=(66, 72, 92, 255))
+        d.rectangle([12, 8, 19, 18], fill=(92, 98, 112, 255), outline=ol)
+        d.line([(13, 9), (13, 17)], fill=(134, 140, 156, 255))
         d.rectangle([12, 4, 19, 8], fill=(38, 40, 52, 255), outline=ol)
         d.point([(12, 3), (19, 3)], fill=(38, 40, 52, 255))
-        d.rectangle([14, 10, 17, 12], fill=(235, 205, 60, 255))
+        d.point([(14, 6), (17, 6)], fill=(238, 242, 252, 255))
+        d.rectangle([14, 10, 17, 12], fill=(244, 212, 58, 255))
     elif name == "toy_red_car":
-        d.polygon([(4, 12), (9, 7), (21, 7), (27, 12), (27, 17), (4, 17)], fill=(214, 34, 34, 255), outline=ol)
-        d.rectangle([10, 9, 19, 12], fill=(164, 206, 232, 255))
+        d.polygon([(4, 12), (9, 7), (21, 7), (27, 12), (27, 17), (4, 17)], fill=(218, 36, 36, 255), outline=ol)
+        d.line([(9, 8), (20, 8)], fill=(252, 118, 96, 255))
+        d.line([(5, 16), (26, 16)], fill=(138, 18, 22, 255))
+        d.rectangle([10, 9, 19, 12], fill=(168, 214, 242, 255))
+        d.line([(11, 9), (13, 11)], fill=(232, 248, 255, 255))
         d.ellipse([6, 15, 11, 20], fill=(28, 28, 32, 255))
         d.ellipse([20, 15, 25, 20], fill=(28, 28, 32, 255))
-        d.point([(26, 13)], fill=(255, 240, 140, 255))
+        d.point([(8, 17), (22, 17)], fill=(182, 190, 202, 255))
+        d.point([(26, 13)], fill=(255, 244, 148, 255))
     elif name == "golden_sculpture":
-        d.ellipse([5, 5, 26, 20], fill=(218, 162, 54, 255), outline=(112, 72, 20, 255))
-        d.ellipse([9, 8, 22, 16], fill=(242, 194, 86, 255))
-        d.ellipse([18, 11, 24, 17], fill=(210, 42, 36, 255), outline=ol)  # Christine red wheel!
+        d.ellipse([5, 5, 26, 20], fill=(214, 156, 46, 255), outline=(104, 64, 16, 255))
+        d.ellipse([8, 7, 22, 16], fill=(246, 198, 86, 255))
+        d.point([(11, 8), (12, 8), (14, 9)], fill=(255, 246, 186, 255))
+        d.ellipse([18, 11, 24, 17], fill=(216, 44, 36, 255), outline=ol)  # Christine red wheel!
+        d.point([(20, 13)], fill=(255, 186, 168, 255))
     elif name == "mic_plush":
         # El Mic (TV3 / 3Cat official plush reference): orange wool body, floppy green ears,
         # creamy-white stitched eye patch, black eyes, rosy-pink pom-pom nose, spiral belly button ("melic"),
@@ -1234,34 +1715,49 @@ def draw_item_icon(name):
         # Subtle curved smile
         d.point([(13, 7), (14, 8), (15, 8)], fill=m_blk)
     elif name == "screwdriver":
-        d.line([(6, 18), (19, 7)], fill=(192, 198, 208, 255), width=3)
-        d.polygon([(18, 6), (26, 3), (27, 8), (21, 11)], fill=(214, 52, 42, 255), outline=ol)
+        d.line([(6, 19), (20, 8)], fill=ol, width=4)
+        d.line([(6, 18), (19, 7)], fill=(196, 204, 218, 255), width=2)
+        d.line([(7, 17), (18, 7)], fill=(238, 244, 252, 255), width=1)
+        d.polygon([(18, 6), (26, 3), (27, 8), (21, 11)], fill=(218, 50, 40, 255), outline=ol)
+        d.line([(19, 6), (25, 4)], fill=(252, 126, 108, 255))
     elif name == "slipper":
-        d.ellipse([4, 9, 27, 19], fill=(78, 116, 168, 255), outline=ol)
-        d.ellipse([6, 11, 17, 17], fill=(168, 188, 212, 255))
+        d.ellipse([4, 9, 27, 19], fill=(74, 112, 168, 255), outline=ol)
+        d.arc([5, 10, 26, 18], 180, 360, fill=(138, 176, 224, 255))
+        d.ellipse([6, 11, 17, 17], fill=(176, 196, 222, 255))
+        d.line([(8, 12), (14, 12)], fill=(234, 244, 255, 255))
     elif name == "bathroom_towel":
-        d.rounded_rectangle([6, 5, 25, 19], radius=3, fill=(214, 112, 84, 255), outline=ol)
-        d.line([(8, 10), (23, 10)], fill=(172, 78, 56, 255), width=2)
-        d.line([(8, 15), (23, 15)], fill=(172, 78, 56, 255), width=2)
+        d.rounded_rectangle([6, 5, 25, 19], radius=3, fill=(218, 114, 84, 255), outline=ol)
+        d.line([(8, 6), (23, 6)], fill=(244, 162, 128, 255))
+        d.line([(8, 18), (23, 18)], fill=(148, 64, 44, 255))
+        d.line([(8, 10), (23, 10)], fill=(172, 76, 54, 255), width=2)
+        d.line([(8, 15), (23, 15)], fill=(172, 76, 54, 255), width=2)
     elif name == "smartphone":
-        d.rounded_rectangle([10, 2, 21, 21], radius=2, fill=(34, 36, 44, 255), outline=ol)
-        d.rectangle([12, 5, 19, 17], fill=(56, 184, 168, 255))  # Wallapop teal!
+        d.rounded_rectangle([10, 2, 21, 21], radius=2, fill=(32, 36, 46, 255), outline=ol)
+        d.line([(11, 3), (20, 3)], fill=(96, 106, 124, 255))
+        d.rectangle([12, 5, 19, 17], fill=(52, 186, 170, 255))  # Wallapop teal!
+        d.line([(12, 5), (15, 5)], fill=(156, 244, 232, 255))
         d.ellipse([13, 8, 18, 13], fill=(255, 255, 255, 255))
+        d.point([(15, 19)], fill=(138, 148, 164, 255))
     elif name == "metal_pot":
-        d.rectangle([7, 7, 24, 19], fill=(172, 178, 188, 255), outline=ol)
-        d.ellipse([7, 5, 24, 9], fill=(92, 98, 108, 255), outline=ol)
+        d.rounded_rectangle([7, 7, 24, 19], radius=1, fill=(172, 180, 194, 255), outline=ol)
+        d.rectangle([9, 8, 13, 18], fill=(224, 232, 244, 255))
+        d.rectangle([20, 8, 23, 18], fill=(116, 124, 138, 255))
+        d.ellipse([7, 5, 24, 9], fill=(82, 88, 100, 255), outline=ol)
         d.line([(3, 10), (7, 10)], fill=ol, width=2)
         d.line([(24, 10), (28, 10)], fill=ol, width=2)
     elif name == "pot_with_water":
-        d.rectangle([7, 7, 24, 19], fill=(172, 178, 188, 255), outline=ol)
-        d.ellipse([7, 5, 24, 9], fill=(64, 156, 232, 255), outline=ol)
+        d.rounded_rectangle([7, 7, 24, 19], radius=1, fill=(172, 180, 194, 255), outline=ol)
+        d.rectangle([9, 8, 13, 18], fill=(224, 232, 244, 255))
+        d.rectangle([20, 8, 23, 18], fill=(116, 124, 138, 255))
+        d.ellipse([7, 5, 24, 9], fill=(58, 158, 238, 255), outline=ol)
         d.line([(3, 10), (7, 10)], fill=ol, width=2)
         d.line([(24, 10), (28, 10)], fill=ol, width=2)
-        d.point([(12, 7), (18, 7)], fill=(210, 240, 255, 255))
+        d.point([(11, 7), (12, 7), (18, 7)], fill=(222, 248, 255, 255))
     elif name == "sobrassada_toast":
-        d.rounded_rectangle([5, 7, 26, 18], radius=3, fill=(198, 146, 82, 255), outline=ol)
-        d.rounded_rectangle([7, 9, 24, 16], radius=2, fill=(216, 62, 34, 255))  # Mallorcan sobrassada!
-        d.point([(11, 11), (18, 13), (21, 11)], fill=(238, 110, 62, 255))
+        d.rounded_rectangle([5, 7, 26, 18], radius=3, fill=(204, 148, 82, 255), outline=ol)
+        d.line([(7, 8), (24, 8)], fill=(238, 194, 126, 255))
+        d.rounded_rectangle([7, 9, 24, 16], radius=2, fill=(218, 60, 32, 255))  # Mallorcan sobrassada!
+        d.point([(10, 11), (13, 12), (18, 13), (21, 11)], fill=(244, 118, 68, 255))
     elif name == "rubber_chicken":
         # Classic LucasArts Rubber Chicken with a Pulley in the Middle!
         yel = (248, 212, 52, 255)
@@ -1445,6 +1941,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         draw_recess(pd, 2, 2, 25, 25, fill_col=(36, 28, 38, 255) if active else (18, 20, 26, 255),
                     top_col=(12, 10, 14, 255), bot_col=(78, 86, 104, 255))
         if active:
+            # Subtle warm-left/cool-right studio rim wash inside active portrait well
+            for py in range(3, 25):
+                t_r = (py - 3) / 21.0
+                col = (int(48 + 20 * t_r), int(38 + 10 * t_r), int(56 - 6 * t_r), 255)
+                pd.line([(3, py), (24, py)], fill=col)
             draw_bevel(pd, 1, 1, 26, 26, (82, 242, 168, 255), (38, 156, 108, 255))
             draw_bevel(pd, 0, 0, 27, 27, (132, 255, 202, 255), (24, 96, 68, 255))
         else:
@@ -1747,7 +2248,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         ("iWrappedAirfryer", "wrapped_airfryer"),
     ]
     for script_name, key in item_defs:
-        sid = add_spr(f"item_{key}.png", draw_item_icon(key), subdir="items")
+        sid = add_spr(f"item_{key}.png", draw_item_icon(key), subdir="items", is_prop=True)
         manifest["items"].append({"scriptName": script_name, "key": key, "spriteId": sid})
 
     # --- Helper to build AGS 4-direction View ---
@@ -1779,10 +2280,14 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     build_char_view("vEliottBandagedWalk", lambda f, s, t: draw_eliott(f, s, t, True, False, False))
     build_talk_view("vEliottCyborgTalk", lambda f, s, t: draw_eliott(f, s, t, False, True, False))
 
-    # Special single-frame sprites
+    # Special sprites (+ 4-frame animated Eliott trapped struggle loop!)
     props = {}
-    props["eliottTrapped"] = add_spr("eliott_trapped.png", draw_eliott("right", 0, 1, False, False, True), is_char=True)
-    manifest["views"].append({"name": "vEliottTrapped", "loops": [[props["eliottTrapped"]]]})
+    trapped_frames = []
+    for tf in range(4):
+        fname = "eliott_trapped.png" if tf == 0 else f"eliott_trapped_{tf}.png"
+        trapped_frames.append(add_spr(fname, draw_eliott("right", 0, 1, False, False, True, trap_frame=tf), is_char=True))
+    props["eliottTrapped"] = trapped_frames[0]
+    manifest["views"].append({"name": "vEliottTrapped", "loops": [trapped_frames]})
     props["eliottCyborg"] = add_spr("eliott_cyborg.png", draw_eliott("down", 0, 0, False, True, False), is_char=True)
 
     # Airfryer FSM animation sprites
@@ -1799,7 +2304,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     for mode, count in af_modes:
         frames = []
         for fr in range(count):
-            sid = add_spr(f"airfryer_{mode}_{fr}.png", draw_airfryer(mode, fr))
+            sid = add_spr(f"airfryer_{mode}_{fr}.png", draw_airfryer(mode, fr), is_prop=True)
             frames.append(sid)
             if fr == 0:
                 props[f"af_{mode}"] = sid
@@ -1835,13 +2340,30 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     props["cablePlugged"] = add_spr("prop_cable_plugged.png", cable_p, is_prop=True)
 
     # Recessed 90s Euro wall outlet (10x10 at x=233, y=52 -> covers x=233..242, y=43..52)
-    outlet = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
-    otd = ImageDraw.Draw(outlet)
-    otd.rectangle([1, 1, 9, 9], fill=(92, 68, 52, 90))
-    otd.rounded_rectangle([0, 0, 8, 8], radius=1, fill=(242, 236, 222, 255), outline=(88, 76, 66, 255))
-    otd.ellipse([2, 2, 6, 6], fill=(214, 206, 192, 255), outline=(138, 128, 116, 255))
-    otd.point([(3, 4), (5, 4)], fill=(28, 24, 26, 255))
-    props["wallOutlet"] = add_spr("prop_wall_outlet.png", outlet, is_prop=True)
+    def draw_wall_outlet(plate, bevel, well, well_ol, ol, shadow):
+        im_ot = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+        otd = ImageDraw.Draw(im_ot)
+        otd.rectangle([1, 1, 9, 9], fill=shadow)
+        otd.rounded_rectangle([0, 0, 8, 8], radius=1, fill=plate, outline=ol)
+        otd.line([(1, 1), (7, 1)], fill=bevel)
+        otd.ellipse([2, 2, 6, 6], fill=well, outline=well_ol)
+        otd.point([(3, 4), (5, 4)], fill=(24, 18, 20, 255))
+        otd.point([(4, 2), (4, 6)], fill=well_ol)
+        return im_ot
+
+    # Frame 0: warm vintage ivory plastic toned down for the golden sunset wall
+    props["wallOutlet"] = add_spr(
+        "prop_wall_outlet.png",
+        draw_wall_outlet(
+            plate=(206, 184, 146, 255),
+            bevel=(224, 204, 166, 255),
+            well=(172, 150, 118, 255),
+            well_ol=(118, 96, 74, 255),
+            ol=(86, 66, 48, 255),
+            shadow=(78, 52, 36, 90),
+        ),
+        is_prop=True,
+    )
 
     # Open Kitchen freezer overlays (58x36 at x=246, y=36 -> top y=1, 5 lighting frames)
     def load_bg_arr(name):
@@ -1854,61 +2376,83 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         "kitchen_overdrive.png",
         "kitchen_soot_morning.png",
     ]
-    freezer_tints = [
-        (188, 218, 242),  # 0: sunset
-        (110, 134, 178),  # 1: night
-        (206, 234, 250),  # 2: afternoon
-        (216, 116, 112),  # 3: overdrive red sauna
-        (164, 184, 198),  # 4: soot morning
-    ]
-    for ki, kbname in enumerate(kitchen_bg_names):
-        karr = load_bg_arr(kbname)
-        fr_im = Image.new("RGBA", (58, 36), (0, 0, 0, 0))
-        fd = ImageDraw.Draw(fr_im)
-        ice_c = freezer_tints[ki]
-        ice_dk = tuple(int(np.clip(c * 0.72, 0, 255)) for c in ice_c)
-        ice_hi = tuple(int(np.clip(c * 1.12, 0, 255)) for c in ice_c)
-        # Frost-lit interior compartment (local x=2..40, y=1..33 -> screen 248..286, y=2..34)
-        fd.rectangle([2, 1, 40, 33], fill=(*ice_c, 255), outline=(36, 30, 44, 255))
-        fd.rectangle([3, 2, 39, 9], fill=(*ice_dk, 255))
-        fd.line([(3, 17), (39, 17)], fill=(*ice_hi, 255), width=2)  # frosty wire shelf
-        fd.line([(3, 19), (39, 19)], fill=(*ice_dk, 255))
-        # Subtle frost specks
-        fd.point([(7, 4), (18, 5), (34, 4), (6, 24), (36, 27)], fill=(255, 255, 255, 200))
-        # Swung-open brushed steel door on right (local x=41..56 -> screen 287..302)
-        metal_s = karr[8:30, 258:282, :3]
-        door_c = tuple(int(np.clip(v * 0.92, 0, 255)) for v in np.median(metal_s.reshape(-1, 3), axis=0))
-        door_dk = tuple(int(np.clip(c * 0.65, 0, 255)) for c in door_c)
-        door_gasket = (232, 236, 242, 255) if ki != 3 else (224, 152, 146, 255)
-        fd.polygon([(41, 1), (56, 3), (56, 34), (41, 33)], fill=(*door_c, 255), outline=(32, 24, 34, 255))
-        fd.line([(42, 2), (42, 32)], fill=door_gasket, width=2)
-        fd.line([(53, 5), (53, 32)], fill=(*door_dk, 255))
-        props[f"freezerOpen{ki}"] = add_spr(f"door_kitchen_freezer_open_{ki}.png", fr_im, alpha=True, is_prop=True)
+    prop_sheet_path = os.path.join(RAW, "props_sheet_1.png")
+    items_sheet_1 = os.path.join(RAW, "items_sheet_1.png")
+    items_sheet_2 = os.path.join(RAW, "items_sheet_2.png")
 
-    # 3 clickable items inside open freezer
-    broth_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
-    btd = ImageDraw.Draw(broth_im)
-    btd.rounded_rectangle([1, 3, 14, 11], radius=2, fill=(164, 114, 58, 255), outline=(36, 26, 28, 255))
-    btd.rectangle([0, 1, 15, 4], fill=(208, 62, 52, 255), outline=(36, 20, 22, 255))
-    btd.line([(3, 6), (12, 6)], fill=(214, 236, 248, 200))  # frost glaze
+    if os.path.exists(prop_sheet_path):
+        fr_base = extract_item_from_sheet(prop_sheet_path, 2, 2, 0, 0, out_w=58, out_h=36)
+        fr_grades = [
+            ((1.02, 1.00, 0.98), (0, 0, 0)),      # 0: sunset
+            ((0.68, 0.74, 0.94), (-12, -8, 10)),  # 1: night
+            ((1.06, 1.06, 1.06), (6, 6, 8)),      # 2: afternoon
+            ((1.22, 0.62, 0.56), (26, -8, -8)),   # 3: overdrive red sauna
+            ((0.88, 0.88, 0.90), (-8, -8, -4)),   # 4: soot morning
+        ]
+        for ki, (mul, add) in enumerate(fr_grades):
+            fa = np.array(fr_base, dtype=np.float32)
+            for c_i in range(3):
+                fa[:, :, c_i] = np.clip(fa[:, :, c_i] * mul[c_i] + add[c_i], 0, 255)
+            props[f"freezerOpen{ki}"] = add_spr(f"door_kitchen_freezer_open_{ki}.png", Image.fromarray(fa.astype(np.uint8), "RGBA"), alpha=True, is_prop=True)
+    else:
+        freezer_tints = [
+            (188, 218, 242),  # 0: sunset
+            (110, 134, 178),  # 1: night
+            (206, 234, 250),  # 2: afternoon
+            (216, 116, 112),  # 3: overdrive red sauna
+            (164, 184, 198),  # 4: soot morning
+        ]
+        for ki, kbname in enumerate(kitchen_bg_names):
+            karr = load_bg_arr(kbname)
+            fr_im = Image.new("RGBA", (58, 36), (0, 0, 0, 0))
+            fd = ImageDraw.Draw(fr_im)
+            ice_c = freezer_tints[ki]
+            ice_dk = tuple(int(np.clip(c * 0.72, 0, 255)) for c in ice_c)
+            ice_hi = tuple(int(np.clip(c * 1.12, 0, 255)) for c in ice_c)
+            fd.rectangle([2, 1, 40, 33], fill=(*ice_c, 255), outline=(36, 30, 44, 255))
+            fd.rectangle([3, 2, 39, 9], fill=(*ice_dk, 255))
+            fd.line([(3, 17), (39, 17)], fill=(*ice_hi, 255), width=2)
+            fd.line([(3, 19), (39, 19)], fill=(*ice_dk, 255))
+            fd.point([(7, 4), (18, 5), (34, 4), (6, 24), (36, 27)], fill=(255, 255, 255, 200))
+            metal_s = karr[8:30, 258:282, :3]
+            door_c = tuple(int(np.clip(v * 0.92, 0, 255)) for v in np.median(metal_s.reshape(-1, 3), axis=0))
+            door_dk = tuple(int(np.clip(c * 0.65, 0, 255)) for c in door_c)
+            door_gasket = (232, 236, 242, 255) if ki != 3 else (224, 152, 146, 255)
+            fd.polygon([(41, 1), (56, 3), (56, 34), (41, 33)], fill=(*door_c, 255), outline=(32, 24, 34, 255))
+            fd.line([(42, 2), (42, 32)], fill=door_gasket, width=2)
+            fd.line([(53, 5), (53, 32)], fill=(*door_dk, 255))
+            props[f"freezerOpen{ki}"] = add_spr(f"door_kitchen_freezer_open_{ki}.png", fr_im, alpha=True, is_prop=True)
+
+    # 3 clickable items inside open freezer (illustrated!)
+    if os.path.exists(prop_sheet_path):
+        broth_im = extract_item_from_sheet(prop_sheet_path, 2, 2, 1, 0, out_w=16, out_h=12)
+        peas_im = extract_item_from_sheet(prop_sheet_path, 2, 2, 0, 1, out_w=16, out_h=12)
+    else:
+        broth_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
+        btd = ImageDraw.Draw(broth_im)
+        btd.rounded_rectangle([1, 3, 14, 11], radius=2, fill=(164, 114, 58, 255), outline=(36, 26, 28, 255))
+        btd.rectangle([0, 1, 15, 4], fill=(208, 62, 52, 255), outline=(36, 20, 22, 255))
+        btd.line([(3, 6), (12, 6)], fill=(214, 236, 248, 200))
+        peas_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
+        psd = ImageDraw.Draw(peas_im)
+        psd.rounded_rectangle([1, 1, 14, 11], radius=2, fill=(68, 154, 72, 255), outline=(26, 48, 30, 255))
+        psd.ellipse([4, 3, 7, 6], fill=(116, 202, 108, 255))
+        psd.ellipse([8, 4, 11, 7], fill=(116, 202, 108, 255))
+        psd.ellipse([5, 6, 8, 9], fill=(96, 182, 92, 255))
+        psd.line([(2, 2), (13, 2)], fill=(224, 242, 252, 200))
     props["freezerBroth"] = add_spr("prop_freezer_broth.png", broth_im, is_prop=True)
-
-    peas_im = Image.new("RGBA", (16, 12), (0, 0, 0, 0))
-    psd = ImageDraw.Draw(peas_im)
-    psd.rounded_rectangle([1, 1, 14, 11], radius=2, fill=(68, 154, 72, 255), outline=(26, 48, 30, 255))
-    psd.ellipse([4, 3, 7, 6], fill=(116, 202, 108, 255))
-    psd.ellipse([8, 4, 11, 7], fill=(116, 202, 108, 255))
-    psd.ellipse([5, 6, 8, 9], fill=(96, 182, 92, 255))
-    psd.line([(2, 2), (13, 2)], fill=(224, 242, 252, 200))  # icy sheen
     props["freezerPeas"] = add_spr("prop_freezer_peas.png", peas_im, is_prop=True)
 
-    fcroq_im = Image.new("RGBA", (30, 13), (0, 0, 0, 0))
-    fcd = ImageDraw.Draw(fcroq_im)
-    fcd.rounded_rectangle([1, 1, 28, 12], radius=2, fill=(242, 226, 188, 255), outline=(54, 38, 28, 255))
-    fcd.rectangle([2, 2, 27, 4], fill=(64, 128, 204, 255))  # frozen-food blue stripe
-    for cx_c in (8, 15, 22):
-        fcd.ellipse([cx_c - 3, 5, cx_c + 3, 10], fill=(214, 152, 58, 255), outline=(104, 62, 24, 255))
-    fcd.point([(5, 3), (24, 3), (12, 6)], fill=(240, 248, 255, 255))
+    if os.path.exists(items_sheet_1):
+        fcroq_im = extract_item_from_sheet(items_sheet_1, 4, 2, 1, 0, out_w=30, out_h=13)
+    else:
+        fcroq_im = Image.new("RGBA", (30, 13), (0, 0, 0, 0))
+        fcd = ImageDraw.Draw(fcroq_im)
+        fcd.rounded_rectangle([1, 1, 28, 12], radius=2, fill=(242, 226, 188, 255), outline=(54, 38, 28, 255))
+        fcd.rectangle([2, 2, 27, 4], fill=(64, 128, 204, 255))
+        for cx_c in (8, 15, 22):
+            fcd.ellipse([cx_c - 3, 5, cx_c + 3, 10], fill=(214, 152, 58, 255), outline=(104, 62, 24, 255))
+        fcd.point([(5, 3), (24, 3), (12, 6)], fill=(240, 248, 255, 255))
     props["freezerCroquettes"] = add_spr("prop_freezer_croquettes.png", fcroq_im, is_prop=True)
 
     # Scorched floor drag smudges (organic perspective-angled translucent soot)
@@ -1928,25 +2472,30 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                         sd.point((x, yy), fill=(36, 20, 14, a))
     props["scorchMarks"] = add_spr("prop_scorch_marks.png", scorch)
 
-    # Mallorcan cockroach (2 scurry frames)
+    # Mallorcan cockroach (2 scurry frames, glossy carapace + specular glint)
     roach_frames = []
     for rf in range(2):
         r = Image.new("RGBA", (14, 10), (0, 0, 0, 0))
         rd = ImageDraw.Draw(r)
-        rd.ellipse([3, 3, 11, 7], fill=(84, 46, 22, 255), outline=(36, 18, 8, 255))
+        rd.ellipse([3, 3, 11, 8], fill=(10, 6, 4, 80))
+        rd.ellipse([3, 2, 10, 7], fill=(84, 46, 22, 255), outline=(30, 14, 8, 255))
+        rd.line([(5, 3), (8, 3)], fill=(154, 92, 48, 255))
+        rd.point([(7, 4)], fill=(198, 134, 82, 220))
         rd.line([(10, 4), (13, 2 if rf == 0 else 3)], fill=(44, 24, 12, 255))
         rd.line([(10, 6), (13, 8 if rf == 0 else 7)], fill=(44, 24, 12, 255))
         rd.point([(5, 2 + rf), (7, 8 - rf), (9, 2 + rf)], fill=(36, 18, 8, 255))
-        roach_frames.append(add_spr(f"prop_cockroach_{rf}.png", r))
+        roach_frames.append(add_spr(f"prop_cockroach_{rf}.png", r, is_prop=True))
     props["cockroach"] = roach_frames[0]
     manifest["views"].append({"name": "vCockroach", "loops": [roach_frames]})
 
-    # Glowing red-hot door latch
+    # Glowing red-hot door latch (softer radial ember halo + molten core)
     latch = Image.new("RGBA", (14, 14), (0, 0, 0, 0))
     ld = ImageDraw.Draw(latch)
-    ld.ellipse([0, 0, 13, 13], fill=(255, 65, 20, 110))
-    ld.rectangle([4, 5, 10, 9], fill=(255, 175, 70, 255), outline=(220, 30, 10, 255))
-    props["redHotLatch"] = add_spr("prop_red_hot_latch.png", latch)
+    ld.ellipse([0, 0, 13, 13], fill=(255, 58, 18, 72))
+    ld.ellipse([2, 2, 11, 11], fill=(255, 92, 28, 138))
+    ld.rounded_rectangle([4, 5, 10, 9], radius=1, fill=(255, 184, 72, 255), outline=(216, 32, 12, 255))
+    ld.line([(5, 6), (9, 6)], fill=(255, 246, 196, 255))
+    props["redHotLatch"] = add_spr("prop_red_hot_latch.png", latch, is_prop=True)
 
     # Steam cloud (CRAC-XSSS!)
     steam = Image.new("RGBA", (80, 64), (0, 0, 0, 0))
@@ -1963,9 +2512,15 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     ledd.point([(7, 6)], fill=(255, 210, 200, 255))
     props["trashLed"] = add_spr("fx_trash_led.png", led)
 
-    # Room manual prop (small yellowed paper on wood table)
-    man = draw_item_icon("manual").resize((18, 14), Image.Resampling.NEAREST)
-    props["manualProp"] = add_spr("prop_manual.png", man)
+    # Room manual prop (18x14 extracted 1:1 from illustrated items_sheet_1.png + soft tabletop shadow)
+    man = Image.new("RGBA", (18, 14), (0, 0, 0, 0))
+    if os.path.exists(items_sheet_1):
+        man_ic = extract_item_from_sheet(items_sheet_1, 4, 2, 0, 0, out_w=16, out_h=12)
+        ImageDraw.Draw(man).ellipse([1, 9, 17, 13], fill=(16, 10, 6, 85))
+        man.paste(man_ic, (1, 0), man_ic)
+    else:
+        man = draw_item_icon("manual").resize((18, 14), Image.Resampling.NEAREST)
+    props["manualProp"] = add_spr("prop_manual.png", man, is_prop=True)
 
     # Melting blood-red AIRFRYER title animation (12 frames)
     title_frames = []
@@ -2029,28 +2584,42 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     mpd.point([(9, 5)], fill=m_phi)
     mpd.point([(11, 7)], fill=(158, 72, 98, 255))
     mpd.point([(7, 7), (8, 8), (9, 8)], fill=m_blk)
+    # Room El Mic prop (20x24 extracted 1:1 from illustrated items_sheet_2.png + pillow shadow)
+    if os.path.exists(items_sheet_2):
+        mic_prop = Image.new("RGBA", (20, 24), (0, 0, 0, 0))
+        mic_ic = extract_item_from_sheet(items_sheet_2, 4, 2, 1, 1, out_w=20, out_h=22)
+        ImageDraw.Draw(mic_prop).ellipse([3, 18, 17, 23], fill=(24, 16, 14, 72))
+        mic_prop.paste(mic_ic, (0, 0), mic_ic)
     props["micProp"] = add_spr("prop_mic_plush.png", mic_prop, is_prop=True)
 
-    # Sobrassada plate room prop (24x14 ceramic plate with toasted bread & Mallorcan sobrassada)
+    # Sobrassada plate room prop (24x14 Mallorcan ceramic plate with illustrated pa pagès toast!)
     sob_prop = Image.new("RGBA", (24, 14), (0, 0, 0, 0))
     spd = ImageDraw.Draw(sob_prop)
-    # Soft tabletop contact shadow
     spd.ellipse([2, 9, 21, 13], fill=(40, 32, 56, 85))
-    # Ceramic plate with subtle Mediterranean blue inner rim
     spd.ellipse([1, 6, 22, 12], fill=(246, 244, 248, 255), outline=(58, 52, 72, 255))
     spd.ellipse([3, 7, 20, 11], outline=(112, 148, 198, 255))
-    # Rustic golden toast slice + crust shading
-    spd.rounded_rectangle([5, 3, 18, 9], radius=2, fill=(198, 138, 72, 255), outline=(66, 36, 24, 255))
-    spd.line([(6, 8), (17, 8)], fill=(154, 96, 44, 255))
-    # Rich Mallorcan red-orange sobrassada spread with highlights
-    spd.rounded_rectangle([6, 4, 17, 7], radius=1, fill=(214, 58, 30, 255))
-    spd.point([(8, 5), (12, 6), (15, 5)], fill=(242, 112, 62, 255))
-    spd.point([(9, 6), (14, 4)], fill=(176, 38, 20, 255))
+    if os.path.exists(items_sheet_1):
+        sob_ic = extract_item_from_sheet(items_sheet_1, 4, 2, 2, 1, out_w=19, out_h=10)
+        sob_prop.paste(sob_ic, (3, 0), sob_ic)
+    else:
+        spd.rounded_rectangle([5, 3, 18, 9], radius=2, fill=(198, 138, 72, 255), outline=(66, 36, 24, 255))
+        spd.line([(6, 8), (17, 8)], fill=(154, 96, 44, 255))
+        spd.rounded_rectangle([6, 4, 17, 7], radius=1, fill=(214, 58, 30, 255))
+        spd.point([(8, 5), (12, 6), (15, 5)], fill=(242, 112, 62, 255))
+        spd.point([(9, 6), (14, 4)], fill=(176, 38, 20, 255))
     props["sobrassadaProp"] = add_spr("prop_sobrassada.png", sob_prop, is_prop=True)
 
-    # Croquette plate prop (Act 1)
-    croq_prop = draw_item_icon("croquettes").resize((20, 14), Image.Resampling.NEAREST)
-    props["croquettesProp"] = add_spr("prop_croquettes.png", croq_prop)
+    # Cooked croquette plate prop (20x14 Act 1 table plate: 3 crispy golden croquetes, NO freezer tray!)
+    croq_prop = Image.new("RGBA", (20, 14), (0, 0, 0, 0))
+    cpd_p = ImageDraw.Draw(croq_prop)
+    cpd_p.ellipse([2, 9, 18, 13], fill=(18, 12, 8, 90))
+    cpd_p.ellipse([1, 5, 19, 12], fill=(242, 238, 230, 255), outline=(44, 34, 32, 255))
+    cpd_p.ellipse([3, 6, 17, 10], fill=(218, 212, 204, 255))
+    for cx_p, cy_p in [(6, 5), (12, 5), (9, 3)]:
+        cpd_p.ellipse([cx_p - 3, cy_p, cx_p + 3, cy_p + 4], fill=(208, 136, 48, 255), outline=(88, 46, 18, 255))
+        cpd_p.line([(cx_p - 1, cy_p + 1), (cx_p + 1, cy_p + 1)], fill=(246, 198, 98, 255))
+        cpd_p.point([(cx_p + 1, cy_p + 3)], fill=(154, 88, 28, 255))
+    props["croquettesProp"] = add_spr("prop_croquettes.png", croq_prop, is_prop=True)
 
     # --- Act 3 Convection Vortex Climax FX (3 animated pixel-art views) ---
     # 1. Tumbling, flapping scorched manual ("com un ocell en flames"): 8 frames, 20x18
@@ -2224,10 +2793,15 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     slip_raw = draw_item_icon("slipper")
     slip_bbox = slip_raw.getbbox()
     slip_crop = slip_raw.crop(slip_bbox).resize((18, 9), Image.Resampling.NEAREST)
+    # Bathroom rug slipper prop (20x12 extracted 1:1 from illustrated items_sheet_2.png + floor shadow)
     slip_prop = Image.new("RGBA", (20, 12), (0, 0, 0, 0))
-    ImageDraw.Draw(slip_prop).ellipse([2, 8, 18, 11], fill=(30, 22, 16, 85))
-    slip_prop.paste(slip_crop, (1, 1), slip_crop)
-    props["slipperProp"] = add_spr("prop_slipper.png", slip_prop, alpha=True, is_patch=True)
+    ImageDraw.Draw(slip_prop).ellipse([2, 7, 18, 11], fill=(30, 22, 16, 85))
+    if os.path.exists(items_sheet_2):
+        slip_ic = extract_item_from_sheet(items_sheet_2, 4, 2, 3, 1, out_w=19, out_h=11)
+        slip_prop.paste(slip_ic, (1, 0), slip_ic)
+    else:
+        slip_prop.paste(slip_crop, (1, 1), slip_crop)
+    props["slipperProp"] = add_spr("prop_slipper.png", slip_prop, alpha=True, is_prop=True)
 
     # 3. Kitchen empty marble counter (56x32 at x=406, y=185 -> 5 lighting frames)
     kitchen_bg_names = [
@@ -3358,6 +3932,377 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
     thd.rectangle([0, 0, 3, 16], fill=(238, 184, 76, 255))
     manifest["ui"]["talkBtnHover"] = add_spr("talk_btn_hover.png", tbtn_hover, subdir="ui", alpha=False)
 
+    # --- v0.4.1 Ambient Room Life (appended strictly AFTER View ID 33 & Sprite ID 469!) ---
+    # 8. Rising convection heat shimmer wisps above Kitchen Airfryer (38x26 RGBA at (163, 33))
+    af_heat_frames = []
+    for f in range(4):
+        im_h = Image.new("RGBA", (38, 26), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(im_h)
+        for idx_w, bx in enumerate((9, 19, 29)):
+            wy = 22 - ((f * 5 + idx_w * 7) % 20)
+            wx = bx + [0, 1, 0, -1][(f + idx_w) % 4]
+            a = max(45, 190 - abs(wy - 12) * 10)
+            hd.arc([wx - 3, wy - 4, wx + 3, wy + 4], 110, 250, fill=(255, 148, 86, a), width=1)
+            hd.arc([wx - 2, wy - 9, wx + 4, wy - 1], 290, 70, fill=(255, 224, 176, max(35, a - 40)), width=1)
+        af_heat_frames.append(add_spr(f"fx_airfryer_heat_{f}.png", im_h, is_prop=True))
+    props["airfryerHeat"] = af_heat_frames[0]
+    manifest["views"].append({"name": "vAirfryerHeat", "loops": [af_heat_frames]})
+
+    # 9. Kitchen microwave subtle blinking green clock LED (10x6 RGBA at (357, 43))
+    mw_frames = []
+    for f in range(2):
+        im_mw = Image.new("RGBA", (10, 6), (0, 0, 0, 0))
+        mwd = ImageDraw.Draw(im_mw)
+        if f == 0:
+            mwd.rectangle([2, 1, 7, 3], fill=(22, 68, 42, 140))
+            mwd.point([(3, 2), (5, 2), (6, 2)], fill=(96, 244, 148, 235))
+        else:
+            mwd.rectangle([2, 1, 7, 3], fill=(16, 44, 28, 110))
+            mwd.point([(3, 2), (6, 2)], fill=(68, 196, 114, 185))
+        mw_frames.append(add_spr(f"fx_microwave_led_{f}.png", im_mw, is_prop=True))
+    props["microwaveLed"] = mw_frames[0]
+    manifest["views"].append({"name": "vMicrowaveLed", "loops": [mw_frames]})
+
+    # 10. Hallway breaker box LED (10x7 RGBA at (371, 92): Loop 0 green idle, Loop 1 red Act 3)
+    hl_green = []
+    hl_red = []
+    for f in range(2):
+        im_g = Image.new("RGBA", (10, 7), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(im_g)
+        if f == 0:
+            gd.rectangle([1, 1, 8, 5], fill=(42, 188, 74, 105))
+            gd.rectangle([2, 2, 7, 4], fill=(92, 252, 116, 245))
+        else:
+            gd.rectangle([2, 2, 7, 4], fill=(34, 148, 56, 180))
+        hl_green.append(add_spr(f"fx_hallway_led_g_{f}.png", im_g, is_prop=True))
+
+        im_r = Image.new("RGBA", (10, 7), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(im_r)
+        if f == 0:
+            rd.rectangle([1, 1, 8, 5], fill=(238, 38, 28, 145))
+            rd.rectangle([2, 2, 7, 4], fill=(255, 86, 56, 250))
+        else:
+            rd.rectangle([2, 2, 7, 4], fill=(116, 20, 18, 185))
+        hl_red.append(add_spr(f"fx_hallway_led_r_{f}.png", im_r, is_prop=True))
+    props["hallwayLed"] = hl_green[0]
+    manifest["views"].append({"name": "vHallwayLed", "loops": [hl_green, hl_red]})
+
+    # 11. Hallway Act 3 pulsing crimson doorway bleed (70x118 RGBA at (160, 164))
+    bleed_frames = []
+    for f in range(4):
+        im_b = Image.new("RGBA", (70, 118), (0, 0, 0, 0))
+        ba = np.zeros((118, 70, 4), dtype=np.uint8)
+        yy_b, xx_b = np.mgrid[0:118, 0:70].astype(np.float32)
+        cx_b, cy_b = 35.0, 68.0
+        dist_b = np.sqrt(((xx_b - cx_b) / 36.0) ** 2 + ((yy_b - cy_b) / 62.0) ** 2)
+        amp_b = [24.0, 46.0, 64.0, 40.0][f]
+        alpha_b = np.clip((1.0 - dist_b) * amp_b, 0.0, 72.0)
+        ba[:, :, 0] = 255
+        ba[:, :, 1] = 36
+        ba[:, :, 2] = 22
+        ba[:, :, 3] = alpha_b.astype(np.uint8)
+        bleed_frames.append(add_spr(f"fx_hallway_bleed_{f}.png", Image.fromarray(ba, "RGBA"), is_prop=True))
+    props["hallwayBleed"] = bleed_frames[0]
+    manifest["views"].append({"name": "vHallwayBleed", "loops": [bleed_frames]})
+
+    # 12. Bedroom warm drifting sunbeam dust motes (88x86 RGBA at (350, 120))
+    mote_seeds = [(12, 16), (28, 32), (46, 20), (62, 44), (22, 58), (54, 66), (72, 28), (38, 52)]
+    mote_frames = []
+    for f in range(4):
+        im_mt = Image.new("RGBA", (88, 86), (0, 0, 0, 0))
+        mtd = ImageDraw.Draw(im_mt)
+        for i_m, (mx, my) in enumerate(mote_seeds):
+            dx_m = [0, 1, 2, 1][(f + i_m) % 4]
+            dy_m = [0, -1, 0, 1][(f + i_m) % 4]
+            a_m = [110, 200, 155, 85][(f + i_m) % 4]
+            mtd.point([(mx + dx_m, my + dy_m)], fill=(255, 242, 198, a_m))
+            if (f + i_m) % 4 == 1:
+                mtd.point([(mx + dx_m + 1, my + dy_m)], fill=(255, 234, 174, 80))
+        mote_frames.append(add_spr(f"fx_bedroom_motes_{f}.png", im_mt, is_prop=True))
+    props["bedroomMotes"] = mote_frames[0]
+    manifest["views"].append({"name": "vBedroomMotes", "loops": [mote_frames]})
+
+    # 13. Living Room VCR blinking 12:00 LED (16x6 RGBA at (386, 118))
+    vcr_frames = []
+    for f in range(2):
+        im_v = Image.new("RGBA", (16, 6), (0, 0, 0, 0))
+        vd = ImageDraw.Draw(im_v)
+        if f == 0:
+            vd.rectangle([1, 1, 13, 4], fill=(16, 36, 26, 120))
+            vd.point([(3, 2), (3, 3), (5, 2), (6, 2), (6, 3), (8, 2), (10, 2), (11, 3), (12, 2)], fill=(96, 242, 154, 240))
+        else:
+            vd.point([(2, 2)], fill=(242, 112, 56, 210))
+        vcr_frames.append(add_spr(f"fx_vcr_led_{f}.png", im_v, is_prop=True))
+    props["vcrLed"] = vcr_frames[0]
+    manifest["views"].append({"name": "vVcrLed", "loops": [vcr_frames]})
+
+    # 14. Bathroom slow faucet water drip (10x12 RGBA at (64, 102))
+    drip_frames = []
+    for f in range(6):
+        im_dr = Image.new("RGBA", (10, 12), (0, 0, 0, 0))
+        drd = ImageDraw.Draw(im_dr)
+        if f == 0:
+            drd.point([(5, 1)], fill=(176, 232, 255, 160))
+        elif f == 1:
+            drd.rectangle([5, 1, 6, 2], fill=(162, 224, 255, 220))
+        elif f == 2:
+            drd.rectangle([5, 3, 6, 5], fill=(138, 214, 255, 235))
+            drd.point([(5, 3)], fill=(238, 252, 255, 245))
+        elif f == 3:
+            drd.rectangle([5, 6, 6, 8], fill=(132, 208, 255, 235))
+        elif f == 4:
+            # Tiny splash ring in sink basin
+            drd.line([(3, 10), (7, 10)], fill=(196, 240, 255, 195))
+            drd.point([(2, 9), (8, 9)], fill=(220, 246, 255, 130))
+        # f == 5 empty beat for natural slow drip rhythm
+        drip_frames.append(add_spr(f"fx_bath_drip_{f}.png", im_dr, is_prop=True))
+    props["bathDrip"] = drip_frames[0]
+    manifest["views"].append({"name": "vBathDrip", "loops": [drip_frames]})
+
+    # 15. In-sink wetting cloth/towel & filling pot animations (Views 41 & 42)
+    def _load_sink_pair(dry_name, wet_name, size):
+        d_im = Image.open(os.path.join(ITEM_DIR, dry_name)).convert("RGBA")
+        w_im = Image.open(os.path.join(ITEM_DIR, wet_name)).convert("RGBA")
+        d_rs = d_im.resize(size, Image.Resampling.LANCZOS)
+        w_rs = w_im.resize(size, Image.Resampling.LANCZOS)
+        for img_s in (d_rs, w_rs):
+            px = img_s.load()
+            for yy in range(size[1]):
+                for xx in range(size[0]):
+                    r, g, b, a = px[xx, yy]
+                    px[xx, yy] = (r, g, b, 255 if a >= 110 else 0)
+        return d_rs, w_rs
+
+    sink_cloth_dry, sink_cloth_wet = _load_sink_pair("item_kitchen_cloth.png", "item_wet_cloth.png", (26, 16))
+    sink_towel_dry, sink_towel_wet = _load_sink_pair("item_bathroom_towel.png", "item_wet_towel.png", (26, 16))
+    sink_pot_empty, sink_pot_full = _load_sink_pair("item_metal_pot.png", "item_pot_with_water.png", (28, 18))
+
+    # Measure the elliptical open water cavity on the resized (28x18) pot sprite
+    _pot_water_mask = np.zeros((18, 28), dtype=bool)
+    _pe_arr = np.array(sink_pot_empty, dtype=np.int16)
+    _pf_arr = np.array(sink_pot_full, dtype=np.int16)
+    for _yy in range(1, 11):
+        for _xx in range(4, 24):
+            if _pf_arr[_yy, _xx, 3] > 0 and _pe_arr[_yy, _xx, 3] > 0:
+                _b_gain = _pf_arr[_yy, _xx, 2] - _pe_arr[_yy, _xx, 2]
+                _g_gain = _pf_arr[_yy, _xx, 1] - _pe_arr[_yy, _xx, 1]
+                _lum_gain = (int(_pf_arr[_yy, _xx, 0]) + int(_pf_arr[_yy, _xx, 1]) + int(_pf_arr[_yy, _xx, 2])) - (
+                    int(_pe_arr[_yy, _xx, 0]) + int(_pe_arr[_yy, _xx, 1]) + int(_pe_arr[_yy, _xx, 2])
+                )
+                if (_b_gain > 22 and _g_gain > 12) or _lum_gain > 70:
+                    _pot_water_mask[_yy, _xx] = True
+    # Fallback cavity ellipse if sprite diff was too sparse
+    if int(_pot_water_mask.sum()) < 18:
+        for _yy in range(2, 9):
+            for _xx in range(6, 22):
+                if ((_xx - 13.5) / 7.5) ** 2 + ((_yy - 5.2) / 2.9) ** 2 <= 1.0:
+                    _pot_water_mask[_yy, _xx] = True
+    _wm_ys = np.where(_pot_water_mask)[0]
+    _wm_y_top = int(_wm_ys.min())
+    _wm_y_bot = int(_wm_ys.max())
+
+    def draw_sink_action_frame(item_kind, frame_idx, canvas_h, spout_y, item_y):
+        im = Image.new("RGBA", (36, canvas_h), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(im)
+        stream_cx = 17  # aligns x=16..19 to spout nozzle center
+        shift = (2 * frame_idx) % 6
+
+        if item_kind in (0, 1):
+            dry_s = sink_cloth_dry if item_kind == 0 else sink_towel_dry
+            wet_s = sink_cloth_wet if item_kind == 0 else sink_towel_wet
+            iw, ih = dry_s.size
+            ix = (36 - iw) // 2
+            iy = item_y
+            # Subtle dark basin contact shadow beneath cloth/towel
+            sd.ellipse([ix + 1, iy + ih - 4, ix + iw - 2, iy + ih], fill=(10, 16, 24, 115))
+            # Ripples around the cloth on the basin floor
+            r_out = (11, 13, 14, 12, 14, 15)[frame_idx]
+            sd.arc([17 - r_out, iy + 3, 18 + r_out, iy + ih + 1], start=195, end=345, fill=(170, 232, 255, 130))
+            if frame_idx >= 2:
+                sd.arc([17 - r_out - 1, iy + 4, 18 + r_out + 1, iy + ih + 2], start=10, end=170, fill=(140, 218, 255, 110))
+
+            # Radial spreading wetness mask centered under the stream impact
+            radius = (2.5, 6.0, 9.5, 13.0, 16.5, 99.0)[frame_idx]
+            cx_loc = iw * 0.5
+            cy_loc = 5.5
+            d_arr = np.array(dry_s, dtype=np.uint8)
+            blended = d_arr.copy()
+            for yy in range(ih):
+                for xx in range(iw):
+                    if d_arr[yy, xx, 3] == 0:
+                        continue
+                    dist = math.hypot((xx - cx_loc) * 0.9, (yy - cy_loc) * 1.15)
+                    r, g, b, a = int(d_arr[yy, xx, 0]), int(d_arr[yy, xx, 1]), int(d_arr[yy, xx, 2]), int(d_arr[yy, xx, 3])
+                    if dist <= radius or frame_idx == 5:
+                        # Cool drenched saturation tint matched to wet_cloth (blue-slate) / wet_towel (plum-coral)
+                        if item_kind == 0:
+                            nr = max(0, int(r * 0.50 + 22))
+                            ng = max(0, int(g * 0.64 + 34))
+                            nb = min(255, int(b * 0.78 + 56))
+                        else:
+                            nr = max(0, int(r * 0.64))
+                            ng = max(0, int(g * 0.52 + 8))
+                            nb = min(255, int(b * 0.78 + 38))
+                        if frame_idx < 5 and dist >= radius - 1.8:
+                            # Darker wet leading rim so the spreading soak line reads crisply
+                            nr, ng, nb = int(nr * 0.78), int(ng * 0.80), int(nb * 0.86)
+                        blended[yy, xx] = (nr, ng, nb, a)
+            im.alpha_composite(Image.fromarray(blended, "RGBA"), dest=(ix, iy))
+
+            impact_y = iy + 6
+            # Draw stream from spout down to top impact point on the cloth
+            sd.rectangle([stream_cx - 1, spout_y, stream_cx + 2, impact_y], fill=(116, 212, 255, 198))
+            sd.rectangle([stream_cx, spout_y, stream_cx + 1, impact_y], fill=(224, 248, 255, 240))
+            for sy in range(spout_y + shift, impact_y, 6):
+                sd.line([(stream_cx, sy), (stream_cx + 1, min(impact_y, sy + 1))], fill=(255, 255, 255, 252))
+            # Subtle translucent splash crown & bouncing droplets so wet fabric folds stay visible
+            crown_r = (2, 3, 3, 4, 3, 3)[frame_idx]
+            sd.ellipse([stream_cx - crown_r, impact_y - 1, stream_cx + 1 + crown_r, impact_y + 1],
+                       fill=(212, 246, 255, 175), outline=(255, 255, 255, 215))
+            drop_sets = [
+                [(12, impact_y - 3), (23, impact_y - 2), (10, impact_y + 1), (25, impact_y + 2)],
+                [(11, impact_y - 5), (24, impact_y - 4), (13, impact_y - 1), (22, impact_y + 1)],
+                [(10, impact_y - 3), (25, impact_y - 3), (14, impact_y - 5), (21, impact_y - 1)],
+                [(12, impact_y - 6), (23, impact_y - 5), (9, impact_y - 2), (26, impact_y)],
+                [(11, impact_y - 4), (24, impact_y - 2), (15, impact_y - 6), (20, impact_y - 4)],
+                [(13, impact_y - 5), (22, impact_y - 4), (10, impact_y - 1), (25, impact_y - 1)],
+            ][frame_idx]
+            for dx, dy in drop_sets:
+                if 0 <= dx < 36 and 0 <= dy < canvas_h:
+                    sd.point([(dx, dy)], fill=(246, 253, 255, 245))
+                    if dy + 1 < canvas_h and (dx + frame_idx) % 2 == 0:
+                        sd.point([(dx, dy + 1)], fill=(120, 214, 255, 175))
+            # Hanging cold water drips along bottom edge once saturated
+            if frame_idx >= 4:
+                drip_ys = [iy + ih - 2, iy + ih - 1]
+                for dx_d in (ix + 7, ix + 13, ix + 19):
+                    if 0 <= dx_d < 36:
+                        for dy_d in drip_ys:
+                            if 0 <= dy_d < canvas_h:
+                                sd.point([(dx_d, dy_d)], fill=(182, 234, 255, 235))
+                        if frame_idx == 5 and iy + ih < canvas_h:
+                            sd.point([(dx_d, iy + ih)], fill=(238, 252, 255, 245))
+            # Extra sheen beads on final drenched frame
+            if frame_idx == 5:
+                sd.point([(ix + 8, iy + 5), (ix + 16, iy + 8), (ix + 11, iy + 11), (ix + 18, iy + 4)], fill=(235, 252, 255, 245))
+        else:
+            # Metal pot filling inside its open elliptical mouth (stream never bleeds on front wall)
+            iw, ih = sink_pot_empty.size
+            ix = (36 - iw) // 2
+            iy = item_y
+            sd.ellipse([ix + 2, iy + ih - 4, ix + iw - 3, iy + ih], fill=(10, 14, 22, 130))
+
+            fill_frac = (0.0, 0.25, 0.50, 0.75, 0.95, 1.0)[frame_idx]
+            pot_arr = _pe_arr.copy() if frame_idx < 5 else _pf_arr.copy()
+            water_row = int(round(_wm_y_bot - fill_frac * (_wm_y_bot - _wm_y_top)))
+            if 0 < frame_idx < 5:
+                for yy in range(_wm_y_top, _wm_y_bot + 1):
+                    if yy >= water_row:
+                        for xx in range(28):
+                            if _pot_water_mask[yy, xx]:
+                                if yy == water_row:
+                                    # Churning icy-cyan/white meniscus line
+                                    pot_arr[yy, xx] = (196, 244, 255, 255) if (xx + frame_idx) % 3 else (248, 254, 255, 255)
+                                else:
+                                    pot_arr[yy, xx] = _pf_arr[yy, xx]
+            im.alpha_composite(Image.fromarray(pot_arr.astype(np.uint8), "RGBA"), dest=(ix, iy))
+
+            # Stream stops strictly inside the pot mouth at the current water surface
+            surf_y = iy + (_wm_y_bot if frame_idx == 0 else max(_wm_y_top + 1, water_row))
+            surf_y = min(surf_y, iy + 8)
+            sd.rectangle([stream_cx - 1, spout_y, stream_cx + 2, surf_y], fill=(116, 212, 255, 200))
+            sd.rectangle([stream_cx, spout_y, stream_cx + 1, surf_y], fill=(224, 248, 255, 242))
+            for sy in range(spout_y + shift, surf_y, 6):
+                sd.line([(stream_cx, sy), (stream_cx + 1, min(surf_y, sy + 1))], fill=(255, 255, 255, 252))
+
+            # Slim translucent splash foam right inside the pot rim so rising water stays crisp
+            foam_r = (1, 2, 3, 3, 3, 2)[frame_idx]
+            sd.ellipse([stream_cx - foam_r, surf_y - 1, stream_cx + 1 + foam_r, surf_y + 1],
+                       fill=(220, 248, 255, 190), outline=(255, 255, 255, 225))
+            # Cold spray droplets hopping over the pot rim
+            pot_drops = [
+                [(15, surf_y - 2), (21, surf_y - 2)],
+                [(13, surf_y - 4), (22, surf_y - 3), (17, surf_y - 5)],
+                [(12, surf_y - 3), (23, surf_y - 4), (15, surf_y - 6)],
+                [(11, surf_y - 4), (24, surf_y - 3), (19, surf_y - 5)],
+                [(12, surf_y - 5), (23, surf_y - 5), (14, surf_y - 2), (22, surf_y - 2)],
+                [(11, surf_y - 4), (24, surf_y - 4), (16, surf_y - 6), (20, surf_y - 2)],
+            ][frame_idx]
+            for dx, dy in pot_drops:
+                if 0 <= dx < 36 and 0 <= dy < canvas_h:
+                    sd.point([(dx, dy)], fill=(246, 253, 255, 245))
+            if frame_idx == 5:
+                # Subtle brimming sparkle inside rim
+                sd.point([(ix + 9, iy + 5), (ix + 19, iy + 4)], fill=(255, 255, 255, 255))
+
+        return im
+
+    _sink_names = ("cloth", "towel", "pot")
+    k_sink_loops = []
+    for _ki, _kn in enumerate(_sink_names):
+        _iy = 24 if _ki in (0, 1) else 21
+        k_sink_loops.append([
+            add_spr(f"fx_kitchen_sink_{_kn}_{_fr}.png", draw_sink_action_frame(_ki, _fr, 42, 2, _iy), is_prop=True)
+            for _fr in range(6)
+        ])
+    props["kitchenSinkAction"] = k_sink_loops[0][0]
+    manifest["views"].append({"name": "vKitchenSinkAction", "loops": k_sink_loops})
+
+    b_sink_loops = []
+    for _bi, _bn in enumerate(_sink_names):
+        _iy = 12 if _bi in (0, 1) else 10
+        b_sink_loops.append([
+            add_spr(f"fx_bath_sink_{_bn}_{_fr}.png", draw_sink_action_frame(_bi, _fr, 30, 7, _iy), is_prop=True)
+            for _fr in range(6)
+        ])
+    props["bathSinkAction"] = b_sink_loops[0][0]
+    manifest["views"].append({"name": "vBathSinkAction", "loops": b_sink_loops})
+
+    # 16. Living Room red-handled screwdriver prop matching item_screwdriver.png (28x12 over erased wrench patch)
+    scr_im = Image.open(os.path.join(SPR_DIR, "patch_living_no_tool.png")).convert("RGBA").copy()
+    scd = ImageDraw.Draw(scr_im)
+    # Soft warm contact shadow on the wooden coffee table under blade & handle
+    scd.line([(3, 5), (14, 8)], fill=(72, 38, 20, 145), width=2)
+    scd.line([(14, 9), (24, 10)], fill=(64, 32, 16, 155), width=2)
+    # Silver flathead shaft & bevel tip pointing upper-left (1,3) -> (13,6)
+    ol_s = (32, 22, 24, 255)
+    scd.line([(1, 3), (13, 6)], fill=ol_s, width=3)
+    scd.line([(2, 3), (13, 6)], fill=(166, 180, 198, 255), width=1)
+    scd.line([(3, 3), (12, 5)], fill=(236, 244, 255, 255), width=1)
+    # Flathead tip bevel + shiny glint
+    scd.point([(1, 3), (2, 4)], fill=(214, 224, 236, 255))
+    scd.point([(1, 2), (2, 2)], fill=ol_s)
+    # Silver collar ferrule joining shaft & handle
+    scd.line([(13, 5), (13, 7)], fill=ol_s, width=1)
+    scd.point([(13, 5)], fill=(236, 244, 255, 255))
+    scd.point([(13, 6)], fill=(154, 168, 186, 255))
+    # Chunky ribbed crimson-red handle on lower-right (14..25, 5..10) matching item_screwdriver.png
+    ol_r = (44, 14, 18, 255)
+    handle_poly = [(14, 5), (16, 4), (24, 6), (25, 8), (24, 10), (22, 10), (14, 8)]
+    scd.polygon(handle_poly, fill=(204, 36, 48, 255), outline=ol_r)
+    # Top glossy crimson-pink highlight strip
+    scd.line([(15, 5), (23, 7)], fill=(252, 114, 122, 255), width=1)
+    # Bottom deep shaded rim
+    scd.line([(15, 8), (23, 9)], fill=(128, 18, 26, 255), width=1)
+    # Ribbed grip flutes echoing the inventory icon
+    for rx, ry in [(17, 6), (19, 7), (21, 7), (23, 8)]:
+        scd.point([(rx, ry)], fill=(116, 16, 24, 255))
+    props["livingScrewdriver"] = add_spr("prop_living_screwdriver.png", scr_im, alpha=True, is_prop=True)
+
+    # 17. Lighting-matched Kitchen wall outlet variants 1..4 (appended to preserve sprite IDs 1..535)
+    outlet_palettes = [
+        # 1: kitchen_night
+        ((118, 102, 106, 255), (134, 118, 124, 255), (92, 78, 84, 255), (62, 50, 56, 255), (42, 32, 38, 255), (32, 22, 28, 95)),
+        # 2: kitchen_afternoon
+        ((216, 204, 166, 255), (232, 222, 184, 255), (182, 170, 138, 255), (126, 114, 90, 255), (90, 78, 60, 255), (88, 72, 50, 85)),
+        # 3: kitchen_overdrive
+        ((204, 104, 66, 255), (224, 124, 82, 255), (162, 74, 46, 255), (108, 44, 28, 255), (76, 26, 18, 255), (68, 20, 14, 105)),
+        # 4: kitchen_soot_morning
+        ((158, 140, 116, 255), (174, 156, 132, 255), (128, 112, 92, 255), (88, 74, 60, 255), (62, 50, 40, 255), (50, 40, 32, 95)),
+    ]
+    for _oi, _pal in enumerate(outlet_palettes, start=1):
+        props[f"wallOutlet{_oi}"] = add_spr(f"prop_wall_outlet_{_oi}.png", draw_wall_outlet(*_pal), is_prop=True)
+
     manifest["props"] = props
 
     # Rooms definition for AgsProjectSync.cs
@@ -3435,6 +4380,9 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oHeatVignette", "x": 0, "y": 187, "sprite": props["heatVignette"], "visible": False, "clickable": False},
                 {"name": "oKitchenCurtain", "x": 103, "y": 110, "sprite": props["kitchenCurtain"], "visible": False, "clickable": False},
                 {"name": "oShelfMugs", "x": 144, "y": 28, "sprite": props["shelfMugs"], "visible": False, "clickable": False},
+                {"name": "oAirfryerHeat", "x": 163, "y": 33, "sprite": props["airfryerHeat"], "visible": False, "clickable": False},
+                {"name": "oMicrowaveLed", "x": 357, "y": 43, "sprite": props["microwaveLed"], "visible": True, "clickable": False},
+                {"name": "oSinkAction", "x": 422, "y": 148, "sprite": props["kitchenSinkAction"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3464,6 +4412,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oDoorKitchenClosed", "x": 164, "y": 163, "sprite": props["doorHallKitchenClosed0"], "visible": False, "clickable": False},
                 {"name": "oDoorEliottOpen", "x": 272, "y": 163, "sprite": props["doorHallEliottOpen0"], "visible": False, "clickable": False},
                 {"name": "oHallwayClock", "x": 284, "y": 15, "sprite": props["hallwayClock0"], "visible": True, "clickable": False},
+                {"name": "oHallwayConsoleLed", "x": 371, "y": 92, "sprite": props["hallwayLed"], "visible": True, "clickable": False},
+                {"name": "oHallwayRedBleed", "x": 160, "y": 164, "sprite": props["hallwayBleed"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3511,6 +4461,7 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oMicPlush", "x": 106, "y": 106, "sprite": props["micProp"], "visible": True, "clickable": True},
                 {"name": "oPatchNoToys", "x": 230, "y": 138, "sprite": props["patchNoToys"], "visible": False, "clickable": False},
                 {"name": "oDoorHallwayOpen", "x": 32, "y": 187, "sprite": props["doorBedroomHallOpen"], "visible": False, "clickable": False},
+                {"name": "oBedroomMotes", "x": 350, "y": 120, "sprite": props["bedroomMotes"], "visible": True, "clickable": False},
             ],
         },
         {
@@ -3530,10 +4481,11 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"id": 8, "name": "hSofa", "walkX": 194, "walkY": 168},
             ],
             "objects": [
-                {"name": "oPatchNoTool", "x": 220, "y": 146, "sprite": props["patchNoTool"], "visible": False, "clickable": False},
+                {"name": "oPatchNoTool", "x": 220, "y": 146, "sprite": props["livingScrewdriver"], "visible": True, "clickable": False},
                 {"name": "oTvStatic", "x": 380, "y": 92, "sprite": props["tvStatic0"], "visible": False, "clickable": False},
                 {"name": "oFrameStraight", "x": 272, "y": 70, "sprite": props["frameStraight"], "visible": False, "clickable": False},
                 {"name": "oTvGlow", "x": 300, "y": 176, "sprite": props["tvGlowBlue"], "visible": False, "clickable": False},
+                {"name": "oVcrLed", "x": 386, "y": 118, "sprite": props["vcrLed"], "visible": True, "clickable": False},
             ],
         },
         {
@@ -3556,6 +4508,8 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
                 {"name": "oPatchNoTowel", "x": 196, "y": 128, "sprite": props["patchNoTowel"], "visible": False, "clickable": False},
                 {"name": "oSlipper", "x": 132, "y": 160, "sprite": props["slipperProp"], "visible": True, "clickable": True},
                 {"name": "oDoorHallwayOpen", "x": 414, "y": 187, "sprite": props["doorBathHallOpen"], "visible": False, "clickable": False},
+                {"name": "oBathDrip", "x": 64, "y": 102, "sprite": props["bathDrip"], "visible": True, "clickable": False},
+                {"name": "oBathSinkAction", "x": 51, "y": 118, "sprite": props["bathSinkAction"], "visible": False, "clickable": False},
             ],
         },
         {
@@ -3653,6 +4607,13 @@ def generate_sprites_and_ui(overwrite_all=False, overwrite_chars=False, overwrit
         f"#define SPR_TV_GLOW_BLUE {manifest['props']['tvGlowBlue']}",
         f"#define SPR_TV_GLOW_RED {manifest['props']['tvGlowRed']}",
         f"#define SPR_THUMB_EMPTY {manifest['ui']['thumbEmpty']}",
+        f"#define SPR_PATCH_NO_TOOL {manifest['props']['patchNoTool']}",
+        f"#define SPR_LIVING_SCREWDRIVER {manifest['props']['livingScrewdriver']}",
+        f"#define SPR_WALL_OUTLET_0 {manifest['props']['wallOutlet']}",
+        f"#define SPR_WALL_OUTLET_1 {manifest['props']['wallOutlet1']}",
+        f"#define SPR_WALL_OUTLET_2 {manifest['props']['wallOutlet2']}",
+        f"#define SPR_WALL_OUTLET_3 {manifest['props']['wallOutlet3']}",
+        f"#define SPR_WALL_OUTLET_4 {manifest['props']['wallOutlet4']}",
         "",
     ]
     for vid, vdef in enumerate(manifest["views"], start=1):

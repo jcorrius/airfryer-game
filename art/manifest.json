@@ -792,1558 +792,1908 @@
     },
     {
       "id": 159,
-      "file": "art/sprites/eliott_cyborg.png",
+      "file": "art/sprites/eliott_trapped_1.png",
       "alpha": true
     },
     {
       "id": 160,
-      "file": "art/sprites/airfryer_off_0.png",
+      "file": "art/sprites/eliott_trapped_2.png",
       "alpha": true
     },
     {
       "id": 161,
-      "file": "art/sprites/airfryer_red_eye_0.png",
+      "file": "art/sprites/eliott_trapped_3.png",
       "alpha": true
     },
     {
       "id": 162,
-      "file": "art/sprites/airfryer_red_eye_1.png",
+      "file": "art/sprites/eliott_cyborg.png",
       "alpha": true
     },
     {
       "id": 163,
-      "file": "art/sprites/airfryer_red_eye_2.png",
+      "file": "art/sprites/airfryer_off_0.png",
       "alpha": true
     },
     {
       "id": 164,
-      "file": "art/sprites/airfryer_cooking_0.png",
+      "file": "art/sprites/airfryer_red_eye_0.png",
       "alpha": true
     },
     {
       "id": 165,
-      "file": "art/sprites/airfryer_cooking_1.png",
+      "file": "art/sprites/airfryer_red_eye_1.png",
       "alpha": true
     },
     {
       "id": 166,
-      "file": "art/sprites/airfryer_open_trap_0.png",
+      "file": "art/sprites/airfryer_red_eye_2.png",
       "alpha": true
     },
     {
       "id": 167,
-      "file": "art/sprites/airfryer_open_trap_1.png",
+      "file": "art/sprites/airfryer_cooking_0.png",
       "alpha": true
     },
     {
       "id": 168,
-      "file": "art/sprites/airfryer_overdrive_0.png",
+      "file": "art/sprites/airfryer_cooking_1.png",
       "alpha": true
     },
     {
       "id": 169,
-      "file": "art/sprites/airfryer_overdrive_1.png",
+      "file": "art/sprites/airfryer_open_trap_0.png",
       "alpha": true
     },
     {
       "id": 170,
-      "file": "art/sprites/airfryer_destroyed_0.png",
+      "file": "art/sprites/airfryer_open_trap_1.png",
       "alpha": true
     },
     {
       "id": 171,
-      "file": "art/sprites/airfryer_destroyed_1.png",
+      "file": "art/sprites/airfryer_overdrive_0.png",
       "alpha": true
     },
     {
       "id": 172,
-      "file": "art/sprites/airfryer_wink_0.png",
+      "file": "art/sprites/airfryer_overdrive_1.png",
       "alpha": true
     },
     {
       "id": 173,
-      "file": "art/sprites/airfryer_wink_1.png",
+      "file": "art/sprites/airfryer_destroyed_0.png",
       "alpha": true
     },
     {
       "id": 174,
-      "file": "art/sprites/airfryer_wink_2.png",
+      "file": "art/sprites/airfryer_destroyed_1.png",
       "alpha": true
     },
     {
       "id": 175,
-      "file": "art/sprites/airfryer_wink_3.png",
+      "file": "art/sprites/airfryer_wink_0.png",
       "alpha": true
     },
     {
       "id": 176,
-      "file": "art/sprites/prop_cable_unplugged.png",
+      "file": "art/sprites/airfryer_wink_1.png",
       "alpha": true
     },
     {
       "id": 177,
-      "file": "art/sprites/prop_cable_plugged.png",
+      "file": "art/sprites/airfryer_wink_2.png",
       "alpha": true
     },
     {
       "id": 178,
-      "file": "art/sprites/prop_wall_outlet.png",
+      "file": "art/sprites/airfryer_wink_3.png",
       "alpha": true
     },
     {
       "id": 179,
-      "file": "art/sprites/door_kitchen_freezer_open_0.png",
+      "file": "art/sprites/prop_cable_unplugged.png",
       "alpha": true
     },
     {
       "id": 180,
-      "file": "art/sprites/door_kitchen_freezer_open_1.png",
+      "file": "art/sprites/prop_cable_plugged.png",
       "alpha": true
     },
     {
       "id": 181,
-      "file": "art/sprites/door_kitchen_freezer_open_2.png",
+      "file": "art/sprites/prop_wall_outlet.png",
       "alpha": true
     },
     {
       "id": 182,
-      "file": "art/sprites/door_kitchen_freezer_open_3.png",
+      "file": "art/sprites/door_kitchen_freezer_open_0.png",
       "alpha": true
     },
     {
       "id": 183,
-      "file": "art/sprites/door_kitchen_freezer_open_4.png",
+      "file": "art/sprites/door_kitchen_freezer_open_1.png",
       "alpha": true
     },
     {
       "id": 184,
-      "file": "art/sprites/prop_freezer_broth.png",
+      "file": "art/sprites/door_kitchen_freezer_open_2.png",
       "alpha": true
     },
     {
       "id": 185,
-      "file": "art/sprites/prop_freezer_peas.png",
+      "file": "art/sprites/door_kitchen_freezer_open_3.png",
       "alpha": true
     },
     {
       "id": 186,
-      "file": "art/sprites/prop_freezer_croquettes.png",
+      "file": "art/sprites/door_kitchen_freezer_open_4.png",
       "alpha": true
     },
     {
       "id": 187,
-      "file": "art/sprites/prop_scorch_marks.png",
+      "file": "art/sprites/prop_freezer_broth.png",
       "alpha": true
     },
     {
       "id": 188,
-      "file": "art/sprites/prop_cockroach_0.png",
+      "file": "art/sprites/prop_freezer_peas.png",
       "alpha": true
     },
     {
       "id": 189,
-      "file": "art/sprites/prop_cockroach_1.png",
+      "file": "art/sprites/prop_freezer_croquettes.png",
       "alpha": true
     },
     {
       "id": 190,
-      "file": "art/sprites/prop_red_hot_latch.png",
+      "file": "art/sprites/prop_scorch_marks.png",
       "alpha": true
     },
     {
       "id": 191,
-      "file": "art/sprites/fx_steam_cloud.png",
+      "file": "art/sprites/prop_cockroach_0.png",
       "alpha": true
     },
     {
       "id": 192,
-      "file": "art/sprites/fx_trash_led.png",
+      "file": "art/sprites/prop_cockroach_1.png",
       "alpha": true
     },
     {
       "id": 193,
-      "file": "art/sprites/prop_manual.png",
+      "file": "art/sprites/prop_red_hot_latch.png",
       "alpha": true
     },
     {
       "id": 194,
-      "file": "art/sprites/title_melt_00.png",
+      "file": "art/sprites/fx_steam_cloud.png",
       "alpha": true
     },
     {
       "id": 195,
-      "file": "art/sprites/title_melt_01.png",
+      "file": "art/sprites/fx_trash_led.png",
       "alpha": true
     },
     {
       "id": 196,
-      "file": "art/sprites/title_melt_02.png",
+      "file": "art/sprites/prop_manual.png",
       "alpha": true
     },
     {
       "id": 197,
-      "file": "art/sprites/title_melt_03.png",
+      "file": "art/sprites/title_melt_00.png",
       "alpha": true
     },
     {
       "id": 198,
-      "file": "art/sprites/title_melt_04.png",
+      "file": "art/sprites/title_melt_01.png",
       "alpha": true
     },
     {
       "id": 199,
-      "file": "art/sprites/title_melt_05.png",
+      "file": "art/sprites/title_melt_02.png",
       "alpha": true
     },
     {
       "id": 200,
-      "file": "art/sprites/title_melt_06.png",
+      "file": "art/sprites/title_melt_03.png",
       "alpha": true
     },
     {
       "id": 201,
-      "file": "art/sprites/title_melt_07.png",
+      "file": "art/sprites/title_melt_04.png",
       "alpha": true
     },
     {
       "id": 202,
-      "file": "art/sprites/title_melt_08.png",
+      "file": "art/sprites/title_melt_05.png",
       "alpha": true
     },
     {
       "id": 203,
-      "file": "art/sprites/title_melt_09.png",
+      "file": "art/sprites/title_melt_06.png",
       "alpha": true
     },
     {
       "id": 204,
-      "file": "art/sprites/title_melt_10.png",
+      "file": "art/sprites/title_melt_07.png",
       "alpha": true
     },
     {
       "id": 205,
-      "file": "art/sprites/title_melt_11.png",
+      "file": "art/sprites/title_melt_08.png",
       "alpha": true
     },
     {
       "id": 206,
-      "file": "art/sprites/prop_mic_plush.png",
+      "file": "art/sprites/title_melt_09.png",
       "alpha": true
     },
     {
       "id": 207,
-      "file": "art/sprites/prop_sobrassada.png",
+      "file": "art/sprites/title_melt_10.png",
       "alpha": true
     },
     {
       "id": 208,
-      "file": "art/sprites/prop_croquettes.png",
+      "file": "art/sprites/title_melt_11.png",
       "alpha": true
     },
     {
       "id": 209,
-      "file": "art/sprites/flying_manual_0.png",
+      "file": "art/sprites/prop_mic_plush.png",
       "alpha": true
     },
     {
       "id": 210,
-      "file": "art/sprites/flying_manual_1.png",
+      "file": "art/sprites/prop_sobrassada.png",
       "alpha": true
     },
     {
       "id": 211,
-      "file": "art/sprites/flying_manual_2.png",
+      "file": "art/sprites/prop_croquettes.png",
       "alpha": true
     },
     {
       "id": 212,
-      "file": "art/sprites/flying_manual_3.png",
+      "file": "art/sprites/flying_manual_0.png",
       "alpha": true
     },
     {
       "id": 213,
-      "file": "art/sprites/flying_manual_4.png",
+      "file": "art/sprites/flying_manual_1.png",
       "alpha": true
     },
     {
       "id": 214,
-      "file": "art/sprites/flying_manual_5.png",
+      "file": "art/sprites/flying_manual_2.png",
       "alpha": true
     },
     {
       "id": 215,
-      "file": "art/sprites/flying_manual_6.png",
+      "file": "art/sprites/flying_manual_3.png",
       "alpha": true
     },
     {
       "id": 216,
-      "file": "art/sprites/flying_manual_7.png",
+      "file": "art/sprites/flying_manual_4.png",
       "alpha": true
     },
     {
       "id": 217,
-      "file": "art/sprites/vortex_page_0.png",
+      "file": "art/sprites/flying_manual_5.png",
       "alpha": true
     },
     {
       "id": 218,
-      "file": "art/sprites/vortex_page_1.png",
+      "file": "art/sprites/flying_manual_6.png",
       "alpha": true
     },
     {
       "id": 219,
-      "file": "art/sprites/vortex_page_2.png",
+      "file": "art/sprites/flying_manual_7.png",
       "alpha": true
     },
     {
       "id": 220,
-      "file": "art/sprites/vortex_page_3.png",
+      "file": "art/sprites/vortex_page_0.png",
       "alpha": true
     },
     {
       "id": 221,
-      "file": "art/sprites/vortex_page_4.png",
+      "file": "art/sprites/vortex_page_1.png",
       "alpha": true
     },
     {
       "id": 222,
-      "file": "art/sprites/vortex_page_5.png",
+      "file": "art/sprites/vortex_page_2.png",
       "alpha": true
     },
     {
       "id": 223,
-      "file": "art/sprites/convection_vortex_0.png",
+      "file": "art/sprites/vortex_page_3.png",
       "alpha": true
     },
     {
       "id": 224,
-      "file": "art/sprites/convection_vortex_1.png",
+      "file": "art/sprites/vortex_page_4.png",
       "alpha": true
     },
     {
       "id": 225,
-      "file": "art/sprites/convection_vortex_2.png",
+      "file": "art/sprites/vortex_page_5.png",
       "alpha": true
     },
     {
       "id": 226,
-      "file": "art/sprites/convection_vortex_3.png",
+      "file": "art/sprites/convection_vortex_0.png",
       "alpha": true
     },
     {
       "id": 227,
-      "file": "art/sprites/convection_vortex_4.png",
+      "file": "art/sprites/convection_vortex_1.png",
       "alpha": true
     },
     {
       "id": 228,
-      "file": "art/sprites/convection_vortex_5.png",
+      "file": "art/sprites/convection_vortex_2.png",
       "alpha": true
     },
     {
       "id": 229,
-      "file": "art/sprites/patch_bath_no_towel.png",
-      "alpha": false
+      "file": "art/sprites/convection_vortex_3.png",
+      "alpha": true
     },
     {
       "id": 230,
-      "file": "art/sprites/prop_slipper.png",
+      "file": "art/sprites/convection_vortex_4.png",
       "alpha": true
     },
     {
       "id": 231,
-      "file": "art/sprites/patch_kitchen_no_cloth_0.png",
+      "file": "art/sprites/convection_vortex_5.png",
       "alpha": true
     },
     {
       "id": 232,
-      "file": "art/sprites/patch_kitchen_no_cloth_1.png",
-      "alpha": true
+      "file": "art/sprites/patch_bath_no_towel.png",
+      "alpha": false
     },
     {
       "id": 233,
-      "file": "art/sprites/patch_kitchen_no_cloth_2.png",
+      "file": "art/sprites/prop_slipper.png",
       "alpha": true
     },
     {
       "id": 234,
-      "file": "art/sprites/patch_kitchen_no_cloth_3.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_0.png",
       "alpha": true
     },
     {
       "id": 235,
-      "file": "art/sprites/patch_kitchen_no_cloth_4.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_1.png",
       "alpha": true
     },
     {
       "id": 236,
-      "file": "art/sprites/patch_kitchen_no_pot_0.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_2.png",
       "alpha": true
     },
     {
       "id": 237,
-      "file": "art/sprites/patch_kitchen_no_pot_wall_0.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_3.png",
       "alpha": true
     },
     {
       "id": 238,
-      "file": "art/sprites/patch_kitchen_no_pot_1.png",
+      "file": "art/sprites/patch_kitchen_no_cloth_4.png",
       "alpha": true
     },
     {
       "id": 239,
-      "file": "art/sprites/patch_kitchen_no_pot_wall_1.png",
+      "file": "art/sprites/patch_kitchen_no_pot_0.png",
       "alpha": true
     },
     {
       "id": 240,
-      "file": "art/sprites/patch_kitchen_no_pot_2.png",
+      "file": "art/sprites/patch_kitchen_no_pot_wall_0.png",
       "alpha": true
     },
     {
       "id": 241,
-      "file": "art/sprites/patch_kitchen_no_pot_wall_2.png",
+      "file": "art/sprites/patch_kitchen_no_pot_1.png",
       "alpha": true
     },
     {
       "id": 242,
-      "file": "art/sprites/patch_kitchen_no_pot_3.png",
+      "file": "art/sprites/patch_kitchen_no_pot_wall_1.png",
       "alpha": true
     },
     {
       "id": 243,
-      "file": "art/sprites/patch_kitchen_no_pot_wall_3.png",
+      "file": "art/sprites/patch_kitchen_no_pot_2.png",
       "alpha": true
     },
     {
       "id": 244,
-      "file": "art/sprites/patch_kitchen_no_pot_4.png",
+      "file": "art/sprites/patch_kitchen_no_pot_wall_2.png",
       "alpha": true
     },
     {
       "id": 245,
-      "file": "art/sprites/patch_kitchen_no_pot_wall_4.png",
+      "file": "art/sprites/patch_kitchen_no_pot_3.png",
       "alpha": true
     },
     {
       "id": 246,
-      "file": "art/sprites/patch_bedroom_no_toys.png",
-      "alpha": false
+      "file": "art/sprites/patch_kitchen_no_pot_wall_3.png",
+      "alpha": true
     },
     {
       "id": 247,
-      "file": "art/sprites/patch_living_no_tool.png",
+      "file": "art/sprites/patch_kitchen_no_pot_4.png",
       "alpha": true
     },
     {
       "id": 248,
-      "file": "art/sprites/door_hall_bath_closed_0.png",
+      "file": "art/sprites/patch_kitchen_no_pot_wall_4.png",
       "alpha": true
     },
     {
       "id": 249,
+      "file": "art/sprites/patch_bedroom_no_toys.png",
+      "alpha": false
+    },
+    {
+      "id": 250,
+      "file": "art/sprites/patch_living_no_tool.png",
+      "alpha": true
+    },
+    {
+      "id": 251,
+      "file": "art/sprites/door_hall_bath_closed_0.png",
+      "alpha": true
+    },
+    {
+      "id": 252,
       "file": "art/sprites/door_hall_bath_closed_1.png",
       "alpha": true
     },
     {
-      "id": 250,
+      "id": 253,
       "file": "art/sprites/door_hall_kitchen_closed_0.png",
       "alpha": false
     },
     {
-      "id": 251,
+      "id": 254,
       "file": "art/sprites/door_hall_kitchen_closed_1.png",
       "alpha": false
     },
     {
-      "id": 252,
+      "id": 255,
       "file": "art/sprites/door_hall_eliott_open_0.png",
       "alpha": false
     },
     {
-      "id": 253,
+      "id": 256,
       "file": "art/sprites/door_hall_eliott_open_1.png",
       "alpha": false
     },
     {
-      "id": 254,
+      "id": 257,
       "file": "art/sprites/door_bedroom_hall_open.png",
       "alpha": true
     },
     {
-      "id": 255,
+      "id": 258,
       "file": "art/sprites/door_bath_hall_open.png",
       "alpha": true
     },
     {
-      "id": 256,
+      "id": 259,
       "file": "art/sprites/door_kitchen_terrace_open_0.png",
       "alpha": true
     },
     {
-      "id": 257,
+      "id": 260,
       "file": "art/sprites/door_kitchen_terrace_open_1.png",
       "alpha": true
     },
     {
-      "id": 258,
+      "id": 261,
       "file": "art/sprites/door_kitchen_terrace_open_2.png",
       "alpha": true
     },
     {
-      "id": 259,
+      "id": 262,
       "file": "art/sprites/door_kitchen_terrace_open_3.png",
       "alpha": true
     },
     {
-      "id": 260,
+      "id": 263,
       "file": "art/sprites/door_kitchen_terrace_open_4.png",
       "alpha": true
     },
     {
-      "id": 261,
+      "id": 264,
       "file": "art/sprites/door_kitchen_hall_closed_0.png",
       "alpha": true
     },
     {
-      "id": 262,
+      "id": 265,
       "file": "art/sprites/door_kitchen_hall_closed_1.png",
       "alpha": true
     },
     {
-      "id": 263,
+      "id": 266,
       "file": "art/sprites/door_kitchen_hall_closed_2.png",
       "alpha": true
     },
     {
-      "id": 264,
+      "id": 267,
       "file": "art/sprites/door_kitchen_hall_closed_3.png",
       "alpha": true
     },
     {
-      "id": 265,
+      "id": 268,
       "file": "art/sprites/door_kitchen_hall_closed_4.png",
       "alpha": true
     },
     {
-      "id": 266,
+      "id": 269,
       "file": "art/sprites/door_terrace_sliding_closed_0.png",
       "alpha": true
     },
     {
-      "id": 267,
+      "id": 270,
       "file": "art/sprites/door_terrace_sliding_closed_1.png",
       "alpha": true
     },
     {
-      "id": 268,
+      "id": 271,
       "file": "art/sprites/faucet_water_0.png",
       "alpha": true
     },
     {
-      "id": 269,
+      "id": 272,
       "file": "art/sprites/faucet_water_1.png",
       "alpha": true
     },
     {
-      "id": 270,
+      "id": 273,
       "file": "art/sprites/faucet_water_2.png",
       "alpha": true
     },
     {
-      "id": 271,
+      "id": 274,
       "file": "art/sprites/faucet_water_3.png",
       "alpha": true
     },
     {
-      "id": 272,
+      "id": 275,
       "file": "art/sprites/hallway_clock_0.png",
       "alpha": true
     },
     {
-      "id": 273,
+      "id": 276,
       "file": "art/sprites/hallway_clock_1.png",
       "alpha": true
     },
     {
-      "id": 274,
+      "id": 277,
       "file": "art/sprites/hallway_clock_act1_0.png",
       "alpha": true
     },
     {
-      "id": 275,
+      "id": 278,
       "file": "art/sprites/hallway_clock_act1_1.png",
       "alpha": true
     },
     {
-      "id": 276,
+      "id": 279,
       "file": "art/sprites/hallway_clock_act2_0.png",
       "alpha": true
     },
     {
-      "id": 277,
+      "id": 280,
       "file": "art/sprites/hallway_clock_act2_1.png",
       "alpha": true
     },
     {
-      "id": 278,
+      "id": 281,
       "file": "art/sprites/hallway_clock_act2n_0.png",
       "alpha": true
     },
     {
-      "id": 279,
+      "id": 282,
       "file": "art/sprites/hallway_clock_act2n_1.png",
       "alpha": true
     },
     {
-      "id": 280,
+      "id": 283,
       "file": "art/sprites/hallway_clock_act4_0.png",
       "alpha": true
     },
     {
-      "id": 281,
+      "id": 284,
       "file": "art/sprites/hallway_clock_act4_1.png",
       "alpha": true
     },
     {
-      "id": 282,
+      "id": 285,
       "file": "art/sprites/tv_static_0.png",
       "alpha": true
     },
     {
-      "id": 283,
+      "id": 286,
       "file": "art/sprites/tv_static_1.png",
       "alpha": true
     },
     {
-      "id": 284,
+      "id": 287,
       "file": "art/sprites/tv_static_2.png",
       "alpha": true
     },
     {
-      "id": 285,
+      "id": 288,
       "file": "art/sprites/tv_static_3.png",
       "alpha": true
     },
     {
-      "id": 286,
+      "id": 289,
       "file": "art/sprites/tv_plats_0.png",
       "alpha": true
     },
     {
-      "id": 287,
+      "id": 290,
       "file": "art/sprites/tv_plats_1.png",
       "alpha": true
     },
     {
-      "id": 288,
+      "id": 291,
       "file": "art/sprites/tv_plats_2.png",
       "alpha": true
     },
     {
-      "id": 289,
+      "id": 292,
       "file": "art/sprites/tv_plats_3.png",
       "alpha": true
     },
     {
-      "id": 290,
+      "id": 293,
       "file": "art/sprites/tv_pixies_0.png",
       "alpha": true
     },
     {
-      "id": 291,
+      "id": 294,
       "file": "art/sprites/tv_pixies_1.png",
       "alpha": true
     },
     {
-      "id": 292,
+      "id": 295,
       "file": "art/sprites/tv_pixies_2.png",
       "alpha": true
     },
     {
-      "id": 293,
+      "id": 296,
       "file": "art/sprites/tv_pixies_3.png",
       "alpha": true
     },
     {
-      "id": 294,
+      "id": 297,
       "file": "art/sprites/tv_vegeta_0.png",
       "alpha": true
     },
     {
-      "id": 295,
+      "id": 298,
       "file": "art/sprites/tv_vegeta_1.png",
       "alpha": true
     },
     {
-      "id": 296,
+      "id": 299,
       "file": "art/sprites/tv_vegeta_2.png",
       "alpha": true
     },
     {
-      "id": 297,
+      "id": 300,
       "file": "art/sprites/tv_vegeta_3.png",
       "alpha": true
     },
     {
-      "id": 298,
+      "id": 301,
       "file": "art/sprites/tv_hal_0.png",
       "alpha": true
     },
     {
-      "id": 299,
+      "id": 302,
       "file": "art/sprites/tv_hal_1.png",
       "alpha": true
     },
     {
-      "id": 300,
+      "id": 303,
       "file": "art/sprites/tv_hal_2.png",
       "alpha": true
     },
     {
-      "id": 301,
+      "id": 304,
       "file": "art/sprites/tv_hal_3.png",
       "alpha": true
     },
     {
-      "id": 302,
+      "id": 305,
       "file": "art/sprites/patch_living_frame_straight.png",
       "alpha": true
     },
     {
-      "id": 303,
+      "id": 306,
       "file": "art/items/item_wrapped_airfryer_towel.png",
       "alpha": true
     },
     {
-      "id": 304,
+      "id": 307,
       "file": "art/items/item_wet_towel.png",
       "alpha": true
     },
     {
-      "id": 305,
+      "id": 308,
       "file": "art/sprites/vAdriaIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 306,
+      "id": 309,
       "file": "art/sprites/vAdriaIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 307,
+      "id": 310,
       "file": "art/sprites/vAdriaIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 308,
+      "id": 311,
       "file": "art/sprites/vAdriaIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 309,
+      "id": 312,
       "file": "art/sprites/vAdriaIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 310,
+      "id": 313,
       "file": "art/sprites/vAdriaIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 311,
+      "id": 314,
       "file": "art/sprites/vAdriaIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 312,
+      "id": 315,
       "file": "art/sprites/vAdriaIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 313,
+      "id": 316,
       "file": "art/sprites/vAdriaIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 314,
+      "id": 317,
       "file": "art/sprites/vAdriaIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 315,
+      "id": 318,
       "file": "art/sprites/vAdriaIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 316,
+      "id": 319,
       "file": "art/sprites/vAdriaIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 317,
+      "id": 320,
       "file": "art/sprites/vAdriaIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 318,
+      "id": 321,
       "file": "art/sprites/vAdriaIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 319,
+      "id": 322,
       "file": "art/sprites/vAdriaIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 320,
+      "id": 323,
       "file": "art/sprites/vAdriaIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 321,
+      "id": 324,
       "file": "art/sprites/vAdriaSingedIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 322,
+      "id": 325,
       "file": "art/sprites/vAdriaSingedIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 323,
+      "id": 326,
       "file": "art/sprites/vAdriaSingedIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 324,
+      "id": 327,
       "file": "art/sprites/vAdriaSingedIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 325,
+      "id": 328,
       "file": "art/sprites/vAdriaSingedIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 326,
+      "id": 329,
       "file": "art/sprites/vAdriaSingedIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 327,
+      "id": 330,
       "file": "art/sprites/vAdriaSingedIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 328,
+      "id": 331,
       "file": "art/sprites/vAdriaSingedIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 329,
+      "id": 332,
       "file": "art/sprites/vAdriaSingedIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 330,
+      "id": 333,
       "file": "art/sprites/vAdriaSingedIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 331,
+      "id": 334,
       "file": "art/sprites/vAdriaSingedIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 332,
+      "id": 335,
       "file": "art/sprites/vAdriaSingedIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 333,
+      "id": 336,
       "file": "art/sprites/vAdriaSingedIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 334,
+      "id": 337,
       "file": "art/sprites/vAdriaSingedIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 335,
+      "id": 338,
       "file": "art/sprites/vAdriaSingedIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 336,
+      "id": 339,
       "file": "art/sprites/vAdriaSingedIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 337,
+      "id": 340,
       "file": "art/sprites/vAdriaSweatIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 338,
+      "id": 341,
       "file": "art/sprites/vAdriaSweatIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 339,
+      "id": 342,
       "file": "art/sprites/vAdriaSweatIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 340,
+      "id": 343,
       "file": "art/sprites/vAdriaSweatIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 341,
+      "id": 344,
       "file": "art/sprites/vAdriaSweatIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 342,
+      "id": 345,
       "file": "art/sprites/vAdriaSweatIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 343,
+      "id": 346,
       "file": "art/sprites/vAdriaSweatIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 344,
+      "id": 347,
       "file": "art/sprites/vAdriaSweatIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 345,
+      "id": 348,
       "file": "art/sprites/vAdriaSweatIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 346,
+      "id": 349,
       "file": "art/sprites/vAdriaSweatIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 347,
+      "id": 350,
       "file": "art/sprites/vAdriaSweatIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 348,
+      "id": 351,
       "file": "art/sprites/vAdriaSweatIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 349,
+      "id": 352,
       "file": "art/sprites/vAdriaSweatIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 350,
+      "id": 353,
       "file": "art/sprites/vAdriaSweatIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 351,
+      "id": 354,
       "file": "art/sprites/vAdriaSweatIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 352,
+      "id": 355,
       "file": "art/sprites/vAdriaSweatIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 353,
+      "id": 356,
       "file": "art/sprites/vEliottIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 354,
+      "id": 357,
       "file": "art/sprites/vEliottIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 355,
+      "id": 358,
       "file": "art/sprites/vEliottIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 356,
+      "id": 359,
       "file": "art/sprites/vEliottIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 357,
+      "id": 360,
       "file": "art/sprites/vEliottIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 358,
+      "id": 361,
       "file": "art/sprites/vEliottIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 359,
+      "id": 362,
       "file": "art/sprites/vEliottIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 360,
+      "id": 363,
       "file": "art/sprites/vEliottIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 361,
+      "id": 364,
       "file": "art/sprites/vEliottIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 362,
+      "id": 365,
       "file": "art/sprites/vEliottIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 363,
+      "id": 366,
       "file": "art/sprites/vEliottIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 364,
+      "id": 367,
       "file": "art/sprites/vEliottIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 365,
+      "id": 368,
       "file": "art/sprites/vEliottIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 366,
+      "id": 369,
       "file": "art/sprites/vEliottIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 367,
+      "id": 370,
       "file": "art/sprites/vEliottIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 368,
+      "id": 371,
       "file": "art/sprites/vEliottIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 369,
+      "id": 372,
       "file": "art/sprites/vEliottMicWalk_down_0.png",
       "alpha": true
     },
     {
-      "id": 370,
+      "id": 373,
       "file": "art/sprites/vEliottMicWalk_down_1.png",
       "alpha": true
     },
     {
-      "id": 371,
+      "id": 374,
       "file": "art/sprites/vEliottMicWalk_down_2.png",
       "alpha": true
     },
     {
-      "id": 372,
+      "id": 375,
       "file": "art/sprites/vEliottMicWalk_down_3.png",
       "alpha": true
     },
     {
-      "id": 373,
+      "id": 376,
       "file": "art/sprites/vEliottMicWalk_left_0.png",
       "alpha": true
     },
     {
-      "id": 374,
+      "id": 377,
       "file": "art/sprites/vEliottMicWalk_left_1.png",
       "alpha": true
     },
     {
-      "id": 375,
+      "id": 378,
       "file": "art/sprites/vEliottMicWalk_left_2.png",
       "alpha": true
     },
     {
-      "id": 376,
+      "id": 379,
       "file": "art/sprites/vEliottMicWalk_left_3.png",
       "alpha": true
     },
     {
-      "id": 377,
+      "id": 380,
       "file": "art/sprites/vEliottMicWalk_right_0.png",
       "alpha": true
     },
     {
-      "id": 378,
+      "id": 381,
       "file": "art/sprites/vEliottMicWalk_right_1.png",
       "alpha": true
     },
     {
-      "id": 379,
+      "id": 382,
       "file": "art/sprites/vEliottMicWalk_right_2.png",
       "alpha": true
     },
     {
-      "id": 380,
+      "id": 383,
       "file": "art/sprites/vEliottMicWalk_right_3.png",
       "alpha": true
     },
     {
-      "id": 381,
+      "id": 384,
       "file": "art/sprites/vEliottMicWalk_up_0.png",
       "alpha": true
     },
     {
-      "id": 382,
+      "id": 385,
       "file": "art/sprites/vEliottMicWalk_up_1.png",
       "alpha": true
     },
     {
-      "id": 383,
+      "id": 386,
       "file": "art/sprites/vEliottMicWalk_up_2.png",
       "alpha": true
     },
     {
-      "id": 384,
+      "id": 387,
       "file": "art/sprites/vEliottMicWalk_up_3.png",
       "alpha": true
     },
     {
-      "id": 385,
+      "id": 388,
       "file": "art/sprites/fx_electric_sparks_0.png",
       "alpha": true
     },
     {
-      "id": 386,
+      "id": 389,
       "file": "art/sprites/fx_electric_sparks_1.png",
       "alpha": true
     },
     {
-      "id": 387,
+      "id": 390,
       "file": "art/sprites/fx_electric_sparks_2.png",
       "alpha": true
     },
     {
-      "id": 388,
+      "id": 391,
       "file": "art/sprites/fx_electric_sparks_3.png",
       "alpha": true
     },
     {
-      "id": 389,
+      "id": 392,
       "file": "art/sprites/fx_terrace_stars_0.png",
       "alpha": true
     },
     {
-      "id": 390,
+      "id": 393,
       "file": "art/sprites/fx_terrace_stars_1.png",
       "alpha": true
     },
     {
-      "id": 391,
+      "id": 394,
       "file": "art/sprites/fx_terrace_stars_2.png",
       "alpha": true
     },
     {
-      "id": 392,
+      "id": 395,
       "file": "art/sprites/fx_terrace_stars_3.png",
       "alpha": true
     },
     {
-      "id": 393,
+      "id": 396,
       "file": "art/sprites/fx_terrace_birds_0.png",
       "alpha": true
     },
     {
-      "id": 394,
+      "id": 397,
       "file": "art/sprites/fx_terrace_birds_1.png",
       "alpha": true
     },
     {
-      "id": 395,
+      "id": 398,
       "file": "art/sprites/fx_terrace_birds_2.png",
       "alpha": true
     },
     {
-      "id": 396,
+      "id": 399,
       "file": "art/sprites/fx_terrace_birds_3.png",
       "alpha": true
     },
     {
-      "id": 397,
+      "id": 400,
       "file": "art/sprites/fx_heat_vignette.png",
       "alpha": true
     },
     {
-      "id": 398,
+      "id": 401,
       "file": "art/sprites/vEliottMicIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 399,
+      "id": 402,
       "file": "art/sprites/vEliottMicIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 400,
+      "id": 403,
       "file": "art/sprites/vEliottMicIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 401,
+      "id": 404,
       "file": "art/sprites/vEliottMicIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 402,
+      "id": 405,
       "file": "art/sprites/vEliottMicIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 403,
+      "id": 406,
       "file": "art/sprites/vEliottMicIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 404,
+      "id": 407,
       "file": "art/sprites/vEliottMicIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 405,
+      "id": 408,
       "file": "art/sprites/vEliottMicIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 406,
+      "id": 409,
       "file": "art/sprites/vEliottMicIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 407,
+      "id": 410,
       "file": "art/sprites/vEliottMicIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 408,
+      "id": 411,
       "file": "art/sprites/vEliottMicIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 409,
+      "id": 412,
       "file": "art/sprites/vEliottMicIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 410,
+      "id": 413,
       "file": "art/sprites/vEliottMicIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 411,
+      "id": 414,
       "file": "art/sprites/vEliottMicIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 412,
+      "id": 415,
       "file": "art/sprites/vEliottMicIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 413,
+      "id": 416,
       "file": "art/sprites/vEliottMicIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 414,
+      "id": 417,
       "file": "art/sprites/vEliottBandagedIdle_down_0.png",
       "alpha": true
     },
     {
-      "id": 415,
+      "id": 418,
       "file": "art/sprites/vEliottBandagedIdle_down_1.png",
       "alpha": true
     },
     {
-      "id": 416,
+      "id": 419,
       "file": "art/sprites/vEliottBandagedIdle_down_2.png",
       "alpha": true
     },
     {
-      "id": 417,
+      "id": 420,
       "file": "art/sprites/vEliottBandagedIdle_down_3.png",
       "alpha": true
     },
     {
-      "id": 418,
+      "id": 421,
       "file": "art/sprites/vEliottBandagedIdle_left_0.png",
       "alpha": true
     },
     {
-      "id": 419,
+      "id": 422,
       "file": "art/sprites/vEliottBandagedIdle_left_1.png",
       "alpha": true
     },
     {
-      "id": 420,
+      "id": 423,
       "file": "art/sprites/vEliottBandagedIdle_left_2.png",
       "alpha": true
     },
     {
-      "id": 421,
+      "id": 424,
       "file": "art/sprites/vEliottBandagedIdle_left_3.png",
       "alpha": true
     },
     {
-      "id": 422,
+      "id": 425,
       "file": "art/sprites/vEliottBandagedIdle_right_0.png",
       "alpha": true
     },
     {
-      "id": 423,
+      "id": 426,
       "file": "art/sprites/vEliottBandagedIdle_right_1.png",
       "alpha": true
     },
     {
-      "id": 424,
+      "id": 427,
       "file": "art/sprites/vEliottBandagedIdle_right_2.png",
       "alpha": true
     },
     {
-      "id": 425,
+      "id": 428,
       "file": "art/sprites/vEliottBandagedIdle_right_3.png",
       "alpha": true
     },
     {
-      "id": 426,
+      "id": 429,
       "file": "art/sprites/vEliottBandagedIdle_up_0.png",
       "alpha": true
     },
     {
-      "id": 427,
+      "id": 430,
       "file": "art/sprites/vEliottBandagedIdle_up_1.png",
       "alpha": true
     },
     {
-      "id": 428,
+      "id": 431,
       "file": "art/sprites/vEliottBandagedIdle_up_2.png",
       "alpha": true
     },
     {
-      "id": 429,
+      "id": 432,
       "file": "art/sprites/vEliottBandagedIdle_up_3.png",
       "alpha": true
     },
     {
-      "id": 430,
+      "id": 433,
       "file": "art/sprites/fx_tv_glow_blue.png",
       "alpha": true
     },
     {
-      "id": 431,
+      "id": 434,
       "file": "art/sprites/fx_tv_glow_red.png",
       "alpha": true
     },
     {
-      "id": 432,
+      "id": 435,
       "file": "art/ui/wallapop_bg.png",
       "alpha": false
     },
     {
-      "id": 433,
+      "id": 436,
       "file": "art/ui/walla_btn_send_idle.png",
       "alpha": false
     },
     {
-      "id": 434,
+      "id": 437,
       "file": "art/ui/walla_btn_send_hover.png",
       "alpha": false
     },
     {
-      "id": 435,
+      "id": 438,
       "file": "art/ui/walla_btn_close_idle.png",
       "alpha": false
     },
     {
-      "id": 436,
+      "id": 439,
       "file": "art/ui/walla_btn_close_hover.png",
       "alpha": false
     },
     {
-      "id": 437,
+      "id": 440,
       "file": "art/sprites/adria_action_0_0.png",
       "alpha": true
     },
     {
-      "id": 438,
+      "id": 441,
       "file": "art/sprites/adria_action_0_1.png",
       "alpha": true
     },
     {
-      "id": 439,
+      "id": 442,
       "file": "art/sprites/adria_action_0_2.png",
       "alpha": true
     },
     {
-      "id": 440,
+      "id": 443,
       "file": "art/sprites/adria_action_0_3.png",
       "alpha": true
     },
     {
-      "id": 441,
+      "id": 444,
       "file": "art/sprites/adria_action_1_0.png",
       "alpha": true
     },
     {
-      "id": 442,
+      "id": 445,
       "file": "art/sprites/adria_action_1_1.png",
       "alpha": true
     },
     {
-      "id": 443,
+      "id": 446,
       "file": "art/sprites/adria_action_1_2.png",
       "alpha": true
     },
     {
-      "id": 444,
+      "id": 447,
       "file": "art/sprites/adria_action_1_3.png",
       "alpha": true
     },
     {
-      "id": 445,
+      "id": 448,
       "file": "art/sprites/adria_action_2_0.png",
       "alpha": true
     },
     {
-      "id": 446,
+      "id": 449,
       "file": "art/sprites/adria_action_2_1.png",
       "alpha": true
     },
     {
-      "id": 447,
+      "id": 450,
       "file": "art/sprites/adria_action_2_2.png",
       "alpha": true
     },
     {
-      "id": 448,
+      "id": 451,
       "file": "art/sprites/adria_action_2_3.png",
       "alpha": true
     },
     {
-      "id": 449,
+      "id": 452,
       "file": "art/sprites/eliott_action_0_0.png",
       "alpha": true
     },
     {
-      "id": 450,
+      "id": 453,
       "file": "art/sprites/eliott_action_0_1.png",
       "alpha": true
     },
     {
-      "id": 451,
+      "id": 454,
       "file": "art/sprites/eliott_action_0_2.png",
       "alpha": true
     },
     {
-      "id": 452,
+      "id": 455,
       "file": "art/sprites/eliott_action_0_3.png",
       "alpha": true
     },
     {
-      "id": 453,
+      "id": 456,
       "file": "art/sprites/fx_menu_airfryer_0.png",
       "alpha": true
     },
     {
-      "id": 454,
+      "id": 457,
       "file": "art/sprites/fx_menu_airfryer_1.png",
       "alpha": true
     },
     {
-      "id": 455,
+      "id": 458,
       "file": "art/sprites/fx_menu_airfryer_2.png",
       "alpha": true
     },
     {
-      "id": 456,
+      "id": 459,
       "file": "art/sprites/fx_menu_airfryer_3.png",
       "alpha": true
     },
     {
-      "id": 457,
+      "id": 460,
       "file": "art/sprites/fx_kitchen_curtain_0.png",
       "alpha": true
     },
     {
-      "id": 458,
+      "id": 461,
       "file": "art/sprites/fx_kitchen_curtain_1.png",
       "alpha": true
     },
     {
-      "id": 459,
+      "id": 462,
       "file": "art/sprites/fx_kitchen_curtain_2.png",
       "alpha": true
     },
     {
-      "id": 460,
+      "id": 463,
       "file": "art/sprites/fx_kitchen_curtain_3.png",
       "alpha": true
     },
     {
-      "id": 461,
+      "id": 464,
       "file": "art/sprites/fx_shelf_mugs_0.png",
       "alpha": true
     },
     {
-      "id": 462,
+      "id": 465,
       "file": "art/sprites/fx_shelf_mugs_1.png",
       "alpha": true
     },
     {
-      "id": 463,
+      "id": 466,
       "file": "art/sprites/fx_shelf_mugs_2.png",
       "alpha": true
     },
     {
-      "id": 464,
+      "id": 467,
       "file": "art/sprites/fx_shelf_mugs_3.png",
       "alpha": true
     },
     {
-      "id": 465,
+      "id": 468,
       "file": "art/ui/thumb_empty.png",
       "alpha": false
     },
     {
-      "id": 466,
+      "id": 469,
       "file": "art/ui/fx_scanlines.png",
       "alpha": true
     },
     {
-      "id": 467,
+      "id": 470,
       "file": "art/ui/talk_menu_bg.png",
       "alpha": false
     },
     {
-      "id": 468,
+      "id": 471,
       "file": "art/ui/talk_btn_idle.png",
       "alpha": false
     },
     {
-      "id": 469,
+      "id": 472,
       "file": "art/ui/talk_btn_hover.png",
       "alpha": false
+    },
+    {
+      "id": 473,
+      "file": "art/sprites/fx_airfryer_heat_0.png",
+      "alpha": true
+    },
+    {
+      "id": 474,
+      "file": "art/sprites/fx_airfryer_heat_1.png",
+      "alpha": true
+    },
+    {
+      "id": 475,
+      "file": "art/sprites/fx_airfryer_heat_2.png",
+      "alpha": true
+    },
+    {
+      "id": 476,
+      "file": "art/sprites/fx_airfryer_heat_3.png",
+      "alpha": true
+    },
+    {
+      "id": 477,
+      "file": "art/sprites/fx_microwave_led_0.png",
+      "alpha": true
+    },
+    {
+      "id": 478,
+      "file": "art/sprites/fx_microwave_led_1.png",
+      "alpha": true
+    },
+    {
+      "id": 479,
+      "file": "art/sprites/fx_hallway_led_g_0.png",
+      "alpha": true
+    },
+    {
+      "id": 480,
+      "file": "art/sprites/fx_hallway_led_r_0.png",
+      "alpha": true
+    },
+    {
+      "id": 481,
+      "file": "art/sprites/fx_hallway_led_g_1.png",
+      "alpha": true
+    },
+    {
+      "id": 482,
+      "file": "art/sprites/fx_hallway_led_r_1.png",
+      "alpha": true
+    },
+    {
+      "id": 483,
+      "file": "art/sprites/fx_hallway_bleed_0.png",
+      "alpha": true
+    },
+    {
+      "id": 484,
+      "file": "art/sprites/fx_hallway_bleed_1.png",
+      "alpha": true
+    },
+    {
+      "id": 485,
+      "file": "art/sprites/fx_hallway_bleed_2.png",
+      "alpha": true
+    },
+    {
+      "id": 486,
+      "file": "art/sprites/fx_hallway_bleed_3.png",
+      "alpha": true
+    },
+    {
+      "id": 487,
+      "file": "art/sprites/fx_bedroom_motes_0.png",
+      "alpha": true
+    },
+    {
+      "id": 488,
+      "file": "art/sprites/fx_bedroom_motes_1.png",
+      "alpha": true
+    },
+    {
+      "id": 489,
+      "file": "art/sprites/fx_bedroom_motes_2.png",
+      "alpha": true
+    },
+    {
+      "id": 490,
+      "file": "art/sprites/fx_bedroom_motes_3.png",
+      "alpha": true
+    },
+    {
+      "id": 491,
+      "file": "art/sprites/fx_vcr_led_0.png",
+      "alpha": true
+    },
+    {
+      "id": 492,
+      "file": "art/sprites/fx_vcr_led_1.png",
+      "alpha": true
+    },
+    {
+      "id": 493,
+      "file": "art/sprites/fx_bath_drip_0.png",
+      "alpha": true
+    },
+    {
+      "id": 494,
+      "file": "art/sprites/fx_bath_drip_1.png",
+      "alpha": true
+    },
+    {
+      "id": 495,
+      "file": "art/sprites/fx_bath_drip_2.png",
+      "alpha": true
+    },
+    {
+      "id": 496,
+      "file": "art/sprites/fx_bath_drip_3.png",
+      "alpha": true
+    },
+    {
+      "id": 497,
+      "file": "art/sprites/fx_bath_drip_4.png",
+      "alpha": true
+    },
+    {
+      "id": 498,
+      "file": "art/sprites/fx_bath_drip_5.png",
+      "alpha": true
+    },
+    {
+      "id": 499,
+      "file": "art/sprites/fx_kitchen_sink_cloth_0.png",
+      "alpha": true
+    },
+    {
+      "id": 500,
+      "file": "art/sprites/fx_kitchen_sink_cloth_1.png",
+      "alpha": true
+    },
+    {
+      "id": 501,
+      "file": "art/sprites/fx_kitchen_sink_cloth_2.png",
+      "alpha": true
+    },
+    {
+      "id": 502,
+      "file": "art/sprites/fx_kitchen_sink_cloth_3.png",
+      "alpha": true
+    },
+    {
+      "id": 503,
+      "file": "art/sprites/fx_kitchen_sink_cloth_4.png",
+      "alpha": true
+    },
+    {
+      "id": 504,
+      "file": "art/sprites/fx_kitchen_sink_cloth_5.png",
+      "alpha": true
+    },
+    {
+      "id": 505,
+      "file": "art/sprites/fx_kitchen_sink_towel_0.png",
+      "alpha": true
+    },
+    {
+      "id": 506,
+      "file": "art/sprites/fx_kitchen_sink_towel_1.png",
+      "alpha": true
+    },
+    {
+      "id": 507,
+      "file": "art/sprites/fx_kitchen_sink_towel_2.png",
+      "alpha": true
+    },
+    {
+      "id": 508,
+      "file": "art/sprites/fx_kitchen_sink_towel_3.png",
+      "alpha": true
+    },
+    {
+      "id": 509,
+      "file": "art/sprites/fx_kitchen_sink_towel_4.png",
+      "alpha": true
+    },
+    {
+      "id": 510,
+      "file": "art/sprites/fx_kitchen_sink_towel_5.png",
+      "alpha": true
+    },
+    {
+      "id": 511,
+      "file": "art/sprites/fx_kitchen_sink_pot_0.png",
+      "alpha": true
+    },
+    {
+      "id": 512,
+      "file": "art/sprites/fx_kitchen_sink_pot_1.png",
+      "alpha": true
+    },
+    {
+      "id": 513,
+      "file": "art/sprites/fx_kitchen_sink_pot_2.png",
+      "alpha": true
+    },
+    {
+      "id": 514,
+      "file": "art/sprites/fx_kitchen_sink_pot_3.png",
+      "alpha": true
+    },
+    {
+      "id": 515,
+      "file": "art/sprites/fx_kitchen_sink_pot_4.png",
+      "alpha": true
+    },
+    {
+      "id": 516,
+      "file": "art/sprites/fx_kitchen_sink_pot_5.png",
+      "alpha": true
+    },
+    {
+      "id": 517,
+      "file": "art/sprites/fx_bath_sink_cloth_0.png",
+      "alpha": true
+    },
+    {
+      "id": 518,
+      "file": "art/sprites/fx_bath_sink_cloth_1.png",
+      "alpha": true
+    },
+    {
+      "id": 519,
+      "file": "art/sprites/fx_bath_sink_cloth_2.png",
+      "alpha": true
+    },
+    {
+      "id": 520,
+      "file": "art/sprites/fx_bath_sink_cloth_3.png",
+      "alpha": true
+    },
+    {
+      "id": 521,
+      "file": "art/sprites/fx_bath_sink_cloth_4.png",
+      "alpha": true
+    },
+    {
+      "id": 522,
+      "file": "art/sprites/fx_bath_sink_cloth_5.png",
+      "alpha": true
+    },
+    {
+      "id": 523,
+      "file": "art/sprites/fx_bath_sink_towel_0.png",
+      "alpha": true
+    },
+    {
+      "id": 524,
+      "file": "art/sprites/fx_bath_sink_towel_1.png",
+      "alpha": true
+    },
+    {
+      "id": 525,
+      "file": "art/sprites/fx_bath_sink_towel_2.png",
+      "alpha": true
+    },
+    {
+      "id": 526,
+      "file": "art/sprites/fx_bath_sink_towel_3.png",
+      "alpha": true
+    },
+    {
+      "id": 527,
+      "file": "art/sprites/fx_bath_sink_towel_4.png",
+      "alpha": true
+    },
+    {
+      "id": 528,
+      "file": "art/sprites/fx_bath_sink_towel_5.png",
+      "alpha": true
+    },
+    {
+      "id": 529,
+      "file": "art/sprites/fx_bath_sink_pot_0.png",
+      "alpha": true
+    },
+    {
+      "id": 530,
+      "file": "art/sprites/fx_bath_sink_pot_1.png",
+      "alpha": true
+    },
+    {
+      "id": 531,
+      "file": "art/sprites/fx_bath_sink_pot_2.png",
+      "alpha": true
+    },
+    {
+      "id": 532,
+      "file": "art/sprites/fx_bath_sink_pot_3.png",
+      "alpha": true
+    },
+    {
+      "id": 533,
+      "file": "art/sprites/fx_bath_sink_pot_4.png",
+      "alpha": true
+    },
+    {
+      "id": 534,
+      "file": "art/sprites/fx_bath_sink_pot_5.png",
+      "alpha": true
+    },
+    {
+      "id": 535,
+      "file": "art/sprites/prop_living_screwdriver.png",
+      "alpha": true
+    },
+    {
+      "id": 536,
+      "file": "art/sprites/prop_wall_outlet_1.png",
+      "alpha": true
+    },
+    {
+      "id": 537,
+      "file": "art/sprites/prop_wall_outlet_2.png",
+      "alpha": true
+    },
+    {
+      "id": 538,
+      "file": "art/sprites/prop_wall_outlet_3.png",
+      "alpha": true
+    },
+    {
+      "id": 539,
+      "file": "art/sprites/prop_wall_outlet_4.png",
+      "alpha": true
     }
   ],
   "views": [
@@ -2567,7 +2917,10 @@
       "name": "vEliottTrapped",
       "loops": [
         [
-          158
+          158,
+          159,
+          160,
+          161
         ]
       ]
     },
@@ -2575,34 +2928,34 @@
       "name": "vAirfryer",
       "loops": [
         [
-          160
-        ],
-        [
-          161,
-          162,
           163
         ],
         [
           164,
-          165
+          165,
+          166
         ],
         [
-          166,
-          167
+          167,
+          168
         ],
         [
-          168,
-          169
+          169,
+          170
         ],
         [
-          170,
-          171
+          171,
+          172
         ],
         [
-          172,
           173,
-          174,
-          175
+          174
+        ],
+        [
+          175,
+          176,
+          177,
+          178
         ]
       ]
     },
@@ -2610,8 +2963,8 @@
       "name": "vCockroach",
       "loops": [
         [
-          188,
-          189
+          191,
+          192
         ]
       ]
     },
@@ -2619,9 +2972,6 @@
       "name": "vTitleMelt",
       "loops": [
         [
-          194,
-          195,
-          196,
           197,
           198,
           199,
@@ -2630,7 +2980,10 @@
           202,
           203,
           204,
-          205
+          205,
+          206,
+          207,
+          208
         ]
       ]
     },
@@ -2638,14 +2991,14 @@
       "name": "vFlyingManual",
       "loops": [
         [
-          209,
-          210,
-          211,
           212,
           213,
           214,
           215,
-          216
+          216,
+          217,
+          218,
+          219
         ]
       ]
     },
@@ -2653,12 +3006,12 @@
       "name": "vVortexPage",
       "loops": [
         [
-          217,
-          218,
-          219,
           220,
           221,
-          222
+          222,
+          223,
+          224,
+          225
         ]
       ]
     },
@@ -2666,12 +3019,12 @@
       "name": "vConvectionVortex",
       "loops": [
         [
-          223,
-          224,
-          225,
           226,
           227,
-          228
+          228,
+          229,
+          230,
+          231
         ]
       ]
     },
@@ -2679,10 +3032,10 @@
       "name": "vFaucetWater",
       "loops": [
         [
-          268,
-          269,
-          270,
-          271
+          271,
+          272,
+          273,
+          274
         ]
       ]
     },
@@ -2690,24 +3043,24 @@
       "name": "vHallwayClock",
       "loops": [
         [
-          272,
-          273
+          275,
+          276
         ],
         [
-          274,
-          275
+          277,
+          278
         ],
         [
-          276,
-          277
+          279,
+          280
         ],
         [
-          278,
-          279
+          281,
+          282
         ],
         [
-          280,
-          281
+          283,
+          284
         ]
       ]
     },
@@ -2715,34 +3068,34 @@
       "name": "vTvStatic",
       "loops": [
         [
-          282,
-          283,
-          284,
-          285
-        ],
-        [
+          285,
           286,
           287,
-          288,
-          289
+          288
         ],
         [
+          289,
           290,
           291,
-          292,
-          293
+          292
         ],
         [
+          293,
           294,
           295,
-          296,
-          297
+          296
         ],
         [
+          297,
           298,
           299,
-          300,
-          301
+          300
+        ],
+        [
+          301,
+          302,
+          303,
+          304
         ]
       ]
     },
@@ -2750,28 +3103,28 @@
       "name": "vAdriaIdle",
       "loops": [
         [
-          305,
-          306,
-          307,
-          308
-        ],
-        [
+          308,
           309,
           310,
-          311,
-          312
+          311
         ],
         [
+          312,
           313,
           314,
-          315,
-          316
+          315
         ],
         [
+          316,
           317,
           318,
-          319,
-          320
+          319
+        ],
+        [
+          320,
+          321,
+          322,
+          323
         ]
       ]
     },
@@ -2779,28 +3132,28 @@
       "name": "vAdriaSingedIdle",
       "loops": [
         [
-          321,
-          322,
-          323,
-          324
-        ],
-        [
+          324,
           325,
           326,
-          327,
-          328
+          327
         ],
         [
+          328,
           329,
           330,
-          331,
-          332
+          331
         ],
         [
+          332,
           333,
           334,
-          335,
-          336
+          335
+        ],
+        [
+          336,
+          337,
+          338,
+          339
         ]
       ]
     },
@@ -2808,28 +3161,28 @@
       "name": "vAdriaSweatIdle",
       "loops": [
         [
-          337,
-          338,
-          339,
-          340
-        ],
-        [
+          340,
           341,
           342,
-          343,
-          344
+          343
         ],
         [
+          344,
           345,
           346,
-          347,
-          348
+          347
         ],
         [
+          348,
           349,
           350,
-          351,
-          352
+          351
+        ],
+        [
+          352,
+          353,
+          354,
+          355
         ]
       ]
     },
@@ -2837,28 +3190,28 @@
       "name": "vEliottIdle",
       "loops": [
         [
-          353,
-          354,
-          355,
-          356
-        ],
-        [
+          356,
           357,
           358,
-          359,
-          360
+          359
         ],
         [
+          360,
           361,
           362,
-          363,
-          364
+          363
         ],
         [
+          364,
           365,
           366,
-          367,
-          368
+          367
+        ],
+        [
+          368,
+          369,
+          370,
+          371
         ]
       ]
     },
@@ -2866,28 +3219,28 @@
       "name": "vEliottMicWalk",
       "loops": [
         [
-          369,
-          370,
-          371,
-          372
-        ],
-        [
+          372,
           373,
           374,
-          375,
-          376
+          375
         ],
         [
+          376,
           377,
           378,
-          379,
-          380
+          379
         ],
         [
+          380,
           381,
           382,
-          383,
-          384
+          383
+        ],
+        [
+          384,
+          385,
+          386,
+          387
         ]
       ]
     },
@@ -2895,10 +3248,10 @@
       "name": "vElectricSparks",
       "loops": [
         [
-          385,
-          386,
-          387,
-          388
+          388,
+          389,
+          390,
+          391
         ]
       ]
     },
@@ -2906,10 +3259,10 @@
       "name": "vTerraceStars",
       "loops": [
         [
-          389,
-          390,
-          391,
-          392
+          392,
+          393,
+          394,
+          395
         ]
       ]
     },
@@ -2917,10 +3270,10 @@
       "name": "vTerraceBirds",
       "loops": [
         [
-          393,
-          394,
-          395,
-          396
+          396,
+          397,
+          398,
+          399
         ]
       ]
     },
@@ -2928,28 +3281,28 @@
       "name": "vEliottMicIdle",
       "loops": [
         [
-          398,
-          399,
-          400,
-          401
-        ],
-        [
+          401,
           402,
           403,
-          404,
-          405
+          404
         ],
         [
+          405,
           406,
           407,
-          408,
-          409
+          408
         ],
         [
+          409,
           410,
           411,
-          412,
-          413
+          412
+        ],
+        [
+          413,
+          414,
+          415,
+          416
         ]
       ]
     },
@@ -2957,28 +3310,28 @@
       "name": "vEliottBandagedIdle",
       "loops": [
         [
-          414,
-          415,
-          416,
-          417
-        ],
-        [
+          417,
           418,
           419,
-          420,
-          421
+          420
         ],
         [
+          421,
           422,
           423,
-          424,
-          425
+          424
         ],
         [
+          425,
           426,
           427,
-          428,
-          429
+          428
+        ],
+        [
+          429,
+          430,
+          431,
+          432
         ]
       ]
     },
@@ -2986,22 +3339,22 @@
       "name": "vAdriaAction",
       "loops": [
         [
-          437,
-          438,
-          439,
-          440
-        ],
-        [
+          440,
           441,
           442,
-          443,
-          444
+          443
         ],
         [
+          444,
           445,
           446,
-          447,
-          448
+          447
+        ],
+        [
+          448,
+          449,
+          450,
+          451
         ]
       ]
     },
@@ -3009,10 +3362,10 @@
       "name": "vEliottAction",
       "loops": [
         [
-          449,
-          450,
-          451,
-          452
+          452,
+          453,
+          454,
+          455
         ]
       ]
     },
@@ -3020,10 +3373,10 @@
       "name": "vMenuAirfryer",
       "loops": [
         [
-          453,
-          454,
-          455,
-          456
+          456,
+          457,
+          458,
+          459
         ]
       ]
     },
@@ -3031,10 +3384,10 @@
       "name": "vKitchenCurtain",
       "loops": [
         [
-          457,
-          458,
-          459,
-          460
+          460,
+          461,
+          462,
+          463
         ]
       ]
     },
@@ -3042,10 +3395,145 @@
       "name": "vShelfMugs",
       "loops": [
         [
-          461,
-          462,
-          463,
-          464
+          464,
+          465,
+          466,
+          467
+        ]
+      ]
+    },
+    {
+      "name": "vAirfryerHeat",
+      "loops": [
+        [
+          473,
+          474,
+          475,
+          476
+        ]
+      ]
+    },
+    {
+      "name": "vMicrowaveLed",
+      "loops": [
+        [
+          477,
+          478
+        ]
+      ]
+    },
+    {
+      "name": "vHallwayLed",
+      "loops": [
+        [
+          479,
+          481
+        ],
+        [
+          480,
+          482
+        ]
+      ]
+    },
+    {
+      "name": "vHallwayBleed",
+      "loops": [
+        [
+          483,
+          484,
+          485,
+          486
+        ]
+      ]
+    },
+    {
+      "name": "vBedroomMotes",
+      "loops": [
+        [
+          487,
+          488,
+          489,
+          490
+        ]
+      ]
+    },
+    {
+      "name": "vVcrLed",
+      "loops": [
+        [
+          491,
+          492
+        ]
+      ]
+    },
+    {
+      "name": "vBathDrip",
+      "loops": [
+        [
+          493,
+          494,
+          495,
+          496,
+          497,
+          498
+        ]
+      ]
+    },
+    {
+      "name": "vKitchenSinkAction",
+      "loops": [
+        [
+          499,
+          500,
+          501,
+          502,
+          503,
+          504
+        ],
+        [
+          505,
+          506,
+          507,
+          508,
+          509,
+          510
+        ],
+        [
+          511,
+          512,
+          513,
+          514,
+          515,
+          516
+        ]
+      ]
+    },
+    {
+      "name": "vBathSinkAction",
+      "loops": [
+        [
+          517,
+          518,
+          519,
+          520,
+          521,
+          522
+        ],
+        [
+          523,
+          524,
+          525,
+          526,
+          527,
+          528
+        ],
+        [
+          529,
+          530,
+          531,
+          532,
+          533,
+          534
         ]
       ]
     }
@@ -3170,107 +3658,121 @@
     "menuBtnHover": 25,
     "slotBtnIdle": 26,
     "slotBtnHover": 27,
-    "wallapopBg": 432,
-    "wallaBtnSendIdle": 433,
-    "wallaBtnSendHover": 434,
-    "wallaBtnCloseIdle": 435,
-    "wallaBtnCloseHover": 436,
-    "thumbEmpty": 465,
-    "crtScanlines": 466,
-    "talkMenuBg": 467,
-    "talkBtnIdle": 468,
-    "talkBtnHover": 469
+    "wallapopBg": 435,
+    "wallaBtnSendIdle": 436,
+    "wallaBtnSendHover": 437,
+    "wallaBtnCloseIdle": 438,
+    "wallaBtnCloseHover": 439,
+    "thumbEmpty": 468,
+    "crtScanlines": 469,
+    "talkMenuBg": 470,
+    "talkBtnIdle": 471,
+    "talkBtnHover": 472
   },
   "props": {
     "eliottTrapped": 158,
-    "eliottCyborg": 159,
-    "af_off": 160,
-    "af_red_eye": 161,
-    "af_cooking": 164,
-    "af_open_trap": 166,
-    "af_overdrive": 168,
-    "af_destroyed": 170,
-    "af_wink": 172,
-    "cableUnplugged": 176,
-    "cablePlugged": 177,
-    "wallOutlet": 178,
-    "freezerOpen0": 179,
-    "freezerOpen1": 180,
-    "freezerOpen2": 181,
-    "freezerOpen3": 182,
-    "freezerOpen4": 183,
-    "freezerBroth": 184,
-    "freezerPeas": 185,
-    "freezerCroquettes": 186,
-    "scorchMarks": 187,
-    "cockroach": 188,
-    "redHotLatch": 190,
-    "steamCloud": 191,
-    "trashLed": 192,
-    "manualProp": 193,
-    "titleMelt0": 194,
-    "micProp": 206,
-    "sobrassadaProp": 207,
-    "croquettesProp": 208,
-    "flyingManual": 209,
-    "vortexPage0": 217,
-    "convectionVortex0": 223,
-    "patchNoTowel": 229,
-    "slipperProp": 230,
-    "patchNoCloth0": 231,
-    "patchNoCloth1": 232,
-    "patchNoCloth2": 233,
-    "patchNoCloth3": 234,
-    "patchNoCloth4": 235,
-    "patchNoPot0": 236,
-    "patchNoPotWall0": 237,
-    "patchNoPot1": 238,
-    "patchNoPotWall1": 239,
-    "patchNoPot2": 240,
-    "patchNoPotWall2": 241,
-    "patchNoPot3": 242,
-    "patchNoPotWall3": 243,
-    "patchNoPot4": 244,
-    "patchNoPotWall4": 245,
-    "patchNoToys": 246,
-    "patchNoTool": 247,
-    "doorHallBathClosed0": 248,
-    "doorHallBathClosed1": 249,
-    "doorHallKitchenClosed0": 250,
-    "doorHallKitchenClosed1": 251,
-    "doorHallEliottOpen0": 252,
-    "doorHallEliottOpen1": 253,
-    "doorBedroomHallOpen": 254,
-    "doorBathHallOpen": 255,
-    "doorKitchenTerraceOpen0": 256,
-    "doorKitchenTerraceOpen1": 257,
-    "doorKitchenTerraceOpen2": 258,
-    "doorKitchenTerraceOpen3": 259,
-    "doorKitchenTerraceOpen4": 260,
-    "doorKitchenHallClosed0": 261,
-    "doorKitchenHallClosed1": 262,
-    "doorKitchenHallClosed2": 263,
-    "doorKitchenHallClosed3": 264,
-    "doorKitchenHallClosed4": 265,
-    "doorTerraceSlidingClosed0": 266,
-    "doorTerraceSlidingClosed1": 267,
-    "faucetWater0": 268,
-    "hallwayClock0": 272,
-    "tvStatic0": 282,
-    "frameStraight": 302,
+    "eliottCyborg": 162,
+    "af_off": 163,
+    "af_red_eye": 164,
+    "af_cooking": 167,
+    "af_open_trap": 169,
+    "af_overdrive": 171,
+    "af_destroyed": 173,
+    "af_wink": 175,
+    "cableUnplugged": 179,
+    "cablePlugged": 180,
+    "wallOutlet": 181,
+    "freezerOpen0": 182,
+    "freezerOpen1": 183,
+    "freezerOpen2": 184,
+    "freezerOpen3": 185,
+    "freezerOpen4": 186,
+    "freezerBroth": 187,
+    "freezerPeas": 188,
+    "freezerCroquettes": 189,
+    "scorchMarks": 190,
+    "cockroach": 191,
+    "redHotLatch": 193,
+    "steamCloud": 194,
+    "trashLed": 195,
+    "manualProp": 196,
+    "titleMelt0": 197,
+    "micProp": 209,
+    "sobrassadaProp": 210,
+    "croquettesProp": 211,
+    "flyingManual": 212,
+    "vortexPage0": 220,
+    "convectionVortex0": 226,
+    "patchNoTowel": 232,
+    "slipperProp": 233,
+    "patchNoCloth0": 234,
+    "patchNoCloth1": 235,
+    "patchNoCloth2": 236,
+    "patchNoCloth3": 237,
+    "patchNoCloth4": 238,
+    "patchNoPot0": 239,
+    "patchNoPotWall0": 240,
+    "patchNoPot1": 241,
+    "patchNoPotWall1": 242,
+    "patchNoPot2": 243,
+    "patchNoPotWall2": 244,
+    "patchNoPot3": 245,
+    "patchNoPotWall3": 246,
+    "patchNoPot4": 247,
+    "patchNoPotWall4": 248,
+    "patchNoToys": 249,
+    "patchNoTool": 250,
+    "doorHallBathClosed0": 251,
+    "doorHallBathClosed1": 252,
+    "doorHallKitchenClosed0": 253,
+    "doorHallKitchenClosed1": 254,
+    "doorHallEliottOpen0": 255,
+    "doorHallEliottOpen1": 256,
+    "doorBedroomHallOpen": 257,
+    "doorBathHallOpen": 258,
+    "doorKitchenTerraceOpen0": 259,
+    "doorKitchenTerraceOpen1": 260,
+    "doorKitchenTerraceOpen2": 261,
+    "doorKitchenTerraceOpen3": 262,
+    "doorKitchenTerraceOpen4": 263,
+    "doorKitchenHallClosed0": 264,
+    "doorKitchenHallClosed1": 265,
+    "doorKitchenHallClosed2": 266,
+    "doorKitchenHallClosed3": 267,
+    "doorKitchenHallClosed4": 268,
+    "doorTerraceSlidingClosed0": 269,
+    "doorTerraceSlidingClosed1": 270,
+    "faucetWater0": 271,
+    "hallwayClock0": 275,
+    "tvStatic0": 285,
+    "frameStraight": 305,
     "itemWrappedAirfryerCloth": 45,
-    "itemWrappedAirfryerTowel": 303,
+    "itemWrappedAirfryerTowel": 306,
     "itemWetCloth": 31,
-    "itemWetTowel": 304,
-    "electricSparks0": 385,
-    "terraceStars0": 389,
-    "terraceBirds0": 393,
-    "heatVignette": 397,
-    "tvGlowBlue": 430,
-    "tvGlowRed": 431,
-    "menuAirfryer": 453,
-    "kitchenCurtain": 457,
-    "shelfMugs": 461
+    "itemWetTowel": 307,
+    "electricSparks0": 388,
+    "terraceStars0": 392,
+    "terraceBirds0": 396,
+    "heatVignette": 400,
+    "tvGlowBlue": 433,
+    "tvGlowRed": 434,
+    "menuAirfryer": 456,
+    "kitchenCurtain": 460,
+    "shelfMugs": 464,
+    "airfryerHeat": 473,
+    "microwaveLed": 477,
+    "hallwayLed": 479,
+    "hallwayBleed": 483,
+    "bedroomMotes": 487,
+    "vcrLed": 491,
+    "bathDrip": 493,
+    "kitchenSinkAction": 499,
+    "bathSinkAction": 517,
+    "livingScrewdriver": 535,
+    "wallOutlet1": 536,
+    "wallOutlet2": 537,
+    "wallOutlet3": 538,
+    "wallOutlet4": 539
   },
   "rooms": [
     {
@@ -3291,7 +3793,7 @@
           "name": "oMenuAirfryer",
           "x": 22,
           "y": 244,
-          "sprite": 453,
+          "sprite": 456,
           "visible": false,
           "clickable": false
         }
@@ -3314,7 +3816,7 @@
           "name": "oTitleMelt",
           "x": 80,
           "y": 155,
-          "sprite": 194,
+          "sprite": 197,
           "visible": false,
           "clickable": false
         }
@@ -3412,7 +3914,7 @@
           "name": "oAirfryer",
           "x": 166,
           "y": 60,
-          "sprite": 160,
+          "sprite": 163,
           "visible": true,
           "clickable": true
         },
@@ -3420,7 +3922,7 @@
           "name": "oManual",
           "x": 136,
           "y": 59,
-          "sprite": 193,
+          "sprite": 196,
           "visible": true,
           "clickable": true
         },
@@ -3428,7 +3930,7 @@
           "name": "oCable",
           "x": 193,
           "y": 78,
-          "sprite": 176,
+          "sprite": 179,
           "visible": true,
           "clickable": true
         },
@@ -3436,7 +3938,7 @@
           "name": "oCockroach",
           "x": 240,
           "y": 168,
-          "sprite": 188,
+          "sprite": 191,
           "visible": false,
           "clickable": true
         },
@@ -3444,7 +3946,7 @@
           "name": "oScorchMarks",
           "x": 54,
           "y": 152,
-          "sprite": 187,
+          "sprite": 190,
           "visible": false,
           "clickable": false
         },
@@ -3452,7 +3954,7 @@
           "name": "oRedHotLatch",
           "x": 399,
           "y": 63,
-          "sprite": 190,
+          "sprite": 193,
           "visible": false,
           "clickable": false
         },
@@ -3460,7 +3962,7 @@
           "name": "oSteamCloud",
           "x": 134,
           "y": 98,
-          "sprite": 191,
+          "sprite": 194,
           "visible": false,
           "clickable": false
         },
@@ -3468,7 +3970,7 @@
           "name": "oCroquettesPlate",
           "x": 200,
           "y": 58,
-          "sprite": 208,
+          "sprite": 211,
           "visible": false,
           "clickable": true
         },
@@ -3476,7 +3978,7 @@
           "name": "oFlyingManual",
           "x": 240,
           "y": 60,
-          "sprite": 209,
+          "sprite": 212,
           "visible": false,
           "clickable": false
         },
@@ -3484,7 +3986,7 @@
           "name": "oPatchNoCloth",
           "x": 404,
           "y": 186,
-          "sprite": 231,
+          "sprite": 234,
           "visible": false,
           "clickable": false
         },
@@ -3492,7 +3994,7 @@
           "name": "oPatchNoPot",
           "x": 361,
           "y": 97,
-          "sprite": 236,
+          "sprite": 239,
           "visible": false,
           "clickable": false
         },
@@ -3500,7 +4002,7 @@
           "name": "oPatchNoPotWall",
           "x": 361,
           "y": 79,
-          "sprite": 237,
+          "sprite": 240,
           "visible": false,
           "clickable": false
         },
@@ -3508,7 +4010,7 @@
           "name": "oDoorTerraceOpen",
           "x": 14,
           "y": 162,
-          "sprite": 256,
+          "sprite": 259,
           "visible": false,
           "clickable": false
         },
@@ -3516,7 +4018,7 @@
           "name": "oDoorHallwayClosed",
           "x": 394,
           "y": 118,
-          "sprite": 261,
+          "sprite": 264,
           "visible": false,
           "clickable": false
         },
@@ -3524,7 +4026,7 @@
           "name": "oWallOutlet",
           "x": 233,
           "y": 52,
-          "sprite": 178,
+          "sprite": 181,
           "visible": true,
           "clickable": true
         },
@@ -3532,7 +4034,7 @@
           "name": "oFreezerOpen",
           "x": 246,
           "y": 36,
-          "sprite": 179,
+          "sprite": 182,
           "visible": false,
           "clickable": false
         },
@@ -3540,7 +4042,7 @@
           "name": "oFreezerBroth",
           "x": 250,
           "y": 16,
-          "sprite": 184,
+          "sprite": 187,
           "visible": false,
           "clickable": true
         },
@@ -3548,7 +4050,7 @@
           "name": "oFreezerPeas",
           "x": 269,
           "y": 16,
-          "sprite": 185,
+          "sprite": 188,
           "visible": false,
           "clickable": true
         },
@@ -3556,7 +4058,7 @@
           "name": "oFreezerCroquettes",
           "x": 252,
           "y": 31,
-          "sprite": 186,
+          "sprite": 189,
           "visible": false,
           "clickable": true
         },
@@ -3564,7 +4066,7 @@
           "name": "oFaucetWater",
           "x": 428,
           "y": 148,
-          "sprite": 268,
+          "sprite": 271,
           "visible": false,
           "clickable": false
         },
@@ -3572,7 +4074,7 @@
           "name": "oConvectionVortex",
           "x": 84,
           "y": 104,
-          "sprite": 223,
+          "sprite": 226,
           "visible": false,
           "clickable": false
         },
@@ -3580,7 +4082,7 @@
           "name": "oVortexPage1",
           "x": 200,
           "y": 76,
-          "sprite": 217,
+          "sprite": 220,
           "visible": false,
           "clickable": false
         },
@@ -3588,7 +4090,7 @@
           "name": "oVortexPage2",
           "x": 160,
           "y": 64,
-          "sprite": 217,
+          "sprite": 220,
           "visible": false,
           "clickable": false
         },
@@ -3596,7 +4098,7 @@
           "name": "oElectricSparks",
           "x": 150,
           "y": 74,
-          "sprite": 385,
+          "sprite": 388,
           "visible": false,
           "clickable": false
         },
@@ -3604,7 +4106,7 @@
           "name": "oHeatVignette",
           "x": 0,
           "y": 187,
-          "sprite": 397,
+          "sprite": 400,
           "visible": false,
           "clickable": false
         },
@@ -3612,7 +4114,7 @@
           "name": "oKitchenCurtain",
           "x": 103,
           "y": 110,
-          "sprite": 457,
+          "sprite": 460,
           "visible": false,
           "clickable": false
         },
@@ -3620,7 +4122,31 @@
           "name": "oShelfMugs",
           "x": 144,
           "y": 28,
-          "sprite": 461,
+          "sprite": 464,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oAirfryerHeat",
+          "x": 163,
+          "y": 33,
+          "sprite": 473,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oMicrowaveLed",
+          "x": 357,
+          "y": 43,
+          "sprite": 477,
+          "visible": true,
+          "clickable": false
+        },
+        {
+          "name": "oSinkAction",
+          "x": 422,
+          "y": 148,
+          "sprite": 499,
           "visible": false,
           "clickable": false
         }
@@ -3712,7 +4238,7 @@
           "name": "oDoorBathClosed",
           "x": 29,
           "y": 187,
-          "sprite": 248,
+          "sprite": 251,
           "visible": true,
           "clickable": false
         },
@@ -3720,7 +4246,7 @@
           "name": "oDoorKitchenClosed",
           "x": 164,
           "y": 163,
-          "sprite": 250,
+          "sprite": 253,
           "visible": false,
           "clickable": false
         },
@@ -3728,7 +4254,7 @@
           "name": "oDoorEliottOpen",
           "x": 272,
           "y": 163,
-          "sprite": 252,
+          "sprite": 255,
           "visible": false,
           "clickable": false
         },
@@ -3736,8 +4262,24 @@
           "name": "oHallwayClock",
           "x": 284,
           "y": 15,
-          "sprite": 272,
+          "sprite": 275,
           "visible": true,
+          "clickable": false
+        },
+        {
+          "name": "oHallwayConsoleLed",
+          "x": 371,
+          "y": 92,
+          "sprite": 479,
+          "visible": true,
+          "clickable": false
+        },
+        {
+          "name": "oHallwayRedBleed",
+          "x": 160,
+          "y": 164,
+          "sprite": 483,
+          "visible": false,
           "clickable": false
         }
       ]
@@ -3802,7 +4344,7 @@
           "name": "oTerraceAirfryer",
           "x": 273,
           "y": 97,
-          "sprite": 160,
+          "sprite": 163,
           "visible": false,
           "clickable": true
         },
@@ -3810,7 +4352,7 @@
           "name": "oTrashLed",
           "x": 38,
           "y": 134,
-          "sprite": 192,
+          "sprite": 195,
           "visible": false,
           "clickable": false
         },
@@ -3818,7 +4360,7 @@
           "name": "oSobrassadaPlate",
           "x": 276,
           "y": 96,
-          "sprite": 207,
+          "sprite": 210,
           "visible": false,
           "clickable": true
         },
@@ -3826,7 +4368,7 @@
           "name": "oDoorSlidingClosed",
           "x": 432,
           "y": 187,
-          "sprite": 266,
+          "sprite": 269,
           "visible": true,
           "clickable": false
         },
@@ -3834,7 +4376,7 @@
           "name": "oTerraceStars",
           "x": 0,
           "y": 35,
-          "sprite": 389,
+          "sprite": 392,
           "visible": false,
           "clickable": false
         },
@@ -3842,7 +4384,7 @@
           "name": "oTerraceBirds",
           "x": 80,
           "y": 18,
-          "sprite": 393,
+          "sprite": 396,
           "visible": false,
           "clickable": false
         }
@@ -3909,7 +4451,7 @@
           "name": "oMicPlush",
           "x": 106,
           "y": 106,
-          "sprite": 206,
+          "sprite": 209,
           "visible": true,
           "clickable": true
         },
@@ -3917,7 +4459,7 @@
           "name": "oPatchNoToys",
           "x": 230,
           "y": 138,
-          "sprite": 246,
+          "sprite": 249,
           "visible": false,
           "clickable": false
         },
@@ -3925,8 +4467,16 @@
           "name": "oDoorHallwayOpen",
           "x": 32,
           "y": 187,
-          "sprite": 254,
+          "sprite": 257,
           "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oBedroomMotes",
+          "x": 350,
+          "y": 120,
+          "sprite": 487,
+          "visible": true,
           "clickable": false
         }
       ]
@@ -4000,15 +4550,15 @@
           "name": "oPatchNoTool",
           "x": 220,
           "y": 146,
-          "sprite": 247,
-          "visible": false,
+          "sprite": 535,
+          "visible": true,
           "clickable": false
         },
         {
           "name": "oTvStatic",
           "x": 380,
           "y": 92,
-          "sprite": 282,
+          "sprite": 285,
           "visible": false,
           "clickable": false
         },
@@ -4016,7 +4566,7 @@
           "name": "oFrameStraight",
           "x": 272,
           "y": 70,
-          "sprite": 302,
+          "sprite": 305,
           "visible": false,
           "clickable": false
         },
@@ -4024,8 +4574,16 @@
           "name": "oTvGlow",
           "x": 300,
           "y": 176,
-          "sprite": 430,
+          "sprite": 433,
           "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oVcrLed",
+          "x": 386,
+          "y": 118,
+          "sprite": 491,
+          "visible": true,
           "clickable": false
         }
       ]
@@ -4099,7 +4657,7 @@
           "name": "oPatchNoTowel",
           "x": 196,
           "y": 128,
-          "sprite": 229,
+          "sprite": 232,
           "visible": false,
           "clickable": false
         },
@@ -4107,7 +4665,7 @@
           "name": "oSlipper",
           "x": 132,
           "y": 160,
-          "sprite": 230,
+          "sprite": 233,
           "visible": true,
           "clickable": true
         },
@@ -4115,7 +4673,23 @@
           "name": "oDoorHallwayOpen",
           "x": 414,
           "y": 187,
-          "sprite": 255,
+          "sprite": 258,
+          "visible": false,
+          "clickable": false
+        },
+        {
+          "name": "oBathDrip",
+          "x": 64,
+          "y": 102,
+          "sprite": 493,
+          "visible": true,
+          "clickable": false
+        },
+        {
+          "name": "oBathSinkAction",
+          "x": 51,
+          "y": 118,
+          "sprite": 517,
           "visible": false,
           "clickable": false
         }

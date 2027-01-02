@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.1] - 2027-01-02
+
+### Changed
+- **Graphic & animation overhaul (zero gameplay changes):**
+  - **Hallway right bay redesign (`Option A`) & theatrical movie posters:** Replaced the duplicate right-hand comic shelf with a vintage wooden entry console table (ceramic dish, brass keys, unopened electric bill), wall intercom (`porter automàtic`), and grey-metal breaker box (`quadre elèctric`) with green/crimson status LED — keeping the blue *The Thing* poster cleanly raised above it and all 4 doors pixel-locked (`art/raw/bg_hallway.png`, `tools/generate_art.py`, `ags-project/room4.asc`, `ags-project/CulturalGags.asc`, `locales/*.json`). Upgraded all 4 framed Hallway posters inside their exact wooden frames to iconic theatrical homages (*2001* HAL-9000 eye & Earth horizon, *Christine* red-and-white '58 Plymouth Fury with blazing headlights, *Gremlins* Gizmo glowing gift box, *The Thing* Antarctic parka starburst), updating both `hallway_normal.png` and `hallway_red_night.png`. All original comic examine lines were folded into the left comic bookcase (`hComicsLeft`, cycling `8` Adrià / `5` Eliott lines).
+  - **Upgraded character pixel art, shading, portraits & 4-frame `vEliottTrapped`:** Added soft two-tier elliptical ground shadows, 3-tone warm/cool shading, tapered shoulders/collar/sleeves/sneakers, subtle shirt/shorts folds, expressive talk-frame hand gestures, rim-lit active portraits, and a 4-frame animated struggle loop for Eliott in Act 3.2 (`tools/generate_art.py`, `ags-project/room3.asc`, `ags-project/GameState.asc`).
+  - **Polished Airfryer & hand-illustrated `40×24` LucasArts inventory icons (all 20 icons):** Replaced all geometric `32×24` inventory icons with lush hand-illustrated `40×24` pixel-art sprites extracted cleanly via gap detection + border-seeded BFS chroma cutout from `art/raw/items_sheet_{1,2,3}.png` (centered in `44×28` console pockets at `x=246`) (`tools/generate_art.py`, `tools/AgsProjectSync.cs`, `art/items/*.png`).
+  - **Matching illustrated in-room props & open freezer (`art/raw/props_sheet_1.png`):** Upgraded `vAirfryer` (`32×31` brushed-steel base with 7 animated FSM overlays), `oFreezerOpen` (`58×36` frost-lined interior & door across all 5 Kitchen lighting states), `oFreezerBroth` (`16×12`), `oFreezerPeas` (`16×12`), `oFreezerCroquettes` (`30×13`), `oCroquettesPlate` (`20×14` golden cooked *croquetes* on ceramic plate), `oManual` (`18×14`), `oMicPlush` (`20×24`), `oSlipper` (`20×12`), `oSobrassadaPlate` (`24×14`), `oCockroach` (`14×10`), `oRedHotLatch` (`14×14`), toned-down 5-state lighting-matched `oWallOutlet` (`prop_wall_outlet{,_1..4}.png`, `10×10`), and added matching red-handled screwdriver prop `prop_living_screwdriver.png` on the Living Room coffee table replacing the old grey wrench.
+  - **Subtle retro dithering & vignette polish** on Chapter Cards and Main Menu backdrop (`tools/generate_art.py`).
+
+### Added
+- **Visual-only ambient animations across all rooms (non-clickable):** Rising Airfryer convection heat wisps (`oAirfryerHeat`) and blinking microwave clock LED (`oMicrowaveLed`) in Kitchen, breaker-box green/crimson LED (`oHallwayConsoleLed`) and pulsing Act 3 doorway bleed (`oHallwayRedBleed`) in Hallway, drifting sunbeam dust motes (`oBedroomMotes`) in Bedroom, blinking `12:00` VCR LED (`oVcrLed`) in Living Room, and slow sink faucet drip (`oBathDrip`) in Bathroom.
+- **In-sink wetting & pot-filling animations (Kitchen & Bathroom, zero gameplay changes):** Added 3-loop × 6-frame `vKitchenSinkAction` (`oSinkAction`, View `41`) and `vBathSinkAction` (`oBathSinkAction`, View `42`) overlays using the upgraded illustrated cloth, towel, and metal pot sprites — animating radial dry→wet soaking with translucent splash crowns/ripples/drips for `iKitchenCloth` and `iBathroomTowel`, and rising cold blue water strictly inside the pot rim for `iMetalPot` across both sinks (`tools/generate_art.py`, `ags-project/room3.asc`, `ags-project/room8.asc`).
+
 ## [0.4.0] - 2027-01-01
 
 ### Added
